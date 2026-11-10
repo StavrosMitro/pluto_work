@@ -1,0 +1,14 @@
+#include "dse.h"
+void dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m2_db(void);
+void dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_ld(void);
+void dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_db(void);
+void dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_ld(void);
+void dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_db(void);
+const dse_kernel_t dse_kernels[]={
+{"is_nchwc_output_conv1_2_B8_scheduled_full_u3_m2_db",dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m2_db,2,10000,1,1},
+{"is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_ld",dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_ld,4,10000,1,0},
+{"is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_db",dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m4_db,4,10000,1,1},
+{"is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_ld",dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_ld,8,10000,1,0},
+{"is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_db",dse_is_nchwc_output_conv1_2_B8_scheduled_full_u3_m8_db,8,10000,1,1},
+};
+const int dse_num_kernels=5;

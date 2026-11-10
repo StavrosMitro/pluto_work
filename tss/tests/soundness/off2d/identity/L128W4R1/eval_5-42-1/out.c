@@ -1,0 +1,21 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+float B[60][100] __attribute__((aligned(64)));
+float C[60][100] __attribute__((aligned(64)));
+int main(void) {
+  int i, j;
+  int t1, t2, t3, t4, t5, t6, t7, t8;
+ register int lbv, ubv;
+for (t2=0;t2<=11;t2++) {
+  for (t4=2;t4<=97;t4++) {
+    for (t5=max(1,5*t2);t5<=5*t2+4;t5++) {
+      B[t5][t4 + 1] = (0.5f * (C[t5 - 1][t4 - 2] + C[t5][t4 + 2]));;
+    }
+  }
+}
+  return 0;
+}

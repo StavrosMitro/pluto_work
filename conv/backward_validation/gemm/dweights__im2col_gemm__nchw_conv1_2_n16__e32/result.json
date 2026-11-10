@@ -1,0 +1,102 @@
+{
+  "complete": true,
+  "key": {
+    "source": "debb1ca6dceb065b792f37701c98025c1c0be1b5088cbfc685ad76f1d1735d7e",
+    "defs": [
+      "-DN=16",
+      "-DC=32",
+      "-DK=32",
+      "-DP=32",
+      "-DQ=32",
+      "-DLAYOUT=0"
+    ],
+    "vlens": [
+      256,
+      4096
+    ],
+    "gemm": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04"
+  },
+  "suite": "gemm",
+  "row": {
+    "layout": "nchw",
+    "layer": "conv1_2",
+    "shape": {
+      "N": 16,
+      "C": 32,
+      "K": 32,
+      "P": 32,
+      "Q": 32
+    },
+    "bits": 32,
+    "batch_tile": 1,
+    "workspace": {
+      "source_slab": 279040,
+      "packed_gradient": 131072,
+      "im2col": 1180800,
+      "partial_output": 36864,
+      "final_output": 36864,
+      "total": 1664640
+    },
+    "next_workspace": {
+      "source_slab": 558080,
+      "packed_gradient": 262144,
+      "im2col": 2360448,
+      "partial_output": 36864,
+      "final_output": 36864,
+      "total": 3254400
+    },
+    "directory": "dweights/im2col_gemm/nchw_conv1_2_n16/e32",
+    "source": "dweights/im2col_gemm/nchw_conv1_2_n16/e32/rvv.c",
+    "source_sha256": "debb1ca6dceb065b792f37701c98025c1c0be1b5088cbfc685ad76f1d1735d7e",
+    "gemm": "dweights/im2col_gemm/kernel/gemm32.c",
+    "precision": "FP32",
+    "packing": "RVV load/store; unit/strided access; no gather-index array; FP16 conversion included",
+    "dimensions": {
+      "M": 32,
+      "N": 1024,
+      "P": 288
+    },
+    "fpga_run": false,
+    "numerical_check": "not_sampled"
+  },
+  "checks": [
+    {
+      "vlen": 256,
+      "result": "PASS",
+      "checked": 9216,
+      "instret": 62530870,
+      "phases": "PHASE pack=10304640 gemm=52022928 combine=184384 tiles=16"
+    },
+    {
+      "vlen": 4096,
+      "result": "PASS",
+      "checked": 9216,
+      "instret": 7937382,
+      "phases": "PHASE pack=3570816 gemm=4336064 combine=11584 tiles=16"
+    }
+  ],
+  "native_check": "PASS",
+  "fpga_run": false,
+  "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+  "artifacts": {
+    "native.check": "4f1825d1d4d2102b012288403de39ba5ab0bb39d15ea79cbdf34fc5a6c3c6195",
+    "main.c": "1d6f63dfddbac47ea21d6a9233f34362bbfa9fe11eb3ba2b9f41deae32a2f55a",
+    "native.c": "caef547fd912e4bb627959940c7b43ca49734ec91ffb34ef58ad36a787f71553",
+    "gold.bin": "c7f4fb73c67f91e2dd83c404223812dd62dd06e0468f8749642b49652fc0ea8d",
+    "gemm.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spike_v256.log": "95bc7e49a444f80de838e4faea163d9a490b2bc19f7a26abf88ff0f506ba11f6",
+    "native.log": "2cf48f0ab325eda8e758951fd2cb69f2c58a9e72fcc94d88392aff01fab7e9b1",
+    "spike_v4096.log": "335a3c9090ef269d793d23611887fd9ded964fd5114dacfc56b0eedfd5349b48",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o": "5d93207b4825e137da9deb8ad15d57777877c028bff87cd4ea02fd3c36df686f",
+    "gemm.o": "a768a2404ff23224bc54b717228d3307b7cf47ce03216c3598b4aac1155eae63",
+    "sample.elf": "5ac671428ed821d7f69b560cac73d58b1cdb15924c8f099a4b33e036294c07a6",
+    "rvv.o": "6bfce6355bbb876608dff8cb0243b04b319df9892dbcc598c9c541e75009a770",
+    "gold.o": "ae286db11c8b95d78a68bd58773060bbdd6d1bf84395002fe240c4ac3bb0e87a",
+    "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gold.S": "9555e659cc720aaa859a927620cc8c23113a653c9b9ba014461ab24ecab5fcfc"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "c_n2c6k8_m2_sl",
+  "group": "flat_conv2_2_n16",
+  "complete": true,
+  "sources": {
+    "host.c": "1bd3b087450d7a7f3c0c83d7e41347da9b278c911bf49d9481fd8b1c67e2c025",
+    "scalar.c": "3727fea384e82411276bc1d9ff9bfd60a1c3e11f50f8c3bf727cbfce433b0dba"
+  },
+  "host_vlmax": 7,
+  "compile_command": [
+    "clang",
+    "-O0",
+    "-march=native",
+    "-std=c99",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fsanitize=undefined,bounds",
+    "-Wno-unknown-pragmas",
+    "-DDI_HOST_VLMAX=7",
+    "-DN=16",
+    "-DC=64",
+    "-DK=64",
+    "-DP=16",
+    "-DQ=16",
+    "-DNHWC=0",
+    "-I/home/stavros/pluto_work/conv/dinput/flat",
+    "host.c",
+    "/home/stavros/pluto_work/conv/dinput/flat/check_flat.c",
+    "-lm",
+    "-o",
+    "host.check"
+  ],
+  "traffic": {
+    "input_elements": 15998976,
+    "weight_elements": 0,
+    "output_read_elements": 0,
+    "output_write_elements": 294912,
+    "slides": 3612672,
+    "fma_elements": 169869312,
+    "zero_elements": 294912
+  },
+  "log_sha256": "212768f3e7ee5ee92c5f3e597096311c30e723fcde0a3f0ed4fc85b022e8b19c"
+}

@@ -1,0 +1,123 @@
+{
+  "key": "2702b199f5a3b9dfeea1d4336b719df54a5f0caa809a128806787ca9d20b925c",
+  "kind": "di",
+  "name": "noskew_nchw_conv2_2_n32",
+  "mode": "noskew",
+  "policy": "noskew",
+  "layout": "nchw",
+  "layer": "conv2_2",
+  "shape": {
+    "N": 32,
+    "C": 64,
+    "K": 64,
+    "P": 16,
+    "Q": 16
+  },
+  "complete": true,
+  "cache_bytes": 2097152,
+  "element_bytes": 4,
+  "batch_tile": 13,
+  "footprint": {
+    "I": 1078272,
+    "W": 147456,
+    "O": 851968,
+    "total": 2077696
+  },
+  "next_batch_footprint": {
+    "I": 1161216,
+    "W": 147456,
+    "O": 917504,
+    "total": 2226176
+  },
+  "tiling_policy": "batch_only",
+  "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+  "tile_bands": [
+    {
+      "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+      "tiles": [
+        {
+          "dimension": 0,
+          "size": 13,
+          "schedule_coordinate": "n"
+        },
+        {
+          "dimension": 1,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 2,
+          "size": 64,
+          "schedule_coordinate": "c"
+        },
+        {
+          "dimension": 3,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 4,
+          "size": 16,
+          "schedule_coordinate": "h"
+        },
+        {
+          "dimension": 5,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 6,
+          "size": 16,
+          "schedule_coordinate": "w"
+        },
+        {
+          "dimension": 7,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 8,
+          "size": 64,
+          "schedule_coordinate": "k"
+        }
+      ]
+    }
+  ],
+  "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+  "final_schedule": "(1, n/13, zT8, c/64, zT10, h/16, zT12, w/16, zT14, k/64, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+  "pluto_command": [
+    "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+    "input.c",
+    "--pet",
+    "--noparallel",
+    "--intratileopt",
+    "--identity",
+    "--nodiamond-tile",
+    "--tile",
+    "--cache-size=2097152",
+    "--data-element-size=4",
+    "--ufactor=1",
+    "--nounrolljam",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "check": {
+    "result": "PASS",
+    "log": "SAMPLE 0 checksum 134463\nSAMPLE 1 checksum 129366\nSAMPLE 2 checksum 124269\nSAMPLE 3 checksum 119172\nSAMPLE 4 checksum 114075\nSAMPLE 5 checksum 108978\nSAMPLE 6 checksum 103881\nSAMPLE 7 checksum 98784\nSAMPLE 8 checksum 93687\nSAMPLE 9 checksum 88590\nSAMPLE 10 checksum 83493\nSAMPLE 11 checksum 78396\nSAMPLE 12 checksum 73299\nSAMPLE 13 checksum 68202\nSAMPLE 14 checksum 63105\nSAMPLE 15 checksum 58008\nSAMPLE 16 checksum 52911\nSAMPLE 17 checksum 47814\nSAMPLE 18 checksum 42717\nSAMPLE 19 checksum 37620\nSAMPLE 20 checksum 32523\nSAMPLE 21 checksum 27426\nSAMPLE 22 checksum 22329\nSAMPLE 23 checksum 17232\nSAMPLE 24 checksum 12135\nSAMPLE 25 checksum 7038\nSAMPLE 26 checksum 1941\nSAMPLE 27 checksum -3156\nSAMPLE 28 checksum -8253\nSAMPLE 29 checksum -13350\nSAMPLE 30 checksum -18447\nSAMPLE 31 checksum -23544\nRESULT PASS checked=524288 mismatches=0 checksum=1774704 valid_contributions=277348352 dense_macs=301989888 datasets=1"
+  },
+  "baseline_metadata": "dinput/tiled_scalar/nchw_conv2_2_n32/metadata.json",
+  "provenance": {
+    "input_sha256": "1b27ca76f171bf5391692daa173af711ec4321ca94f80325b6fabfed2f017d00",
+    "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+    "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+  },
+  "output": "dinput/tiled_scalar/nchw_conv2_2_n32/out.c",
+  "fpga_run": false,
+  "artifacts": {
+    "pluto.log": "2b2cff80d62e5402db7a487ee5ab0c26a685277ac0cc704df5829e956ee5c707",
+    "out.c": "a2d8fd6976314c77018eb77d1b7d4a7c62e52f87dbe9893232fcad62639f12e8",
+    "tile.sizes": "7d1f64ae820aac5529b41d890567153c4231ffd8ace94c2b9c9a3b0b7131e837"
+  },
+  "scalar_input": "dinput/scalar/nchw_conv2_2_n32/input.c"
+}

@@ -1,0 +1,78 @@
+float I[1][((32 + 8 - 1) / 8)][32 + 2][32 + 2][8];
+float W[((32 + 8 - 1) / 8)][((32 + 8 - 1) / 8)][3][3][8][8];
+float O[1][((32 + 8 - 1) / 8)][32][32][8];
+void conv_kernel(void)
+{
+  int n, kb, cb, oj, oi, r, s, cc, kk;
+  (void)n;
+#pragma scop
+ 
+    for (cb = 0; cb < ((32 + 8 - 1) / 8); cb++)
+      for (oj = 0; oj < 32; oj++)
+        for (oi = 0; oi < 32; oi++)
+          for (r = 0; r < 3; r++)
+            for (s = 0; s < 3; s++)
+              for (cc = 0; cc < 8; cc++)
+                for (kb = 0; kb < ((32 + 8 - 1) / 8); kb++)
+                  for (kk = 0; kk < 8; kk++)
+                    O[0][kb][oj][oi][kk] +=
+                        I[0][cb][oj + r][oi + s][cc] * W[kb][cb][r][s][cc][kk];
+#pragma endscop
+}
+int printf(const char *, ...);
+static float in_val(int n, int c, int y, int x)
+{
+  return (float)((n * 7 + c * 5 + y * 3 + x) % 7 - 3);
+}
+static float w_val(int k, int c, int r, int s)
+{
+  return (float)((k * 3 + c * 5 + r * 7 + s * 11) % 5 - 2);
+}
+static float b_val(int k) { return (float)(k % 3 - 1); }
+static double o_wgt(int n, int k, int y, int x)
+{
+  return (double)((n * 131 + k * 31 + y * 7 + x) % 13 + 1);
+}
+int main(void)
+{
+  int n, kb, cb, cc, kk, y, x, r, s, ci, ko;
+  double sum = 0.0;
+  for (n = 0; n < 1; n++)
+    for (cb = 0; cb < ((32 + 8 - 1) / 8); cb++)
+      for (y = 0; y < 32 + 2; y++)
+        for (x = 0; x < 32 + 2; x++)
+          for (cc = 0; cc < 8; cc++) {
+            ci = cb * 8 + cc;
+            I[n][cb][y][x][cc] =
+                (ci < 32 && y >= 1 && y <= 32 && x >= 1 && x <= 32)
+                    ? in_val(n, ci, y - 1, x - 1)
+                    : 0.0f;
+          }
+  for (kb = 0; kb < ((32 + 8 - 1) / 8); kb++)
+    for (cb = 0; cb < ((32 + 8 - 1) / 8); cb++)
+      for (r = 0; r < 3; r++)
+        for (s = 0; s < 3; s++)
+          for (cc = 0; cc < 8; cc++)
+            for (kk = 0; kk < 8; kk++) {
+              ci = cb * 8 + cc;
+              ko = kb * 8 + kk;
+              W[kb][cb][r][s][cc][kk] =
+                  (ci < 32 && ko < 32) ? w_val(ko, ci, r, s) : 0.0f;
+            }
+  for (n = 0; n < 1; n++)
+    for (kb = 0; kb < ((32 + 8 - 1) / 8); kb++)
+      for (y = 0; y < 32; y++)
+        for (x = 0; x < 32; x++)
+          for (kk = 0; kk < 8; kk++) {
+            ko = kb * 8 + kk;
+            O[n][kb][y][x][kk] = (ko < 32) ? b_val(ko) : 0.0f;
+          }
+  conv_kernel();
+  for (n = 0; n < 1; n++)
+    for (ko = 0; ko < 32; ko++)
+      for (y = 0; y < 32; y++)
+        for (x = 0; x < 32; x++)
+          sum += (double)O[n][ko / 8][y][x][ko % 8] * o_wgt(n, ko, y, x);
+  printf("checksum %.1f\n", sum);
+  return 0;
+}

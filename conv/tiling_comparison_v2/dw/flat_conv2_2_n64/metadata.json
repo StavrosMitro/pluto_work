@@ -1,0 +1,68 @@
+{
+  "kind": "dw",
+  "layout": "flat",
+  "layer": "conv2_2",
+  "batch": 64,
+  "key": "ce6cee29873e963919ef5b0822030e551507196f6039a05598344ff77f71cf72",
+  "complete": true,
+  "command": [
+    "/home/stavros/pluto_work/conv/dinput/toolchain_v2/polycc",
+    "input.c",
+    "--pet",
+    "--noparallel",
+    "--nointratileopt",
+    "--nodiamond-tile",
+    "--tile",
+    "--determine-tile-size",
+    "--cache-size=2097152",
+    "--data-element-size=4",
+    "--ufactor=1",
+    "--nounrolljam",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "numerical_check": "not_run",
+  "unskewed_source": "dweights/dataflows_v2/reduction/flat_conv2_2_n64/out.c",
+  "free": {
+    "pre_tile_schedule": "(k, c, r, s, n, t)",
+    "final_schedule": "(k/15, c/22, r/22, s/22, n/45, k, c, r, s, n, t)",
+    "tiles": {
+      "k": 15,
+      "c": 22,
+      "r": 22,
+      "s": 22,
+      "n": 45
+    },
+    "accepted_bounds": [
+      2080440
+    ],
+    "mixed_coordinates": []
+  },
+  "identity": {
+    "pre_tile_schedule": "(1, k, 1, c, 1, r, 1, s, 1, n, 1, t, 0)",
+    "final_schedule": "(1, k/15, zT7, c/22, zT9, r/22, zT11, s/22, zT13, n/45, k, 1, c, 1, r, 1, s, 1, n, 1, t, 0)",
+    "tiles": {
+      "k": 15,
+      "c": 22,
+      "r": 22,
+      "s": 22,
+      "n": 45
+    },
+    "accepted_bounds": [
+      2080440
+    ],
+    "mixed_coordinates": []
+  },
+  "same_tile_map": true,
+  "free_scheduler_used_skew": false,
+  "artifacts": {
+    ".srcfilename": "a873f99a8ea3556fdf4cf54017f9d5363b637ce5bdb7c6af75db1d719163143a",
+    "input.c": "a9350f99c2be1409482f86bf4c4254692b8a7508340814378ad715239bf2ab54",
+    "pluto.log": "2b1841de05c1f7a791d4aacd5ed088b0b79b0afe2426a32986630a8750ee8736",
+    ".regtile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".outfilename": "cddd6a56faa830da517fb065c87a093a41c7195e63e3d0469b111379c1de4ca9",
+    "out.c": "ff20ca710894884aeec2d87a3d9779554480416c41a8e20fcd596106b8a708d6",
+    "out.pluto.cloog": "8c1ad7df24b4bad46488fde8cc4f234373378593c1abbe18fbe4b0db6bcedfad"
+  }
+}

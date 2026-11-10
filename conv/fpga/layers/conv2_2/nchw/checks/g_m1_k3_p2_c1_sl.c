@@ -1,0 +1,145 @@
+// Regenerated for conv2_2 from the selected conv1_2 recipe.
+#include "dse.h"
+#if K != 64 || C != 64 || P != 16
+#error "wrong convolution shape"
+#endif
+// LMUL=1 Uk=3 Up=2 Uc=1 input=slides: 6 sums in v0..v5, inputs from v6
+void dse_g_m1_k3_p2_c1_sl(void)
+{
+  int k, oj, c;
+  long lbv;
+  size_t avl, vl;
+  float host_v[32][2048];
+  for (k = 0; k + 3 <= K; k += 3) {
+    for (oj = 0; oj + 2 <= P; oj += 2) {
+      for (lbv = 0; lbv < Q; lbv += (long)vl) {
+        avl = (size_t)(Q - lbv);
+vl = avl < HOST_VLEN / 32 * 1 ? avl : HOST_VLEN / 32 * 1;
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] = bias[k];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] = bias[k];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] = bias[k + 1];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] = bias[k + 1];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] = bias[k + 2];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] = bias[k + 2];
+        for (c = 0; c < C; c++) {
+{ float *host_ptr = &I[0][c][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[6][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][0]) * host_v[6][host_j];
+{ float host_tail = I[0][c][oj][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[7][host_j] = host_v[6][host_j+1]; host_v[7][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[8][host_j] = host_v[7][host_j+1]; host_v[8][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[9][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][0][0]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][0][0]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][1]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][0][1]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][0][1]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][2]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][0][2]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][0][2]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][0]) * host_v[9][host_j];
+{ float host_tail = I[0][c][oj + 1][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[6][host_j] = host_v[9][host_j+1]; host_v[6][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 1][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[7][host_j] = host_v[6][host_j+1]; host_v[7][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 2][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[8][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][1][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][0][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][1][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][0][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][0][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][0][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][0][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][0][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][0]) * host_v[8][host_j];
+{ float host_tail = I[0][c][oj + 2][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[6][host_j] = host_v[8][host_j+1]; host_v[6][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 2][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[7][host_j] = host_v[6][host_j+1]; host_v[7][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 3][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[9][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][0]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][2][0]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][1][0]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][2][0]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][1][0]) * host_v[8][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][1][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] += (W[k + 1][c][2][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] += (W[k + 2][c][2][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][1][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][0]) * host_v[9][host_j];
+{ float host_tail = I[0][c][oj + 3][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[6][host_j] = host_v[9][host_j+1]; host_v[6][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 3][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[7][host_j] = host_v[6][host_j+1]; host_v[7][vl-1] = host_tail; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][2][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][2][0]) * host_v[9][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][2][1]) * host_v[6][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[3][host_j] += (W[k + 1][c][2][2]) * host_v[7][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] += (W[k + 2][c][2][2]) * host_v[7][host_j];
+        }
+{ float *host_ptr = &O[0][k][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[0][host_j]; }
+{ float *host_ptr = &O[0][k][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[1][host_j]; }
+{ float *host_ptr = &O[0][k + 1][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[2][host_j]; }
+{ float *host_ptr = &O[0][k + 1][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[3][host_j]; }
+{ float *host_ptr = &O[0][k + 2][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[4][host_j]; }
+{ float *host_ptr = &O[0][k + 2][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[5][host_j]; }
+      }
+    }
+  }
+  for (; k < K; k++) { // the last K % 3 channels, one at a time
+    for (oj = 0; oj + 2 <= P; oj += 2) {
+      for (lbv = 0; lbv < Q; lbv += (long)vl) {
+        avl = (size_t)(Q - lbv);
+vl = avl < HOST_VLEN / 32 * 1 ? avl : HOST_VLEN / 32 * 1;
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] = bias[k];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] = bias[k];
+        for (c = 0; c < C; c++) {
+{ float *host_ptr = &I[0][c][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[2][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][0]) * host_v[2][host_j];
+{ float host_tail = I[0][c][oj][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[3][host_j] = host_v[2][host_j+1]; host_v[3][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[4][host_j] = host_v[3][host_j+1]; host_v[4][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][1]) * host_v[3][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][0][2]) * host_v[4][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][0]) * host_v[5][host_j];
+{ float host_tail = I[0][c][oj + 1][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[2][host_j] = host_v[5][host_j+1]; host_v[2][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 1][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[3][host_j] = host_v[2][host_j+1]; host_v[3][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 2][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[4][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][0]) * host_v[5][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][1]) * host_v[2][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][1]) * host_v[2][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][1][2]) * host_v[3][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][0][2]) * host_v[3][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][0]) * host_v[4][host_j];
+{ float host_tail = I[0][c][oj + 2][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[2][host_j] = host_v[4][host_j+1]; host_v[2][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 2][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[3][host_j] = host_v[2][host_j+1]; host_v[3][vl-1] = host_tail; }
+{ float *host_ptr = &I[0][c][oj + 3][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_v[5][host_j] = host_ptr[host_j]; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][0]) * host_v[4][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][1]) * host_v[2][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][1]) * host_v[2][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[0][host_j] += (W[k][c][2][2]) * host_v[3][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][1][2]) * host_v[3][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][0]) * host_v[5][host_j];
+{ float host_tail = I[0][c][oj + 3][(lbv) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[2][host_j] = host_v[5][host_j+1]; host_v[2][vl-1] = host_tail; }
+{ float host_tail = I[0][c][oj + 3][(lbv + 1) + (long)vl]; for (size_t host_j=0; host_j+1<vl; ++host_j) host_v[3][host_j] = host_v[2][host_j+1]; host_v[3][vl-1] = host_tail; }
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][1]) * host_v[2][host_j];
+for (size_t host_j=0; host_j<vl; ++host_j) host_v[1][host_j] += (W[k][c][2][2]) * host_v[3][host_j];
+        }
+{ float *host_ptr = &O[0][k][oj][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[0][host_j]; }
+{ float *host_ptr = &O[0][k][oj + 1][lbv]; for (size_t host_j=0; host_j<vl; ++host_j) host_ptr[host_j] = host_v[1][host_j]; }
+      }
+    }
+  }
+}

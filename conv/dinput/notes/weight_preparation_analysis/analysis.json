@@ -1,0 +1,267 @@
+{
+  "scope": "3x3 stride1 pad1, FP32, dense padded dInput MAC count",
+  "definition": "alpha = sustained kernel MAC/s / effective logical packing bytes/s",
+  "assumptions": [
+    "One fused rotation/channel-layout packing pass per unchanged weight version, reused across the whole batch.",
+    "One FP32 read and one FP32 write per weight; logical traffic, not guaranteed DDR traffic.",
+    "Zero fixed setup time in numeric examples; packing and kernel rates are hypothetical.",
+    "No measured FPGA packing bandwidth, dInput throughput or overhead is available."
+  ],
+  "source": "dinput/paired/summary.json",
+  "source_sha256": "bef79e6289d3af5062df1391020733736cf597bb6c12efcb748220eb8cb0f0e7",
+  "analysis_script_sha256": "aed07ae79b5d77fe2c6786cc684ad63116a2b564ae41f73be8abd9ac5f10699c",
+  "rows": [
+    {
+      "layer": "conv1_2",
+      "batch": 16,
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "weight_elements": 9216,
+      "weight_bytes": 36864,
+      "packing_logical_bytes": 73728,
+      "packing_reads": 9216,
+      "packing_writes": 9216,
+      "additional_buffer_bytes": 36864,
+      "dense_macs": 150994944,
+      "dense_flops": 301989888,
+      "weight_reuse": 16384,
+      "valid_contribution_macs": 144769024,
+      "flat_stream_macs": 160432128,
+      "packing_bytes_per_dense_mac": 0.00048828125,
+      "relative_time_overhead_percent": {
+        "1": 0.048828125,
+        "4": 0.1953125,
+        "16": 0.78125
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 20.48,
+        "5pct": 102.4,
+        "10pct": 204.8
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 737.28,
+        "1GBps": 73.728,
+        "10GBps": 7.3728
+      }
+    },
+    {
+      "layer": "conv1_2",
+      "batch": 32,
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "weight_elements": 9216,
+      "weight_bytes": 36864,
+      "packing_logical_bytes": 73728,
+      "packing_reads": 9216,
+      "packing_writes": 9216,
+      "additional_buffer_bytes": 36864,
+      "dense_macs": 301989888,
+      "dense_flops": 603979776,
+      "weight_reuse": 32768,
+      "valid_contribution_macs": 289538048,
+      "flat_stream_macs": 320864256,
+      "packing_bytes_per_dense_mac": 0.000244140625,
+      "relative_time_overhead_percent": {
+        "1": 0.0244140625,
+        "4": 0.09765625,
+        "16": 0.390625
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 40.96,
+        "5pct": 204.8,
+        "10pct": 409.6
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 737.28,
+        "1GBps": 73.728,
+        "10GBps": 7.3728
+      }
+    },
+    {
+      "layer": "conv1_2",
+      "batch": 64,
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "weight_elements": 9216,
+      "weight_bytes": 36864,
+      "packing_logical_bytes": 73728,
+      "packing_reads": 9216,
+      "packing_writes": 9216,
+      "additional_buffer_bytes": 36864,
+      "dense_macs": 603979776,
+      "dense_flops": 1207959552,
+      "weight_reuse": 65536,
+      "valid_contribution_macs": 579076096,
+      "flat_stream_macs": 641728512,
+      "packing_bytes_per_dense_mac": 0.0001220703125,
+      "relative_time_overhead_percent": {
+        "1": 0.01220703125,
+        "4": 0.048828125,
+        "16": 0.1953125
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 81.92,
+        "5pct": 409.6,
+        "10pct": 819.2
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 737.28,
+        "1GBps": 73.728,
+        "10GBps": 7.3728
+      }
+    },
+    {
+      "layer": "conv2_2",
+      "batch": 16,
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "weight_elements": 36864,
+      "weight_bytes": 147456,
+      "packing_logical_bytes": 294912,
+      "packing_reads": 36864,
+      "packing_writes": 36864,
+      "additional_buffer_bytes": 147456,
+      "dense_macs": 150994944,
+      "dense_flops": 301989888,
+      "weight_reuse": 4096,
+      "valid_contribution_macs": 138674176,
+      "flat_stream_macs": 169869312,
+      "packing_bytes_per_dense_mac": 0.001953125,
+      "relative_time_overhead_percent": {
+        "1": 0.1953125,
+        "4": 0.78125,
+        "16": 3.125
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 5.12,
+        "5pct": 25.6,
+        "10pct": 51.2
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 2949.12,
+        "1GBps": 294.912,
+        "10GBps": 29.4912
+      }
+    },
+    {
+      "layer": "conv2_2",
+      "batch": 32,
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "weight_elements": 36864,
+      "weight_bytes": 147456,
+      "packing_logical_bytes": 294912,
+      "packing_reads": 36864,
+      "packing_writes": 36864,
+      "additional_buffer_bytes": 147456,
+      "dense_macs": 301989888,
+      "dense_flops": 603979776,
+      "weight_reuse": 8192,
+      "valid_contribution_macs": 277348352,
+      "flat_stream_macs": 339738624,
+      "packing_bytes_per_dense_mac": 0.0009765625,
+      "relative_time_overhead_percent": {
+        "1": 0.09765625,
+        "4": 0.390625,
+        "16": 1.5625
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 10.24,
+        "5pct": 51.2,
+        "10pct": 102.4
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 2949.12,
+        "1GBps": 294.912,
+        "10GBps": 29.4912
+      }
+    },
+    {
+      "layer": "conv2_2",
+      "batch": 64,
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "weight_elements": 36864,
+      "weight_bytes": 147456,
+      "packing_logical_bytes": 294912,
+      "packing_reads": 36864,
+      "packing_writes": 36864,
+      "additional_buffer_bytes": 147456,
+      "dense_macs": 603979776,
+      "dense_flops": 1207959552,
+      "weight_reuse": 16384,
+      "valid_contribution_macs": 554696704,
+      "flat_stream_macs": 679477248,
+      "packing_bytes_per_dense_mac": 0.00048828125,
+      "relative_time_overhead_percent": {
+        "1": 0.048828125,
+        "4": 0.1953125,
+        "16": 0.78125
+      },
+      "maximum_alpha_for_overhead_below": {
+        "1pct": 20.48,
+        "5pct": 102.4,
+        "10pct": 204.8
+      },
+      "hypothetical_packing_time_us": {
+        "0.1GBps": 2949.12,
+        "1GBps": 294.912,
+        "10GBps": 29.4912
+      }
+    }
+  ],
+  "hypothetical_examples": [
+    {
+      "name": "conv1_2 single sample",
+      "N": 1,
+      "H": 32,
+      "W": 32,
+      "reuse": 1024,
+      "relative_overhead_percent_alpha4": 3.125
+    },
+    {
+      "name": "conv2_2 single sample",
+      "N": 1,
+      "H": 16,
+      "W": 16,
+      "reuse": 256,
+      "relative_overhead_percent_alpha4": 12.5
+    },
+    {
+      "name": "small spatial map, single sample",
+      "N": 1,
+      "H": 7,
+      "W": 7,
+      "reuse": 49,
+      "relative_overhead_percent_alpha4": 65.3061224489796
+    },
+    {
+      "name": "small spatial map, batch16",
+      "N": 16,
+      "H": 7,
+      "W": 7,
+      "reuse": 784,
+      "relative_overhead_percent_alpha4": 4.081632653061225
+    }
+  ],
+  "alpha_values": [
+    1,
+    4,
+    16
+  ],
+  "model": "Tprep = L + 8*E/B; Tkernel = E*N*H*W/P; relative extra time r = L/Tkernel + 8*alpha/(N*H*W)",
+  "fpga_run": false,
+  "kernels_executed": false
+}

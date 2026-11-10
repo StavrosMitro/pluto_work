@@ -1,0 +1,2951 @@
+{
+  "created": "2026-10-30T16:05:55+02:00",
+  "protocol": "single_kernel_10s",
+  "execution_limit_seconds": 10,
+  "batch": 32,
+  "datasets": 1,
+  "unique_sources": 26,
+  "by_group": {
+    "nhwc_conv1_2_n32": 13,
+    "nhwc_conv2_2_n32": 13
+  },
+  "by_tag": {
+    "L4_V512": 9,
+    "L2_V256": 15,
+    "L2_V1024": 9,
+    "L4_V2048": 6,
+    "L2_V4096": 6,
+    "L4_V8192": 8
+  },
+  "rows": [
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "0a7d9931b05a4ea5aa64b4c945557bc288c068f2cf8fea11d105344a00d0af64",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r1s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h3w2k1_m4_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 12,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 12,
+          "fma_statements": 12,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "f544427a36575f595187877a903ff254af82d25f0bbbec1e1b5eb7935f43a19a",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r1s3/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h3w2k1_m4_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 36,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 28,
+          "fma_statements": 36,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 3,
+          "scalar_reuses": 8,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "21d8c4dc250a27ec37243fa537942db15eef3fcb03c56f18dff1b1d56042ff01",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r3s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h3w2k1_m4_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 36,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 36,
+          "fma_statements": 36,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h3w2k1_m4_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "50eb33f68e4e53bd2af7820339b93ded6f985fb7c5c749430ad38bf813a8dae6",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r1s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h4w3k1_m2_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h4w3k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 20,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 20,
+          "fma_statements": 20,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 3,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "65ebe292398aee4d2941d277bfc92516c815e2e58d7144290f02e5b858b02ee8",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r1s3/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h4w3k1_m2_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h4w3k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 60,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 40,
+          "fma_statements": 60,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 8,
+          "scalar_reuses": 20,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 3,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 3,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "1d4b14653c26e1e71bbf9136dca13ebef017bcf7d1235d3a0d7fdd45d1a6b1af",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r3s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h4w3k1_m2_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h4w3k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 60,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 60,
+          "fma_statements": 60,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 3,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h4w3k1_m2_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h5w6k1_m1_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "42f227c610fa4518a6df116090cf15cd33b4de05e62c7765215a709ddd530c6b",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 30,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L4_V2048"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 225,
+        "denominator": 256,
+        "fraction": 0.87890625
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r1s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h5w6k1_m1_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h5w6k1_m1_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 42,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 42,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 42,
+          "fma_statements": 42,
+          "O_store_statements": 42
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 5,
+          "w": 6,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h5w6k1_m1_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "441c2dda675d54728d79656cc952b3cf6692e145c48841986a98a1afc9dba35b",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 30,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L4_V2048"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 225,
+        "denominator": 256,
+        "fraction": 0.87890625
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r1s3/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h5w6k1_m1_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h5w6k1_m1_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 42,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 126,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 84,
+          "fma_statements": 126,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 16,
+          "scalar_reuses": 42,
+          "O_store_statements": 42
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 5,
+          "w": 6,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h5w6k1_m1_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 5,
+        "w": 6,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "7a20ed9df61bbb62d5ba7b5d811d5f0ab91485a6bd6600d957b102d9837fb951",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 30,
+      "registers": 32,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L4_V2048"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 225,
+        "denominator": 256,
+        "fraction": 0.87890625
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r3s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h5w6k1_m1_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h5w6k1_m1_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 42,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 126,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 126,
+          "fma_statements": 126,
+          "O_store_statements": 42
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 5,
+          "w": 6,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "5468df8add1c78c49c9694bb34e8d218bbdcc05a30ac660ecb793b6f414a57c0",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r1s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h7w4k1_m1_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h7w4k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 40,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 40,
+          "fma_statements": 40,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 7,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "49e9b6cd8824d670b96b72cf7c122ef9b9206fb0a2c2c660308e76896ea42cce",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r1s3/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h7w4k1_m1_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h7w4k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 120,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 82,
+          "fma_statements": 120,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 16,
+          "scalar_reuses": 38,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 7,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "18354899eee65e643d8adedcac403ec84cf4e998fbb886a037962f938e41d58a",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r3s1/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h7w4k1_m1_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h7w4k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 120,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 120,
+          "fma_statements": 120,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "31"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 7,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv1_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h2w1k1_m8_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 8,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "0d9c6180e02cf0057198238e46ee2ea6b079b669c8785ac26c4b6263a77305c3",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 2,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r1s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h2w1k1_m8_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h2w1k1_m8_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 2,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 3,
+          "complete_reduction_regions": 2,
+          "original_operand_loads": 3,
+          "grouped_operands": 2,
+          "odd_weight_stream_blocks": 2,
+          "W_load_statements": 2,
+          "scalar_load_expressions": 3,
+          "fma_statements": 3,
+          "O_store_statements": 3
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 2,
+          "w": 1,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h2w1k1_m8_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 8,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "f6fa56220c8bb5db7ca396da05c05b7ce00f170b83888e6cab8692083279bb1c",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 2,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r1s3/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h2w1k1_m8_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h2w1k1_m8_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 2,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 2,
+        "metrics": {
+          "zero_statements": 3,
+          "complete_reduction_regions": 2,
+          "original_operand_loads": 9,
+          "grouped_operands": 6,
+          "odd_weight_stream_blocks": 2,
+          "W_load_statements": 6,
+          "scalar_load_expressions": 9,
+          "fma_statements": 9,
+          "prefetch_statements": 4,
+          "O_store_statements": 3
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 2,
+          "w": 1,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h2w1k1_m8_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 8,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 2,
+        "w": 1,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "ebb80f99a059ef56cace61616894c0ac118a9655524d4b3c620657806b0ae557",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 2,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1.0
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r3s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h2w1k1_m8_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h2w1k1_m8_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 2,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 2,
+        "metrics": {
+          "zero_statements": 3,
+          "complete_reduction_regions": 2,
+          "original_operand_loads": 9,
+          "grouped_operands": 6,
+          "odd_weight_stream_blocks": 6,
+          "W_load_statements": 6,
+          "scalar_load_expressions": 9,
+          "fma_statements": 9,
+          "O_store_statements": 3
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 2,
+          "w": 1,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h2w1k1_m8_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "4e9df924c32cbba59f54aafd218af99ca3720644e1b99b93755e415a9c8af049",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r1s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w2k1_m4_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 12,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 12,
+          "fma_statements": 12,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "08e8ff9955260cbaaa4a6ce33e925de0d2930830ad373765e55ad55aee596ce3",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r1s3/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w2k1_m4_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 36,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 28,
+          "fma_statements": 36,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 3,
+          "scalar_reuses": 8,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 4,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 2,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "f1a6df2cc39e671788694ea7f4a765263920d0c10f35b45e8a20dc6ccedbcb2a",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 6,
+      "registers": 32,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r3s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w2k1_m4_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h3w2k1_m4_db",
+      "lowering": {
+        "registers_reserved": 32,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 12,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 36,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 36,
+          "fma_statements": 36,
+          "O_store_statements": 12
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 2,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w2k1_m4_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "3a9e1003541fa21f9115e01d84c5553180124f7a79b218bf0657c5f6a00b79e8",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r1s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w4k1_m2_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h3w4k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 20,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 20,
+          "fma_statements": 20,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "feeb6494868a55d24870871d0251d5f30f812fb8201deff97f8dd3654b82bdbf",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r1s3/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w4k1_m2_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h3w4k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 60,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 36,
+          "fma_statements": 60,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 9,
+          "scalar_reuses": 24,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 2,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 3,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "dbb86bddceba5d6565378e5548e280af8bf6f1ecde44cd3326cbe861f142c156",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 12,
+      "registers": 28,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V256",
+        "L4_V512"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 15,
+        "denominator": 16,
+        "fraction": 0.9375
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r3s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h3w4k1_m2_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h3w4k1_m2_db",
+      "lowering": {
+        "registers_reserved": 28,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 20,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 60,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 60,
+          "fma_statements": 60,
+          "O_store_statements": 20
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 3,
+          "w": 4,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h3w4k1_m2_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db_r1s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "463d283dbfc761fe697dc62e0e4eb7ce082b18e3004139bacece08ea8f63cfbc",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V2048",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r1s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h4w7k1_m1_db_r1s1",
+      "tap_unroll": [
+        1,
+        1
+      ],
+      "baseline_name": "c_n1h4w7k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 0,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 40,
+          "grouped_operands": 4,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 4,
+          "scalar_load_expressions": 40,
+          "fma_statements": 40,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 7,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r1s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db_r1s3",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "9d378025b59925a6117aec18895a205b687918ce51d1b6de223c713a699ce005",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V2048",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r1s3/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h4w7k1_m1_db_r1s3",
+      "tap_unroll": [
+        1,
+        3
+      ],
+      "baseline_name": "c_n1h4w7k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 120,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 4,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 76,
+          "fma_statements": 120,
+          "prefetch_statements": 8,
+          "scalar_cache_peak": 16,
+          "scalar_reuses": 44,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 7,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 1,
+          "s": 3
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r1s3",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db_r3s1",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 3,
+        "s": 1
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "09cc8cbdd95afb0f8cd8a49c0561223a6d65df55d4250e2575c94b89b1129483",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L2_V1024",
+        "L2_V4096",
+        "L4_V2048",
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r3s1/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h4w7k1_m1_db_r3s1",
+      "tap_unroll": [
+        3,
+        1
+      ],
+      "baseline_name": "c_n1h4w7k1_m1_db",
+      "lowering": {
+        "registers_reserved": 30,
+        "retained_output_regions": 4,
+        "mode": "db",
+        "temp_groups": 2,
+        "tap_loop_changes": 4,
+        "metrics": {
+          "zero_statements": 40,
+          "complete_reduction_regions": 4,
+          "original_operand_loads": 120,
+          "grouped_operands": 12,
+          "odd_weight_stream_blocks": 12,
+          "W_load_statements": 12,
+          "scalar_load_expressions": 120,
+          "fma_statements": 120,
+          "O_store_statements": 40
+        },
+        "simd_bounds": [
+          "0",
+          "63"
+        ],
+        "custom_factors": {
+          "n": 1,
+          "c": 1,
+          "h": 4,
+          "w": 7,
+          "k": 1,
+          "r": 1,
+          "s": 1
+        },
+        "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+        "arithmetic": "Each output retains its exact scalar-source MAC order",
+        "scalar_cache_limit": 16,
+        "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+        "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+        "invariant_vl": true,
+        "tap_unroll": {
+          "r": 3,
+          "s": 1
+        }
+      },
+      "directory": "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db_r3s1",
+      "baseline_source": "/home/stavros/pluto_work/conv/dinput/tiled_scalar/nhwc_conv2_2_n32/out.c"
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 3,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 7,
+        "w": 4,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "source_sha256": "3e789dd02c4e9870aa8476d85020aeba0d09d94a824beabe9fdee2a0a269ca22",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 32,
+      "eligible_tags": [
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 7,
+        "1": 42,
+        "h": 32,
+        "w": 32,
+        "c": 32,
+        "k": 32
+      },
+      "production_source": "dinput/unrolled/nhwc_conv1_2_n32/c_n1h7w4k1_m1_db/rvv.c",
+      "scalar_source_sha256": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+      "function": "dp_c_n1h7w4k1_m1_db",
+      "tap_unroll": [
+        3,
+        3
+      ],
+      "baseline_name": "c_n1h7w4k1_m1_db"
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "kind": "custom",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "batch": 32,
+      "lmul": 1,
+      "mode": "db",
+      "factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 3,
+        "s": 3
+      },
+      "lowering_factors": {
+        "n": 1,
+        "c": 1,
+        "h": 4,
+        "w": 7,
+        "k": 1,
+        "r": 1,
+        "s": 1
+      },
+      "pluto_factor": null,
+      "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "source_sha256": "ce7fcf48cc9befb45c4a5495f11be3a2816c4a4dc34ff48152a2b8961ddf6d53",
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "accumulator_vectors": 28,
+      "registers": 30,
+      "max_avl": 64,
+      "eligible_tags": [
+        "L4_V8192"
+      ],
+      "control": false,
+      "control_reason": null,
+      "output_main_coverage": {
+        "numerator": 7,
+        "denominator": 8,
+        "fraction": 0.875
+      },
+      "reduction_stage": "joint output-block / Uk sweep",
+      "cache_tiles": {
+        "n": 13,
+        "1": 42,
+        "h": 16,
+        "w": 16,
+        "c": 64,
+        "k": 64
+      },
+      "production_source": "dinput/unrolled/nhwc_conv2_2_n32/c_n1h4w7k1_m1_db/rvv.c",
+      "scalar_source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+      "function": "dp_c_n1h4w7k1_m1_db",
+      "tap_unroll": [
+        3,
+        3
+      ],
+      "baseline_name": "c_n1h4w7k1_m1_db"
+    }
+  ],
+  "anchors": [
+    {
+      "tag": "L2_V256",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db",
+      "cycles": 119140268,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0068_L2_V256_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V256",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h3w2k1_m4_db",
+      "cycles": 105882812,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0076_L2_V256_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V1024",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db",
+      "cycles": 93104216,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0047_L2_V1024_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V4096",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db",
+      "cycles": 93095882,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0177_L2_V4096_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V512",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db",
+      "cycles": 60513230,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0004_L4_V512_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V2048",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h5w6k1_m1_db",
+      "cycles": 60623949,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0110_L4_V2048_nhwc_conv1_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V256",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db",
+      "cycles": 116119478,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0083_L2_V256_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V256",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db",
+      "cycles": 102600707,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0093_L2_V256_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V256",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h2w1k1_m8_db",
+      "cycles": 113508716,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0098_L2_V256_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V1024",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "cycles": 101746023,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0057_L2_V1024_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V1024",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db",
+      "cycles": 81172343,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0114_L2_V1024_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L2_V4096",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "cycles": 82877754,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0187_L2_V4096_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V512",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db",
+      "cycles": 58732883,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0013_L4_V512_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V512",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db",
+      "cycles": 51517764,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_121347_793521/dose_0023_L4_V512_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V2048",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "cycles": 49838236,
+      "metadata": "fpga/dinput_n32_single/runs/20261030_135507_23988b/dose_0122_L4_V2048_nhwc_conv2_2_n32/metadata.json",
+      "transferred_from": null
+    },
+    {
+      "tag": "L4_V8192",
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db",
+      "cycles": null,
+      "metadata": null,
+      "transferred_from": "L2_V4096"
+    },
+    {
+      "tag": "L4_V8192",
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "cycles": null,
+      "metadata": null,
+      "transferred_from": "L2_V4096"
+    }
+  ],
+  "paired_existing_cells": 15,
+  "v8192_transferred_cells": 2,
+  "new_executions": 53,
+  "default_generator_checks": [
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h3w2k1_m4_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h4w3k1_m2_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h5w6k1_m1_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv1_2_n32",
+      "name": "c_n1h7w4k1_m1_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h2w1k1_m8_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w2k1_m4_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h3w4k1_m2_db",
+      "byte_identical": true
+    },
+    {
+      "group": "nhwc_conv2_2_n32",
+      "name": "c_n1h4w7k1_m1_db",
+      "byte_identical": true
+    }
+  ],
+  "baseline_selection_sha256": "7646acaeaa19c469c47990a9077d68b818b8379ec546a8a4072690b1518d1c44",
+  "baseline_winners_sha256": "36ed5be5709ad0fd2660ebf2b93e451262010de95424b06f49ab98ef8e477a33",
+  "generator_sha256": "d9af1bb8f8286832ae3d5c1e0a0e87c63bf5721e7f1652d9a20b41be5c434fe0"
+}

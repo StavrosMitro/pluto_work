@@ -1,0 +1,352 @@
+[
+  {
+    "group": "nchw_conv1_2_n32",
+    "name": "c_n2c3h2k8_m2_sl",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "nchw",
+    "layer": "conv1_2",
+    "batch": 32,
+    "lmul": 2,
+    "mode": "sl",
+    "factors": {
+      "n": 2,
+      "c": 3,
+      "h": 2,
+      "w": 1,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 3,
+      "h": 2,
+      "w": 1,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/nchw_conv1_2_n32/out.c",
+    "source_sha256": "f926169e5a49c895580871e712722f11ded1d5e032291d546d9e8ad00d797308",
+    "baseline_metadata": "dinput/tiled_scalar/nchw_conv1_2_n32/metadata.json",
+    "accumulator_vectors": 12,
+    "registers": 32,
+    "max_avl": 32,
+    "eligible_tags": [
+      "L2_V256",
+      "L4_V512"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 105,
+      "denominator": 128,
+      "fraction": 0.8203125
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 7,
+      "1": 42,
+      "c": 32,
+      "h": 32,
+      "w": 32,
+      "k": 32
+    }
+  },
+  {
+    "group": "nchw_conv2_2_n64",
+    "name": "c_n2c7h2k8_m1_sl",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "nchw",
+    "layer": "conv2_2",
+    "batch": 64,
+    "lmul": 1,
+    "mode": "sl",
+    "factors": {
+      "n": 2,
+      "c": 7,
+      "h": 2,
+      "w": 1,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 7,
+      "h": 2,
+      "w": 1,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/nchw_conv2_2_n64/out.c",
+    "source_sha256": "913e6abcb8b6ad0494e277b7d04df4c14769dab0c51dd1d05e5f82cde4f3a2d8",
+    "baseline_metadata": "dinput/tiled_scalar/nchw_conv2_2_n64/metadata.json",
+    "accumulator_vectors": 28,
+    "registers": 32,
+    "max_avl": 16,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L2_V4096",
+      "L4_V2048",
+      "L4_V512",
+      "L4_V8192"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 945,
+      "denominator": 1024,
+      "fraction": 0.9228515625
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 13,
+      "1": 42,
+      "c": 64,
+      "h": 16,
+      "w": 16,
+      "k": 64
+    }
+  },
+  {
+    "group": "flat_conv1_2_n64",
+    "name": "c_n2c2k8_m4_sl",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "flat",
+    "layer": "conv1_2",
+    "batch": 64,
+    "lmul": 4,
+    "mode": "sl",
+    "factors": {
+      "n": 2,
+      "c": 2,
+      "h": 1,
+      "w": 1,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 2,
+      "h": 1,
+      "w": 1,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/flat_conv1_2_n64/out.c",
+    "source_sha256": "b2a47305fca5865d01d75c69fea4ecb41ec6d799dff6da6b3f9573ce9ab42b4a",
+    "baseline_metadata": "dinput/tiled_scalar/flat_conv1_2_n64/metadata.json",
+    "accumulator_vectors": 4,
+    "registers": 32,
+    "max_avl": 1088,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L2_V4096",
+      "L4_V2048",
+      "L4_V512",
+      "L4_V8192"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 27,
+      "denominator": 32,
+      "fraction": 0.84375
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 7,
+      "1": 42,
+      "c": 32,
+      "t": 1088,
+      "k": 32
+    }
+  },
+  {
+    "group": "flat_conv2_2_n16",
+    "name": "c_n2c6k8_m2_sl",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "flat",
+    "layer": "conv2_2",
+    "batch": 16,
+    "lmul": 2,
+    "mode": "sl",
+    "factors": {
+      "n": 2,
+      "c": 6,
+      "h": 1,
+      "w": 1,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 6,
+      "h": 1,
+      "w": 1,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/flat_conv2_2_n16/out.c",
+    "source_sha256": "afea0d4e9503ec591fedb065c6a0c8303d58af0db76f51e16e299f8643c2f1ed",
+    "baseline_metadata": "dinput/tiled_scalar/flat_conv2_2_n16/metadata.json",
+    "accumulator_vectors": 12,
+    "registers": 32,
+    "max_avl": 288,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L2_V4096",
+      "L4_V2048",
+      "L4_V512",
+      "L4_V8192"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 15,
+      "denominator": 16,
+      "fraction": 0.9375
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 12,
+      "1": 42,
+      "c": 64,
+      "t": 288,
+      "k": 64
+    }
+  },
+  {
+    "group": "nhwc_conv1_2_n16",
+    "name": "c_n2h7w1k8_m2_db",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "nhwc",
+    "layer": "conv1_2",
+    "batch": 16,
+    "lmul": 2,
+    "mode": "db",
+    "factors": {
+      "n": 2,
+      "c": 1,
+      "h": 7,
+      "w": 1,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 1,
+      "h": 7,
+      "w": 1,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/nhwc_conv1_2_n16/out.c",
+    "source_sha256": "ed2c70f87c79070e249e9abe41b82338074b62f007cf4047dc9ae734cc9f20e8",
+    "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n16/metadata.json",
+    "accumulator_vectors": 14,
+    "registers": 32,
+    "max_avl": 32,
+    "eligible_tags": [
+      "L2_V256",
+      "L4_V512"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 49,
+      "denominator": 64,
+      "fraction": 0.765625
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 7,
+      "1": 42,
+      "h": 32,
+      "w": 32,
+      "c": 32,
+      "k": 32
+    }
+  },
+  {
+    "group": "nhwc_conv2_2_n32",
+    "name": "c_n2h5w3k8_m1_db",
+    "kind": "custom",
+    "policy": "noskew",
+    "layout": "nhwc",
+    "layer": "conv2_2",
+    "batch": 32,
+    "lmul": 1,
+    "mode": "db",
+    "factors": {
+      "n": 2,
+      "c": 1,
+      "h": 5,
+      "w": 3,
+      "k": 8,
+      "r": 3,
+      "s": 3
+    },
+    "lowering_factors": {
+      "n": 2,
+      "c": 1,
+      "h": 5,
+      "w": 3,
+      "k": 8,
+      "r": 1,
+      "s": 1
+    },
+    "pluto_factor": null,
+    "source": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+    "source_sha256": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+    "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+    "accumulator_vectors": 30,
+    "registers": 32,
+    "max_avl": 64,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L2_V4096",
+      "L4_V2048",
+      "L4_V512",
+      "L4_V8192"
+    ],
+    "control": false,
+    "control_reason": null,
+    "output_main_coverage": {
+      "numerator": 3375,
+      "denominator": 4096,
+      "fraction": 0.823974609375
+    },
+    "reduction_stage": "v2 joint output-block / Uk sweep",
+    "cache_tiles": {
+      "n": 13,
+      "1": 42,
+      "h": 16,
+      "w": 16,
+      "c": 64,
+      "k": 64
+    }
+  }
+]

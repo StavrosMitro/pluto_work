@@ -1,0 +1,112 @@
+{
+  "key": "28b14c4e65dc1c9baedcd342560de98be846f294afd7e111120f71e8faa78d71",
+  "kind": "di",
+  "name": "noskew_flat_conv2_2_n16",
+  "mode": "noskew",
+  "policy": "noskew",
+  "layout": "flat",
+  "layer": "conv2_2",
+  "shape": {
+    "N": 16,
+    "C": 64,
+    "K": 64,
+    "P": 16,
+    "Q": 16
+  },
+  "complete": true,
+  "cache_bytes": 2097152,
+  "element_bytes": 4,
+  "batch_tile": 12,
+  "footprint": {
+    "I": 1001472,
+    "W": 147456,
+    "O": 884736,
+    "total": 2033664
+  },
+  "next_batch_footprint": {
+    "I": 1084928,
+    "W": 147456,
+    "O": 958464,
+    "total": 2190848
+  },
+  "tiling_policy": "batch_only",
+  "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+  "tile_bands": [
+    {
+      "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+      "tiles": [
+        {
+          "dimension": 0,
+          "size": 12,
+          "schedule_coordinate": "n"
+        },
+        {
+          "dimension": 1,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 2,
+          "size": 64,
+          "schedule_coordinate": "c"
+        },
+        {
+          "dimension": 3,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 4,
+          "size": 288,
+          "schedule_coordinate": "t"
+        },
+        {
+          "dimension": 5,
+          "size": 42,
+          "schedule_coordinate": "1"
+        },
+        {
+          "dimension": 6,
+          "size": 64,
+          "schedule_coordinate": "k"
+        }
+      ]
+    }
+  ],
+  "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+  "final_schedule": "(1, n/12, zT7, c/64, zT9, t/288, zT11, k/64, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+  "pluto_command": [
+    "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+    "input.c",
+    "--pet",
+    "--noparallel",
+    "--intratileopt",
+    "--identity",
+    "--nodiamond-tile",
+    "--tile",
+    "--cache-size=2097152",
+    "--data-element-size=4",
+    "--ufactor=1",
+    "--nounrolljam",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "check": {
+    "result": "not_sampled"
+  },
+  "baseline_metadata": "dinput/tiled_scalar/flat_conv2_2_n16/metadata.json",
+  "provenance": {
+    "input_sha256": "2a966fc86e6859af57d8ba336e9ae6f34ad2889435f4593cff96b54e086b8232",
+    "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+    "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+  },
+  "output": "dinput/tiled_scalar/flat_conv2_2_n16/out.c",
+  "fpga_run": false,
+  "artifacts": {
+    "pluto.log": "8a54743e0d2673c9e453c97f50605d49e58243b706deca80228ac63765c92b3e",
+    "out.c": "afea0d4e9503ec591fedb065c6a0c8303d58af0db76f51e16e299f8643c2f1ed",
+    "tile.sizes": "ba31b6e574fd76c78f693dbeb7e4fddcd981d4129c4b68264eb354c07bf00a3a"
+  },
+  "scalar_input": "dinput/scalar/flat_conv2_2_n16/input.c"
+}

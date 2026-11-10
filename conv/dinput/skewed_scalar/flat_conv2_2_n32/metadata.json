@@ -1,0 +1,124 @@
+{
+  "name": "flat_conv2_2_n32",
+  "layout": "flat",
+  "layer": "conv2_2",
+  "shape": {
+    "N": 32,
+    "C": 64,
+    "K": 64,
+    "P": 16,
+    "Q": 16
+  },
+  "cache_bytes": 2097152,
+  "element_bytes": 4,
+  "policy": "skew",
+  "pluto": "/home/stavros/pluto/polycc",
+  "pluto_version": null,
+  "pluto_command": [
+    "/home/stavros/pluto/polycc",
+    "input.c",
+    "--pet",
+    "--noparallel",
+    "--intratileopt",
+    "--nodiamond-tile",
+    "--tile",
+    "--determine-tile-size",
+    "--cache-size=2097152",
+    "--data-element-size=4",
+    "--ufactor=1",
+    "--nounrolljam",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "band": "(t1, t2, t3, t4, t5, t6, ) with stmts {S1, }",
+  "model_tile_sizes": [
+    32,
+    16,
+    512,
+    32,
+    32,
+    32
+  ],
+  "pre_tile_schedule": "(n, c, t, k, 2k+r, 6k+2r+s)",
+  "final_schedule": "(n/32, c/16, t/512, k/32, (2k+r)/32, (6k+2r+s)/32, n, c, k, 2k+r, 6k+2r+s, t)",
+  "tiles": [
+    {
+      "coordinate": "n",
+      "size": 32,
+      "extent": 32,
+      "tile_indices": 1
+    },
+    {
+      "coordinate": "c",
+      "size": 16,
+      "extent": 64,
+      "tile_indices": 4
+    },
+    {
+      "coordinate": "t",
+      "size": 512,
+      "extent": 288,
+      "tile_indices": 1
+    },
+    {
+      "coordinate": "k",
+      "size": 32,
+      "extent": 64,
+      "tile_indices": 2
+    },
+    {
+      "coordinate": "2k+r",
+      "size": 32,
+      "extent": 129,
+      "tile_indices": 5
+    },
+    {
+      "coordinate": "6k+2r+s",
+      "size": 32,
+      "extent": 385,
+      "tile_indices": 13
+    }
+  ],
+  "innermost_axis": "t",
+  "vector_pragmas": 1,
+  "check": {
+    "result": "PASS",
+    "compile_command": [
+      "clang",
+      "-O1",
+      "-std=c99",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fsanitize=undefined,bounds",
+      "-Wno-unknown-pragmas",
+      "-DN=32",
+      "-DC=64",
+      "-DK=64",
+      "-DP=16",
+      "-DQ=16",
+      "-DNHWC=0",
+      "-I/home/stavros/pluto_work/conv/dinput/scalar/flat",
+      "out.c",
+      "/home/stavros/pluto_work/conv/dinput/scalar/flat/check_flat.c",
+      "-lm",
+      "-o",
+      "check"
+    ],
+    "log": "RESULT PASS checked=524288 mismatches=0 checksum=1774704 valid_contributions=277348352 dense_macs=301989888 datasets=1"
+  },
+  "provenance": {
+    "input_sha256": "74b059c922c66d5f4d7439abdfd585e069236f1543deb851efa9e2c1b9f7e828",
+    "generator_sha256": "6b414b33ba7cc70e5e3e4624056082fa499bac4b26b17ca4e427157a26ada6f9",
+    "pluto_binary_sha256": "5d9d5e3749e9b508e37e8c0ae6aa4944b391855a3861a21075add1ec425c1f58"
+  },
+  "fpga_run": false,
+  "artifacts": {
+    "check.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check.log": "43da8353f7f820f51446bdbd639e268c314786efdf3844bd64ff94ad9870272b",
+    "input.c": "74b059c922c66d5f4d7439abdfd585e069236f1543deb851efa9e2c1b9f7e828",
+    "out.c": "9871e76c6a2260977f338aca44edff903d6f31a0b829e58e6376afd900e01cc8",
+    "out.pluto.cloog": "e8af5e624910919e54b608e498467b32bcccb928414d2ed69fc3714b0d2fbf50",
+    "pluto.log": "30b66f2eb4b0f70d6fef772c150df88089c22f3d36e8c18f02a3c43a471f7847"
+  }
+}

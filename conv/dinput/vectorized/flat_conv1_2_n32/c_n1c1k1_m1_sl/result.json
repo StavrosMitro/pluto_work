@@ -1,0 +1,63 @@
+{
+  "group": "flat_conv1_2_n32",
+  "name": "c_n1c1k1_m1_sl",
+  "key": "319e5ebd2c3f10a394599113212b33e81595946b1507ac6ea4ee5311303dd553",
+  "processed": true,
+  "sources_generated": true,
+  "compiled": false,
+  "control": true,
+  "control_reason": "small_baseline",
+  "fpga_run": false,
+  "function": "dp_c_n1c1k1_m1_sl",
+  "lowering": {
+    "registers_reserved": 5,
+    "retained_output_regions": 1,
+    "mode": "sl",
+    "temp_groups": 4,
+    "tap_loop_changes": 4,
+    "metrics": {
+      "zero_statements": 1,
+      "complete_reduction_regions": 1,
+      "original_operand_loads": 9,
+      "grouped_operands": 9,
+      "forward_slide_pipeline_blocks": 1,
+      "I_load_statements": 3,
+      "scalar_load_expressions": 9,
+      "fma_statements": 9,
+      "slide_statements": 6,
+      "prefetch_statements": 2,
+      "O_store_statements": 1
+    },
+    "simd_bounds": [
+      "0",
+      "1087"
+    ],
+    "custom_factors": {
+      "n": 1,
+      "c": 1,
+      "h": 1,
+      "w": 1,
+      "k": 1,
+      "r": 1,
+      "s": 1
+    },
+    "zero_initialization": "vmv.v.i in first reduction region; only subsequent regions load partial O",
+    "arithmetic": "Each output retains its exact scalar-source MAC order",
+    "scalar_cache_limit": 16,
+    "scalar_cache_bank": "separate FP register bank; actual spills audited after compilation",
+    "source_sha256": "6e86be0b729d6a495571dc64175ce628cdf89bd6dfbbc489ec28816b9f7be0f1"
+  },
+  "source_bytes": 3081,
+  "scalar_bytes": 1432,
+  "directory": "dinput/vectorized/flat_conv1_2_n32/c_n1c1k1_m1_sl",
+  "audit_status": "not_sampled",
+  "seconds": 0.023,
+  "artifacts": {
+    "rvv.c": "ce50ef7ada4f47a795e99d250faa24e2c55fece8dd95ab129ed9ce7fed932504",
+    "scalar.c": "76904b6283ff929511704ab790db670b3c880f8d3626f34708680139a548b678"
+  },
+  "reused_from_key": "0ef3735937c785ce7fdcb51c1d99422e237d793baf35b9034e04e85978112c95",
+  "cache_provenance": "Selection-only slides preference; identical scalar/emitter/compiler",
+  "setup_refresh": "Exact same full-axis configuration pass as fresh generation; remaining C text identical",
+  "cleanup_source_only": true
+}

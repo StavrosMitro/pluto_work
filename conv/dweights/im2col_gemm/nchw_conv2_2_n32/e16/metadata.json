@@ -1,0 +1,42 @@
+{
+  "layout": "nchw",
+  "layer": "conv2_2",
+  "shape": {
+    "N": 32,
+    "C": 64,
+    "K": 64,
+    "P": 16,
+    "Q": 16
+  },
+  "bits": 16,
+  "batch_tile": 3,
+  "workspace": {
+    "source_slab": 445440,
+    "packed_gradient": 98304,
+    "im2col": 885888,
+    "partial_output": 73728,
+    "final_output": 147456,
+    "total": 1650816
+  },
+  "next_workspace": {
+    "source_slab": 593920,
+    "packed_gradient": 131072,
+    "im2col": 1180800,
+    "partial_output": 73728,
+    "final_output": 147456,
+    "total": 2126976
+  },
+  "directory": "dweights/im2col_gemm/nchw_conv2_2_n32/e16",
+  "source": "dweights/im2col_gemm/nchw_conv2_2_n32/e16/rvv.c",
+  "source_sha256": "a0437bc76d07d2cb450e9cd169d2b0ed21b77b759ccfb015f70d1bce94f225e5",
+  "gemm": "dweights/im2col_gemm/kernel/gemm16.c",
+  "precision": "FP16 packed operands and accumulation; FP32 cross-tile combine",
+  "packing": "RVV load/store; unit/strided access; no gather-index array; FP16 conversion included",
+  "dimensions": {
+    "M": 64,
+    "N": 768,
+    "P": 576
+  },
+  "fpga_run": false,
+  "numerical_check": "not_sampled"
+}

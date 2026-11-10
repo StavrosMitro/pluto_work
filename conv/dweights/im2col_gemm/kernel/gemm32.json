@@ -1,0 +1,22 @@
+{
+  "source": "/home/stavros/ara/apps/fc_layer32/kernel/fmatmul.c",
+  "source_sha256": "3fc3d7de8c76a541e166c5ca93819bb73c48fe97f7576ee0ee9265f0f15c0134",
+  "functions": [
+    "fmatmul_16x16_32",
+    "fmatmul_vec_16x16_slice_init_32",
+    "fmatmul_vec_16x16_32"
+  ],
+  "renamed": {
+    "fmatmul_16x16_32": "dw_gemm_32",
+    "fmatmul_vec_16x16_slice_init_32": "dw_gemm_init_32",
+    "fmatmul_vec_16x16_32": "dw_gemm_micro_32"
+  },
+  "local_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+  "adaptations": [
+    "Function renaming",
+    "Explicit compiler memory clobbers on vector loads/stores"
+  ],
+  "added_memory_clobbers": 19,
+  "preconditions": "M multiple of16; reduction length positive and even; all accesses in bounds",
+  "arithmetic": "FP32 accumulation"
+}

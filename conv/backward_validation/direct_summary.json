@@ -1,0 +1,507 @@
+{
+  "complete": true,
+  "spike_checks": 7,
+  "samples": 4,
+  "results": [
+    {
+      "complete": true,
+      "key": {
+        "source": "b21099b8683a47b335faf3f4c2a952187534584aae0b188ce0e9c9dd3d3ae4a1",
+        "defs": [
+          "-DN=16",
+          "-DC=32",
+          "-DK=32",
+          "-DP=32",
+          "-DQ=32",
+          "-DLAYOUT=0"
+        ],
+        "vlens": [
+          256,
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "key": "bbde7f3c53eca93211db718da5a45a02bf70b229ea6f3551723ffbf3956d4bb4",
+        "group": "nchw_conv1_2_n16",
+        "name": "m1_s3_sl",
+        "layout": "nchw",
+        "layer": "conv1_2",
+        "shape": {
+          "N": 16,
+          "C": 32,
+          "K": 32,
+          "P": 32,
+          "Q": 32
+        },
+        "directory": "dweights/rvv_batch_only/nchw_conv1_2_n16/m1_s3_sl",
+        "source": "dweights/batch_only/reduction/nchw_conv1_2_n16/out.c",
+        "lowering": {
+          "layout": "nchw",
+          "lmul": 1,
+          "unroll_s": 3,
+          "mode": "sl",
+          "vector_axis": "w",
+          "horizontal_reduction": true,
+          "tail_policy": "tu; reduce all initialized VLMAX lanes",
+          "batch_tile": 7,
+          "registers_reserved": 6,
+          "source_sha256": "6609ccb31bdc7270d710234d14d367e2d784c49e937c36090d7edb2f8764757a",
+          "lowering": "AST replacement of original n reduction subtree; outer Pluto tile/output loops retained",
+          "vector_setup": "One full-axis AVL setup; persistent zero seed",
+          "strip_mining": "Dynamic returned-VL step with invariant hardware configuration",
+          "reduction_seed": "v0 immutable; result in dead input temporary",
+          "chunk_paths": 1,
+          "clobbers": "Written vector registers only; one memory clobber per load/FMA/slide chunk",
+          "input_schedule": "s3 reuse; forward next-stream early-load pipeline requires additional output unrolling",
+          "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+          "invariant_vl": true,
+          "final_vl_restore": false
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "compile_command": [
+          "/home/stavros/ara/install/riscv-llvm/bin/clang",
+          "-march=rv64imafc_zve64f",
+          "-mabi=lp64",
+          "-O3",
+          "-std=gnu99",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-mllvm",
+          "-scalable-vectorization=off",
+          "-mllvm",
+          "-riscv-v-vector-bits-min=0",
+          "-mno-implicit-float",
+          "-mcmodel=medany",
+          "--sysroot=/home/stavros/ara/install/riscv-llvm/riscv64-unknown-elf",
+          "-resource-dir=/home/stavros/ara/install/riscv-llvm-fp16only-rt/resource-dir",
+          "-c",
+          "rvv.c",
+          "-o",
+          "rvv.o"
+        ],
+        "artifacts": {
+          "host.c": "b2a2134802b5980e0b39c450009adbc03fba7cb22810a33b7260a33141a3b1df",
+          "disassembly.txt": "17ad3093d604f7abbeeab90f9d51f2f6ac230b6b917934fbc544e5d4ebeae541",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "b21099b8683a47b335faf3f4c2a952187534584aae0b188ce0e9c9dd3d3ae4a1",
+          "host.check": "34e45a2ad7b580d7ab783c842d84892f65e6f90e07a8b2ca73480f0d9c587b59",
+          "host.log": "991481a27f0e237262b0c42256c1a5eae400d206ff6672a49a95c7af6b79899b",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "5eab2bacb99a7f69cd44905d7faccb1ec426bd6aa318b64ad369b2a4da45e370"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 102999483,
+          "phases": null
+        },
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 36939195,
+          "phases": null
+        }
+      ],
+      "native_check": "reference_only; direct host checks retained in rvv_batch_only",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "a1b5eba4854e4b5ace9c2cec9f8a7abf791d517f53497c7d426a48180de9eef3",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "0fe63f10cf7e35d62336bcbdb6fec760c17cb583c053c23a611f1aebce649ce0",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "861ca90c76f45a626b1d9b18c861ad4d5bc5deb4070c0d16c66cbfe48ee76ba7",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "a1d36ab85be946d029b499d6bab3d7c7d58a3ac0f5733cef7bf4f2111a67c7c4",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "8693927988df7fed6b50d9c07a8e8048c3874e1792ff2437b8b56de597ed0d24",
+        "sample.elf": "40bdf349f937c80d6af4472d712a90f5b621ca0371007221a3da2303885fb1dc",
+        "rvv.o": "36aac9b8db6f21d85637b2bb2462a4ee53ac5207fd78f5240b79e62805f972de",
+        "gold.o": "3fe89582969aa92619ca93ef369d66de1e42dc760251a1b4072a5ec1f598e461",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "ea4090e951c6a60898a24ada1181eae7f83f9cdda66f5a8cbee08e289cc38c52"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "d2159f952590b318b955d769ff20cd64d2bc8b12bdff9618ae7b3346981a0b67",
+        "defs": [
+          "-DN=64",
+          "-DC=32",
+          "-DK=32",
+          "-DP=32",
+          "-DQ=32",
+          "-DLAYOUT=2"
+        ],
+        "vlens": [
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "key": "6cda08fdc46b6a9f74b44403dc484ad50ffa1a71671513576f1193cc8310ca20",
+        "group": "flat_conv1_2_n64",
+        "name": "m2_s3_sl",
+        "layout": "flat",
+        "layer": "conv1_2",
+        "shape": {
+          "N": 64,
+          "C": 32,
+          "K": 32,
+          "P": 32,
+          "Q": 32
+        },
+        "directory": "dweights/rvv_batch_only/flat_conv1_2_n64/m2_s3_sl",
+        "source": "dweights/batch_only/reduction/flat_conv1_2_n64/out.c",
+        "lowering": {
+          "layout": "flat",
+          "lmul": 2,
+          "unroll_s": 3,
+          "mode": "sl",
+          "vector_axis": "t",
+          "horizontal_reduction": true,
+          "tail_policy": "tu; reduce all initialized VLMAX lanes",
+          "batch_tile": 7,
+          "registers_reserved": 12,
+          "source_sha256": "2b7b3f4152103ee57d879c4807d882a0b1d21af137e1f4dc2a86bef3cb231fff",
+          "lowering": "AST replacement of original n reduction subtree; outer Pluto tile/output loops retained",
+          "vector_setup": "One VLMAX query; initialized lane span=min(VLMAX,spatial span); persistent zero seed",
+          "strip_mining": "Single dynamic vsetvli loop; no full/tail duplication or inner tail conditional",
+          "reduction_seed": "v0 immutable; result in dead input temporary",
+          "chunk_paths": 1,
+          "clobbers": "Written vector registers only; one memory clobber per load/FMA/slide chunk",
+          "input_schedule": "s3 reuse; forward next-stream early-load pipeline requires additional output unrolling"
+        },
+        "sampled": false,
+        "host_check": "not_sampled",
+        "object_audit": "not_sampled",
+        "complete": true,
+        "fpga_run": false,
+        "artifacts": {
+          "rvv.c": "d2159f952590b318b955d769ff20cd64d2bc8b12bdff9618ae7b3346981a0b67"
+        },
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 26527825,
+          "phases": null
+        }
+      ],
+      "native_check": "reference_only; direct host checks retained in rvv_batch_only",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "0b0a8f67aa14d9b6d326bee6a0d9bded846600056abd93663068bea1e041fcaa",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "86a2856a068785c86d332ea72e4d0d4808079a2e48abed234616301b7aa7db13",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "f99d8cad79a44a4b0be1f97f403ef133b7ed5bdd21ef8f1a6d3f911f5b3e7d92",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "6aa2b9b870395be19e8379b95368be170cdee4ddb17903a62d6012e5a074083a",
+        "sample.elf": "3cdfc554e0293081cb75a6aff64f2eca355e726f6c62d95c29f0d02270a3bca8",
+        "rvv.o": "88411fb857326a84c4d7aac2a74538ac0cd3c970afd52f4efbf5c598d504221c",
+        "gold.o": "788ad135adc6a2b7c563cd33f96daf73db2be3f82c6ba927fa3b0f4131471833",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "e5598507075d38c806679fb3d99933e2d757a4e6ef7c7db2826174ed4679d01b"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "85ee316da2355ed279dc8cab908b0d7773fd35af70286a986d3362cb70973dd7",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "80484008137a5ecf4de1582c593fa24af21b1930109d090728119e00685ab8d1",
+        "defs": [
+          "-DN=16",
+          "-DC=64",
+          "-DK=64",
+          "-DP=16",
+          "-DQ=16",
+          "-DLAYOUT=2"
+        ],
+        "vlens": [
+          256,
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "key": "84b9a1d2670a4464832730a39dae64e9dc308585300f7d363ecedd13d3ffc3ab",
+        "group": "flat_conv2_2_n16",
+        "name": "m8_s1_ld",
+        "layout": "flat",
+        "layer": "conv2_2",
+        "shape": {
+          "N": 16,
+          "C": 64,
+          "K": 64,
+          "P": 16,
+          "Q": 16
+        },
+        "directory": "dweights/rvv_batch_only/flat_conv2_2_n16/m8_s1_ld",
+        "source": "dweights/batch_only/reduction/flat_conv2_2_n16/out.c",
+        "lowering": {
+          "layout": "flat",
+          "lmul": 8,
+          "unroll_s": 1,
+          "mode": "ld",
+          "vector_axis": "t",
+          "horizontal_reduction": true,
+          "tail_policy": "tu; reduce all initialized VLMAX lanes",
+          "batch_tile": 12,
+          "registers_reserved": 32,
+          "source_sha256": "fea99a5d69724422c16731392219336879a25738628874d17708b4c1adc786e6",
+          "lowering": "AST replacement of original n reduction subtree; outer Pluto tile/output loops retained",
+          "vector_setup": "One VLMAX query; initialized lane span=min(VLMAX,spatial span); persistent zero seed",
+          "strip_mining": "Single dynamic vsetvli loop; no full/tail duplication or inner tail conditional",
+          "reduction_seed": "v0 immutable; result in dead input temporary",
+          "chunk_paths": 1,
+          "clobbers": "Written vector registers only; one memory clobber per load/FMA/slide chunk",
+          "input_schedule": "s3 reuse; forward next-stream early-load pipeline requires additional output unrolling"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "compile_command": [
+          "/home/stavros/ara/install/riscv-llvm/bin/clang",
+          "-march=rv64imafc_zve64f",
+          "-mabi=lp64",
+          "-O3",
+          "-std=gnu99",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-mllvm",
+          "-scalable-vectorization=off",
+          "-mllvm",
+          "-riscv-v-vector-bits-min=0",
+          "-mno-implicit-float",
+          "-mcmodel=medany",
+          "--sysroot=/home/stavros/ara/install/riscv-llvm/riscv64-unknown-elf",
+          "-resource-dir=/home/stavros/ara/install/riscv-llvm-fp16only-rt/resource-dir",
+          "-c",
+          "rvv.c",
+          "-o",
+          "rvv.o"
+        ],
+        "artifacts": {
+          "host.c": "8950033ad5448d9dc61ee210008d32eb43935637e91df679dd5a7d3d98fa397b",
+          "disassembly.txt": "391b9f13718d7fba5da3f7a1f3ecbfb5dc38b86bea80b902171264d72731b2dd",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "80484008137a5ecf4de1582c593fa24af21b1930109d090728119e00685ab8d1",
+          "host.check": "d0348957f65760f08a72b88b9a2dfb8ca871f4ce9832cff2a2599e610eb57c95",
+          "host.log": "84d4ef5c98a99177716a835dc604e333e346899b945758322eaf64ef31cdb3a4",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "79b5bd6831b111cd171f63cde229b5c2ff7ae918e761f536c35789ceae708c3e"
+        },
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 53690985,
+          "phases": null
+        },
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 13320811,
+          "phases": null
+        }
+      ],
+      "native_check": "reference_only; direct host checks retained in rvv_batch_only",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "b6620942c87d81cd903332a2e597574000ecc1cfca4f7d6bf8fb2af07b0cb2c9",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "ed55c00e50c56ffedef47e207025a8e811c191a84c8b3b7354472b5adfa2d491",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "9a53a8c7ccbff1e12af72f76046a49e0b22a9be3934d8afa42b3ebd0c6387f2b",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "dcadbf2e9d55204573ce1766e9979274cec981c911051a21669e2f49b838ccc7",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "20b07b90a2d9d99d94355bc7a526ded1c47a60427324be30b31f239c11c40b47",
+        "sample.elf": "ab87bbd118b7c08cc295ae13b005a5dec6512548fbc1c25f435b42549b19445d",
+        "rvv.o": "ed844f9684c77b4e56dcfc3d0c7f38b1b87b0a9ccad57770a7707e6586e796f3",
+        "gold.o": "4b051738a27ed09244af07c443d770c859c35c7cb1928bf5ceb3f1389cf99e41",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "011c86deeab4a46c32fe92b742bfd1f8184b2c48cfc140e2961e66ffdeb4cdd0"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "52015bccd3f283a4a140cc77bcaf6b1980fe73daf2b3551fc81843f1c1c7ed4a",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "8315572689ed58640ab6bc8b3024100a518961ac289026c014a23958f17c8191",
+        "defs": [
+          "-DN=64",
+          "-DC=64",
+          "-DK=64",
+          "-DP=16",
+          "-DQ=16",
+          "-DLAYOUT=1"
+        ],
+        "vlens": [
+          256,
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "key": "f153bc602967c5c9f26f85db2fd25c9468c96ea14d464a9c743abd9d1d8a0ee1",
+        "group": "nhwc_conv2_2_n64",
+        "name": "m1_s1_ld",
+        "layout": "nhwc",
+        "layer": "conv2_2",
+        "shape": {
+          "N": 64,
+          "C": 64,
+          "K": 64,
+          "P": 16,
+          "Q": 16
+        },
+        "directory": "dweights/rvv_batch_only/nhwc_conv2_2_n64/m1_s1_ld",
+        "source": "dweights/batch_only/output_stationary/nhwc_conv2_2_n64/out.c",
+        "lowering": {
+          "layout": "nhwc",
+          "lmul": 1,
+          "unroll_s": 1,
+          "mode": "ld",
+          "vector_axis": "c",
+          "horizontal_reduction": false,
+          "tail_policy": "dynamic channel strip mining",
+          "batch_tile": 13,
+          "registers_reserved": 4,
+          "source_sha256": "1eccdb511833e06791ddaa1f8d672ff8f2ad14dcd9db1ba1be39a82fdcc12c75",
+          "lowering": "AST replacement of original n reduction subtree; outer Pluto tile/output loops retained",
+          "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+          "invariant_vl": true,
+          "final_vl_restore": false
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "compile_command": [
+          "/home/stavros/ara/install/riscv-llvm/bin/clang",
+          "-march=rv64imafc_zve64f",
+          "-mabi=lp64",
+          "-O3",
+          "-std=gnu99",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-mllvm",
+          "-scalable-vectorization=off",
+          "-mllvm",
+          "-riscv-v-vector-bits-min=0",
+          "-mno-implicit-float",
+          "-mcmodel=medany",
+          "--sysroot=/home/stavros/ara/install/riscv-llvm/riscv64-unknown-elf",
+          "-resource-dir=/home/stavros/ara/install/riscv-llvm-fp16only-rt/resource-dir",
+          "-c",
+          "rvv.c",
+          "-o",
+          "rvv.o"
+        ],
+        "artifacts": {
+          "host.c": "68b51c8b25fd87e8431b842b621cd3277dd1326813d5991b5f01217bbe286c82",
+          "disassembly.txt": "49e1c3a9d633f4d79abdd93a0cef68597c7603124d1048e4927d8904ed28dffe",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "8315572689ed58640ab6bc8b3024100a518961ac289026c014a23958f17c8191",
+          "host.check": "c5b568f762838aec23471136e7420ba56fad500290120214c808d24e1abd5856",
+          "host.log": "6666498533df7bf994dd3ed9ed95e20072308976635690af46126602ebad65b3",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "f158dfeb2f97ddef190bbe8c7b3406dda11d0387fe59ae2cab9d52b70f2b1a8f"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 320216644,
+          "phases": null
+        },
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 40061188,
+          "phases": null
+        }
+      ],
+      "native_check": "reference_only; direct host checks retained in rvv_batch_only",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "49eb2529d102dc45e8f376139fc3d415a48ad51ea377fb20fb5fbe6e14e71e9a",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "ecbc8b2cec6fad808bc94bf485159c5e09975bbffc8258ce1c239fa207e1b2ec",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "15ccc271c997d2d839719aa7bd057bae2b61f152a5c5b7a59ac1a5cc76658d92",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "db9a87f15e465f2c977ca7a6e5e71887be0922d74d3c9019e93559ee9fdde03c",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "40d9ddd72372e73d624eea4f03e7e149e3f877cdbca03bcaaec6e84f8484a716",
+        "sample.elf": "35299dba4075bc1ee2147cf3f5ced48f7cf26d006c52d8f2d8430d4ed4b9617d",
+        "rvv.o": "5dbf90a6493ed66b6b2cb20a70777edabed2489d716b7521aeacf33adfbc30a6",
+        "gold.o": "c51b11b4d5dcc45e5131b524f2e2a07ae928bc8797952e2fb0f0ee3fde5fe42c",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "744ef18081235aa2fb7800c68bf7c8e0f4125296a5e026a88fea7a7970aca627"
+      }
+    }
+  ],
+  "fpga_run": false
+}

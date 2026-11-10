@@ -1,0 +1,470 @@
+[
+  {
+    "net": "flat_L2_V256",
+    "layout": "flat",
+    "tag": "L2_V256",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m4_k4_c2_r3_s3_sl",
+        "source": "dse/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "source_sha256": "89698251d0ab873cbeabf48f189bf7ec3e7889526a95f6189618bfb087b40dcd",
+        "dse_h": "dse/dse.h",
+        "copy": "nets/flat_L2_V256/fwd/conv1_2/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 3477463,
+          "cycles_data1": 3477399,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv1_2_200",
+          "binary_md5": "be13d89f578102e035002d14aeebb18a",
+          "elf": "fpga/bin/flat_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "p_id_k1_c4_u4_m4_sl",
+        "source": "fpga/layers/conv2_2/flat/kernels/p_id_k1_c4_u4_m4_sl.c",
+        "source_sha256": "a189a3e736069e6f16511cf915faffadbc850a41db5789d96d31d2bbcb3b6c2e",
+        "dse_h": "fpga/layers/conv2_2/flat/dse.h",
+        "copy": "nets/flat_L2_V256/fwd/conv2_2/kernels/p_id_k1_c4_u4_m4_sl.c",
+        "measured": {
+          "cycles_data0": 3921598,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv2_2_100",
+          "binary_md5": "6233c92efa3a3e08bd201e65d2793ff4",
+          "elf": "fpga/bin/flat_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nchw_L2_V256",
+    "layout": "nchw",
+    "tag": "L2_V256",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m4_k4_p1_c2_sl",
+        "source": "nchw/kernels/g_m4_k4_p1_c2_sl.c",
+        "source_sha256": "65ca267990c50ae349ccb630368c940788f2c7b085a6ac912a5b6ef2dcde7b2b",
+        "dse_h": "nchw/dse.h",
+        "copy": "nets/nchw_L2_V256/fwd/conv1_2/kernels/g_m4_k4_p1_c2_sl.c",
+        "measured": {
+          "cycles_data0": 3183273,
+          "cycles_data1": 3182795,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv1_2_200",
+          "binary_md5": "84223bfbe34a7fd7aa3b32270489a7e2",
+          "elf": "fpga/bin/nchw_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m2_k4_p3_c1_sl",
+        "source": "fpga/layers/conv2_2/nchw/kernels/g_m2_k4_p3_c1_sl.c",
+        "source_sha256": "dad71fe7266236afa3697985cd98d7a6370fb2215180b23515be4ce423453d9f",
+        "dse_h": "fpga/layers/conv2_2/nchw/dse.h",
+        "copy": "nets/nchw_L2_V256/fwd/conv2_2/kernels/g_m2_k4_p3_c1_sl.c",
+        "measured": {
+          "cycles_data0": 4163310,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv2_2_100",
+          "binary_md5": "f48e72860e96660dd472cd27658b2583",
+          "elf": "fpga/bin/nchw_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nhwc_L2_V256",
+    "layout": "nhwc",
+    "tag": "L2_V256",
+    "layers": {
+      "conv1_2": {
+        "kernel": "p_conv1_2_B32_p2q2_m4_db",
+        "source": "nchwc/kernels/conv1_2_B32/p_conv1_2_B32_p2q2_m4_db.c",
+        "source_sha256": "ac64821a1633504bae14a88601b84ad0d91f3b367b687a45c72ee1e429a611c6",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L2_V256/fwd/conv1_2/kernels/conv1_2_B32/p_conv1_2_B32_p2q2_m4_db.c",
+        "measured": {
+          "cycles_data0": 3135784,
+          "cycles_data1": 3136303,
+          "datasets": 2,
+          "measurement_kind": "dose_partial",
+          "variant": "nchwc_conv1_2_B32",
+          "binary_md5": "402e732315a449ddb561f1954adfd8f3",
+          "elf": "fpga/bin/nchwc_conv1_2_B32.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "p_conv2_2_B64_p2q2_m4_db",
+        "source": "nchwc/kernels/conv2_2_B64/p_conv2_2_B64_p2q2_m4_db.c",
+        "source_sha256": "d05b3ef5f4ca51b323f2c10099794dd3669662b410d67bfe6b6c3ce506c5f14a",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L2_V256/fwd/conv2_2/kernels/conv2_2_B64/p_conv2_2_B64_p2q2_m4_db.c",
+        "measured": {
+          "cycles_data0": 3053778,
+          "cycles_data1": 3053411,
+          "datasets": 2,
+          "measurement_kind": "dose_partial",
+          "variant": "nchwc_conv2_2_B64",
+          "binary_md5": "617183a10dca0285a1690ccc97a08947",
+          "elf": "fpga/bin/nchwc_conv2_2_B64.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "flat_L2_V1024",
+    "layout": "flat",
+    "tag": "L2_V1024",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m4_k4_c2_r3_s3_sl",
+        "source": "dse/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "source_sha256": "89698251d0ab873cbeabf48f189bf7ec3e7889526a95f6189618bfb087b40dcd",
+        "dse_h": "dse/dse.h",
+        "copy": "nets/flat_L2_V1024/fwd/conv1_2/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 2777752,
+          "cycles_data1": 2777588,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv1_2_200",
+          "binary_md5": "be13d89f578102e035002d14aeebb18a",
+          "elf": "fpga/bin/flat_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m2_k8_c2_r3_s3_sl",
+        "source": "fpga/layers/conv2_2/flat/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "source_sha256": "52d6d5fab0b3b5c76f74270e0555fa2e8f27e99708832c3a56d1e922dc2530df",
+        "dse_h": "fpga/layers/conv2_2/flat/dse.h",
+        "copy": "nets/flat_L2_V1024/fwd/conv2_2/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 3006164,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv2_2_100",
+          "binary_md5": "6233c92efa3a3e08bd201e65d2793ff4",
+          "elf": "fpga/bin/flat_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nchw_L2_V1024",
+    "layout": "nchw",
+    "tag": "L2_V1024",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m1_k8_p2_c1_sl",
+        "source": "nchw/kernels/g_m1_k8_p2_c1_sl.c",
+        "source_sha256": "5f75b8fdfd8f663109711cf8c983446a6da991039cc8e2534d7773b2a60289a6",
+        "dse_h": "nchw/dse.h",
+        "copy": "nets/nchw_L2_V1024/fwd/conv1_2/kernels/g_m1_k8_p2_c1_sl.c",
+        "measured": {
+          "cycles_data0": 2762721,
+          "cycles_data1": 2761076,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv1_2_200",
+          "binary_md5": "84223bfbe34a7fd7aa3b32270489a7e2",
+          "elf": "fpga/bin/nchw_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m1_k7_p4_c1_sl",
+        "source": "fpga/layers/conv2_2/nchw/kernels/g_m1_k7_p4_c1_sl.c",
+        "source_sha256": "796dbd424d56e79d217777f78f7ce23db36e9ff2477b228ba3c4d93a79779650",
+        "dse_h": "fpga/layers/conv2_2/nchw/dse.h",
+        "copy": "nets/nchw_L2_V1024/fwd/conv2_2/kernels/g_m1_k7_p4_c1_sl.c",
+        "measured": {
+          "cycles_data0": 3753807,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv2_2_100",
+          "binary_md5": "f48e72860e96660dd472cd27658b2583",
+          "elf": "fpga/bin/nchw_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nhwc_L2_V1024",
+    "layout": "nhwc",
+    "tag": "L2_V1024",
+    "layers": {
+      "conv1_2": {
+        "kernel": "p_conv1_2_B32_p2q8_m1_db",
+        "source": "nchwc/kernels/conv1_2_B32/p_conv1_2_B32_p2q8_m1_db.c",
+        "source_sha256": "6b034d9fbe0d0ecf01c2491861b6c776e8dd30e73efd11789e4dbe7f874feb8c",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L2_V1024/fwd/conv1_2/kernels/conv1_2_B32/p_conv1_2_B32_p2q8_m1_db.c",
+        "measured": {
+          "cycles_data0": 2668556,
+          "cycles_data1": 2668232,
+          "datasets": 2,
+          "measurement_kind": "dose_partial",
+          "variant": "nchwc_conv1_2_B32",
+          "binary_md5": "402e732315a449ddb561f1954adfd8f3",
+          "elf": "fpga/bin/nchwc_conv1_2_B32.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "p_conv2_2_B64_p4q2_m2_db",
+        "source": "nchwc/kernels/conv2_2_B64/p_conv2_2_B64_p4q2_m2_db.c",
+        "source_sha256": "1238cf8b36cbf10e14ba8c7d9b87fc8104e8b595f2e914cd87c6b4d6864b6d8b",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L2_V1024/fwd/conv2_2/kernels/conv2_2_B64/p_conv2_2_B64_p4q2_m2_db.c",
+        "measured": {
+          "cycles_data0": 2480898,
+          "cycles_data1": 2480572,
+          "datasets": 2,
+          "measurement_kind": "dose_partial",
+          "variant": "nchwc_conv2_2_B64",
+          "binary_md5": "617183a10dca0285a1690ccc97a08947",
+          "elf": "fpga/bin/nchwc_conv2_2_B64.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "flat_L4_V512",
+    "layout": "flat",
+    "tag": "L4_V512",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m4_k4_c2_r3_s3_sl",
+        "source": "dse/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "source_sha256": "89698251d0ab873cbeabf48f189bf7ec3e7889526a95f6189618bfb087b40dcd",
+        "dse_h": "dse/dse.h",
+        "copy": "nets/flat_L4_V512/fwd/conv1_2/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 1761198,
+          "cycles_data1": 1760996,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv1_2_200",
+          "binary_md5": "be13d89f578102e035002d14aeebb18a",
+          "elf": "fpga/bin/flat_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m4_k4_c2_r3_s3_sl",
+        "source": "fpga/layers/conv2_2/flat/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "source_sha256": "95437f466db5dcaef5522657e104a6327ab7b8042e487373bf7799fa70110a05",
+        "dse_h": "fpga/layers/conv2_2/flat/dse.h",
+        "copy": "nets/flat_L4_V512/fwd/conv2_2/kernels/g_m4_k4_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 2061318,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv2_2_100",
+          "binary_md5": "6233c92efa3a3e08bd201e65d2793ff4",
+          "elf": "fpga/bin/flat_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nchw_L4_V512",
+    "layout": "nchw",
+    "tag": "L4_V512",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m2_k4_p3_c1_sl",
+        "source": "nchw/kernels/g_m2_k4_p3_c1_sl.c",
+        "source_sha256": "f9e42fa77be81c328b1c6f88adab74544acd0232fc18afb3259c43b46ca5189b",
+        "dse_h": "nchw/dse.h",
+        "copy": "nets/nchw_L4_V512/fwd/conv1_2/kernels/g_m2_k4_p3_c1_sl.c",
+        "measured": {
+          "cycles_data0": 1951488,
+          "cycles_data1": 1950976,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv1_2_200",
+          "binary_md5": "84223bfbe34a7fd7aa3b32270489a7e2",
+          "elf": "fpga/bin/nchw_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m1_k7_p4_c1_sl",
+        "source": "fpga/layers/conv2_2/nchw/kernels/g_m1_k7_p4_c1_sl.c",
+        "source_sha256": "796dbd424d56e79d217777f78f7ce23db36e9ff2477b228ba3c4d93a79779650",
+        "dse_h": "fpga/layers/conv2_2/nchw/dse.h",
+        "copy": "nets/nchw_L4_V512/fwd/conv2_2/kernels/g_m1_k7_p4_c1_sl.c",
+        "measured": {
+          "cycles_data0": 3441391,
+          "cycles_data1": -1,
+          "datasets": 1,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv2_2_100",
+          "binary_md5": "f48e72860e96660dd472cd27658b2583",
+          "elf": "fpga/bin/nchw_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nhwc_L4_V512",
+    "layout": "nhwc",
+    "tag": "L4_V512",
+    "layers": {
+      "conv1_2": {
+        "kernel": "p_conv1_2_B32_p4q2_m2_db",
+        "source": "nchwc/kernels/conv1_2_B32/p_conv1_2_B32_p4q2_m2_db.c",
+        "source_sha256": "10025f2c5e529946b6a1e7013d2552d8dc6882452e2e8c52d4f00efd623657f5",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L4_V512/fwd/conv1_2/kernels/conv1_2_B32/p_conv1_2_B32_p4q2_m2_db.c",
+        "measured": {
+          "cycles_data0": 1792206,
+          "cycles_data1": 1791923,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchwc_conv1_2_B32",
+          "binary_md5": "402e732315a449ddb561f1954adfd8f3",
+          "elf": "fpga/bin/nchwc_conv1_2_B32.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "p_conv2_2_B64_p4q1_m4_db",
+        "source": "nchwc/kernels/conv2_2_B64/p_conv2_2_B64_p4q1_m4_db.c",
+        "source_sha256": "ad0ab7bdd89039bfc5d54135cd54bf59a676d631334feeb99cb360de6828e66f",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L4_V512/fwd/conv2_2/kernels/conv2_2_B64/p_conv2_2_B64_p4q1_m4_db.c",
+        "measured": {
+          "cycles_data0": 1554737,
+          "cycles_data1": 1554486,
+          "datasets": 2,
+          "measurement_kind": "dose_partial",
+          "variant": "nchwc_conv2_2_B64",
+          "binary_md5": "617183a10dca0285a1690ccc97a08947",
+          "elf": "fpga/bin/nchwc_conv2_2_B64.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "flat_L4_V2048",
+    "layout": "flat",
+    "tag": "L4_V2048",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m2_k8_c2_r3_s3_sl",
+        "source": "dse/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "source_sha256": "2004eeae6c28084a4a942639799ae61ce801c945f1cba121ce83243ee3a9ab56",
+        "dse_h": "dse/dse.h",
+        "copy": "nets/flat_L4_V2048/fwd/conv1_2/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 1404149,
+          "cycles_data1": 1404058,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv1_2_200",
+          "binary_md5": "be13d89f578102e035002d14aeebb18a",
+          "elf": "fpga/bin/flat_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m2_k8_c2_r3_s3_sl",
+        "source": "fpga/layers/conv2_2/flat/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "source_sha256": "52d6d5fab0b3b5c76f74270e0555fa2e8f27e99708832c3a56d1e922dc2530df",
+        "dse_h": "fpga/layers/conv2_2/flat/dse.h",
+        "copy": "nets/flat_L4_V2048/fwd/conv2_2/kernels/g_m2_k8_c2_r3_s3_sl.c",
+        "measured": {
+          "cycles_data0": 1590967,
+          "cycles_data1": 1590829,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "flat_conv2_2_100",
+          "binary_md5": "759c627da0376ba693362a95641265f9",
+          "elf": "fpga/bin/versions/20261016_two_datasets/flat_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nchw_L4_V2048",
+    "layout": "nchw",
+    "tag": "L4_V2048",
+    "layers": {
+      "conv1_2": {
+        "kernel": "g_m1_k8_p2_c1_sl",
+        "source": "nchw/kernels/g_m1_k8_p2_c1_sl.c",
+        "source_sha256": "5f75b8fdfd8f663109711cf8c983446a6da991039cc8e2534d7773b2a60289a6",
+        "dse_h": "nchw/dse.h",
+        "copy": "nets/nchw_L4_V2048/fwd/conv1_2/kernels/g_m1_k8_p2_c1_sl.c",
+        "measured": {
+          "cycles_data0": 1847986,
+          "cycles_data1": 1846972,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv1_2_200",
+          "binary_md5": "84223bfbe34a7fd7aa3b32270489a7e2",
+          "elf": "fpga/bin/nchw_conv1_2_200.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "g_m1_k7_p4_c1_sl",
+        "source": "fpga/layers/conv2_2/nchw/kernels/g_m1_k7_p4_c1_sl.c",
+        "source_sha256": "796dbd424d56e79d217777f78f7ce23db36e9ff2477b228ba3c4d93a79779650",
+        "dse_h": "fpga/layers/conv2_2/nchw/dse.h",
+        "copy": "nets/nchw_L4_V2048/fwd/conv2_2/kernels/g_m1_k7_p4_c1_sl.c",
+        "measured": {
+          "cycles_data0": 3438167,
+          "cycles_data1": 3437309,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchw_conv2_2_100",
+          "binary_md5": "1de9e484b871e918b7cd649623ee0a23",
+          "elf": "fpga/bin/versions/20261016_two_datasets/nchw_conv2_2_100.elf"
+        }
+      }
+    }
+  },
+  {
+    "net": "nhwc_L4_V2048",
+    "layout": "nhwc",
+    "tag": "L4_V2048",
+    "layers": {
+      "conv1_2": {
+        "kernel": "p_conv1_2_B32_p2q8_m1_db",
+        "source": "nchwc/kernels/conv1_2_B32/p_conv1_2_B32_p2q8_m1_db.c",
+        "source_sha256": "6b034d9fbe0d0ecf01c2491861b6c776e8dd30e73efd11789e4dbe7f874feb8c",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L4_V2048/fwd/conv1_2/kernels/conv1_2_B32/p_conv1_2_B32_p2q8_m1_db.c",
+        "measured": {
+          "cycles_data0": 1846100,
+          "cycles_data1": 1847239,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchwc_conv1_2_B32",
+          "binary_md5": "402e732315a449ddb561f1954adfd8f3",
+          "elf": "fpga/bin/nchwc_conv1_2_B32.elf"
+        }
+      },
+      "conv2_2": {
+        "kernel": "p_conv2_2_B64_p2q8_m1_db",
+        "source": "nchwc/kernels/conv2_2_B64/p_conv2_2_B64_p2q8_m1_db.c",
+        "source_sha256": "3940e4b8052ccb256859a941e7a4eee16dea4cba7703be00e218b9ad03b25ff7",
+        "dse_h": "nchwc/dse.h",
+        "copy": "nets/nhwc_L4_V2048/fwd/conv2_2/kernels/conv2_2_B64/p_conv2_2_B64_p2q8_m1_db.c",
+        "measured": {
+          "cycles_data0": 1325821,
+          "cycles_data1": 1325649,
+          "datasets": 2,
+          "measurement_kind": "dose_aggregate",
+          "variant": "nchwc_conv2_2_B64",
+          "binary_md5": "617183a10dca0285a1690ccc97a08947",
+          "elf": "fpga/bin/nchwc_conv2_2_B64.elf"
+        }
+      }
+    }
+  }
+]

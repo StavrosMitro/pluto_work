@@ -1,0 +1,97 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+float I[1][((64 + 64 - 1) / 64)][16 + 2][16 + 2][64];
+float W[((64 + 64 - 1) / 64)][((64 + 64 - 1) / 64)][3][3][64][64];
+float bias[((64 + 64 - 1) / 64)][64];
+float O[1][((64 + 64 - 1) / 64)][16][16][64];
+void conv_kernel(void) {
+  int n,kb,cb,oj,oi,r,s,cc,kk;
+  (void)n; (void)kb; (void)cb;
+  for(oj=0;oj<16;oj++) for(oi=0;oi<16;oi++) for(kk=0;kk<64;kk++) O[0][0][oj][oi][kk]=bias[0][kk];
+  int t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18;
+ register int lbv, ubv;
+for (t2=0;t2<=2;t2++) {
+  t4 = 0;
+  for (;t4<=2;t4++) {
+    for (t6=0;t6<=1;t6++) {
+      for (t8=0;t8<=15;t8++) {
+        for (t11=15*t6;t11<=min(15,15*t6+14);t11++) {
+          for (t15=0;t15<=63;t15++) {
+            lbv=0;
+            ubv=63;
+#pragma ivdep
+#pragma vector always
+            for (t17=lbv;t17<=ubv;t17++) {
+              O[0][0][t11][t8][t17] += (W[0][0][t2][t4][t15][t17] * I[0][0][t2 + t11][t4 + t8][t15]);;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+}
+int printf(const char *, ...);
+static float in_val(int n, int c, int y, int x)
+{
+  return (float)((n * 7 + c * 5 + y * 3 + x) % 7 - 3);
+}
+static float w_val(int k, int c, int r, int s)
+{
+  return (float)((k * 3 + c * 5 + r * 7 + s * 11) % 5 - 2);
+}
+static float b_val(int k) { return (float)(k % 3 - 1); }
+static double o_wgt(int n, int k, int y, int x)
+{
+  return (double)((n * 131 + k * 31 + y * 7 + x) % 13 + 1);
+}
+int main(void)
+{
+  int n, kb, cb, cc, kk, y, x, r, s, ci, ko;
+  double sum = 0.0;
+  for (n = 0; n < 1; n++)
+    for (cb = 0; cb < ((64 + 64 - 1) / 64); cb++)
+      for (y = 0; y < 16 + 2; y++)
+        for (x = 0; x < 16 + 2; x++)
+          for (cc = 0; cc < 64; cc++) {
+            ci = cb * 64 + cc;
+            I[n][cb][y][x][cc] =
+                (ci < 64 && y >= 1 && y <= 16 && x >= 1 && x <= 16)
+                    ? in_val(n, ci, y - 1, x - 1)
+                    : 0.0f;
+          }
+  for (kb = 0; kb < ((64 + 64 - 1) / 64); kb++)
+    for (cb = 0; cb < ((64 + 64 - 1) / 64); cb++)
+      for (r = 0; r < 3; r++)
+        for (s = 0; s < 3; s++)
+          for (cc = 0; cc < 64; cc++)
+            for (kk = 0; kk < 64; kk++) {
+              ci = cb * 64 + cc;
+              ko = kb * 64 + kk;
+              W[kb][cb][r][s][cc][kk] =
+                  (ci < 64 && ko < 64) ? w_val(ko, ci, r, s) : 0.0f;
+            }
+  for (kb = 0; kb < ((64 + 64 - 1) / 64); kb++)
+    for (kk = 0; kk < 64; kk++) {
+      ko = kb * 64 + kk;
+      bias[kb][kk] = (ko < 64) ? b_val(ko) : 0.0f;
+    }
+  for (n = 0; n < 1; n++)
+    for (kb = 0; kb < ((64 + 64 - 1) / 64); kb++)
+      for (y = 0; y < 16; y++)
+        for (x = 0; x < 16; x++)
+          for (kk = 0; kk < 64; kk++)
+            O[n][kb][y][x][kk] = 12345.0f;
+  conv_kernel();
+  for (n = 0; n < 1; n++)
+    for (ko = 0; ko < 64; ko++)
+      for (y = 0; y < 16; y++)
+        for (x = 0; x < 16; x++)
+          sum += (double)O[n][ko / 64][y][x][ko % 64] * o_wgt(n, ko, y, x);
+  printf("checksum %.1f\n", sum);
+  return 0;
+}
