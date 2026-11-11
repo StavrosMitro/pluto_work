@@ -47,6 +47,12 @@ return 0;
 
 
 class FrontendTests(unittest.TestCase):
+    def test_default_budget_uses_the_whole_cache(self):
+        model, params = prepare(FUSED, LOG, OUTPUT, cache_bytes=384, vlen=128)
+        self.assertEqual(model['reserve_fraction'], 0)
+        self.assertEqual(model['budget_bytes'], 384)
+        self.assertEqual(params['L1_size'], 384)
+
     def test_normalized_bound_is_read_correctly_by_original_frontend(self):
         normalized = normalize_source(EXPRESSION_BOUND)
         self.assertIn('float A[1088]', normalized)
@@ -83,6 +89,28 @@ class FrontendTests(unittest.TestCase):
         self.assertEqual(sp.sympify(model['footprint_expression']),
                          12*sp.Symbol('d0_b0_tile')*sp.Symbol('d1_b0_tile'))
         self.assertEqual(model['reference']['minimum_tile_count'], 6)
+
+    def test_only_pluto_band_is_variable_and_other_axes_keep_their_full_footprint(self):
+        source = '''float I[2][9], W[3], O[2][4];
+void conv(void) {int n,x,r;
+#pragma scop
+for(n=0;n<2;n++) for(x=0;x<4;x++) for(r=0;r<3;r++)
+O[n][x] += I[n][2*x+r]*W[r];
+#pragma endscop
+}'''
+        log = '''T(S1): (n, x, r)
+[pluto_tile] Outermost tilable bands
+(t1, t2, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+T(S1): (n/1, x/1, n, x, r)
+'''
+        model, params = prepare(source, log, OUTPUT, cache_bytes=128, vector_policy='none')
+        self.assertEqual(model['band'], ['n', 'x'])
+        self.assertEqual(model['untiled_extents'], {'r': 3})
+        self.assertEqual(params['loop_vars'], ['d0_b0', 'd1_b0'])
+        self.assertEqual(sp.sympify(model['footprints']['W']), 12)
+        self.assertEqual(sp.sympify(model['footprints']['I']),
+                         sp.expand(4*sp.Symbol('d0_b0_tile')*(2*sp.Symbol('d1_b0_tile')+1)))
 
     def test_stride_footprint_against_all_actual_tile_addresses(self):
         source = '''float I[2][9], W[3], O[2][4];

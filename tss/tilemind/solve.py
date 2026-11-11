@@ -10,11 +10,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-from frontend import HERE, divisors, evaluate, parameters, policy_ok, sha
+from frontend import HERE, divisors, evaluate, feasible_candidates, parameters, policy_ok, sha
 from kernel import require
 
 
-def solve(directory, timeout=360):
+def solve(directory, timeout=360, export_candidates=False):
     directory = Path(directory).resolve()
     require(not (directory/'tile.sizes').exists(), 'Use a new run directory; tile.sizes already exists')
     model = json.loads((directory/'model.json').read_text())
@@ -28,7 +28,11 @@ def solve(directory, timeout=360):
     solver = source_dir/'benchmark_ilp_auto.py'
     # -c searches the CWD first, unlike executing the upstream path directly
     # (which could import the upstream example ilp_params.py instead of ours).
-    launch = 'import runpy; runpy.run_path('+repr(str(solver))+", run_name='__main__')"
+    launch = 'import runpy; state = runpy.run_path('+repr(str(solver))+", run_name='__main__')"
+    if export_candidates:
+        # Read returned globals after upstream finishes. No patched source,
+        # replaced functions, or tracing of upstream execution.
+        launch += "; import json; open('candidate_domains.json', 'w').write(json.dumps(state['valid_tiles']))"
     command = [sys.executable, '-B', '-c', launch]
     (directory/'solver_command.json').write_text(json.dumps(command, indent=2)+'\n')
 
@@ -65,6 +69,18 @@ def solve(directory, timeout=360):
     footprint, count = evaluate(model, tiles)
     require(footprint <= model['budget_bytes'], 'Solver violated LLC byte budget')
     require(count == model['reference']['minimum_tile_count'], 'Solver disagrees with reference enumeration')
+    if export_candidates:
+        domains = json.loads((directory/'candidate_domains.json').read_text())
+        require(set(domains) == set(variables), 'Unexpected upstream candidate dimensions')
+        require(all(domains[v] == divisors(model['extents'][axis])
+                    for v, axis in zip(variables, model['band'])), 'Unexpected upstream candidate family')
+        candidates = feasible_candidates(model, [domains[v] for v in variables],
+                                         model['reference']['combinations'])
+        require(len(candidates) == model['reference']['feasible'], 'Candidate enumeration disagrees with model')
+        (directory/'candidates.json').write_text(json.dumps(dict(
+            origin='Upstream valid_tiles domains; our config capacity/policy filter',
+            band=model['band'], candidate_domains_sha256=sha(directory/'candidate_domains.json'),
+            candidates=candidates), indent=2)+'\n')
     report = dict(tiles=tiles, band=model['band'], footprint_bytes=footprint,
                   budget_bytes=model['budget_bytes'], tile_count=count,
                   upstream_solver_sha256=sha(solver), params_sha256=sha(directory/'ilp_params.py'),
@@ -79,9 +95,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('run_dir', type=Path)
     p.add_argument('--timeout', type=int, default=360)
+    p.add_argument('--export-candidates', action='store_true')
     args = p.parse_args()
     try:
-        print(json.dumps(solve(args.run_dir, args.timeout)))
+        print(json.dumps(solve(args.run_dir, args.timeout, args.export_candidates)))
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
         p.exit(2, f'solve: {exc}\n')
 

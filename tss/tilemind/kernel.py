@@ -45,8 +45,9 @@ def parse_c(text):
     # Keep string literals intact while removing comments. Macros must be expanded first.
     text = re.sub(r'("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')|/\*.*?\*/|//[^\n]*',
                   lambda m: m.group(1) or '', text, flags=re.S)
-    require(not re.search(r'^\s*#\s*define\b', text, re.M),
-            'Expand macros first (gcc -E -P input.c); do not guess loop bounds')
+    definitions = re.findall(r'^[ \t]*#[ \t]*define[ \t]+([^\n]+)', text, re.M)
+    require(all(re.match(r'(ceild|floord|min|max)\(', definition) for definition in definitions),
+            'Expand macros first (gcc -E -P input.c); only Pluto helper macros may remain')
     text = '\n'.join(line for line in text.splitlines()
                      if not line.lstrip().startswith('#') or line.lstrip().startswith('#pragma'))
     try:

@@ -2,6 +2,7 @@
 """Normalize our C input, then call original TileMind analysis functions unchanged."""
 import argparse
 import contextlib
+import copy
 import hashlib
 import importlib.util
 import io
@@ -32,8 +33,125 @@ def fold(expression):
     return c_ast.Constant('int', str(value))
 
 
-def normalize_source(source):
+def has_vector(node):
+    if isinstance(node, c_ast.Pragma) and node.string in ('vector always', 'tilemind reduction'):
+        return True
+    return any(has_vector(child) for _, child in node.children())
+
+
+def repair_pluto_function(ast, function=None):
+    """Resolve literal lbv/ubv values and restore a SCoP around the marked nest."""
+    functions = [n for n in ast.ext if isinstance(n, c_ast.FuncDef)
+                 and (n.decl.name == function if function else has_vector(n.body))]
+    require(len(functions) == 1, 'Select one Pluto function containing a vector pragma')
+    fn = functions[0]
+    require(has_vector(fn.body), 'Pluto function has no vector pragma to retain')
+    require(not any(isinstance(n, c_ast.Pragma) and n.string in ('scop', 'endscop')
+                    for n in fn.body.block_items or []), 'Pluto-output repair expects no existing SCoP')
+    temporaries = {'lbv', 'ubv'}
+
+    def substitute(expr, values):
+        if isinstance(expr, c_ast.ID) and expr.name in values:
+            return c_ast.Constant('int', str(values[expr.name]))
+        expr = copy.deepcopy(expr)
+        if isinstance(expr, c_ast.BinaryOp):
+            expr.left = substitute(expr.left, values); expr.right = substitute(expr.right, values)
+        elif isinstance(expr, c_ast.UnaryOp):
+            expr.expr = substitute(expr.expr, values)
+        return fold(expr)
+
+    def writes(node):
+        result = set()
+        if isinstance(node, c_ast.Assignment) and isinstance(node.lvalue, c_ast.ID):
+            result.add(node.lvalue.name)
+        for _, child in node.children():
+            result |= writes(child)
+        return result & temporaries
+
+    def resolve(node, values):
+        if isinstance(node, c_ast.Compound):
+            kept = []
+            for child in node.block_items or []:
+                if isinstance(child, c_ast.Assignment) and isinstance(child.lvalue, c_ast.ID) \
+                        and child.lvalue.name in temporaries:
+                    require(child.op == '=', 'Unsupported update of Pluto bound temporary')
+                    try:
+                        values[child.lvalue.name] = integer(substitute(child.rvalue, values))
+                    except ValueError as exc:
+                        raise ValueError('Pluto bounds must be constant; expected a full-extent probe') from exc
+                    continue
+                resolve(child, values)
+                kept.append(child)
+            node.block_items = kept
+        elif isinstance(node, c_ast.For):
+            require(isinstance(node.cond, c_ast.BinaryOp), 'Unsupported Pluto loop header')
+            if isinstance(node.init, c_ast.Assignment):
+                node.init.rvalue = substitute(node.init.rvalue, values)
+                integer(node.init.rvalue)
+            elif isinstance(node.init, c_ast.DeclList) and len(node.init.decls) == 1:
+                declaration = node.init.decls[0]
+                declaration.init = substitute(declaration.init, values)
+                integer(declaration.init)
+            else:
+                raise ValueError('Unsupported Pluto loop initialization')
+            node.cond.right = substitute(node.cond.right, values)
+            integer(node.cond.right)
+            changed = writes(node.stmt)
+            resolve(node.stmt, dict(values))
+            for name in changed:
+                values.pop(name, None)
+        elif not isinstance(node, (c_ast.Decl, c_ast.Pragma, c_ast.Assignment, c_ast.EmptyStatement)):
+            require(not writes(node), 'Conditional Pluto bound assignments are unsupported')
+
+    resolve(fn.body, {})
+    remaining = []
+
+    class BoundReads(c_ast.NodeVisitor):
+        def visit_ID(self, node):
+            if node.name in temporaries:
+                remaining.append(node.name)
+
+    BoundReads().visit(fn.body)
+    require(not remaining, 'Pluto bound temporary is read outside supported loop headers')
+    # Keep generated loop variables local to their loops. A later stock-Pluto
+    # pass also declares t1,t2,... in the function; leaving our old declarations
+    # there would cause duplicate declarations in the second generated C.
+    class LoopDeclarations(c_ast.NodeVisitor):
+        def visit_For(self, node):
+            name = node.init.lvalue.name if isinstance(node.init, c_ast.Assignment) \
+                and isinstance(node.init.lvalue, c_ast.ID) else ''
+            if re.fullmatch(r't\d+', name):
+                declaration = c_ast.Decl(name, [], None, [], [],
+                    c_ast.TypeDecl(name, [], None, c_ast.IdentifierType(['int'])),
+                    node.init.rvalue, None)
+                node.init = c_ast.DeclList([declaration])
+            self.generic_visit(node)
+
+    LoopDeclarations().visit(fn.body)
+    fn.body.block_items = [node for node in fn.body.block_items
+                          if not (isinstance(node, c_ast.Decl) and
+                                  (node.name in temporaries or re.fullmatch(r't\d+', node.name or '')))]
+    items = fn.body.block_items
+    marked = [i for i, node in enumerate(items) if isinstance(node, c_ast.For) and has_vector(node)]
+    # A directly marked outermost vector loop has its pragma as a sibling.
+    for i, node in enumerate(items):
+        if isinstance(node, c_ast.Pragma) and node.string == 'vector always':
+            require(i+1 < len(items) and isinstance(items[i+1], c_ast.For), 'Dangling vector pragma')
+            marked.append(i+1)
+    marked = sorted(set(marked))
+    require(len(marked) == 1, 'Keep separate marked nests in separate files')
+    first = marked[0]
+    while first > 0 and isinstance(items[first-1], c_ast.Pragma):
+        first -= 1
+    last = marked[0]+1
+    fn.body.block_items = items[:first] + [c_ast.Pragma('scop')] + items[first:last] \
+        + [c_ast.Pragma('endscop')] + items[last:]
+
+
+def normalize_source(source, function=None, pluto_output=False):
     ast = parse_c(source)
+    if pluto_output:
+        repair_pluto_function(ast, function)
 
     class Constants(c_ast.NodeVisitor):
         def visit_For(self, node):
@@ -57,8 +175,8 @@ def normalize_source(source):
 
     Constants().visit(ast)
     # CGenerator gives the upstream line-based reader one indented for per line.
-    includes = re.findall(r'^[ \t]*#[ \t]*include[^\n]*', source, re.M)
-    return '\n'.join(includes + [c_generator.CGenerator().visit(ast)])+'\n'
+    directives = re.findall(r'^[ \t]*#[ \t]*(?:include|define)[^\n]*', source, re.M)
+    return '\n'.join(directives + [c_generator.CGenerator().visit(ast)])+'\n'
 
 
 def analyze_upstream(normalized, kernel):
@@ -105,9 +223,10 @@ def main():
     p.add_argument('input', type=Path)
     p.add_argument('--out-dir', type=Path, required=True)
     p.add_argument('--function')
+    p.add_argument('--pluto-output', action='store_true', help='Resolve lbv/ubv and restore the marked SCoP')
     args = p.parse_args()
     try:
-        normalized = normalize_source(args.input.read_text())
+        normalized = normalize_source(args.input.read_text(), args.function, args.pluto_output)
         kernel = read_kernel(normalized, args.function)
         report, log = analyze_upstream(normalized, kernel)
         args.out_dir.mkdir(parents=True, exist_ok=False)

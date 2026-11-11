@@ -1,5 +1,35 @@
 # Tile sizes με TileMind (χωρίς patches)
 
+**Τρέχουσα οργάνωση:**128 kernels αποδεδειγμένα κοινά για VLEN256–8192,
+με φακέλους χωρίς `vXXX`, και4.446 dependent folders με αρχικό όνομα.
+Διαγράφηκαν170 αντίγραφα κοινών kernels χωρίς αλλαγή RVV C. Πρόσθετα20
+Spike checks με το ίδιο binary/kernel πέρασαν έωςVLEN4096. Ο Spike δεν
+υποστηρίζει8192. Η συμβατότητα8192 των κοινών kernels ελέγχθηκε στατικά.
+Εκκρεμεί διευκρίνιση αν το «agnostic σε όλες τις αρχιτεκτονικές» παρακάμπτει
+τον αρχικό χρήσιμο-LMUL κανόνα· δεν δημιουργήθηκε FPGA run plan.
+
+**Νέα παραγωγή μετά τις διευκρινίσεις:**4.744 maximal multi-axis/SIMD-strip
+variants από18 MiniVGG cases, με αμετάβλητα cache tiles. Όλα compiled στον
+coroni και69 full-output native/Spike δείγματα πέρασαν. Δεν εφαρμόστηκαν
+minimum-register/coverage thresholds ή το runtime pass-count φίλτρο στην
+παραγωγή. [Report](../tss/tilemind/minivgg/README.md) και
+[clickable index](../tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/INDEX.md).
+
+**Προηγούμενη εντολή:** διαγράφηκαν όλα τα generated unrolls του τελευταίου
+conv1_1/conv2_1 flow, τοπικά και στον coroni, μαζί με τα παράγωγα RVV builds
+και reports. Τα παρακάτω RVV counts/results είναι ιστορικά. Παραμένουν τα
+scripts και τα 18 scalar tilings/checks. Το υπάρχον unroll script αλλάζει
+έναν output άξονα· blocking σε πολλούς άξονες δεν υλοποιήθηκε ακόμη.
+
+**2026-11-11:** ολοκληρώθηκαν 18 MiniVGGNet convolution cases (conv1_1/conv2_1,
+forward/dInput/dWeights, NCHW/FLAT/NHWC, N=32), με tiled scalar C και νέα RVV
+unroll scripts. 2.143 variants / 1.330 διαφορετικά sources, compilation και
+στον coroni με 20 workers, full-output scalar checks 18/18 και representative
+native/Spike checks 18/18. Δεν έγινε board run ή επιλογή ταχύτερου U με κύκλους.
+[Report](../tss/tilemind/minivgg/README.md) ·
+[Αρχεία](../tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/INDEX.md).
+Η αναφορά παρακάτω ότι δεν έγινε RVV/Spike αφορά την παλιότερη εκτέλεση NHWC S2.
+
 Χάρτης αρχείων: [tss/tilemind/](../tss/tilemind/README.md). Αξιολόγηση: 2026-11-09. Οργάνωση αρχείων: 2026-11-10.
 Το αυθεντικό repository εγκαταστάθηκε στο `~/TileMind`, στο commit `29eccd85ad47751124593f07d158099d15c035a4`, χωρίς patches.
 Ολόκληρο το παλιό demo, μαζί με `run.py`, `tilemind.patch`, patched solver copies και logs, μεταφέρθηκε στο
@@ -11,7 +41,22 @@
 TileMind συναρτήσεις loop/access analysis, χωρίς host probes ή αλλαγές upstream.
 Υποστηρίζει ορθογώνια affine kernels, permutation schedules και μία fused band,
 με συντηρητικά byte footprints και objective πλήθους tiles. Δεν ανακτά τη χαμένη traffic heuristic.
-Επεξήγηση: [CODEBASE.md](../tss/tilemind/CODEBASE.md). Μένει δοκιμή ολόκληρης της νέας ροής μετά την εξέταση του κώδικα.
+Επεξήγηση: [CODEBASE.md](../tss/tilemind/CODEBASE.md).
+Το νέο `flow.py` συνδέει retained C → πραγματική Pluto band από log → TileMind
+με μεταβλητές μόνο για την band → stock Pluto με τα ίδια input/flags.
+Οι εκτός-band άξονες συνεισφέρουν πλήρη extents στο LLC footprint.
+Στο `runs/band_only_flow/nhwc_s2/` πέρασε μία πλήρης δοκιμή: `(oj,oi,r)=(7,7,1)`,
+ολόκληρα `(s,c,k)=(3,256,512)`, footprint 1.872.896/2.097.152 bytes,
+Optimal, επαλήθευση εφαρμογής των sizes/vector axis και αριθμητικός host checker.
+Δεν έγινε RVV/Spike/board· οι παλιότεροι πίνακες παρακάτω είναι ιστορικά στοιχεία.
+Νέα πρώτη φάση: `probe.py` με `--tile --identity --intratileopt --prevector` και πλήρη extents.
+Κρατά `scheduled.c` και normalized C με το vector pragma και επιλυμένα lbv/ubv.
+Η band ξαναβρίσκεται στη νέα σειρά. Το identity δεν παρέχει automatic max fusion.
+Η προεπιλογή του byte budget άλλαξε σε ολόκληρη την LLC (2.097.152 bytes για 2 MiB),
+με reserve fraction 0. Το προηγούμενο 7/8 παραμένει μόνο στα ιστορικά runs/ως ρητή επιλογή.
+Δοκιμή upstream footprint χωρίς patch: μικρό conv 68 bytes όταν αγνοείται το untiled reduction,
+140 με πλήρη reduction παράγοντα, έναντι 112 πραγματικών bytes· μικρό GEMM 104/104.
+Η επαναχρησιμοποίηση αυτών των τύπων χρειάζεται επιπλέον έλεγχο· δεν έχει γίνει switch από το δικό μας footprint.
 Απόφαση χρήστη: κανένα patch σε Pluto/TileMind. Pluto με `--maxfuse` για scheduling/fusion· χωριστά τελικά nests σε χωριστά αρχεία.
 
 ## Προέλευση

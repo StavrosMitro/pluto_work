@@ -25,7 +25,7 @@ def divisors(n):
     return sorted(set(small + [n//d for d in small]))
 
 
-def read_schedule(log, output, kernel):
+def read_schedule(log, output, kernel, vector_axis=None):
     history = {}
     for sid, values in re.findall(r'^T\(S(\d+)\): \((.*)\)$', log, re.M):
         history.setdefault(int(sid), []).append([x.strip() for x in values.split(',')])
@@ -55,6 +55,9 @@ def read_schedule(log, output, kernel):
                 'Fused band needs matching iterators/domains across statements')
         band.append(coords[0])
     require(band and len(set(band)) == len(band), 'Invalid tilable band')
+    if vector_axis is not None:
+        require(vector_axis in kernel['ranges'], 'Explicit reduction axis is absent from the source')
+        return band, vector_axis, {str(sid): values[0] for sid, values in history.items()}
     vectors = set(re.findall(r'#pragma vector always\s+for\s*\(\s*t(\d+)\s*=', output))
     require(len(vectors) == 1, 'Expected one common marked vector-loop depth')
     depth = int(next(iter(vectors)))-1
@@ -85,23 +88,28 @@ def evaluate(model, tiles):
     return amount, objective
 
 
-def reference_optimum(model, limit):
-    domains = [divisors(model['extents'][v]) for v in model['band']]
+def feasible_candidates(model, domains, limit):
+    """Apply our config to a supplied candidate family; do not invent tile sizes."""
     combinations = math.prod(map(len, domains))
     require(combinations <= limit, f'{combinations} combinations exceed limit {limit}')
-    # A compiled arithmetic expression keeps the independent diagnostic inexpensive.
     cost = compile(model['footprint_expression'], '<footprint>', 'eval')
-    feasible, optimum = 0, None
+    feasible = []
     for tiles in itertools.product(*domains):
         if not policy_ok(model, tiles):
             continue
         amount = eval(cost, {'__builtins__': {}}, {f'd{i}_b0_tile': t for i, t in enumerate(tiles)})
         if amount <= model['budget_bytes']:
-            feasible += 1
             objective = math.prod(model['extents'][v]//t for v, t in zip(model['band'], tiles))
-            optimum = objective if optimum is None else min(optimum, objective)
+            feasible.append(dict(tiles=list(tiles), footprint_bytes=amount, tile_count=objective))
     require(feasible, 'No feasible divisor tiles for this budget/vector/keep-whole policy')
-    return {'combinations': combinations, 'feasible': feasible, 'minimum_tile_count': optimum}
+    return feasible
+
+
+def reference_optimum(model, limit):
+    domains = [divisors(model['extents'][v]) for v in model['band']]
+    feasible = feasible_candidates(model, domains, limit)
+    return {'combinations': math.prod(map(len, domains)), 'feasible': len(feasible),
+            'minimum_tile_count': min(row['tile_count'] for row in feasible)}
 
 
 def parameters(model):
@@ -134,9 +142,9 @@ def parameters(model):
     return params
 
 
-def prepare(source, log, output, cache_bytes=2097152, reserve_fraction=0.125,
+def prepare(source, log, output, cache_bytes=2097152, reserve_fraction=0.0,
             vlen=1024, lmul=1, vector_policy='minimum', keep_whole=(),
-            function=None, max_combinations=100000, artifacts=None):
+            function=None, max_combinations=100000, artifacts=None, vector_axis=None):
     require(cache_bytes > 0 and 0 <= reserve_fraction < 1, 'Invalid byte budget')
     require(vlen > 0 and vlen % 32 == 0 and lmul in (1, 2, 4, 8), 'Invalid VLEN/LMUL')
     require(vector_policy in ('none', 'minimum', 'multiple'), 'Invalid vector policy')
@@ -145,7 +153,7 @@ def prepare(source, log, output, cache_bytes=2097152, reserve_fraction=0.125,
     upstream, upstream_log = analyze_upstream(normalized, kernel)
     if artifacts is not None:
         artifacts.update(normalized_input=normalized, upstream_frontend_log=upstream_log)
-    band, axis, schedule = read_schedule(log, output, kernel)
+    band, axis, schedule = read_schedule(log, output, kernel, vector_axis)
     require(set(keep_whole) <= set(band), '--keep-whole must name axes in the tilable band')
     boxes = byte_boxes(kernel, band)
     model = dict(version=2, function=kernel['function'], band=band, schedule=schedule,
@@ -160,8 +168,58 @@ def prepare(source, log, output, cache_bytes=2097152, reserve_fraction=0.125,
                  vlen=vlen, lmul=lmul, vlmax=vlen*lmul//32,
                  vector_policy=vector_policy, keep_whole=list(keep_whole),
                  objective='minimum_tile_count', candidate_family='upstream_divisors')
+    # These axes have no solver variable: their full lengths are already
+    # substituted into byte_boxes, so they still contribute to LLC capacity.
+    model['untiled_extents'] = {v: n for v, n in model['extents'].items() if v not in band}
     model['reference'] = reference_optimum(model, max_combinations)
     return model, parameters(model)
+
+
+def prepare_probe(directory, **options):
+    """Bind the model to the retained C and its own band-discovery artifacts."""
+    directory = Path(directory).resolve()
+    report = json.loads((directory/'probe.json').read_text())
+    paths = dict(source=directory/'normalized_input.c',
+                 pluto_log=directory/'band_probe/pluto.log',
+                 pluto_output=directory/'band_probe/out.c')
+    require(sha(paths['source']) == report['normalized_sha256'], 'Retained probe C was modified')
+    require(sha(directory/'band_probe/input.c') == sha(paths['source']),
+            'Band discovery used a different C input')
+    command = json.loads((directory/'band_probe/command.json').read_text())
+    flags = command[2:-2]
+    required = {'--tile', '--identity', '--nointratileopt', '--prevector', '--nounrolljam',
+                '--noparallel', '--nodiamond-tile', '--debug'}
+    require(required <= set(flags) and '--intratileopt' not in flags,
+            'Band probe must preserve the retained loop order')
+    artifacts = {}
+    explicit = next((v for v,a in report['generated_to_original'].items()
+                     if a == report.get('explicit_reduction_axis')), None)
+    model, params = prepare(*(paths[k].read_text() for k in ('source', 'pluto_log', 'pluto_output')),
+                            function=report['function'], artifacts=artifacts, vector_axis=explicit, **options)
+    if explicit is not None:
+        model['explicit_reduction_axis'] = explicit
+        model['vector_axis_kind'] = 'reduction'
+    require(model['band'] == report['tiling_band'], 'Band differs from probe.json')
+    require(report['generated_to_original'].get(model['vector_axis']) == report['vector_axis'],
+            'Band probe changed the selected vector axis')
+    model['inputs'] = {name: {'path': str(path), 'sha256': sha(path)} for name, path in paths.items()}
+    model['probe'] = str(directory)
+    model['generated_to_original'] = report['generated_to_original']
+    model['band_original_axes'] = [report['generated_to_original'][v] for v in model['band']]
+    model['tiling_flags'] = flags
+    return model, params, artifacts
+
+
+def write_run(directory, model, params, artifacts):
+    directory = Path(directory)
+    model['frontend_sha256'] = {name: sha(HERE/name) for name in
+                               ('frontend.py', 'kernel.py', 'input_parser.py')}
+    directory.mkdir(parents=True, exist_ok=False)
+    (directory/'normalized_input.c').write_text(artifacts['normalized_input'])
+    (directory/'upstream_frontend.log').write_text(artifacts['upstream_frontend_log'])
+    (directory/'model.json').write_text(json.dumps(model, indent=2)+'\n')
+    (directory/'ilp_params.py').write_text('# Generated by our frontend; upstream TileMind is unchanged.\n'
+        + '\n'.join(f'{k} = {v!r}' for k, v in params.items())+'\n')
 
 
 def main():
@@ -172,7 +230,7 @@ def main():
     p.add_argument('--out-dir', type=Path, required=True, help='New, separate run directory')
     p.add_argument('--function')
     p.add_argument('--cache-bytes', type=int, default=2097152)
-    p.add_argument('--reserve-fraction', type=float, default=0.125)
+    p.add_argument('--reserve-fraction', type=float, default=0.0)
     p.add_argument('--vlen', type=int, default=1024)
     p.add_argument('--lmul', type=int, choices=(1, 2, 4, 8), default=1)
     p.add_argument('--vector-policy', choices=('none', 'minimum', 'multiple'), default='minimum')
@@ -189,14 +247,7 @@ def main():
         model['inputs'] = {name: {'path': str(path.resolve()), 'sha256': sha(path)}
                            for name, path in [('source', args.input), ('pluto_log', args.pluto_log),
                                               ('pluto_output', args.pluto_output)]}
-        model['frontend_sha256'] = {name: sha(HERE/name) for name in
-                                   ('frontend.py', 'kernel.py', 'input_parser.py')}
-        args.out_dir.mkdir(parents=True, exist_ok=False)
-        (args.out_dir/'normalized_input.c').write_text(artifacts['normalized_input'])
-        (args.out_dir/'upstream_frontend.log').write_text(artifacts['upstream_frontend_log'])
-        (args.out_dir/'model.json').write_text(json.dumps(model, indent=2)+'\n')
-        (args.out_dir/'ilp_params.py').write_text('# Generated by our frontend; upstream TileMind is unchanged.\n'
-            + '\n'.join(f'{k} = {v!r}' for k, v in params.items())+'\n')
+        write_run(args.out_dir, model, params, artifacts)
         print(json.dumps({'run': str(args.out_dir), 'band': model['band'],
                           'vector_axis': model['vector_axis'], 'budget_bytes': model['budget_bytes'],
                           'reference': model['reference']}))
