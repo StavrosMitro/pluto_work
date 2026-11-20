@@ -1,0 +1,1288 @@
+{
+  "batch": 32,
+  "channels": 64,
+  "spatial": 256,
+  "layout": "NCHW",
+  "mode": "training",
+  "accumulation": "FP32",
+  "epsilon": "original double literal 0.00001 retained before sqrtf conversion",
+  "maxfusion": true,
+  "tiling": true,
+  "rvv_assembly_generated": true,
+  "fpga_executed": false,
+  "scratch": "Three explicit per-channel arrays expose local sum, sq and inv_std to PET; no full-size temporary arrays.",
+  "source_hashes": {
+    "fused.c": "00e5c7616f5bf9bca788685ecb4d7296b33abb6cc8e4992623bb0ec0d1bb6c69",
+    "pluto_input.c": "1d89a2a144dcab2318da02a7c71730a7ac31e55fae35ac7ae5e5bfd7aa9dc20d",
+    "scalar.c": "1a693dce5d54060649334d25e8ad7a473d35d52d8fe6ad375920c4ddc95cdb05",
+    "reordered_vector.c": "f4f4688ba8b48d73afbcb8f520e481085f83108bfd91bc9da226be8d24482a06",
+    "tilemind_input.c": "16e738f6617760dba5138b7e6b564e6b70dc67a0fa5fcb3028226dfe34a357ef",
+    "tiled.c": "e4118d08c1ce5d6a790304249fdd42f612dd6544ec037a24a96cbd08f4c223ee",
+    "simple.c": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998"
+  },
+  "raw_fused": "experiments/operators/batchnorm_training_20261118/bn3_bn4/fusion_only/out.c",
+  "raw_reordered": "experiments/operators/batchnorm_training_20261118/bn3_bn4/fusion_vector_order/out.c",
+  "command": [
+    "/home/stavros/pluto/polycc",
+    "input.c",
+    "--pet",
+    "--maxfuse",
+    "--notile",
+    "--intratileopt",
+    "--prevector",
+    "--nounrolljam",
+    "--noparallel",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "checks": {
+    "pluto_input.c": {
+      "passed": true,
+      "datasets": [
+        {
+          "dataset": 0,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 1,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 2,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 3,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 4,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        }
+      ]
+    },
+    "fused.c": {
+      "passed": true,
+      "datasets": [
+        {
+          "dataset": 0,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 1,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 2,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 3,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 4,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        }
+      ]
+    },
+    "reordered_vector.c": {
+      "passed": true,
+      "datasets": [
+        {
+          "dataset": 0,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 1,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 2,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 3,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 4,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "tiling_stage": {
+    "batch": 32,
+    "llc_budget_bytes": 2097152,
+    "tiles": [
+      2,
+      256
+    ],
+    "band": [
+      "b0",
+      "b1"
+    ],
+    "conservative_footprint_bytes": 1118280,
+    "retained_point_schedule_verified": true,
+    "flow": "/home/stavros/pluto_work/experiments/operators/batchnorm_training_20261118/bn3_bn4/tilemind_views/flow",
+    "reshape": "Same contiguous buffers represented as [32][C][S]; exact linear-offset identities audited, no data conversion.",
+    "numerical_validation": "PASS_5_DATASETS_BIT_EXACT",
+    "vector_pragmas": "Adapter disables prevector and retains point order; no RVV assembly generated.",
+    "checks": {
+      "passed": true,
+      "datasets": [
+        {
+          "dataset": 0,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 1,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 2,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 3,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        },
+        {
+          "dataset": 4,
+          "mismatches": {
+            "output": 0,
+            "x_norm": 0,
+            "mean": 0,
+            "variance": 0,
+            "running_mean": 0,
+            "running_var": 0
+          },
+          "passed": true
+        }
+      ]
+    }
+  },
+  "simple_rvv": {
+    "source": "simple.c",
+    "basis": "retained TileMind/Pluto tiled.c",
+    "lmul": 1,
+    "sew": 32,
+    "reduction": "vfredosum.vs, ordered scalar seed carried across chunks",
+    "fma": false,
+    "vector_division": false,
+    "vector_sqrt": false,
+    "scalar_work": "C per-channel zeroing, mean/variance scaling, EMA, sqrt/reciprocal, loops and addresses",
+    "checks": [
+      {
+        "shape": "bn3_bn4",
+        "mode": "spike",
+        "vlen": 512,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "spike",
+        "vlen": 128,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "spike",
+        "vlen": 1024,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "spike",
+        "vlen": 2048,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "spike",
+        "vlen": 4096,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "fpga",
+        "vlen": 512,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "fpga",
+        "vlen": 2048,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "fpga",
+        "vlen": 1024,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "fpga",
+        "vlen": 128,
+        "status": "PASS"
+      },
+      {
+        "shape": "bn3_bn4",
+        "mode": "fpga",
+        "vlen": 4096,
+        "status": "PASS"
+      }
+    ],
+    "datasets_per_check": 5,
+    "numerical_policy": "BIT_EXACT_RNE",
+    "floating_abis": [
+      "lp64d",
+      "lp64"
+    ],
+    "vlen": [
+      128,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "fpga_executed": false,
+    "audit": "experiments/operators/batchnorm_training_20261118/RVV_AUDIT.json",
+    "maintenance": "Direct source edits by hand; former template generator removed",
+    "inverse_evaluations_per_call": 64,
+    "extra_scope_blocks": false,
+    "configuration_sites": 2,
+    "final_batch_loop_contains_inv_or_vsetvli": false
+  },
+  "register_blocking": {
+    "script": "experiments/operators/batchnorm_training_20261118/unroll.py",
+    "script_sha256": "9ffcdbce471735f81302ab2f2997eaffdd262c8891f9a36d23116312b9351218",
+    "sources": 9,
+    "catalogue": "experiments/operators/batchnorm_training_20261118/UNROLL_CATALOGUE.json",
+    "inner_loops_only": true,
+    "cache_tiles_unchanged": true,
+    "ordered_single_seed": true,
+    "spike_checks_passed": 18,
+    "fpga_images_ready": true,
+    "fpga_queue": "experiments/operators/batchnorm_training_20261118/READY.json",
+    "fpga_executed": false,
+    "simple_unchanged": true,
+    "scheduling": "Two alternating banks of up to two chunks; prefetch next group before current arithmetic/stores",
+    "spike_checks": "experiments/operators/batchnorm_training_20261118/pair_pipeline_checks/CHECKS.json",
+    "all_inner_strips_unrolled": true,
+    "single_strip_fallback": true,
+    "old_images_superseded_before_execution": true
+  },
+  "aligned_seed_fix": {
+    "status": "SOURCE_AND_SPIKE_VALIDATED",
+    "simple_unchanged": true,
+    "cache_tiles_unchanged": true,
+    "paired_banks_retained": true,
+    "ordered_reductions_retained": true,
+    "spike_passed": 42,
+    "spike_checks": "aligned_seed_checks/CHECKS.json",
+    "fpga_images_need_rebuild": true,
+    "fpga_rerun": false,
+    "historical_results": "history_before_seed_alignment/",
+    "generator_sha256": "dc79e1c0d80d3aaefcd9c9826c032a93270e33cc334a67722a9649a5f8f0345f",
+    "corrected_sources": [
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m1/kernel.c",
+        "source_sha256": "1bee5efbd666816d67af1f70f060f2fc5c0639fa96dde8943ccf3e59e275d87c",
+        "lmul": 1,
+        "vlens": [
+          1024
+        ],
+        "factors": {
+          "sum": 8,
+          "variance": 8,
+          "normalization_first": 8,
+          "normalization_rest": 8
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 1,
+            "vl": 32,
+            "strips": 8,
+            "unroll": 8,
+            "full_strip_tail": 0,
+            "peak_registers": 5,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 1,
+            "vl": 32,
+            "strips": 8,
+            "unroll": 8,
+            "full_strip_tail": 0,
+            "peak_registers": 5,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 1,
+            "vl": 32,
+            "strips": 8,
+            "unroll": 8,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 1,
+            "vl": 32,
+            "strips": 8,
+            "unroll": 8,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m2/kernel.c",
+        "source_sha256": "e68f52044c16465a98e7028e19eae6f76b885ca55c5cbc68a415965ad616a4e1",
+        "lmul": 2,
+        "vlens": [
+          1024
+        ],
+        "factors": {
+          "sum": 4,
+          "variance": 4,
+          "normalization_first": 4,
+          "normalization_rest": 4
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 2,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 10,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 2,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 10,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 2,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 2,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m4/kernel.c",
+        "source_sha256": "26fb3556aef2d706ce399f48e01816d742aabb349401319d141281dc2e4c05b4",
+        "lmul": 4,
+        "vlens": [
+          1024
+        ],
+        "factors": {
+          "sum": 2,
+          "variance": 2,
+          "normalization_first": 2,
+          "normalization_rest": 2
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 4,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 12,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v28",
+            "seed_group_registers": [
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 4,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 12,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v28",
+            "seed_group_registers": [
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 4,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 4,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m8/kernel.c",
+        "source_sha256": "64ed4c46cc4db24f2ec21cbfbe33efb6fceb3af97e1bfe3849f66d55d613e5fc",
+        "lmul": 8,
+        "vlens": [
+          1024
+        ],
+        "factors": {
+          "sum": 1,
+          "variance": 1,
+          "normalization_first": 1,
+          "normalization_rest": 1
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 8,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 16,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v24",
+            "seed_group_registers": [
+              "v24",
+              "v25",
+              "v26",
+              "v27",
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 8,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 16,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v24",
+            "seed_group_registers": [
+              "v24",
+              "v25",
+              "v26",
+              "v27",
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 8,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 8,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m1/kernel.c",
+        "source_sha256": "42030cd7630c98f599bb7f99539193f9b6feed8c131f39f8a62ef4f63e1bf9c0",
+        "lmul": 1,
+        "vlens": [
+          2048
+        ],
+        "factors": {
+          "sum": 4,
+          "variance": 4,
+          "normalization_first": 4,
+          "normalization_rest": 4
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 1,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 5,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 1,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 5,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 1,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 1,
+            "vl": 64,
+            "strips": 4,
+            "unroll": 4,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 2,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m2/kernel.c",
+        "source_sha256": "98a187e0d64005f0172f3b6e9ca81005d15e4c0c869930d0a49ec91c70eb1327",
+        "lmul": 2,
+        "vlens": [
+          2048
+        ],
+        "factors": {
+          "sum": 2,
+          "variance": 2,
+          "normalization_first": 2,
+          "normalization_rest": 2
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 2,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 6,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 2,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 6,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 2,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 2,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m4/kernel.c",
+        "source_sha256": "20e7a2cd167a690890af0057e7c3bd7cb4376c8d3698e65fc0a91454f2bbccb2",
+        "lmul": 4,
+        "vlens": [
+          2048
+        ],
+        "factors": {
+          "sum": 1,
+          "variance": 1,
+          "normalization_first": 1,
+          "normalization_rest": 1
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 4,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v28",
+            "seed_group_registers": [
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 4,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 8,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v28",
+            "seed_group_registers": [
+              "v28",
+              "v29",
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 4,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 4,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m1/kernel.c",
+        "source_sha256": "f5c1d3fe95ff84a16616e192077aadb621c847053a4745c619dad67d8120abba",
+        "lmul": 1,
+        "vlens": [
+          4096
+        ],
+        "factors": {
+          "sum": 2,
+          "variance": 2,
+          "normalization_first": 2,
+          "normalization_rest": 2
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 1,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 3,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 1,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 3,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": "v31",
+            "seed_group_registers": [
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 1,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 2,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 1,
+            "vl": 128,
+            "strips": 2,
+            "unroll": 2,
+            "full_strip_tail": 0,
+            "peak_registers": 2,
+            "bank_width": 1,
+            "banks": 2,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      },
+      {
+        "shape": "bn3_bn4",
+        "channels": 64,
+        "spatial": 256,
+        "batch": 32,
+        "kind": "unroll",
+        "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m2/kernel.c",
+        "source_sha256": "32d708be4060f8137676de5a5f40d393fa94ac651dc7cee66d558b39159cd9c8",
+        "lmul": 2,
+        "vlens": [
+          4096
+        ],
+        "factors": {
+          "sum": 1,
+          "variance": 1,
+          "normalization_first": 1,
+          "normalization_rest": 1
+        },
+        "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+        "phases": [
+          {
+            "loop": "sum",
+            "span": 256,
+            "lmul": 2,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "variance",
+            "span": 256,
+            "lmul": 2,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 4,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": "v30",
+            "seed_group_registers": [
+              "v30",
+              "v31"
+            ],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_first",
+            "span": 256,
+            "lmul": 2,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 2,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          },
+          {
+            "loop": "normalization_rest",
+            "span": 256,
+            "lmul": 2,
+            "vl": 256,
+            "strips": 1,
+            "unroll": 1,
+            "full_strip_tail": 0,
+            "peak_registers": 2,
+            "bank_width": 1,
+            "banks": 1,
+            "seed_register": null,
+            "seed_group_registers": [],
+            "maximal": true,
+            "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+          }
+        ]
+      }
+    ]
+  }
+}

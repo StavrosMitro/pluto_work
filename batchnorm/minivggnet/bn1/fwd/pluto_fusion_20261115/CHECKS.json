@@ -1,0 +1,99 @@
+{
+  "checks": [
+    {
+      "mode": "training",
+      "source": "input.c",
+      "sha256": "7581f96c24e243e63d447bf016815bf4c1e4db33282ad18a17223fb13ed6a7b9",
+      "datasets": 3,
+      "comparison": "bitwise outputs/x_norm/avg/variance/running stats",
+      "validation": "PASS",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-Wno-unknown-pragmas",
+        "-DBN_TRAINING=1",
+        "-DBN_ENTRY=batch_norm_training_fp32",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/training/input.c",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/check_driver.c",
+        "-lm",
+        "-o",
+        "/tmp/bn_pluto_checks_n_nsfbip/training_input.c"
+      ]
+    },
+    {
+      "mode": "training",
+      "source": "out.c",
+      "sha256": "0746c3b22f6e12a4101728544e479f3dbf1d1f0c0b8fad47fc5bb186c917439d",
+      "datasets": 3,
+      "comparison": "bitwise outputs/x_norm/avg/variance/running stats",
+      "validation": "PASS",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-Wno-unknown-pragmas",
+        "-DBN_TRAINING=1",
+        "-DBN_ENTRY=batch_norm_training_fp32",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/training/out.c",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/check_driver.c",
+        "-lm",
+        "-o",
+        "/tmp/bn_pluto_checks_n_nsfbip/training_out.c"
+      ]
+    },
+    {
+      "mode": "inference",
+      "source": "input.c",
+      "sha256": "366c6ef21b0785f6710da31b330cd70e8b925b8040d83eb7ddbf61ab9c7c26bf",
+      "datasets": 3,
+      "comparison": "bitwise outputs/x_norm/avg/variance/running stats",
+      "validation": "PASS",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-Wno-unknown-pragmas",
+        "-DBN_TRAINING=0",
+        "-DBN_ENTRY=batch_norm_inference_fp32",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/inference/input.c",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/check_driver.c",
+        "-lm",
+        "-o",
+        "/tmp/bn_pluto_checks_n_nsfbip/inference_input.c"
+      ]
+    },
+    {
+      "mode": "inference",
+      "source": "out.c",
+      "sha256": "65ffd2a1093d57fe1225723d5f7390f01dceb2a3443aba116f050e4732275f25",
+      "datasets": 3,
+      "comparison": "bitwise outputs/x_norm/avg/variance/running stats",
+      "validation": "PASS",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-Wno-unknown-pragmas",
+        "-DBN_TRAINING=0",
+        "-DBN_ENTRY=batch_norm_inference_fp32",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/inference/out.c",
+        "/home/stavros/pluto_work/batchnorm/minivggnet/bn1/fwd/pluto_fusion_20261115/check_driver.c",
+        "-lm",
+        "-o",
+        "/tmp/bn_pluto_checks_n_nsfbip/inference_out.c"
+      ]
+    }
+  ],
+  "fpga_executed": false,
+  "rvv_generated": false,
+  "tiling": false
+}

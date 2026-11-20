@@ -1,0 +1,412 @@
+{
+  "version": 3,
+  "function": "kernel",
+  "adapter": "retained_fusion_groups",
+  "band": [
+    "b0",
+    "b1"
+  ],
+  "tiling_band": [
+    "b0",
+    "b1"
+  ],
+  "fixed_band_tiles": {},
+  "extents": {
+    "b0": 32,
+    "b1": 1024
+  },
+  "keep_whole": [],
+  "coordinate_depths": {
+    "b0": 1,
+    "b1": 3
+  },
+  "coordinate_ranges": {
+    "b0": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "s1"
+      ]
+    },
+    "b1": {
+      "lower": 0,
+      "upper": 1023,
+      "source_iterators": [
+        "s2",
+        "s4"
+      ]
+    }
+  },
+  "schedule": {
+    "1": [
+      "1",
+      "s1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "2": [
+      "1",
+      "s1",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "3": [
+      "1",
+      "s1",
+      "3",
+      "s2",
+      "1",
+      "s4",
+      "0"
+    ],
+    "4": [
+      "1",
+      "s1",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "5": [
+      "1",
+      "s1",
+      "5",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "6": [
+      "1",
+      "s1",
+      "7",
+      "s2",
+      "1",
+      "s4",
+      "0"
+    ],
+    "7": [
+      "1",
+      "s1",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "8": [
+      "1",
+      "s1",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "9": [
+      "1",
+      "s1",
+      "13",
+      "s4",
+      "0",
+      "0",
+      "0"
+    ],
+    "10": [
+      "1",
+      "s1",
+      "13",
+      "s4",
+      "1",
+      "0",
+      "0"
+    ],
+    "11": [
+      "1",
+      "s1",
+      "14",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "12": [
+      "1",
+      "s1",
+      "16",
+      "s2",
+      "0",
+      "0",
+      "0"
+    ],
+    "13": [
+      "1",
+      "s1",
+      "16",
+      "s2",
+      "4",
+      "s4",
+      "0"
+    ],
+    "14": [
+      "1",
+      "s1",
+      "16",
+      "s2",
+      "4",
+      "s4",
+      "1"
+    ]
+  },
+  "array_shapes": {
+    "input": [
+      32,
+      32,
+      1024
+    ],
+    "output": [
+      32,
+      32,
+      1024
+    ],
+    "x_norm": [
+      32,
+      32,
+      1024
+    ],
+    "gamma": [
+      32
+    ],
+    "beta": [
+      32
+    ],
+    "mean": [
+      32
+    ],
+    "variance": [
+      32
+    ],
+    "running_mean": [
+      32
+    ],
+    "running_var": [
+      32
+    ],
+    "sum": [
+      32
+    ],
+    "sq": [
+      32
+    ],
+    "inv": [
+      32
+    ]
+  },
+  "array_element_bytes": {
+    "input": 4,
+    "output": 4,
+    "x_norm": 4,
+    "gamma": 4,
+    "beta": 4,
+    "mean": 4,
+    "variance": 4,
+    "running_mean": 4,
+    "running_var": 4,
+    "sum": 4,
+    "sq": 4,
+    "inv": 4
+  },
+  "footprints": {
+    "input": "131072*d0_b0_tile",
+    "output": "4096*d0_b0_tile*d1_b0_tile + 4096*d0_b0_tile",
+    "x_norm": "4096*d0_b0_tile*d1_b0_tile + 4096*d0_b0_tile",
+    "gamma": "4*d0_b0_tile",
+    "beta": "4*d0_b0_tile",
+    "mean": "4*d0_b0_tile",
+    "variance": "4*d0_b0_tile",
+    "running_mean": "4*d0_b0_tile",
+    "running_var": "4*d0_b0_tile",
+    "sum": "4*d0_b0_tile",
+    "sq": "4*d0_b0_tile",
+    "inv": "4*d0_b0_tile"
+  },
+  "footprint_expression": "8192*d0_b0_tile*d1_b0_tile + 139300*d0_b0_tile",
+  "footprint_spans": {
+    "input": {
+      "spans": [
+        "32",
+        "d0_b0_tile",
+        "1024"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "output": {
+      "spans": [
+        "d1_b0_tile + 1",
+        "d0_b0_tile",
+        "1024"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "x_norm": {
+      "spans": [
+        "d1_b0_tile + 1",
+        "d0_b0_tile",
+        "1024"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "gamma": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "beta": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "mean": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "variance": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "running_mean": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "running_var": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "sum": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "sq": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "inv": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    }
+  },
+  "capacity_model": "Conservative union of accessed array byte boxes per outer tile; full dimensions for mixed/untiled/non-affine accesses. No cache residency or DRAM-traffic guarantee.",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vector_axis": "phase_specific_unchanged",
+  "vector_policy": "none",
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "objective_caveat": "Tile count of the conservative schedule-coordinate envelope, not measured cycles or exact executed tile count.",
+  "untiled_extents": {},
+  "tiling_flags": [
+    "--pet",
+    "--lastwriter",
+    "--maxfuse",
+    "--tile",
+    "--nointratileopt",
+    "--noprevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "statement_count": 14,
+  "outer_band_depths": [
+    2,
+    3,
+    4
+  ],
+  "numerical_validation": "pending",
+  "rvv_validated": false,
+  "board_run": false,
+  "reference": {
+    "combinations": 66,
+    "feasible": 25,
+    "minimum_tile_count": 256
+  },
+  "fusion_spec": {
+    "source": "/home/stavros/pluto_work/experiments/operators/batchnorm_training_20261118/bn1_bn2/tilemind_views/retained_view.c",
+    "source_sha256": "89a0e6321856fad2aa465c75b4e0d97c5cbc1ea962d6b0497d1880b5d62cef1f",
+    "function": "kernel",
+    "layout": "NCHW",
+    "group": "bn1_bn2"
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/experiments/operators/batchnorm_training_20261118/bn1_bn2/tilemind_views/retained_view.c",
+      "sha256": "89a0e6321856fad2aa465c75b4e0d97c5cbc1ea962d6b0497d1880b5d62cef1f"
+    }
+  },
+  "schedule_preservation": "Exact source identity schedule replayed through .precut to restore scalar/loop hyperplane types; no new affine scheduling choice",
+  "precut_sha256": "a686b43640ad44ac3d7f633556a95a2e20d1c8efd85af5a3cff16217b9befbeb",
+  "adapter_source_hashes": {
+    "fusion.py": "d9610c0d0dabe6843dac3c1a3a4e970621065ba93189084de57f4efa1232e6b6",
+    "flow.py": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe.py": "1b0cfe0cddc1c8d0b2dc42402f6d4fb4aa025745cb211f9c88e315856495610d",
+    "frontend.py": "75cf38901780e08f56149d2ddc79b9d1f9f2643f3e4c4d53907f37051b663b5f",
+    "solve.py": "fa5cc06471f518eedb3f73d3e92c36f81d75eee3200a3aa5dbf80eab1b50343f"
+  }
+}

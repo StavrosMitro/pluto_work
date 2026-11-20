@@ -1,0 +1,23 @@
+{
+  "identity": "softmax_original_forward",
+  "stage": "scalar",
+  "source": "operators/minivggnet/softmax_original_20261117/forward/scalar.c",
+  "source_sha256": "c0281239ce48c360d137865db241d5066c47fda59ba7569d6e428c7c3da0375c",
+  "reference_sha256": "63ffb044b9ddfe450a7156cdfd51f49cf83f058b3dd4b0926b2d56ca89473088",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_scaled_ppb=0\nCHECK data=1 bad=0 max_scaled_ppb=0\nCHECK data=2 bad=0 max_scaled_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ]
+}

@@ -1,0 +1,629 @@
+{
+ "conv1_1_fwd": {
+  "family": "dense_sources",
+  "flags": [
+   "-fno-unroll-loops"
+  ],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv1_1_fwd_prep(const float *w, const float *b);",
+   "float *conv1_1_fwd_run(const float *in, float *out);"
+  ],
+  "macros": [],
+  "slot": "conv1_1.fwd",
+  "id": "conv1_1_fwd",
+  "source": "experiments/untiled_comparison_20261118/dense_sources/40/kernel.c",
+  "sha256": "e440fc1aace5210978e2cab526bfb7554ea78ffc15716a6bc72eda99ea816a11",
+  "layout": "NCHW",
+  "kernel": "untiled(same unroll)",
+  "kernel_copy": "kernel.c"
+ },
+ "bn1bn2_fwd": {
+  "family": "bn_fwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn1bn2_fwd_run(float *input, float *output, float *x_norm, float *gamma, float *beta, float *mean, float *variance, float *running_mean, float *running_var);"
+  ],
+  "macros": [
+   "#define bn1bn2_fwd_CALL(NAME, x, y, xn, g, b, m, v, rm, rv) E2E_OP(NAME, 0, bn1bn2_fwd_run(x, y, xn, g, b, m, v, rm, rv))"
+  ],
+  "slot": "bn1,bn2.fwd",
+  "id": "bn1bn2_fwd",
+  "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m4/kernel.c",
+  "sha256": "849fc9660b7b7c9b47685b89a267ca0993fc14b34a9a41e5abd97df2ce755755",
+  "layout": "NCHW",
+  "kernel": "v2048_m4",
+  "kernel_copy": "kernel.c"
+ },
+ "conv1_2_fwd": {
+  "family": "dense_sources",
+  "flags": [
+   "-fno-unroll-loops"
+  ],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv1_2_fwd_prep(const float *w, const float *b);",
+   "float *conv1_2_fwd_run(const float *in, float *out);"
+  ],
+  "macros": [],
+  "slot": "conv1_2.fwd",
+  "id": "conv1_2_fwd",
+  "source": "experiments/untiled_comparison_20261118/dense_sources/2034/kernel.c",
+  "sha256": "29b2cda6c2699ca253eb08f8ed4b7c3edf5643b8a457f5f0528200367ddc441b",
+  "layout": "FLAT",
+  "kernel": "g_m2_k8_c2_r3_s3_sl (N32)",
+  "kernel_copy": "kernel.c"
+ },
+ "pool1_fwd": {
+  "family": "pool_fwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "mp_pool1_nchw_batch32",
+  "protos": [
+   "void pool1_fwd_run(float *input, float *output, int *indices);"
+  ],
+  "macros": [],
+  "slot": "pool1.fwd",
+  "id": "pool1_fwd",
+  "source": "operators/minivggnet/maxpool/forward/pool1/NCHW/simple.c",
+  "sha256": "2957668867f1b93554fc61ca21230cadb9b62489b6842bfeed6a2093777c79d8",
+  "layout": "NCHW",
+  "kernel": "simple",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_1_fwd": {
+  "family": "tm_fwd",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv2_1_fwd_prep(const float *w, const float *b);",
+   "float *conv2_1_fwd_run(const float *x, float *out);"
+  ],
+  "macros": [],
+  "driver": "/home/stavros/pluto_work/conv/tilemind_prepared_20261113/cases/conv2_1_flat_fwd/driver.c",
+  "slot": "conv2_1.fwd",
+  "id": "conv2_1_fwd",
+  "source": "experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_flat_fwd/unrolls/v2048_m2_un1_uk7_ur3_us3_uvt2_sp/rvv.c",
+  "sha256": "27263db63a061f36f130b6544dcff07ac9d3ea3a2d34c4b6b879bff394a9afbb",
+  "layout": "FLAT",
+  "kernel": "v2048_m2_un1_uk7_ur3_us3_uvt2_sp",
+  "kernel_copy": "kernel.c"
+ },
+ "bn3bn4_fwd": {
+  "family": "bn_fwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn3bn4_fwd_run(float *input, float *output, float *x_norm, float *gamma, float *beta, float *mean, float *variance, float *running_mean, float *running_var);"
+  ],
+  "macros": [
+   "#define bn3bn4_fwd_CALL(NAME, x, y, xn, g, b, m, v, rm, rv) E2E_OP(NAME, 0, bn3bn4_fwd_run(x, y, xn, g, b, m, v, rm, rv))"
+  ],
+  "slot": "bn3,bn4.fwd",
+  "id": "bn3bn4_fwd",
+  "source": "experiments/untiled_comparison_20261118/sources/bn3_bn4_NCHW_training_forward/L4_V2048/kernel.c",
+  "sha256": "d3d2e98de8bcd61f507d0aba8eeb5432ad8f3c0200f7a8245aba5abd15b00297",
+  "layout": "NCHW",
+  "kernel": "untiled(same unroll)",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_2_fwd": {
+  "family": "dense_sources",
+  "flags": [
+   "-fno-unroll-loops"
+  ],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv2_2_fwd_prep(const float *w, const float *b);",
+   "float *conv2_2_fwd_run(const float *in, float *out);"
+  ],
+  "macros": [],
+  "slot": "conv2_2.fwd",
+  "id": "conv2_2_fwd",
+  "source": "experiments/untiled_comparison_20261118/dense_sources/2049/kernel.c",
+  "sha256": "14b6a4f0a2e3b7076c7a7b3031c8d0edd1ebf591262fa80d64bcb679777aab2f",
+  "layout": "FLAT",
+  "kernel": "g_m2_k8_c2_r3_s3_sl (N32)",
+  "kernel_copy": "kernel.c"
+ },
+ "pool2_fwd": {
+  "family": "pool_fwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "mp_pool2_nchw_batch32",
+  "protos": [
+   "void pool2_fwd_run(float *input, float *output, int *indices);"
+  ],
+  "macros": [],
+  "slot": "pool2.fwd",
+  "id": "pool2_fwd",
+  "source": "operators/minivggnet/maxpool/forward/pool2/NCHW/simple.c",
+  "sha256": "8a9b25e6aec51c07c3482c81c5b44dbb078f9af3eb5c917953893c27e4252aef",
+  "layout": "NCHW",
+  "kernel": "simple",
+  "kernel_copy": "kernel.c"
+ },
+ "fc1_fwd": {
+  "family": "fc_fwd",
+  "flags": [],
+  "kernel_files": [
+   "k/k/kernel.c"
+  ],
+  "file_flags": {},
+  "arrays_h": "k/arrays.h",
+  "protos": [
+   "void fc1_fwd_prep(const float *w, const float *bs);",
+   "float *fc1_fwd_inbuf(void);",
+   "void fc1_fwd_run(void);",
+   "float *fc1_fwd_out(void);"
+  ],
+  "slot": "fc1.fwd",
+  "id": "fc1_fwd",
+  "source": "fc/minivggnet/fc1/fwd/unrolls/v2048_m4_ui3_uvp2_uj2_db/rvv.c",
+  "sha256": "acb3084db36ea256eb0602219c177594e728407af6b98659e7bcc4ed9ff0beea",
+  "layout": "NC",
+  "kernel": "v2048_m4_ui3_uvp2_uj2_db",
+  "kernel_copy": "k/k/kernel.c"
+ },
+ "bn5_fwd": {
+  "family": "bn_fwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn5_fwd_run(float *input, float *output, float *x_norm, float *gamma, float *beta, float *mean, float *variance, float *running_mean, float *running_var);"
+  ],
+  "macros": [
+   "#define bn5_fwd_CALL(NAME, x, y, xn, g, b, m, v, rm, rv) E2E_OP(NAME, 0, bn5_fwd_run(x, y, xn, g, b, m, v, rm, rv))"
+  ],
+  "slot": "bn5.fwd",
+  "id": "bn5_fwd",
+  "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v2048_m8/kernel.c",
+  "sha256": "22e9c9cbee97a577f36996fcab3f9ca96ae99d813cd1237e95f322b8d890754c",
+  "layout": "NC",
+  "kernel": "v2048_m8",
+  "kernel_copy": "kernel.c"
+ },
+ "fc2_fwd": {
+  "family": "fc_fwd",
+  "flags": [],
+  "kernel_files": [
+   "k/k/kernel.c"
+  ],
+  "file_flags": {},
+  "arrays_h": "k/arrays.h",
+  "protos": [
+   "void fc2_fwd_prep(const float *w, const float *bs);",
+   "float *fc2_fwd_inbuf(void);",
+   "void fc2_fwd_run(void);",
+   "float *fc2_fwd_out(void);"
+  ],
+  "slot": "fc2.fwd",
+  "id": "fc2_fwd",
+  "source": "fc/minivggnet/fc2/fwd/unrolls/m2_ui14_uvp1_uj2_db/rvv.c",
+  "sha256": "fea730f3d54f38a9d642d0dbcd1ce8c21b781d347caa3c872d7a55e117721589",
+  "layout": "NC",
+  "kernel": "m2_ui14_uvp1_uj2_db",
+  "kernel_copy": "k/k/kernel.c"
+ },
+ "softmax_ce": {
+  "family": "softmax",
+  "flags": [],
+  "kernel_files": [],
+  "protos": [
+   "float softmax_ce_run(const float *logits, const int *labels, float *dlogits);"
+  ],
+  "slot": "softmax_ce",
+  "id": "softmax_ce",
+  "source": "operators/minivggnet/softmax/simple.c",
+  "sha256": "b4550c071df7c70adc8e0ffd55aca0ffc232f3948abc199e0ff4642e24d653a8",
+  "layout": "NC",
+  "kernel": "simple.c",
+  "kernel_copy": "simple.c"
+ },
+ "fc2_dW": {
+  "family": "fc_dw",
+  "flags": [],
+  "kernel_files": [
+   "k/k/kernel.c"
+  ],
+  "file_flags": {},
+  "arrays_h": "k/arrays.h",
+  "protos": [
+   "void fc2_dW_in(const float *x, const float *dy);",
+   "void fc2_dW_run(void);",
+   "float *fc2_dW_out(void);"
+  ],
+  "slot": "fc2.dW",
+  "id": "fc2_dW",
+  "source": "fc/minivggnet/fc2/dweights/unrolls/m2_uk14_uvi1_up2_db/rvv.c",
+  "sha256": "c3a339a15fed6b134ed7d5ebdeee6ce2efcd806cf083e039883b9c093484a729",
+  "layout": "NC",
+  "kernel": "m2_uk14_uvi1_up2_db",
+  "kernel_copy": "k/k/kernel.c"
+ },
+ "bn5_bwd": {
+  "family": "bn_bwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn5_bwd_run(float *d_output, float *x_norm, float *gamma, float *variance, float *d_gamma, float *d_beta, float *d_input);"
+  ],
+  "macros": [
+   "#define bn5_bwd_CALL(NAME, dy, xn, g, var, dg, dbeta, dx) E2E_OP(NAME, 1, bn5_bwd_run(dy, xn, g, var, dg, dbeta, dx))"
+  ],
+  "slot": "bn5.bwd",
+  "id": "bn5_bwd",
+  "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_backward_full/simple.c",
+  "sha256": "dce9edd9efa0e0202f2206f28f390fde78e6e398559d2585a25d84335fc0cd97",
+  "layout": "NC",
+  "kernel": "simple",
+  "kernel_copy": "kernel.c"
+ },
+ "fc1_dIn": {
+  "family": "fc_dinput_relu",
+  "flags": [],
+  "kernel_files": [
+   "k/k/kernel.c",
+   "k/simple.c"
+  ],
+  "file_flags": {
+   "k/simple.c": [
+    "-DFC1_DINPUT_NONTRANSPOSED_KERNEL=fc1_dinput_nontransposed_m1_ui30_uvk1_uj2_db"
+   ]
+  },
+  "arrays_h": "arrays.h",
+  "protos": [
+   "void fc1_dIn_prep(const float *w);",
+   "void fc1_dIn_in(const float *dy, const float *z);",
+   "void fc1_dIn_run(void);",
+   "float *fc1_dIn_dz(void);",
+   "float *fc1_dIn_out(void);"
+  ],
+  "slot": "fc1.dIn",
+  "id": "fc1_dIn",
+  "source": "fc/minivggnet/fc1/dinput_relu/nontransposed/unrolls/m1_ui30_uvk1_uj2_db.c",
+  "sha256": "038a6ea3e60a8603579db949103c6d2e98e8c73daf56cd05ef0ba52fec3a6e56",
+  "layout": "NC",
+  "kernel": "m1_ui30_uvk1_uj2_db",
+  "kernel_copy": "k/k/kernel.c"
+ },
+ "fc1_dW": {
+  "family": "dense_sources",
+  "flags": [
+   "-fno-unroll-loops"
+  ],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void fc1_dW_in(const float *x, const float *dz);",
+   "void fc1_dW_run(void);",
+   "float *fc1_dW_out(void);"
+  ],
+  "macros": [],
+  "slot": "fc1.dW",
+  "id": "fc1_dW",
+  "source": "experiments/untiled_comparison_20261118/dense_sources/146/kernel.c",
+  "sha256": "6ad69fb7bad1b0ea341692cab11355bf71398a34d88e4b80c5d19b8e2ff73829",
+  "layout": "NC",
+  "kernel": "untiled(same unroll)",
+  "kernel_copy": "kernel.c"
+ },
+ "pool2_bwd": {
+  "family": "pool_bwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "mp_pool2_nchw_backward_batch32",
+  "protos": [
+   "void pool2_bwd_run(float *d_output, int *indices, float *d_input);"
+  ],
+  "macros": [],
+  "slot": "pool2.bwd",
+  "id": "pool2_bwd",
+  "source": "operators/minivggnet/maxpool/backward/pool2/NCHW/simple.c",
+  "sha256": "ea826df00b1c0f3deb80e6540670081899e6b7dcf6136ac74b8d383081cd4d6e",
+  "layout": "NCHW",
+  "kernel": "simple",
+  "kernel_copy": "kernel.c"
+ },
+ "bn3bn4_bwd": {
+  "family": "bn_bwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn3bn4_bwd_run(float *d_output, float *x_norm, float *gamma, float *variance, float *d_gamma, float *d_beta, float *d_input);"
+  ],
+  "macros": [
+   "#define bn3bn4_bwd_CALL(NAME, dy, xn, g, var, dg, dbeta, dx) E2E_OP(NAME, 1, bn3bn4_bwd_run(dy, xn, g, var, dg, dbeta, dx))"
+  ],
+  "slot": "bn3,bn4.bwd",
+  "id": "bn3bn4_bwd",
+  "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v2048_m4/kernel.c",
+  "sha256": "1ee2ce8362e02fe40804df684439bae9b72b5617c75e09a72e3f45ab872f4d29",
+  "layout": "NCHW",
+  "kernel": "v2048_m4",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_2_dIn": {
+  "family": "exh_dIn",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv2_2_dIn_prep(const float *w);",
+   "float *conv2_2_dIn_run(const float *dO, float *dI_out);"
+  ],
+  "macros": [
+   "#define conv2_2_dIn_CALL(dO, w, out) conv2_2_dIn_run(dO, out)"
+  ],
+  "slot": "conv2_2.dIn",
+  "id": "conv2_2_dIn",
+  "source": "conv/minivggnet/conv2_2/dInput/FLAT/implementations/n32_exhaustive/n32_fp32/c_n3c4k1_m2_sl/rvv.c",
+  "sha256": "45055043bc883a78df20047155c4505ea2adc106dc0e915cd6687be2aedeba68",
+  "layout": "FLAT",
+  "kernel": "c_n3c4k1_m2_sl",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_2_dW": {
+  "family": "exh_dW",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "float *conv2_2_dW_run(const float *x, const float *dO);"
+  ],
+  "macros": [
+   "#define conv2_2_dW_DYBUF(local) (local)",
+   "#define conv2_2_dW_CALL(x, dy) conv2_2_dW_run(x, dy)"
+  ],
+  "slot": "conv2_2.dW",
+  "id": "conv2_2_dW",
+  "source": "conv/minivggnet/conv2_2/dWeights/FLAT/implementations/rvv_unrolled/n32_fp32/k4c2r1s3_n1_m1_sl/rvv.c",
+  "sha256": "1195aca9e3b6226f6e9afc55bffba6fc841585bfc6ccacdb6b9303c8374de158",
+  "layout": "FLAT",
+  "kernel": "k4c2r1s3_n1_m1_sl",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_1_dIn": {
+  "family": "tm_dinput",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "float *conv2_1_dIn_run(const float *dO, const float *w, float *out);"
+  ],
+  "macros": [
+   "#define conv2_1_dIn_CALL(dO, w, out) conv2_1_dIn_run(dO, w, out)"
+  ],
+  "driver": "/home/stavros/pluto_work/conv/tilemind_prepared_20261113/cases/conv2_1_flat_dinput/driver.c",
+  "slot": "conv2_1.dIn",
+  "id": "conv2_1_dIn",
+  "source": "experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_flat_dinput/unrolls/v2048_m4_un1_uk6_ur3_us3_uvt1_sp/rvv.c",
+  "sha256": "8c0ce06bc5a11e938992d5f1acf957760872990b04964d0e69b1fedf4759b926",
+  "layout": "FLAT",
+  "kernel": "v2048_m4_un1_uk6_ur3_us3_uvt1_sp",
+  "kernel_copy": "kernel.c"
+ },
+ "conv2_1_dW": {
+  "family": "dense_sources",
+  "flags": [
+   "-fno-unroll-loops"
+  ],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "float *conv2_1_dW_run(const float *x, const float *dy);"
+  ],
+  "macros": [
+   "#define conv2_1_dW_DYBUF(local) (local)",
+   "#define conv2_1_dW_CALL(x, dy) conv2_1_dW_run(x, dy)"
+  ],
+  "slot": "conv2_1.dW",
+  "id": "conv2_1_dW",
+  "source": "experiments/untiled_comparison_20261118/dense_sources/55/kernel.c",
+  "sha256": "c3c1c6bd5bb85cd66b2e9320e02788c0e4bd703a3a93148745579442461114ac",
+  "layout": "FLAT",
+  "kernel": "untiled(same unroll)",
+  "kernel_copy": "kernel.c"
+ },
+ "pool1_bwd": {
+  "family": "pool_bwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "mp_pool1_nchw_backward_batch32",
+  "protos": [
+   "void pool1_bwd_run(float *d_output, int *indices, float *d_input);"
+  ],
+  "macros": [],
+  "slot": "pool1.bwd",
+  "id": "pool1_bwd",
+  "source": "operators/minivggnet/maxpool/backward/pool1/NCHW/simple.c",
+  "sha256": "b6b97ddd1c62d4055e7a94d486d46b8b404f54be35d9e0cec65aec205338fb95",
+  "layout": "NCHW",
+  "kernel": "simple",
+  "kernel_copy": "kernel.c"
+ },
+ "bn1bn2_bwd": {
+  "family": "bn_bwd",
+  "flags": [],
+  "fpga_flags": [
+   "-fno-unroll-loops",
+   "-fno-math-errno"
+  ],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "kernel_in_glue": false,
+  "kernel_function": "kernel",
+  "protos": [
+   "void bn1bn2_bwd_run(float *d_output, float *x_norm, float *gamma, float *variance, float *d_gamma, float *d_beta, float *d_input);"
+  ],
+  "macros": [
+   "#define bn1bn2_bwd_CALL(NAME, dy, xn, g, var, dg, dbeta, dx) E2E_OP(NAME, 1, bn1bn2_bwd_run(dy, xn, g, var, dg, dbeta, dx))"
+  ],
+  "slot": "bn1,bn2.bwd",
+  "id": "bn1bn2_bwd",
+  "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v2048_m8/kernel.c",
+  "sha256": "6519cb257a3ddd6b396a994097a8b38fe0262e51be35fbc3f891765f4bfb0cc2",
+  "layout": "NCHW",
+  "kernel": "v2048_m8",
+  "kernel_copy": "kernel.c"
+ },
+ "conv1_2_dIn": {
+  "family": "exh_dIn",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "void conv1_2_dIn_prep(const float *w);",
+   "float *conv1_2_dIn_run(const float *dO, float *dI_out);"
+  ],
+  "macros": [
+   "#define conv1_2_dIn_CALL(dO, w, out) conv1_2_dIn_run(dO, out)"
+  ],
+  "slot": "conv1_2.dIn",
+  "id": "conv1_2_dIn",
+  "source": "conv/minivggnet/conv1_2/dInput/FLAT/implementations/n32_exhaustive/n32_fp32/c_n1c4k1_m4_sl/rvv.c",
+  "sha256": "d0ff83191551b25e8e36ad51ad9ef5a6b1bc22cbd6ed790c155a55df2ada3292",
+  "layout": "FLAT",
+  "kernel": "c_n1c4k1_m4_sl",
+  "kernel_copy": "kernel.c"
+ },
+ "conv1_2_dW": {
+  "family": "exh_dW",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "float *conv1_2_dW_run(const float *x, const float *dO);"
+  ],
+  "macros": [
+   "#define conv1_2_dW_DYBUF(local) (local)",
+   "#define conv1_2_dW_CALL(x, dy) conv1_2_dW_run(x, dy)"
+  ],
+  "slot": "conv1_2.dW",
+  "id": "conv1_2_dW",
+  "source": "conv/minivggnet/conv1_2/dWeights/FLAT/implementations/rvv_unrolled/n32_fp32/k4c2r1s3_n1_m1_sl/rvv.c",
+  "sha256": "7ca9e38d1078da1dc1a93c8c8a0e9f7d6767664bc729ebde8042bcbab60ab3a1",
+  "layout": "FLAT",
+  "kernel": "k4c2r1s3_n1_m1_sl",
+  "kernel_copy": "kernel.c"
+ },
+ "conv1_1_dW": {
+  "family": "tm_dw",
+  "flags": [],
+  "kernel_files": [
+   "kernel.c"
+  ],
+  "protos": [
+   "float *conv1_1_dW_gbuf(void);",
+   "float *conv1_1_dW_run(const float *x);"
+  ],
+  "macros": [
+   "#define conv1_1_dW_DYBUF(local) conv1_1_dW_gbuf()",
+   "#define conv1_1_dW_CALL(x, dy) conv1_1_dW_run(x)"
+  ],
+  "driver": "/home/stavros/pluto_work/conv/tilemind_prepared_20261113/cases/conv1_1_nchw_dweights/driver.c",
+  "slot": "conv1_1.dW",
+  "id": "conv1_1_dW",
+  "source": "experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nchw_dweights/unrolls/v2048_m1_uk10_uc1_ur1_us2_uvw1_uph2_sp/rvv.c",
+  "sha256": "d11165de7ff3fcc38371ce682ee826f2d3e3d9b2561521c7d6538b05ca712aa6",
+  "layout": "NCHW",
+  "kernel": "v2048_m1_uk10_uc1_ur1_us2_uvw1_uph2_sp",
+  "kernel_copy": "kernel.c"
+ }
+}

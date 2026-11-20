@@ -1,0 +1,23 @@
+{
+  "identity": "softmax_NC_cross_entropy_backward",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/softmax/NC/cross_entropy_backward/tiled.c",
+  "source_sha256": "395bfc5a39bff26c1a66a2fb2c5cc8427d106c6b30bae73b52027d42bd2ae528",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "58cf6d0dd1eb4abc699f7a9ef579f6638cf04443579614e4ce63936c7698c992"
+}

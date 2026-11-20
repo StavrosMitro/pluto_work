@@ -1,0 +1,5825 @@
+{
+  "case": "conv1_1_nhwc_dinput",
+  "kernels": [
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 3,
+        "w": 8,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 26,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "7cca3f2488fc278b0ce56ee5b8eb4a3936cd0612fe06a8eb7e74b13aa3e83c53",
+      "host_sha256": "9f3739927ed3bbd86d180c4dfda4ecec515a4883769afef3435aba6ab0cbe44e",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 11,
+        "w": 1,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 24,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 26
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "9f3739927ed3bbd86d180c4dfda4ecec515a4883769afef3435aba6ab0cbe44e",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 11,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 11,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 11,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 11,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 4,
+        "w": 7,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "3e8a6ff58f1b61701ba268ab66559baa43136b5c0c8b2ba47cb3763e1f7f1339",
+      "host_sha256": "df5325ec652edce780e4d8adaa591a4487ab25dd73bae900da702f514579f115",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 8,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "df5325ec652edce780e4d8adaa591a4487ab25dd73bae900da702f514579f115",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 8,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 8,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 8,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 8,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh4_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 5,
+        "w": 6,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "c8b9de1d4529e3400dec1f526172b6322faf8d41b32f565cd0d8ee05f79b097d",
+      "host_sha256": "aa6520147c1a55a868e64b27ff96006aef078236e77b2bbe93bbec7714879473",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 7,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "aa6520147c1a55a868e64b27ff96006aef078236e77b2bbe93bbec7714879473",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 7,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 7,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 7,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 7,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh5_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 6,
+        "w": 5,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "7b41e80e0de636f8f7f65cfb9db0581e7ce8d9beb36162e02f0789ab69051db4",
+      "host_sha256": "b6f9115eaa79d93916ea6552af2fe1292f7c89c9a1b8f7b3d4af619829c46f8c",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 6,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "b6f9115eaa79d93916ea6552af2fe1292f7c89c9a1b8f7b3d4af619829c46f8c",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 6,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 6,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 6,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 6,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh6_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 7,
+        "w": 4,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "9ec689a3576128f894c468a4270a0e0ba25d5edf14a8a8a85a48773a56807a3d",
+      "host_sha256": "9961d15233de197b06f362cab42fb6fc08718b05a3275b68c9e33363de1ab251",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 5,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "9961d15233de197b06f362cab42fb6fc08718b05a3275b68c9e33363de1ab251",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 5,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 5,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 5,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 5,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh7_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 10,
+        "w": 3,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 44,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "fe1b0b8cc53f7e7a4f159b895e3dcc1f21f8dd26d90543cf1abd7ea918c2b736",
+      "host_sha256": "22de776c4ab68b6ab9e8927f6c45fb3748fb5446746173d8e442e2b4ef2c1b00",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 4,
+        "w": 3,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "22de776c4ab68b6ab9e8927f6c45fb3748fb5446746173d8e442e2b4ef2c1b00",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 4,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 4,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 4,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 4,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh10_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 15,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "ad70b4dde8049d73dc35c57f9168b003a03f40f3aeb2f303a0cb0d4d96601dfa",
+      "host_sha256": "d44d5a603d7c2f64003807beefd050a092291d7ee83555884c1fa48f15b79665",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 3,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "d44d5a603d7c2f64003807beefd050a092291d7ee83555884c1fa48f15b79665",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 3,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 3,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 3,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 3,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh15_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 1,
+        "h": 30,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 31,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "59f01a0e7481c52a6577f6ef42a92815c99a26819f1f284ee84187c35bc586ef",
+      "host_sha256": "81e965d86c85ea1a5cc7f666ed81b6d87885de2332b710f4e745f898182c7401",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 32,
+        "h": 2,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "81e965d86c85ea1a5cc7f666ed81b6d87885de2332b710f4e745f898182c7401",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 2,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 2,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 2,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 32,
+            "h": 2,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un1_uh30_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 2,
+        "h": 2,
+        "w": 7,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "f1edf577a29125c2b5d3ecafe153f6d8cf691b72eb48af0a86495eefd92042ae",
+      "host_sha256": "07ecdd72117b2ffa90da01d4d814b00f199ccf94d960da6fef57555a98fd8540",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 16,
+        "h": 16,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": true,
+      "board_run": false,
+      "original_variant": "v512_m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "07ecdd72117b2ffa90da01d4d814b00f199ccf94d960da6fef57555a98fd8540",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": true,
+      "source_vlen": 512,
+      "spike_validated_vlens": [
+        512
+      ],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": true
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un2_uh2_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 2,
+        "h": 3,
+        "w": 5,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "0d44c8de1eb3e3da853031c83c386fd6c510337ecdac3e3a717400b86537e591",
+      "host_sha256": "ba48c004b861ce3deec52eaaa7335801bd61732096f0758fb596a6ec56483ceb",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 16,
+        "h": 11,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": true,
+      "board_run": false,
+      "original_variant": "v512_m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "ba48c004b861ce3deec52eaaa7335801bd61732096f0758fb596a6ec56483ceb",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": true,
+      "source_vlen": 512,
+      "spike_validated_vlens": [
+        512
+      ],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 11,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": true
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 11,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 11,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 11,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un2_uh3_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 2,
+        "h": 5,
+        "w": 3,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "d214bfa3fbae4d0d778f9f5bbb560c26cdb00950d89a1c2dea22b10bfa58be36",
+      "host_sha256": "8f4fc63e7c466c554dc33af6dc6b258d1091885c3aae38414d20240b6134adf0",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 16,
+        "h": 7,
+        "w": 3,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "8f4fc63e7c466c554dc33af6dc6b258d1091885c3aae38414d20240b6134adf0",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 7,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 7,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 7,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 7,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un2_uh5_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 2,
+        "h": 7,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "302745a3624e2a8b99a1647b8898c2f63cd91f227230bb70bd19d6f7dd3725d1",
+      "host_sha256": "4c836268e5b4d6e65dfb98735d331dd99a519c04d7d6a88a4cec1a9404c8f92f",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 16,
+        "h": 5,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "4c836268e5b4d6e65dfb98735d331dd99a519c04d7d6a88a4cec1a9404c8f92f",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 5,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 5,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 5,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 5,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un2_uh7_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 2,
+        "h": 15,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "f2696290cfed7937528d1679a61f903a0388a6c5be7bbf53ad633221ebd7c735",
+      "host_sha256": "3643165ccdbc082a1495da47ab04c15865d0b9618511b176e10e43377aaf191e",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 16,
+        "h": 3,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "3643165ccdbc082a1495da47ab04c15865d0b9618511b176e10e43377aaf191e",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 3,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 3,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 3,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 16,
+            "h": 3,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un2_uh15_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 3,
+        "h": 1,
+        "w": 8,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 26,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "5e2bc3ae2e3aca3fdb7977237236b1ac9708c2e9c4f726d50f0a82f6609bea91",
+      "host_sha256": "bc7374161c0f34a2ddcff1ec1b7b57f42ac0176688b404d9e38193cb1574a336",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 11,
+        "h": 32,
+        "w": 1,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 24,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 26
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "bc7374161c0f34a2ddcff1ec1b7b57f42ac0176688b404d9e38193cb1574a336",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 32,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 32,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 32,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 32,
+            "w": 1,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un3_uh1_uw8_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 3,
+        "h": 2,
+        "w": 5,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "f6cc41e9cb438990b0130408555039ec4de479dae0349a1c9444d8915d56305b",
+      "host_sha256": "e15edda5f744e2b2877802efd75274fcb8ce94355ea6c9caf2e1546dc37b698f",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 11,
+        "h": 16,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "e15edda5f744e2b2877802efd75274fcb8ce94355ea6c9caf2e1546dc37b698f",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 16,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un3_uh2_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 3,
+        "h": 3,
+        "w": 3,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 29,
+      "regions": 8,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 144,
+        "output_load_sites": 0,
+        "output_store_sites": 64,
+        "early_load_sites": 72,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "2aeb8633f5224e844eadcbf389a771c2330cbb55ad11f3f7a40dac8109bdbd46",
+      "host_sha256": "7139d314eed845e8c1c2f0bd8a6d081f5fdec07a0630d3be41152adec7bebff0",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 11,
+        "h": 11,
+        "w": 3,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 27,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 29
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": true,
+      "board_run": false,
+      "original_variant": "v512_m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "7139d314eed845e8c1c2f0bd8a6d081f5fdec07a0630d3be41152adec7bebff0",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": true,
+      "source_vlen": 512,
+      "spike_validated_vlens": [
+        512
+      ],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 11,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": true
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 11,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 11,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 11,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un3_uh3_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 3,
+        "h": 5,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "b8288f9c7a7e313a47f1b726e3a9fdec3164a0db86f53f52e3938839bd37364e",
+      "host_sha256": "feb6712d524dd8a66ed4946a6eb6090d7f57fff012303f69a54f8cbac2313899",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 11,
+        "h": 7,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "feb6712d524dd8a66ed4946a6eb6090d7f57fff012303f69a54f8cbac2313899",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 7,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 7,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 7,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 7,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un3_uh5_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 3,
+        "h": 10,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 44,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "5f4d34124f9a2a90a92bfdd19bee3849034459376609c1df250761229f4f9ad6",
+      "host_sha256": "89f02ccc7c8f345888696a9a9dc84933cda0a0dcb1a1c33949059a81e50fc8be",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 11,
+        "h": 4,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "89f02ccc7c8f345888696a9a9dc84933cda0a0dcb1a1c33949059a81e50fc8be",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 4,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 4,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 4,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 11,
+            "h": 4,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un3_uh10_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 4,
+        "h": 1,
+        "w": 7,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "01028aa19e53cc698d1a7a796db8adb5938dc4a3ede8a36491d509a56feac5c1",
+      "host_sha256": "778a4e7c87c45d44088ef1002beccfee1610e889c2e17786b859ddbe6dab5cae",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 8,
+        "h": 32,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "778a4e7c87c45d44088ef1002beccfee1610e889c2e17786b859ddbe6dab5cae",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un4_uh1_uw7_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 4,
+        "h": 7,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "19d855247b9ee93c4f915944ecfa928cf97774048084a3c8dd43db19d8901c2c",
+      "host_sha256": "a810b68952e0b11f441beda6593939e3e72f79d72c610daf4b988052a517b724",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 8,
+        "h": 5,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "a810b68952e0b11f441beda6593939e3e72f79d72c610daf4b988052a517b724",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 5,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 5,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 5,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 8,
+            "h": 5,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un4_uh7_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 5,
+        "h": 1,
+        "w": 6,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "4615d0b7e9e815ca51efd33da8a12e49813d70a539448ca11bf5167a3ca8008d",
+      "host_sha256": "c60d6c8bb4b015bccab0e74b4ce17a68acf54381ef32bf3cf74eff9fa6983317",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 7,
+        "h": 32,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "c60d6c8bb4b015bccab0e74b4ce17a68acf54381ef32bf3cf74eff9fa6983317",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un5_uh1_uw6_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 5,
+        "h": 2,
+        "w": 3,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "ee7d92571f7139549d07575002b0e68cb52500f576d7b4b8238463cc62d83dff",
+      "host_sha256": "ecee04b8af7c153321a0e6ed5c2ecf79688285632a92179e2fd7fd93b185a702",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 7,
+        "h": 16,
+        "w": 3,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "ecee04b8af7c153321a0e6ed5c2ecf79688285632a92179e2fd7fd93b185a702",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 16,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 16,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 16,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 16,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un5_uh2_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 5,
+        "h": 3,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 48,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "7cf9626e9be4c3cc8929b77dc5a8103e79003af55c7d7805e1572297533064b1",
+      "host_sha256": "67473f3d6101df0d4cee7cbbfa82d3644aacb48b36a761b2c3ee3d5b0d3358b5",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 7,
+        "h": 11,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "67473f3d6101df0d4cee7cbbfa82d3644aacb48b36a761b2c3ee3d5b0d3358b5",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 11,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 11,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 11,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 11,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un5_uh3_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 5,
+        "h": 6,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "d106cdf9672976c0b0ab26e028a8fa7b120516eed376c9e13a18173f6a8b8c7e",
+      "host_sha256": "9f2dd2c730aabe44855aa3783304f6d3873f0051262631eaf76aba34ba68e2a0",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 7,
+        "h": 6,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "9f2dd2c730aabe44855aa3783304f6d3873f0051262631eaf76aba34ba68e2a0",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 6,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 6,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 6,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 7,
+            "h": 6,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un5_uh6_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 6,
+        "h": 1,
+        "w": 5,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "5c04ca6ad92cce8b6a548c995bde656a9212ebfffa2eb322cef754e7c2421a43",
+      "host_sha256": "da0370b587a57c71698cd434b796ff4d717942f8ae7c46b061c655117eb1a53d",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 6,
+        "h": 32,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "da0370b587a57c71698cd434b796ff4d717942f8ae7c46b061c655117eb1a53d",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un6_uh1_uw5_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 6,
+        "h": 5,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 42,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "c238876fc1ddca45847de4a2cae20c14bc6e9bbda99d0750acc6d0a6cc4844c4",
+      "host_sha256": "ac2cc66e81eaae0b6f209f1c7ea2af978b732873b8d1ad1c7854b3e218a75562",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 6,
+        "h": 7,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "ac2cc66e81eaae0b6f209f1c7ea2af978b732873b8d1ad1c7854b3e218a75562",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 7,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 7,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 7,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 6,
+            "h": 7,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un6_uh5_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 7,
+        "h": 1,
+        "w": 4,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "eb93d59da87aa03f75f06dd4636647f494b7b01780e9266cf24f20fbf07d87a9",
+      "host_sha256": "a98775f5b55145e00628e04f116e855cf29c998e2e07fcf82903fe14d2e46c41",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 5,
+        "h": 32,
+        "w": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "a98775f5b55145e00628e04f116e855cf29c998e2e07fcf82903fe14d2e46c41",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 32,
+            "w": 2,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un7_uh1_uw4_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 7,
+        "h": 2,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "8eb7dffbc05c0aef7684e475e0cdcf6fc12f4720c9b0a7f551a9b3c40d49fa30",
+      "host_sha256": "65ca2f213cd77add4fcf7c480d20405d5dbb56bf6fd04988c389c1cc79c08f11",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 5,
+        "h": 16,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "65ca2f213cd77add4fcf7c480d20405d5dbb56bf6fd04988c389c1cc79c08f11",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 16,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 16,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 16,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 16,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un7_uh2_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 7,
+        "h": 4,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 30,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "696b814d441a6f311e6d9adc5bb306e1258b4e327c7caf11bf30b0f803b9b721",
+      "host_sha256": "421fc19f37f77a1dfe9d9bf9ba02eccab269c3d77eaf1df68c9026c42bda2883",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 5,
+        "h": 8,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 30
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "421fc19f37f77a1dfe9d9bf9ba02eccab269c3d77eaf1df68c9026c42bda2883",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 8,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 8,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 8,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 5,
+            "h": 8,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un7_uh4_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 10,
+        "h": 1,
+        "w": 3,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 44,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "c2cb962defd6c6ce2d40540d65c9eeb673fb460ca4361368599a3f1fb8e5cc68",
+      "host_sha256": "f53c799841e55ffdb9bd3a182acc4db8d2a1af79c15c69b8eba0d6747ca72508",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 4,
+        "h": 32,
+        "w": 3,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "f53c799841e55ffdb9bd3a182acc4db8d2a1af79c15c69b8eba0d6747ca72508",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 32,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 32,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 32,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 32,
+            "w": 3,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un10_uh1_uw3_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 10,
+        "h": 3,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 4,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 72,
+        "output_load_sites": 0,
+        "output_store_sites": 44,
+        "early_load_sites": 36,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "680df448d1ac5b0666007ee6b7c63d1f9c13bfa54e14ec56ff38e17a7b3da460",
+      "host_sha256": "dd1b61c1ff05bbcea562fbf713ab20202f2f0b6fd1f8ee47a5f57b6ba2532dee",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 4,
+        "h": 11,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "dd1b61c1ff05bbcea562fbf713ab20202f2f0b6fd1f8ee47a5f57b6ba2532dee",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 11,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 11,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 11,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 4,
+            "h": 11,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un10_uh3_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 15,
+        "h": 1,
+        "w": 2,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "bf5a2850cc8fd7491d7482c051d2a40db7e64b1810232eadfb25874ab978299f",
+      "host_sha256": "261d9d06e32f892b05a104327f0972ab6eeedb1b80d541e0d3c8660bbfdcd04a",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 3,
+        "h": 32,
+        "w": 4,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "261d9d06e32f892b05a104327f0972ab6eeedb1b80d541e0d3c8660bbfdcd04a",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 32,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 32,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 32,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 32,
+            "w": 4,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un15_uh1_uw2_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 15,
+        "h": 2,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 32,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "7ea3e383be6142ae17c1fe1dc1e00ebc789751a88e3db0508b339c30c0e26c84",
+      "host_sha256": "951cdcaf5913c028530e7026417586a8e5d10589b8b7185f8cfb410e428eaec6",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 3,
+        "h": 16,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "951cdcaf5913c028530e7026417586a8e5d10589b8b7185f8cfb410e428eaec6",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 16,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 16,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 16,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 3,
+            "h": 16,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un15_uh2_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    },
+    {
+      "lmul": 1,
+      "vlen": null,
+      "factors": {
+        "n": 30,
+        "h": 1,
+        "w": 1,
+        "v": 1
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {
+        "c": 2
+      },
+      "strip_unroll": 1,
+      "mode": "db",
+      "registers_reserved": 32,
+      "regions": 2,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "2"
+      ],
+      "invariant_configuration": true,
+      "metrics": {
+        "vector_setup_sites": 1,
+        "operand_load_sites": 36,
+        "output_load_sites": 0,
+        "output_store_sites": 31,
+        "early_load_sites": 18,
+        "slide_sites": 0,
+        "horizontal_reductions": 0
+      },
+      "double_buffered": true,
+      "seed_reuses_dead_input": false,
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_nhwc_dinput",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/flow/scalar/tiles_32_32_8_3/out.c",
+      "scalar_sha256": "fdccecc13d57af3e26105e75b0f80c635792df4e17762ae659b0f03b57cae97a",
+      "rvv_sha256": "c327adcccb2d741f4aea3febc6437e67d4afb153a3f60af79ccd581d2b7f6453",
+      "host_sha256": "f2218b6271966de9e395e280e97ff681d80a13026eb17805546c57a513909e3e",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv1_1_nhwc_dinput/unrolls/m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+      "tiles": [
+        32,
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "passes": {
+        "n": 2,
+        "h": 32,
+        "w": 8,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 30,
+        "operand_groups": 2,
+        "seed_groups": 0,
+        "input_groups": 2,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "efb389bc2d4aace3d6dcae111f9a7ceafeb402e11ef802672c781f014d7eaa2f",
+      "blocking_sha256": "2c925f022cb513dc9c7cb9a644de9b5e2437f050562d09cbde2f66646fe5714f",
+      "rvv_compiled": true,
+      "spike_validated": false,
+      "board_run": false,
+      "original_variant": "v512_m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+      "historical_host_sha256": "f2218b6271966de9e395e280e97ff681d80a13026eb17805546c57a513909e3e",
+      "vlen_agnostic": true,
+      "fixed_active_vl": 3,
+      "compatible_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "useful_lmul_vlens": [
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192
+      ],
+      "native_validated": false,
+      "source_vlen": 512,
+      "spike_validated_vlens": [],
+      "architecture_entries": [
+        {
+          "vlen": 512,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 2,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v512_m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 1024,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 2,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v1024_m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 2048,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 2,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v2048_m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        },
+        {
+          "vlen": 4096,
+          "dimensions": {
+            "n": 32,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "passes": {
+            "n": 2,
+            "h": 32,
+            "w": 8,
+            "v": 1
+          },
+          "original_variant": "v4096_m1_un30_uh1_uw1_ur3_us3_upc2_uvk1_db",
+          "spike_validated": false
+        }
+      ]
+    }
+  ]
+}

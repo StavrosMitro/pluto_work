@@ -1,0 +1,136 @@
+{
+  "case": "softmax_original_forward",
+  "source": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v1024_m1/unroll_n23/kernel.c",
+  "source_sha256": "134e86da1f0ffbc7d2dd4926714d6bca1d5e35032f41c8ff5622b4a4739b312c",
+  "host": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v1024_m1/unroll_n23/host_model.c",
+  "host_sha256": "e52f17e6290bf8e705e9ca7af8f8038f6f70ceadeff421c3583d0992ab5d9f94",
+  "vlen": 1024,
+  "lmul": 1,
+  "factors": {
+    "n": 23,
+    "v": 1
+  },
+  "kind": "unroll",
+  "suite": "softmax_original_20261117",
+  "family": "softmax",
+  "mode": "forward",
+  "overcomputation": false,
+  "peak_registers": 32,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 4,
+    "uniform_loop_configurations_hoisted": 2
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "total[operator_batch + 0]",
+        "total[operator_batch + 1]",
+        "total[operator_batch + 2]",
+        "total[operator_batch + 3]",
+        "total[operator_batch + 4]",
+        "total[operator_batch + 5]",
+        "total[operator_batch + 6]",
+        "total[operator_batch + 7]",
+        "total[operator_batch + 8]",
+        "total[operator_batch + 9]",
+        "total[operator_batch + 10]",
+        "total[operator_batch + 11]",
+        "total[operator_batch + 12]",
+        "total[operator_batch + 13]",
+        "total[operator_batch + 14]",
+        "total[operator_batch + 15]",
+        "total[operator_batch + 16]",
+        "total[operator_batch + 17]",
+        "total[operator_batch + 18]",
+        "total[operator_batch + 19]",
+        "total[operator_batch + 20]",
+        "total[operator_batch + 21]",
+        "total[operator_batch + 22]"
+      ],
+      "scope_iterator": "t4"
+    },
+    {
+      "seeds": [
+        "total[operator_batch]"
+      ],
+      "scope_iterator": "t4"
+    }
+  ],
+  "blocking_loops": [
+    {
+      "axis": "n",
+      "iterator": "operator_batch",
+      "factor": 23,
+      "extent": 32
+    }
+  ],
+  "packets": [
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 23,
+      "retained_seeds": 23,
+      "deferred_stores": false,
+      "peak": 32
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 23,
+      "retained_seeds": 23,
+      "deferred_stores": false,
+      "peak": 32
+    },
+    {
+      "axis": "t4",
+      "stores": 23,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 31
+    },
+    {
+      "axis": "t4",
+      "stores": 23,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 31
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 1,
+      "retained_seeds": 1,
+      "deferred_stores": false,
+      "peak": 10
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 1,
+      "retained_seeds": 1,
+      "deferred_stores": false,
+      "peak": 10
+    },
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": false,
+      "peak": 9
+    },
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": false,
+      "peak": 9
+    }
+  ],
+  "original_tiled": "operators/minivggnet/softmax_original_20261117/forward/tiled.c",
+  "tiled_sha256": "f22707cdc8e070700bdec1db5dda00471d62fb5243dc208046fdffeebbb8f723"
+}

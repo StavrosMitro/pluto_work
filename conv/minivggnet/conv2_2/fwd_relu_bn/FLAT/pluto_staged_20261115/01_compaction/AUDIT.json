@@ -1,0 +1,157 @@
+{
+  "vector_pragmas": 0,
+  "loops": [
+    {
+      "line": 18,
+      "iterator": "t1",
+      "condition": "t1 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 19,
+      "iterator": "t2",
+      "condition": "t2 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 20,
+      "iterator": "t3",
+      "condition": "t3 <= 285",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] = bias[t2]",
+        "R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f)",
+        "D[t1][t2][t4 - 63][(t3 - (18 * t4)) + 1134] = R[t1][t2][(18 * (t4 - 63)) + ((t3 - (18 * t4)) + 1134)]"
+      ]
+    },
+    {
+      "line": 22,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 23,
+      "iterator": "t5",
+      "condition": "t5 <= ((2 * t4) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 24,
+      "iterator": "t6",
+      "condition": "t6 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] += I[t1][t4][((((-36) * t4) + (18 * t5)) + t6) + t3] * W[t2][t4][((-2) * t4) + t5][t6]"
+      ]
+    },
+    {
+      "line": 35,
+      "iterator": "t3",
+      "condition": "t3 <= 287",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] = bias[t2]",
+        "R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 37,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 38,
+      "iterator": "t5",
+      "condition": "t5 <= ((2 * t4) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 39,
+      "iterator": "t6",
+      "condition": "t6 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] += I[t1][t4][((((-36) * t4) + (18 * t5)) + t6) + t3] * W[t2][t4][((-2) * t4) + t5][t6]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 24,
+      "iterator": "t6",
+      "condition": "t6 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] += I[t1][t4][((((-36) * t4) + (18 * t5)) + t6) + t3] * W[t2][t4][((-2) * t4) + t5][t6]"
+      ]
+    },
+    {
+      "line": 39,
+      "iterator": "t6",
+      "condition": "t6 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] += I[t1][t4][((((-36) * t4) + (18 * t5)) + t6) + t3] * W[t2][t4][((-2) * t4) + t5][t6]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 0,
+  "relu_loops": [
+    {
+      "line": 20,
+      "iterator": "t3",
+      "condition": "t3 <= 285",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] = bias[t2]",
+        "R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f)",
+        "D[t1][t2][t4 - 63][(t3 - (18 * t4)) + 1134] = R[t1][t2][(18 * (t4 - 63)) + ((t3 - (18 * t4)) + 1134)]"
+      ]
+    },
+    {
+      "line": 35,
+      "iterator": "t3",
+      "condition": "t3 <= 287",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] = bias[t2]",
+        "R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f)"
+      ]
+    }
+  ],
+  "relu_vector_loops": 0,
+  "compaction_loops": [
+    {
+      "line": 20,
+      "iterator": "t3",
+      "condition": "t3 <= 285",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3] = bias[t2]",
+        "R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f)",
+        "D[t1][t2][t4 - 63][(t3 - (18 * t4)) + 1134] = R[t1][t2][(18 * (t4 - 63)) + ((t3 - (18 * t4)) + 1134)]"
+      ]
+    }
+  ],
+  "compaction_vector_loops": 0,
+  "mean_loops": [],
+  "mean_vector_loops": 0,
+  "variance_loops": [],
+  "variance_vector_loops": 0,
+  "normalization_loops": [],
+  "normalization_vector_loops": 0,
+  "source_sha256": "bd868124c22d38eef10ce192276bd148d7391f90e6369798671b0ad2723ebdd7",
+  "numeric_validation": "PASS",
+  "bounds_sanitizer": true,
+  "validation_report": "results/fusion/flat_staged_bn_20261115/CHECKS.json",
+  "validation_diagnostic": "three datasets; all outputs/stats checked"
+}

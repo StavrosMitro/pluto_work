@@ -1,0 +1,113 @@
+{
+  "inputs": {
+    "scalar.c": "94721646893b2cb4f959be0d94fd633b5a925c8ae9b8b64589c313e98ce6be5a",
+    "simple.c": "6d02829fb77c889fa0201eb77a0ff4c0377378c003ed3244dcab973261ac7c91",
+    "driver.c": "bbe9d21826dd6941b82a581072b4fa79b0ae2387c13c45c62753de00c355bb8f",
+    "wrapper.c": "8db00b8b2dbf7dc3fb4447fe46d1d0230c7919fa44775d42930a4fd9ebae84d8",
+    "expected.bin": "a183b42a773752462b67eeef0288ada3f923f393660a9fc6dc014dab0c1d083b",
+    "expected.S": "ff73bfc73b38273334370d9d778a1ecc00bbd69c38cb1b3a157bfe34eebb6c13",
+    "exp_assembly_under_test.c": "1c879809c981ed7ad9a16a7de16fe16506246de6f579d91bb1e3c74c968aff79",
+    "ara_exp_reference.h": "451c7ce825774af0bd8bef6e5f9b876f52263fffec079cfd53f1fe097ac28408",
+    "exp_oracle.c": "6effc395163794f98b38496d67c8eeb4730da5496dea4b7739bd6210fd8d92d4",
+    "exp_parity.c": "e70976256852a32bca0f1eb305d3cf3fa7b744b697a6c3853738ca4579ada30a",
+    "PARITY_BINDING.json": "c9147eeeefacf2084a1784cfa9bb2d94ae4cf8a616a9d0fefddd70187b5b9dfe",
+    "baseline_simple.c": "b4550c071df7c70adc8e0ffd55aca0ffc232f3948abc199e0ff4642e24d653a8",
+    "baseline_wrapper.c": "b73b390a28a5d5ffdfcc85ff2e6d0a48eef41fab7222954a2029979bfa18a2f6"
+  },
+  "builds": {
+    "spike": {
+      "object_sha256": "e473d4a5e3728cf1c5a77009acd80086d12d31b76069d0dcaef9850c00b30756",
+      "outside_inline_asm": [],
+      "vector_divide_or_index": false,
+      "vector_spills": false
+    },
+    "fpga": {
+      "object_sha256": "eb5ad7e1b6902d56b4bc448664b7dfe4e393ee0822e60aaf6aa8b63533bb54c4",
+      "outside_inline_asm": [],
+      "vector_divide_or_index": false,
+      "vector_spills": false
+    }
+  },
+  "checks": [
+    {
+      "abi": "lp64d",
+      "vlen": 512,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64d",
+      "vlen": 1024,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64d",
+      "vlen": 2048,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64d",
+      "vlen": 4096,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64",
+      "vlen": 512,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64",
+      "vlen": 1024,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64",
+      "vlen": 2048,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    },
+    {
+      "abi": "lp64",
+      "vlen": 4096,
+      "status": "PASS",
+      "cases": 192,
+      "register_path_bit_exact_with_memory_path": true,
+      "exp_bit_exact_with_intrinsics": true,
+      "rounding_modes": 5,
+      "output": "EXP_PARITY mode=0 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=1 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=2 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=3 cases=18 bad=0 flags_bad=0\nEXP_PARITY mode=4 cases=18 bad=0 flags_bad=0\nEXP_INTRINSIC_PARITY PASS\nCHECK data=0 cases=64 bad=0\nCHECK data=1 cases=64 bad=0\nCHECK data=2 cases=64 bad=0\nREGISTER_MEMORY_PARITY cases=192 bad=0\nLOSS_RANGE_DIAGNOSTIC logit=-88 loss_is_inf=1\nSOFTMAX_MANUAL PASS\n"
+    }
+  ]
+}

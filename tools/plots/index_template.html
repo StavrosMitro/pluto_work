@@ -1,0 +1,102 @@
+<title>MiniVGGNet Layer Measurements</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one reading column of figure plates; layer chips stick to the top for jumping between layers. */
+:root {
+  --bg: #f4f4f1;
+  --surface: #fcfcfb;
+  --fg: #0b0b0b;
+  --fg2: #52514e;
+  --muted: #898781;
+  --line: #e1e0d9;
+  --accent: #1c5cab;
+  --chip: #e8ecf3;
+  --ok: #0a7d0a;
+  --warn: #9a6a00;
+  --bad: #b42f2f;
+  --font-display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121211; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #8f8d86; --line: #2f2f2c;
+    --accent: #86b6ef; --chip: #23272e; --ok: #4cc24c; --warn: #e0b040; --bad: #ef7d7d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121211; --surface: #1a1a19; --fg: #f0efec; --fg2: #c3c2b7; --muted: #8f8d86; --line: #2f2f2c;
+  --accent: #86b6ef; --chip: #23272e; --ok: #4cc24c; --warn: #e0b040; --bad: #ef7d7d; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 24px; font-weight: 600; padding-top: 28px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; font-weight: 500; color: var(--fg2); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 8px; }
+p { margin: 0; max-width: 68ch; color: var(--fg2); }
+.lede { display: grid; gap: 10px; margin-bottom: 18px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--font-mono); font-size: 13px; color: var(--fg2); }
+.facts b { color: var(--fg); font-weight: 500; }
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 10px; display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav a { font-size: 13px; font-weight: 500; text-decoration: none; color: var(--fg); background: var(--chip);
+  padding: 4px 10px; border-radius: 999px; }
+nav a:hover, nav a:focus-visible { background: var(--accent); color: var(--surface); outline: none; }
+section { display: grid; gap: 14px; margin-top: 26px; scroll-margin-top: 60px; }
+h3 { scroll-margin-top: 60px; }
+figure { margin: 0; }
+.plate { background: #fcfcfb; border: 1px solid var(--line); border-radius: 6px; padding: 10px; display: grid; gap: 6px; }
+.plate img { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-size: 13px; color: #52514e; max-width: 90ch; }
+details { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+summary { cursor: pointer; padding: 8px 12px; font-size: 14px; font-weight: 500; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tw { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 5px 10px; border-top: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--fg2); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+td.n, th.n { text-align: right; }
+td.k { font-family: var(--font-mono); font-size: 12px; }
+td.bufs { white-space: normal; color: var(--fg2); font-size: 12px; min-width: 280px; }
+section > .tw { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.st { font-family: var(--font-mono); font-size: 11.5px; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; }
+.st-pass { color: var(--ok); }
+.st-numerical_fail { color: var(--warn); }
+.st-timeout { color: var(--bad); }
+.st-pass::before { content: "✓ "; }
+.st-numerical_fail::before { content: "≈ "; }
+.st-timeout::before { content: "× "; }
+.legend-note { font-size: 13px; color: var(--fg2); }
+.archs { font-size: 13.5px; }
+.archs b { color: var(--fg); font-weight: 500; }
+.legend-note code { font-family: var(--font-mono); font-size: 12.5px; }
+@media (max-width: 600px) { h1 { font-size: 24px; } h2 { font-size: 20px; } body { font-size: 14px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header class="lede">
+    <h1>MiniVGGNet layer measurements</h1>
+    <p>Every board run on the Ara/CVA6 FPGA bitstreams, layer by layer: architectures (lanes · VLEN), memory layouts,
+      algorithms and schedules, unroll factors and LMUL, plus the memory each kernel touches. Cycles at 50&nbsp;MHz;
+      “completed” means PASS or numerical FAIL; a TIMEOUT has no time.</p>
+    <div class="facts"><span><b>{{NRUNS}}</b> board runs</span><span><b>{{NTO}}</b> TIMEOUT</span>
+      <span><b>{{NARCH}}</b> bitstreams</span><span>LLC <b>2&nbsp;MiB</b></span></div>
+    <p class="legend-note">Schedules: <code>ld</code> reload per tap, <code>sl</code> vslide reuse, <code>db</code>
+      double-buffered, <code>sl_pipe</code> pipelined slides, <code>sp</code> TileMind single-pass.
+      conv1_2 / conv2_2 forward were measured per image (N&nbsp;=&nbsp;1); everything else at batch 32.
+      Within a layer every op is shown on the same architectures: only those with a completed run in all of its ops.
+      Cumulative totals leave out conv1_1 dInput, which the network never needs (the image gradient is unused).
+      A curated, block-by-block set for presenting is in <a href="https://claude.ai/artifact/G1oBJPp3z6oNakgGnAaVkw">MiniVGGNet results by block</a>.</p>
+  </header>
+  <nav aria-label="Layers"><a href="#summary">Summary</a>{{NAV}}</nav>
+  <section id="summary">
+    <h2>Summary</h2>
+    {{SUMMARY}}
+  </section>
+  {{LAYERS}}
+</div>

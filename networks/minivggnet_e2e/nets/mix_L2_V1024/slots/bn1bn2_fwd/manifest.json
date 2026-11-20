@@ -1,0 +1,26 @@
+{
+ "family": "bn_fwd",
+ "flags": [],
+ "fpga_flags": [
+  "-fno-unroll-loops",
+  "-fno-math-errno"
+ ],
+ "kernel_files": [
+  "kernel.c"
+ ],
+ "kernel_in_glue": false,
+ "kernel_function": "kernel",
+ "protos": [
+  "void bn1bn2_fwd_run(float *input, float *output, float *x_norm, float *gamma, float *beta, float *mean, float *variance, float *running_mean, float *running_var);"
+ ],
+ "macros": [
+  "#define bn1bn2_fwd_CALL(NAME, x, y, xn, g, b, m, v, rm, rv) E2E_OP(NAME, 0, bn1bn2_fwd_run(x, y, xn, g, b, m, v, rm, rv))"
+ ],
+ "slot": "bn1,bn2.fwd",
+ "id": "bn1bn2_fwd",
+ "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m8/kernel.c",
+ "sha256": "030ac7a171d72a66f48b89e7a1f3d7c57f3e4b3ed0e9f79d7a1b77b30d84fb0b",
+ "layout": "NCHW",
+ "kernel": "v1024_m8",
+ "kernel_copy": "kernel.c"
+}

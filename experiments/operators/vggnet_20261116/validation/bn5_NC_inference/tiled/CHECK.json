@@ -1,0 +1,23 @@
+{
+  "identity": "bn5_NC_inference",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/bn5/NC/inference/tiled.c",
+  "source_sha256": "4f0753cb7ff3e7be6341d14337552161e6640193e2ebd10d69f59e5b073a237a",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "54f061cd37898452cd6a6d89535ba27baa6f88f96b73c8d9700f4223d46935b1"
+}

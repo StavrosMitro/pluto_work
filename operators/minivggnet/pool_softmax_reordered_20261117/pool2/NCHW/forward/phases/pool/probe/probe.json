@@ -1,0 +1,96 @@
+{
+  "source": "/home/stavros/pluto_work/operators/minivggnet/pool_softmax_reordered_20261117/pool2/NCHW/forward/phases/pool/input.c",
+  "source_sha256": "b45ce36f7c0c981cf6d1350b7b7ed4f7f60b2cefc0c056cc1d06c0238589e36a",
+  "function": "kernel",
+  "band": [
+    "n",
+    "c",
+    "y",
+    "x"
+  ],
+  "probe_tile_sizes": [
+    32,
+    64,
+    8,
+    8
+  ],
+  "vector_axis": "x",
+  "generated_to_original": {
+    "t5": "n",
+    "t6": "c",
+    "t7": "y",
+    "t8": "x"
+  },
+  "tiling_band": [
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+  ],
+  "tiling_band_original_axes": [
+    "n",
+    "c",
+    "y",
+    "x"
+  ],
+  "generated_loop_order": [
+    [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "n",
+      "c",
+      "y",
+      "x"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "77631b1612bf4ab72c49dfcbc7e067662825cda605d6aff55be692a29e56711a",
+  "normalized_sha256": "4ae5b32a5ab93c93b101abb058449e75de427a3f30863c5748f7d78635868b5b",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t5_b0": 32,
+      "t6_b0": 64,
+      "t7_b0": 8,
+      "t8_b0": 8
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "Y"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--intratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "a984cf9fd44f286811b83b45d8c67caa16059981e504b83cbe4fef34f154b445",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42",
+    "kernel.py": "8abe607ca636a4a1938d401e6fbc57053d736eb843826d231a50997b9de3472d",
+    "frontend.py": "6e9466b7661f2b56d7953e9e3e932528e64988c71ee02cc098ef00d4b1286fd1"
+  },
+  "rvv_validated": false,
+  "board_run": false
+}

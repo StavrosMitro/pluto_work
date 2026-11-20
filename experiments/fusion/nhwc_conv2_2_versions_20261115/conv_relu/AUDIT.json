@@ -1,0 +1,95 @@
+{
+  "vector_pragmas": 0,
+  "loops": [
+    {
+      "line": 27,
+      "iterator": "t1",
+      "condition": "t1 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 28,
+      "iterator": "t2",
+      "condition": "t2 <= 15",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 29,
+      "iterator": "t3",
+      "condition": "t3 <= 15",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 30,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] = bias[t4]",
+        "R[t1][t2][t3][t4] = (O[t1][t2][t3][t4] > 0.0f) ? (O[t1][t2][t3][t4]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 32,
+      "iterator": "t5",
+      "condition": "t5 <= 2",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 33,
+      "iterator": "t6",
+      "condition": "t6 <= ((2 * t5) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 34,
+      "iterator": "t8",
+      "condition": "t8 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] += I[t1][t2 + t5][(t3 - (2 * t5)) + t6][t8] * W[t5][((-2) * t5) + t6][t8][t4]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 34,
+      "iterator": "t8",
+      "condition": "t8 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] += I[t1][t2 + t5][(t3 - (2 * t5)) + t6][t8] * W[t5][((-2) * t5) + t6][t8][t4]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 0,
+  "relu_loops": [
+    {
+      "line": 30,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] = bias[t4]",
+        "R[t1][t2][t3][t4] = (O[t1][t2][t3][t4] > 0.0f) ? (O[t1][t2][t3][t4]) : (0.0f)"
+      ]
+    }
+  ],
+  "relu_vector_loops": 0,
+  "compaction_loops": [],
+  "compaction_vector_loops": 0,
+  "mean_loops": [],
+  "mean_vector_loops": 0,
+  "variance_loops": [],
+  "variance_vector_loops": 0,
+  "normalization_loops": [],
+  "normalization_vector_loops": 0,
+  "source_sha256": "d343543bfd801ed1f4f5f8247b1ca8911ec790c4d646543949fb816a6faf1334",
+  "numeric_validation": "pending"
+}

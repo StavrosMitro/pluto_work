@@ -1,6 +1,6 @@
 # Stride 2 NHWC — ResNet-18 layer4.0.conv1
 
-Φάκελος: [conv/nhwc_s2/](../conv/nhwc_s2/). **Έτοιμο για χειροκίνητο board check, 2026-11-05.**
+Φάκελος: [conv/nhwc_s2/](../conv/resnet18/layer4_0_conv1/fwd/NHWC). **Έτοιμο για χειροκίνητο board check, 2026-11-05.**
 Prompt συνέχισης: [nhwc_s2_prompt.md](nhwc_s2_prompt.md).
 
 ## Αποφάσεις που εφαρμόστηκαν
@@ -8,7 +8,7 @@ Prompt συνέχισης: [nhwc_s2_prompt.md](nhwc_s2_prompt.md).
 - NHWC, FP32, N=1, C256/K512, input14x14 -> output7x7, kernel3x3, stride2/pad1, vector στο k.
 - Tiling μόνο από stock Pluto με `tile.sizes`: `TK 1 1 3 3 256`, για TK128/64/32 και baseline512.
 - Πάντα `--nounrolljam`. Input με ένα statement και bias έξω από το SCoP, χωρίς χειροκίνητο kt loop.
-- Register blocking και RVV από το νέο `conv/nhwc_s2/pluto2rvv.py`, που διαβάζει/ελέγχει τα πραγματικά Pluto loops/bounds.
+- Register blocking και RVV από το νέο `conv/resnet18/layer4_0_conv1/fwd/NHWC/pluto2rvv.py`, που διαβάζει/ελέγχει τα πραγματικά Pluto loops/bounds.
 - Ο χρήστης επέλεξε **packed και RSCK για σύγκριση**. Ίδιο kernel body, WAT macro για το layout.
 - Ο χρήστης επέλεξε **διαγραφή** των παλιών παραγόμενων αρχείων: 630 αρχεία, 58,260,695 bytes. Inventory στο `MANUAL_OUTPUT_CLEANUP.json`. Harness/reference/build scripts διατηρήθηκαν.
 
@@ -21,8 +21,8 @@ Prompt συνέχισης: [nhwc_s2_prompt.md](nhwc_s2_prompt.md).
 - FPGA build: 7 full binaries +7 σύντομα single-kernel binaries (`build/fpga/smoke/`, m1/ld/4x7). Χωρίς D εντολές ή whole-vector spills, stack0x5ff00000.
 - Set-footprint από πραγματικές ELF διευθύνσεις, line64/128B: μέγιστο data lines/set packed TK128/64/32 =7/5/4, έναντι20 RSCK. Περιλαμβάνει padded I + ενεργό W/O/bias tile· όχι code/stack. Δεν είναι μέτρηση cache misses.
 
-Αρχεία: [README](../conv/nhwc_s2/README.md), [οδηγίες πρώτων runs](../conv/nhwc_s2/BOARD_RUNS.md), [readiness](../conv/nhwc_s2/build/READINESS.json), [Spike validation](../conv/nhwc_s2/build/validation.json).
-Πακέτο SD: `conv/nhwc_s2/build/nhwc_s2_sd.tar.gz`, αποσυμπίεση στη ρίζα της SD -> `/conv/nhwc_s2/`.
+Αρχεία: [README](../conv/resnet18/layer4_0_conv1/fwd/NHWC/README.md), [οδηγίες πρώτων runs](../conv/resnet18/layer4_0_conv1/fwd/NHWC/BOARD_RUNS.md), [readiness](../artifacts/conv/nhwc_s2/build/READINESS.json), [Spike validation](../artifacts/conv/nhwc_s2/build/validation.json).
+Πακέτο SD: `artifacts/conv/nhwc_s2/build/nhwc_s2_sd.tar.gz`, αποσυμπίεση στη ρίζα της SD -> `/conv/nhwc_s2/`.
 
 ## Επόμενα
 

@@ -1,0 +1,26 @@
+{
+ "family": "bn_fwd",
+ "flags": [],
+ "fpga_flags": [
+  "-fno-unroll-loops",
+  "-fno-math-errno"
+ ],
+ "kernel_files": [
+  "kernel.c"
+ ],
+ "kernel_in_glue": false,
+ "kernel_function": "kernel",
+ "protos": [
+  "void bn3bn4_fwd_run(float *input, float *output, float *x_norm, float *gamma, float *beta, float *mean, float *variance, float *running_mean, float *running_var);"
+ ],
+ "macros": [
+  "#define bn3bn4_fwd_CALL(NAME, x, y, xn, g, b, m, v, rm, rv) E2E_OP(NAME, 0, bn3bn4_fwd_run(x, y, xn, g, b, m, v, rm, rv))"
+ ],
+ "slot": "bn3,bn4.fwd",
+ "id": "bn3bn4_fwd",
+ "source": "experiments/untiled_comparison_20261118/sources/bn3_bn4_NCHW_training_forward/L2_V1024/kernel.c",
+ "sha256": "827c5eed8cea1a9b3a8362645d2b489c54fdb591e7b6da52e56ddee997ffea24",
+ "layout": "NCHW",
+ "kernel": "untiled(same unroll)",
+ "kernel_copy": "kernel.c"
+}

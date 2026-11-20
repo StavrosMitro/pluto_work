@@ -1,0 +1,43 @@
+{
+  "policies": {
+    "cache_first": {
+      "tiles": [
+        4096,
+        32
+      ],
+      "scalar": "fc/minivggnet/fc1/update/flow/scalar/tiles_4096_32/out.c",
+      "scalar_sha256": "9b7c59601f00aefa2decd18b05e6f7fcb2e97cdd7e36e09e0825991335333559",
+      "source": "cache_first/rvv.c",
+      "source_sha256": "5b3a0c6bcb50178ba383733b468bcd703e9a29fa32048480c1d229ff8d81674b",
+      "flatten_complete_rows": false
+    },
+    "vector_aware": {
+      "tiles": [
+        256,
+        512
+      ],
+      "scalar": "fc/minivggnet/fc1/update/flow/scalar/tiles_256_512/out.c",
+      "scalar_sha256": "02e3ba3ebe65718adc1bcf58500880ccc354c47bbca3ed74d051e308a9d6adf0",
+      "source": "vector_aware/rvv.c",
+      "source_sha256": "bbf119ba3e27f9b8c0a9061c3202e31a2e64d9cf6ed25dbb88d75ad6022c67d9",
+      "flatten_complete_rows": true
+    }
+  },
+  "physical_sources": 2,
+  "shared_body": "common.h",
+  "common_sha256": "44794d81e72b427f9aaf576ee93acc12723c8c7a482292442435633a67311fcd",
+  "compiled_lmul_variants": 6,
+  "spike_profiles_pass": 21,
+  "unrolling": false,
+  "budget_bytes": 2097152,
+  "footprint_bytes_per_policy": 1572864,
+  "cache_tiles_per_policy": 16,
+  "arithmetic": "same fused FP32 instruction body for both policies",
+  "reference_pattern": "/home/stavros/ara/apps/fc_layer32/kernel/train.c:290",
+  "comparison": "bitwise against explicit fused-FP32 oracle",
+  "datasets": 2,
+  "steps_per_dataset": 2,
+  "run_plan_sha256": "784e8fd4b0b5a0d66bcbe7df034faa3f9a404be3e3c03d664a065995db544285",
+  "fpga_images_built": false,
+  "fpga_executed": false
+}

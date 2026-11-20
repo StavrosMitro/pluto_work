@@ -1,0 +1,5 @@
+float I[32][3][34][34];
+float W[32][3][3][3];
+float O[32][32][32][32];
+float bias[32];
+#include "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_vsetvli_20261112/conv1_1_nchw_fwd/unrolls/v512_m1_un3_uk3_uh3_ur3_us3_uvw1_sl/host.c"

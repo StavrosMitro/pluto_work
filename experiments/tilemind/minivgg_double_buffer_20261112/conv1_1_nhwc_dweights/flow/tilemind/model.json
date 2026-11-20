@@ -1,0 +1,179 @@
+{
+  "version": 2,
+  "function": "kernel",
+  "band": [
+    "t12",
+    "t14",
+    "t16",
+    "t18"
+  ],
+  "schedule": {
+    "1": [
+      "t12",
+      "t14",
+      "t16",
+      "t18",
+      "t20",
+      "t22",
+      "t23"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t12_b0": 3,
+      "t14_b0": 3,
+      "t16_b0": 3,
+      "t18_b0": 32,
+      "t20_b0": 32,
+      "t22_b0": 32,
+      "t23_b0": 32
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "4f9a2cf76bc091de8648f4389d6853282b216e67a36633572013ccae25ff6ced",
+  "ranges": {
+    "t12": [
+      0,
+      2
+    ],
+    "t14": [
+      0,
+      2
+    ],
+    "t16": [
+      0,
+      2
+    ],
+    "t18": [
+      0,
+      31
+    ],
+    "t20": [
+      0,
+      31
+    ],
+    "t22": [
+      0,
+      31
+    ],
+    "t23": [
+      0,
+      31
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      34,
+      34,
+      3
+    ],
+    "W": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "O": [
+      3,
+      3,
+      3,
+      32
+    ]
+  },
+  "vector_axis": "t23",
+  "extents": {
+    "t12": 3,
+    "t14": 3,
+    "t16": 3,
+    "t18": 32,
+    "t20": 32,
+    "t22": 32,
+    "t23": 32
+  },
+  "footprints": {
+    "O": "128*d0_b0_tile*d1_b0_tile*d2_b0_tile",
+    "I": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 124*d0_b0_tile*d2_b0_tile*d3_b0_tile + 124*d1_b0_tile*d2_b0_tile*d3_b0_tile + 3844*d2_b0_tile*d3_b0_tile",
+    "W": "131072*d3_b0_tile"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 128*d0_b0_tile*d1_b0_tile*d2_b0_tile + 124*d0_b0_tile*d2_b0_tile*d3_b0_tile + 124*d1_b0_tile*d2_b0_tile*d3_b0_tile + 3844*d2_b0_tile*d3_b0_tile + 131072*d3_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "none",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {
+    "t20": 32,
+    "t22": 32,
+    "t23": 32
+  },
+  "reference": {
+    "combinations": 48,
+    "feasible": 32,
+    "minimum_tile_count": 4
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nhwc_dweights/flow/probe/normalized_input.c",
+      "sha256": "4f9a2cf76bc091de8648f4389d6853282b216e67a36633572013ccae25ff6ced"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nhwc_dweights/flow/probe/band_probe/pluto.log",
+      "sha256": "e3dc15bc7f44e3029439a09822b03872e2c2b5809987f71b4f2b0df6560da198"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nhwc_dweights/flow/probe/band_probe/out.c",
+      "sha256": "e8e1a1fc32810f50e536ccf207eb074a18222a17a006a302dad69ffcf0753ec0"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nhwc_dweights/flow/probe",
+  "generated_to_original": {
+    "t12": "r",
+    "t14": "s",
+    "t16": "c",
+    "t18": "n",
+    "t20": "h",
+    "t22": "w",
+    "t23": "k"
+  },
+  "band_original_axes": [
+    "r",
+    "s",
+    "c",
+    "n"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "ed30be6d476daf9a0526b5a26b7632bced6d18d79a718169941110a8c09b4d06",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "input_parser.py": "b58a31d32c53076a0d3aa0aa7d47eace89eb68632ea049ed56d4c35a0bdee8b6"
+  }
+}

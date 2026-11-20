@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "function": "kernel",
+  "band": [
+    "t3",
+    "t4"
+  ],
+  "schedule": {
+    "1": [
+      "t3",
+      "t4"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t3_b0": 32,
+      "t4_b0": 99
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "maximum"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "41316a4e034ed68804162d95920e51597f88f17b62d7e9c4bc33423014702f19",
+  "ranges": {
+    "t3": [
+      0,
+      31
+    ],
+    "t4": [
+      0,
+      98
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      100
+    ],
+    "maximum": [
+      32
+    ]
+  },
+  "vector_axis": "t4",
+  "extents": {
+    "t3": 32,
+    "t4": 99
+  },
+  "footprints": {
+    "maximum": "4*d0_b0_tile",
+    "I": "4*d0_b0_tile*d1_b0_tile"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile + 4*d0_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 512,
+  "lmul": 1,
+  "vlmax": 16,
+  "vector_policy": "minimum",
+  "keep_whole": [],
+  "noncommon_band_axes_kept_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {},
+  "reference": {
+    "combinations": 36,
+    "feasible": 12,
+    "minimum_tile_count": 1
+  },
+  "explicit_reduction_axis": "t4",
+  "vector_axis_kind": "reduction",
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/operators/minivggnet/softmax/phases/maximum/probe_v2/normalized_input.c",
+      "sha256": "41316a4e034ed68804162d95920e51597f88f17b62d7e9c4bc33423014702f19"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/operators/minivggnet/softmax/phases/maximum/probe_v2/band_probe/pluto.log",
+      "sha256": "4eef3ad0fa92b698a6ca7f412c9bf5765a6f7cd2aa7c2db21f0ef2c9cd830996"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/operators/minivggnet/softmax/phases/maximum/probe_v2/band_probe/out.c",
+      "sha256": "98b598fab28719e5358aa0549ab2d9a0493f46ee9c42090e7f2594e3b3f3fdea"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/operators/minivggnet/softmax/phases/maximum/probe_v2",
+  "generated_to_original": {
+    "t3": "n",
+    "t4": "j"
+  },
+  "band_original_axes": [
+    "n",
+    "j"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "75cf38901780e08f56149d2ddc79b9d1f9f2643f3e4c4d53907f37051b663b5f",
+    "kernel.py": "b230d39aa9c7d9115bd8ab807ee042bdda747b6a270e8373fcadec9cf05efafa",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42"
+  }
+}

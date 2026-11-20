@@ -1,0 +1,77 @@
+{
+  "case": "softmax_original_forward",
+  "source": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m2/unroll_n2_v3/kernel.c",
+  "source_sha256": "3c43984a37e5a20a03243eaf3db7e9e95d6e2df1fb44dfbb57baaf7d38bf02c9",
+  "host": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m2/unroll_n2_v3/host_model.c",
+  "host_sha256": "0eaca700cbe4c8a25bca0a201595bb4f4efde198d132b17e897226ddd688a550",
+  "vlen": 512,
+  "lmul": 2,
+  "factors": {
+    "n": 2,
+    "v": 3
+  },
+  "kind": "unroll",
+  "suite": "softmax_original_20261117",
+  "family": "softmax",
+  "mode": "forward",
+  "overcomputation": false,
+  "peak_registers": 29,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 2,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "total[operator_batch + 0]",
+        "total[operator_batch + 1]"
+      ],
+      "scope_iterator": "t4"
+    }
+  ],
+  "blocking_loops": [
+    {
+      "axis": "n",
+      "iterator": "operator_batch",
+      "factor": 2,
+      "extent": 32
+    }
+  ],
+  "packets": [
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 2,
+      "retained_seeds": 2,
+      "deferred_stores": false,
+      "peak": 19
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 2,
+      "retained_seeds": 2,
+      "deferred_stores": false,
+      "peak": 19
+    },
+    {
+      "axis": "t4",
+      "stores": 6,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 29
+    },
+    {
+      "axis": "t4",
+      "stores": 2,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 19
+    }
+  ],
+  "original_tiled": "operators/minivggnet/softmax_original_20261117/forward/tiled.c",
+  "tiled_sha256": "f22707cdc8e070700bdec1db5dda00471d62fb5243dc208046fdffeebbb8f723"
+}

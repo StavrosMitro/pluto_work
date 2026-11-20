@@ -1,0 +1,405 @@
+#include <math.h>
+#include <stddef.h>
+
+/* Handwritten FP32 full backward. Retain the tool's two-channel LLC tile.
+ * Fuse independent reductions back onto their shared inputs, as in the
+ * supplied scalar. Each of the four ordered sums keeps its original order.
+ * Scalar channel work and sqrt/reciprocal remain C. No FMA or vector divide. */
+void kernel(const float d_output[restrict 32][32][1024],
+            const float x_norm[restrict 32][32][1024],
+            const float gamma[restrict 32], const float variance[restrict 32],
+            float dxnorm[restrict 32][32][1024], float d_gamma[restrict 32],
+            float d_beta[restrict 32], float S1[restrict 32],
+            float S2[restrict 32], float d_input[restrict 32][32][1024],
+            float inv[restrict 32]) {
+  const float zero = 0.0f;
+  const float inv_m = 1.0f / 32768.0f;
+  size_t vl;
+  for (int tile_c = 0; tile_c < 32; tile_c += 2) {
+    for (int c = tile_c; c < tile_c + 2; c++) {
+      asm volatile("vsetvli %0, %1, e32, m2, ta, ma"
+                   : "=r"(vl)
+                   : "r"((size_t)1024));
+      asm volatile("vfmv.s.f v28, %[zero]\n\t"
+                   "vfmv.s.f v29, %[zero]\n\t"
+                   "vfmv.s.f v30, %[zero]\n\t"
+                   "vfmv.s.f v31, %[zero]\n\t"
+                   :
+                   : [zero] "f"(zero)
+                   : "v28", "v29", "v30", "v31", "memory");
+      for (int n = 0; n < 32; n++) {
+        size_t s = 0;
+        for (; s + 8 * vl <= 1024; s += 8 * vl) {
+          /* Ping-pong banks, up to 2 chunks each. */
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 0 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              0 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vle32.v v4, (%[a])\n\t"
+              "vle32.v v6, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 1 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              1 * vl)
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vle32.v v8, (%[a])\n\t"
+              "vle32.v v10, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 2 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              2 * vl)
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vle32.v v12, (%[a])\n\t"
+              "vle32.v v14, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 3 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              3 * vl)
+              : "v12", "v13", "v14", "v15", "memory");
+          asm volatile(
+              "vfmul.vv v16, v2, v0\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v0, v29\n\t"
+              "vfmul.vf v0, v0, %[gamma]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              "vfredosum.vs v30, v0, v30\n\t"
+              "vfmul.vv v16, v0, v2\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 0 * vl), [gamma] "f"(gamma[c])
+              : "v0", "v1", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vfmul.vv v16, v6, v4\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v4, v29\n\t"
+              "vfmul.vf v4, v4, %[gamma]\n\t"
+              "vse32.v v4, (%[dst])\n\t"
+              "vfredosum.vs v30, v4, v30\n\t"
+              "vfmul.vv v16, v4, v6\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 1 * vl), [gamma] "f"(gamma[c])
+              : "v4", "v5", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 4 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              4 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vle32.v v4, (%[a])\n\t"
+              "vle32.v v6, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 5 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              5 * vl)
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vfmul.vv v16, v10, v8\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v8, v29\n\t"
+              "vfmul.vf v8, v8, %[gamma]\n\t"
+              "vse32.v v8, (%[dst])\n\t"
+              "vfredosum.vs v30, v8, v30\n\t"
+              "vfmul.vv v16, v8, v10\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 2 * vl), [gamma] "f"(gamma[c])
+              : "v8", "v9", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vfmul.vv v16, v14, v12\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v12, v29\n\t"
+              "vfmul.vf v12, v12, %[gamma]\n\t"
+              "vse32.v v12, (%[dst])\n\t"
+              "vfredosum.vs v30, v12, v30\n\t"
+              "vfmul.vv v16, v12, v14\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 3 * vl), [gamma] "f"(gamma[c])
+              : "v12", "v13", "v16", "v17", "v28", "v29", "v30", "v31",
+                "memory");
+          asm volatile(
+              "vle32.v v8, (%[a])\n\t"
+              "vle32.v v10, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 6 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              6 * vl)
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vle32.v v12, (%[a])\n\t"
+              "vle32.v v14, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 7 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              7 * vl)
+              : "v12", "v13", "v14", "v15", "memory");
+          asm volatile(
+              "vfmul.vv v16, v2, v0\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v0, v29\n\t"
+              "vfmul.vf v0, v0, %[gamma]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              "vfredosum.vs v30, v0, v30\n\t"
+              "vfmul.vv v16, v0, v2\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 4 * vl), [gamma] "f"(gamma[c])
+              : "v0", "v1", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vfmul.vv v16, v6, v4\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v4, v29\n\t"
+              "vfmul.vf v4, v4, %[gamma]\n\t"
+              "vse32.v v4, (%[dst])\n\t"
+              "vfredosum.vs v30, v4, v30\n\t"
+              "vfmul.vv v16, v4, v6\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 5 * vl), [gamma] "f"(gamma[c])
+              : "v4", "v5", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vfmul.vv v16, v10, v8\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v8, v29\n\t"
+              "vfmul.vf v8, v8, %[gamma]\n\t"
+              "vse32.v v8, (%[dst])\n\t"
+              "vfredosum.vs v30, v8, v30\n\t"
+              "vfmul.vv v16, v8, v10\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 6 * vl), [gamma] "f"(gamma[c])
+              : "v8", "v9", "v16", "v17", "v28", "v29", "v30", "v31", "memory");
+          asm volatile(
+              "vfmul.vv v16, v14, v12\n\t"
+              "vfredosum.vs v28, v16, v28\n\t"
+              "vfredosum.vs v29, v12, v29\n\t"
+              "vfmul.vf v12, v12, %[gamma]\n\t"
+              "vse32.v v12, (%[dst])\n\t"
+              "vfredosum.vs v30, v12, v30\n\t"
+              "vfmul.vv v16, v12, v14\n\t"
+              "vfredosum.vs v31, v16, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 7 * vl), [gamma] "f"(gamma[c])
+              : "v12", "v13", "v16", "v17", "v28", "v29", "v30", "v31",
+                "memory");
+        }
+        for (; s < 1024; s += vl) {
+          /* Ping-pong banks, up to 1 chunks each. */
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&d_output[n][c][s] + 0 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                              0 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vfmul.vv v4, v2, v0\n\t"
+              "vfredosum.vs v28, v4, v28\n\t"
+              "vfredosum.vs v29, v0, v29\n\t"
+              "vfmul.vf v0, v0, %[gamma]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              "vfredosum.vs v30, v0, v30\n\t"
+              "vfmul.vv v4, v0, v2\n\t"
+              "vfredosum.vs v31, v4, v31\n\t"
+              :
+              : [dst] "r"(&dxnorm[n][c][s] + 0 * vl), [gamma] "f"(gamma[c])
+              : "v0", "v1", "v4", "v5", "v28", "v29", "v30", "v31", "memory");
+        }
+      }
+      float dg, db, a, b;
+      asm volatile("vfmv.f.s %[dg], v28\n\t"
+                   "vfmv.f.s %[db], v29\n\t"
+                   "vfmv.f.s %[a], v30\n\t"
+                   "vfmv.f.s %[b], v31\n\t"
+                   : [dg] "=f"(dg), [db] "=f"(db), [a] "=f"(a), [b] "=f"(b)
+                   :
+                   : "memory");
+      d_gamma[c] = dg;
+      d_beta[c] = db;
+      S1[c] = a;
+      S2[c] = b;
+    }
+    for (int c = tile_c; c < tile_c + 2; c++) {
+      inv[c] = 1.0f / sqrtf(variance[c] + 0.00001);
+    }
+    for (int c = tile_c; c < tile_c + 2; c++) {
+      asm volatile("vsetvli %0, %1, e32, m2, ta, ma"
+                   : "=r"(vl)
+                   : "r"((size_t)1024));
+      for (int n = 0; n < 32; n++) {
+        size_t s = 0;
+        for (; s + 8 * vl <= 1024; s += 8 * vl) {
+          /* Ping-pong banks, up to 2 chunks each. */
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 0 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            0 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vle32.v v4, (%[a])\n\t"
+              "vle32.v v6, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 1 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            1 * vl)
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vle32.v v8, (%[a])\n\t"
+              "vle32.v v10, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 2 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            2 * vl)
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vle32.v v12, (%[a])\n\t"
+              "vle32.v v14, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 3 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            3 * vl)
+              : "v12", "v13", "v14", "v15", "memory");
+          asm volatile(
+              "vfmul.vf v2, v2, %[s2]\n\t"
+              "vfadd.vf v2, v2, %[s1]\n\t"
+              "vfmul.vf v2, v2, %[inv_m]\n\t"
+              "vfsub.vv v0, v0, v2\n\t"
+              "vfmul.vf v0, v0, %[inverse]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 0 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vfmul.vf v6, v6, %[s2]\n\t"
+              "vfadd.vf v6, v6, %[s1]\n\t"
+              "vfmul.vf v6, v6, %[inv_m]\n\t"
+              "vfsub.vv v4, v4, v6\n\t"
+              "vfmul.vf v4, v4, %[inverse]\n\t"
+              "vse32.v v4, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 1 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 4 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            4 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vle32.v v4, (%[a])\n\t"
+              "vle32.v v6, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 5 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            5 * vl)
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vfmul.vf v10, v10, %[s2]\n\t"
+              "vfadd.vf v10, v10, %[s1]\n\t"
+              "vfmul.vf v10, v10, %[inv_m]\n\t"
+              "vfsub.vv v8, v8, v10\n\t"
+              "vfmul.vf v8, v8, %[inverse]\n\t"
+              "vse32.v v8, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 2 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vfmul.vf v14, v14, %[s2]\n\t"
+              "vfadd.vf v14, v14, %[s1]\n\t"
+              "vfmul.vf v14, v14, %[inv_m]\n\t"
+              "vfsub.vv v12, v12, v14\n\t"
+              "vfmul.vf v12, v12, %[inverse]\n\t"
+              "vse32.v v12, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 3 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v12", "v13", "v14", "v15", "memory");
+          asm volatile(
+              "vle32.v v8, (%[a])\n\t"
+              "vle32.v v10, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 6 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            6 * vl)
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vle32.v v12, (%[a])\n\t"
+              "vle32.v v14, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 7 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            7 * vl)
+              : "v12", "v13", "v14", "v15", "memory");
+          asm volatile(
+              "vfmul.vf v2, v2, %[s2]\n\t"
+              "vfadd.vf v2, v2, %[s1]\n\t"
+              "vfmul.vf v2, v2, %[inv_m]\n\t"
+              "vfsub.vv v0, v0, v2\n\t"
+              "vfmul.vf v0, v0, %[inverse]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 4 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vfmul.vf v6, v6, %[s2]\n\t"
+              "vfadd.vf v6, v6, %[s1]\n\t"
+              "vfmul.vf v6, v6, %[inv_m]\n\t"
+              "vfsub.vv v4, v4, v6\n\t"
+              "vfmul.vf v4, v4, %[inverse]\n\t"
+              "vse32.v v4, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 5 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v4", "v5", "v6", "v7", "memory");
+          asm volatile(
+              "vfmul.vf v10, v10, %[s2]\n\t"
+              "vfadd.vf v10, v10, %[s1]\n\t"
+              "vfmul.vf v10, v10, %[inv_m]\n\t"
+              "vfsub.vv v8, v8, v10\n\t"
+              "vfmul.vf v8, v8, %[inverse]\n\t"
+              "vse32.v v8, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 6 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v8", "v9", "v10", "v11", "memory");
+          asm volatile(
+              "vfmul.vf v14, v14, %[s2]\n\t"
+              "vfadd.vf v14, v14, %[s1]\n\t"
+              "vfmul.vf v14, v14, %[inv_m]\n\t"
+              "vfsub.vv v12, v12, v14\n\t"
+              "vfmul.vf v12, v12, %[inverse]\n\t"
+              "vse32.v v12, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 7 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v12", "v13", "v14", "v15", "memory");
+        }
+        for (; s < 1024; s += vl) {
+          /* Ping-pong banks, up to 1 chunks each. */
+          asm volatile(
+              "vle32.v v0, (%[a])\n\t"
+              "vle32.v v2, (%[b])\n\t"
+              :
+              : [a] "r"(&dxnorm[n][c][s] + 0 * vl), [b] "r"(&x_norm[n][c][s] +
+                                                            0 * vl)
+              : "v0", "v1", "v2", "v3", "memory");
+          asm volatile(
+              "vfmul.vf v2, v2, %[s2]\n\t"
+              "vfadd.vf v2, v2, %[s1]\n\t"
+              "vfmul.vf v2, v2, %[inv_m]\n\t"
+              "vfsub.vv v0, v0, v2\n\t"
+              "vfmul.vf v0, v0, %[inverse]\n\t"
+              "vse32.v v0, (%[dst])\n\t"
+              :
+              : [dst] "r"(&d_input[n][c][s] + 0 * vl), [s1] "f"(S1[c]),
+                [s2] "f"(S2[c]), [inv_m] "f"(inv_m), [inverse] "f"(inv[c])
+              : "v0", "v1", "v2", "v3", "memory");
+        }
+      }
+    }
+  }
+}

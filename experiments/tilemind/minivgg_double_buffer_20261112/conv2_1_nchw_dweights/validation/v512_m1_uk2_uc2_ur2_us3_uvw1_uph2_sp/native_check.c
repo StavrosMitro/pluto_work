@@ -1,0 +1,32 @@
+#include "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_nchw_dweights/validation/v512_m1_uk2_uc2_ur2_us3_uvw1_uph2_sp/native_program.c"
+#include <stdio.h>
+#include <math.h>
+static float xv(int n,int c,int y,int x){return (float)((n*3+c*5+y*7+x*2)%11-5);}
+static float wv(int k,int c,int r,int s){return (float)((k*3+c*2+r*5+s*4)%7-3);}
+
+int main(void) {
+int bad=0; long checked=0; double maxerr=0;
+for(long q=0;q<331776;q++) ((float*)I)[q]=0;
+for(long q=0;q<524288;q++) ((float*)W)[q]=0;
+for(long q=0;q<18432;q++) ((float*)O)[q]=0;
+for(int n=0;n<32;n++) for(int c=0;c<32;c++)
+for(int y=0;y<16;y++) for(int x=0;x<16;x++) I[n][c][y+1][x+1]=xv(n,c,y,x);
+for(int n=0;n<32;n++) for(int k=0;k<64;k++) for(int y=0;y<16;y++) for(int x=0;x<16;x++) W[n][k][y][x]=xv(n,k,y,x);
+for(size_t q=0;q<sizeof(O)/sizeof(float);q++) ((float*)O)[q]=12345.0f;
+kernel();
+for(int k=0;k<64;k++) for(int c=0;c<32;c++) for(int r=0;r<3;r++) for(int s=0;s<3;s++) {
+double reference=0;
+for(int n=0;n<32;n++) for(int y=0;y<16;y++) for(int x=0;x<16;x++) {
+int iy=y+r-1, ix=x+s-1;
+if(iy>=0&&iy<16&&ix>=0&&ix<16) reference+=(double)xv(n,c,iy,ix)*xv(n,k,y,x);
+}
+double error=fabs((double)O[k][c][r][s]-reference);
+if(error>maxerr)maxerr=error; if(error!=0)bad++; checked++;
+}
+printf("CHECK outputs=%ld bad=%d max_error=%.1f\n",checked,bad,maxerr);
+if(bad)return 1;
+{ FILE *f=fopen("/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_nchw_dweights/validation/v512_m1_uk2_uc2_ur2_us3_uvw1_uph2_sp/I.bin","wb"); if(!f)return 2; if(fwrite(I,1,sizeof(I),f)!=sizeof(I))return 3; fclose(f); }
+{ FILE *f=fopen("/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_nchw_dweights/validation/v512_m1_uk2_uc2_ur2_us3_uvw1_uph2_sp/W.bin","wb"); if(!f)return 2; if(fwrite(W,1,sizeof(W),f)!=sizeof(W))return 3; fclose(f); }
+{ FILE *f=fopen("/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_double_buffer_20261112/conv2_1_nchw_dweights/validation/v512_m1_uk2_uc2_ur2_us3_uvw1_uph2_sp/O.bin","wb"); if(!f)return 2; if(fwrite(O,1,sizeof(O),f)!=sizeof(O))return 3; fclose(f); }
+return 0;
+}

@@ -1,0 +1,65 @@
+{
+  "name": "conv2_2_nhwc_fwd",
+  "layer": "conv2_2",
+  "layout": "nhwc",
+  "operation": "fwd",
+  "shape": {
+    "N": 32,
+    "C": 64,
+    "K": 64,
+    "H": 16
+  },
+  "arrays": {
+    "I": [
+      32,
+      18,
+      18,
+      64
+    ],
+    "W": [
+      3,
+      3,
+      64,
+      64
+    ],
+    "O": [
+      32,
+      16,
+      16,
+      64
+    ],
+    "bias": [
+      64
+    ]
+  },
+  "ranges": {
+    "n": 32,
+    "c": 64,
+    "k": 64,
+    "h": 16,
+    "w": 16,
+    "r": 3,
+    "s": 3,
+    "t": 288
+  },
+  "order": [
+    "n",
+    "k",
+    "h",
+    "w",
+    "r",
+    "s",
+    "c"
+  ],
+  "reduction_axes": [
+    "r",
+    "s",
+    "c"
+  ],
+  "vector_axis": "k",
+  "vector_kind": "output",
+  "unroll_axis": "w",
+  "statement": "O[n][h][w][k] += I[n][h+r][w+s][c] * W[r][s][c][k];",
+  "baseline": true,
+  "kernel_batch": 1
+}

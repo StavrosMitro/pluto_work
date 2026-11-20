@@ -1,0 +1,121 @@
+Found existing ilp_params.py file, using pre-generated parameters...
+Skipping preprocessing step to avoid duplication.
+Successfully imported parameters from ilp_params.py
+
+=== Debug imported parameters ===
+Found objective_function: d0_b0_blocks * d1_b0_blocks
+
+All variables in ilp_params module:
+  L1_size: 2097152
+  L2_size: 0
+  T_L1: 1.0
+  T_L2: 1.0
+  T_add: 1.0
+  T_mul: 1.0
+  T_op1: 1.0
+  array_column_major_dims: {}
+  block_0_objective: d0_b0_blocks * d1_b0_blocks
+  block_0_read_only_constraint: 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944
+  block_0_read_write_constraint: None
+  block_tileable_dims: {0: {'d0_b0': True, 'd1_b0': True}}
+  cache_line: 1
+  d0_b0_size: 64
+  d1_b0_size: 94
+  data_size: 4
+  data_type: float
+  loop_vars: ['d0_b0', 'd1_b0']
+  num_threads: 1
+  objective_function: d0_b0_blocks * d1_b0_blocks
+  read_only_constraint: 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944
+  read_write_constraint: None
+
+=== Using the following parameters ===
+Loop variables and dimensions:
+  d0_b0: 64
+  d1_b0: 94
+Cache: L1=2048.0KB, L2=0.0KB, Line=1B
+Data type: float (4 bytes)
+Cache latencies (ns): L1=1.00, L2=1.00
+Operation latencies (ns): Add=1.00, Mul=1.00
+Statement 0 cost: 1.00 ns
+=======================================
+
+Valid tile sizes for d0_b0: [1, 2, 4, 8, 16, 32, 64]
+Valid tile sizes for d1_b0: [1, 2, 47, 94]
+
+==== Starting Tiling Optimization ====
+Detected 1 separate loop blocks. Will optimize each block individually.
+Found dimension size for d0_b0: 64
+Found dimension size for d1_b0: 94
+
+=== Found 1 blocks to optimize ===
+Block 0: ['d0_b0', 'd1_b0']
+
+==== Optimizing Block 0 ====
+Variables in this block: ['d0_b0', 'd1_b0']
+
+=== Valid tile sizes for this block ===
+d0_b0: [1, 2, 4, 8, 16, 32, 64]...
+d1_b0: [1, 2, 47, 94]...
+
+=== Applying cache constraints ===
+Found block-specific read-only constraint: 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944
+Found block-specific read-write constraint: None
+
+=== Original constraints ===
+Global read_only_constraint: 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944
+No global read_write_constraint found
+
+=== Filtered constraints for this block ===
+Filtered read_only_constraint: 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944
+Filtered read_write_constraint: None
+
+Evaluating 28 combinations
+
+Global array analysis for cache strategy:
+  All arrays accessed: set()
+  Read-write arrays: set()
+  Read-only arrays: set()
+=== Cache Strategy Decision ===
+Strategy: Tiered Strategy
+Reason: Mixed array types detected globally
+
+=== Evaluating read-only constraints ===
+Sample evaluation for (('d0_b0', 1), ('d1_b0', 1)): 3076*d0_b0_tile*d1_b0_tile + 38184*d0_b0_tile + 82944*d1_b0_tile + 82944 = 207148
+
+Found block-specific objective function: d0_b0_blocks * d1_b0_blocks
+
+Global objective function: d0_b0_blocks * d1_b0_blocks
+
+Filtered objective function for block 0: d0_b0_blocks * d1_b0_blocks
+
+=== Sample objective function evaluations ===
+Combination (('d0_b0', 1), ('d1_b0', 1)): d0_b0_blocks * d1_b0_blocks = 6016.00
+Combination (('d0_b0', 1), ('d1_b0', 2)): d0_b0_blocks * d1_b0_blocks = 3008.00
+Combination (('d0_b0', 1), ('d1_b0', 47)): d0_b0_blocks * d1_b0_blocks = 128.00
+Combination (('d0_b0', 1), ('d1_b0', 94)): d0_b0_blocks * d1_b0_blocks = 64.00
+Combination (('d0_b0', 2), ('d1_b0', 1)): d0_b0_blocks * d1_b0_blocks = 3008.00
+
+Solving Block 0 ILP...
+Solve time: 0.02 seconds
+Block 0 Status: Optimal
+Block 0 Tiling Results:
+  d0_b0_tile = 32
+  d1_b0_tile = 2
+Block 0 objective value: 94.00
+
+==== Combined Results ====
+Total objective value: 94.00
+Block 0: 94 blocks
+Total number of blocks across all loops: 94
+
+Total ILP solving time: 0.026 seconds
+
+=== Final Tiling Solution ===
+d0_b0_tile = 32
+d1_b0_tile = 2
+Estimated execution time: 94.00 cycles
+
+To use these tile sizes in your code:
+#define D0_TILE 32
+#define D1_TILE 2

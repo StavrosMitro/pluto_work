@@ -1,0 +1,40 @@
+{
+  "layout": "NCHW",
+  "variant": "H4",
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4/rvv/u4.c",
+  "tiled_source_sha256": "45dcc869e9b5bc3757974550483d2d7fe96d737eb8609ce3c7a3dbd6a43426c6",
+  "source_sha256": "ebcaedab664ba7e85c8c66d96ea073e59b26e9b70e06460f12364dcb5109bc40",
+  "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+  "unroll_factor": 4,
+  "lmul": 1,
+  "vector_axis_unchanged": true,
+  "cache_tiles_unchanged": true,
+  "transformations": [
+    {
+      "axis": "t9",
+      "factor": 4,
+      "logical_axis": "y",
+      "jammed_pure_mac": true,
+      "lower": "0",
+      "upper": "15",
+      "cleanup": true
+    }
+  ],
+  "generator_sha256": "649fa101d9cc667d1018c3cb2c0821b6daac0d39a66bae36f844cf63f499fd55",
+  "lowering_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+  "scalar_fallbacks": [
+    {
+      "axis": "t5",
+      "scalar_fallback": "Scalar function/finalization",
+      "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+    }
+  ],
+  "numerical_validation": "PASS",
+  "fpga_executed": false,
+  "actual_spike_vlens": [
+    512
+  ],
+  "host_model_vlmax": 17,
+  "datasets": 3,
+  "validation_report": "results/fusion/four_variants_20261116/unroll/CHECKS.json"
+}

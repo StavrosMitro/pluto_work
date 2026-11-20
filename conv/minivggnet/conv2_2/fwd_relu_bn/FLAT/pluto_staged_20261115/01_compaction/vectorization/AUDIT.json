@@ -1,0 +1,176 @@
+{
+  "vector_pragmas": 4,
+  "loops": [
+    {
+      "line": 20,
+      "iterator": "t11",
+      "condition": "t11 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 21,
+      "iterator": "t13",
+      "condition": "t13 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 26,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t11][t13][t21] = bias[t13]"
+      ]
+    },
+    {
+      "line": 29,
+      "iterator": "t16",
+      "condition": "t16 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 30,
+      "iterator": "t18",
+      "condition": "t18 <= ((2 * t16) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 31,
+      "iterator": "t20",
+      "condition": "t20 <= 2",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 36,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t11][t13][t21] += I[t11][t16][((t21 - (36 * t16)) + (18 * t18)) + t20] * W[t13][t16][((-2) * t16) + t18][t20]"
+      ]
+    },
+    {
+      "line": 46,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "R[t11][t13][t21] = (O[t11][t13][t21] > 0.0f) ? (O[t11][t13][t21]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 53,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "D[t11][t13][t21 / 18][t21 % 18] = R[t11][t13][t21]"
+      ]
+    },
+    {
+      "line": 56,
+      "iterator": "t15",
+      "condition": "t15 <= 287",
+      "vector_pragma": false,
+      "statements": [
+        "O[t11][t13][t15] = bias[t13]",
+        "R[t11][t13][t15] = (O[t11][t13][t15] > 0.0f) ? (O[t11][t13][t15]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 58,
+      "iterator": "t17",
+      "condition": "t17 <= 63",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 59,
+      "iterator": "t19",
+      "condition": "t19 <= ((2 * t17) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 60,
+      "iterator": "t21",
+      "condition": "t21 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t11][t13][t15] += I[t11][t17][((t15 - (36 * t17)) + (18 * t19)) + t21] * W[t13][t17][((-2) * t17) + t19][t21]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 36,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t11][t13][t21] += I[t11][t16][((t21 - (36 * t16)) + (18 * t18)) + t20] * W[t13][t16][((-2) * t16) + t18][t20]"
+      ]
+    },
+    {
+      "line": 60,
+      "iterator": "t21",
+      "condition": "t21 <= 2",
+      "vector_pragma": false,
+      "statements": [
+        "O[t11][t13][t15] += I[t11][t17][((t15 - (36 * t17)) + (18 * t19)) + t21] * W[t13][t17][((-2) * t17) + t19][t21]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 1,
+  "relu_loops": [
+    {
+      "line": 46,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "R[t11][t13][t21] = (O[t11][t13][t21] > 0.0f) ? (O[t11][t13][t21]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 56,
+      "iterator": "t15",
+      "condition": "t15 <= 287",
+      "vector_pragma": false,
+      "statements": [
+        "O[t11][t13][t15] = bias[t13]",
+        "R[t11][t13][t15] = (O[t11][t13][t15] > 0.0f) ? (O[t11][t13][t15]) : (0.0f)"
+      ]
+    }
+  ],
+  "relu_vector_loops": 1,
+  "compaction_loops": [
+    {
+      "line": 53,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "D[t11][t13][t21 / 18][t21 % 18] = R[t11][t13][t21]"
+      ]
+    }
+  ],
+  "compaction_vector_loops": 1,
+  "mean_loops": [],
+  "mean_vector_loops": 0,
+  "variance_loops": [],
+  "variance_vector_loops": 0,
+  "normalization_loops": [],
+  "normalization_vector_loops": 0,
+  "source_sha256": "c1d57bfc3d329f18b4379a5b4d5c357e323b3f307b8f9e4884c6d3ba88fabfa7",
+  "numeric_validation": "FAIL",
+  "bounds_sanitizer": true,
+  "validation_report": "results/fusion/flat_staged_bn_20261115/CHECKS.json",
+  "validation_diagnostic": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/minivggnet/conv2_2/fwd_relu_bn/FLAT/pluto_staged_20261115/01_compaction/vectorization/out.c:54:28: runtime error: index 16 out of bounds for type 'float [16]'\n"
+}

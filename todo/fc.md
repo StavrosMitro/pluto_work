@@ -1,6 +1,19 @@
 # FC1 του MiniVGGNet (4096 → 512, batch 32): flags του Pluto που μένουν
 
-Φάκελος δουλειάς: [fc/](../fc/). Αποτελέσματα μέχρι τώρα: [fc/README.md](../fc/README.md). Γράφτηκε 2026-11-06.
+**FPGA preparation 2026-11-14:** έτοιμα 191 single-kernel run slots / 142 διαφορετικά linked images, τελικά ELF audits και 191 measurement-driver Spike checks PASS. Έτοιμος worker (11 offline tests), χωρίς FPGA εκτέλεση. [Αναφορά ετοιμότητας και εντολή operator](../fc/minivggnet/fpga_single_sweep/READINESS.md).
+
+**2026-11-14, FC2:** ολοκληρώθηκαν forward/dWeights για full/CIFAR-100,512→100, batch32.
+26 physical RVV sources,38 architecture entries, όλες host/Spike PASS σε δύο datasets και full outputs.
+Το κοινό script απέκτησε element-tail φάση με τελικό VL setup εκτός MAC loops. FC1 generated code/reference δεδομένα διατηρήθηκαν ίδια.
+Δεν έγινε FPGA run. [FC2 report](../fc/minivggnet/fc2/TILEMIND.md).
+
+**2026-11-14:** ολοκληρώθηκε το νεότερο stock Pluto→TileMind→stock Pluto flow για forward και dWeights,
+με vector tile512, νέο row×SIMD-strip mode στο υπάρχον `unroll.py`,110 physical kernels και132 architecture entries.
+Scalar checks και όλες οι132 host/Spike αντιστοιχίσεις πέρασαν σε δύο datasets. Όλα compiled με FPGA ABI· δεν έγινε FPGA run.
+[Report και κώδικες](../fc/minivggnet/fc1/TILEMIND.md).
+Οι προτάσεις για `--determine-tile-size`,7/8 budget και sets παρακάτω είναι ιστορικές· δεν εφαρμόστηκαν στη νέα ροή.
+
+Φάκελος δουλειάς: [fc/](../fc). Αποτελέσματα μέχρι τώρα: [fc/README.md](../fc/minivggnet/_shared/README.md). Γράφτηκε 2026-11-06.
 
 ## Τι έχει γίνει
 
@@ -42,7 +55,7 @@
 
 ## Άλλα που μένουν
 
-- Script με unrolls: έγινε (`fc/unroll.py`, μόνο db, όλα τα U για m1–m8). Μένει ο έλεγχος στο Spike και η σύγκριση στο board. Bias με ένα `vle`
+- Script με unrolls: έγινε (`fc/minivggnet/_shared/unroll.py`, μόνο db, όλα τα U για m1–m8). Μένει ο έλεγχος στο Spike και η σύγκριση στο board. Bias με ένα `vle`
   ανά strip στη θέση του load του output, και `vmv.v.v` στα υπόλοιπα αθροίσματα.
 - Κανόνας: το vector loop δεν κόβεται με tile μικρότερο από το μέγιστο VL. Το dW rar με αυτόματο tiling τον παραβιάζει
   (VL ≤ 32). Αν κρατηθεί rar έκδοση, να γίνει με χειροκίνητο `tile.sizes` `32 512 512` (`p, i, k`).

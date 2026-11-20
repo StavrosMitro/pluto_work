@@ -1,0 +1,193 @@
+{
+  "version": 2,
+  "function": "mp_pool2_nhwc_batch32",
+  "band": [
+    "t9",
+    "t11",
+    "t13",
+    "t15"
+  ],
+  "schedule": {
+    "1": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "0"
+    ],
+    "2": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "1"
+    ],
+    "3": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "2"
+    ],
+    "4": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "3"
+    ],
+    "5": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "4"
+    ],
+    "6": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "5"
+    ],
+    "7": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "6"
+    ],
+    "8": [
+      "t9",
+      "t11",
+      "t13",
+      "t15",
+      "7"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t9_b0": 32,
+      "t11_b0": 8,
+      "t13_b0": 8,
+      "t15_b0": 64
+    },
+    "source_blocks": 1,
+    "statements": 8,
+    "arrays": [
+      "indices",
+      "input",
+      "output"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "e5342b059c6c180df3bf887ad471d3f4deb83cdacfd8da15c5aefa70bd352005",
+  "ranges": {
+    "t9": [
+      0,
+      31
+    ],
+    "t11": [
+      0,
+      7
+    ],
+    "t13": [
+      0,
+      7
+    ],
+    "t15": [
+      0,
+      63
+    ]
+  },
+  "array_shapes": {
+    "input": [
+      524288
+    ],
+    "output": [
+      131072
+    ],
+    "indices": [
+      131072
+    ]
+  },
+  "vector_axis": "t15",
+  "extents": {
+    "t9": 32,
+    "t11": 8,
+    "t13": 8,
+    "t15": 64
+  },
+  "footprints": {
+    "output": "16384*d0_b0_tile + 2048*d1_b0_tile + 256*d2_b0_tile + 4*d3_b0_tile - 18688",
+    "input": "65536*d0_b0_tile + 8192*d1_b0_tile + 512*d2_b0_tile + 4*d3_b0_tile - 69888",
+    "indices": "16384*d0_b0_tile + 2048*d1_b0_tile + 256*d2_b0_tile + 4*d3_b0_tile - 18688"
+  },
+  "footprint_expression": "98304*d0_b0_tile + 12288*d1_b0_tile + 1024*d2_b0_tile + 12*d3_b0_tile - 107264",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "none",
+  "keep_whole": [],
+  "noncommon_band_axes_kept_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {},
+  "reference": {
+    "combinations": 672,
+    "feasible": 560,
+    "minimum_tile_count": 2
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/pool2/NHWC/flow/probe/normalized_input.c",
+      "sha256": "e5342b059c6c180df3bf887ad471d3f4deb83cdacfd8da15c5aefa70bd352005"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/pool2/NHWC/flow/probe/band_probe/pluto.log",
+      "sha256": "50415589ca371f51f409a01e5488ee957da527e17835d19f43fcacec028c3768"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/pool2/NHWC/flow/probe/band_probe/out.c",
+      "sha256": "49ef4df2105e326cf17a45716915278c3c4161b8e73b086094201049a8f3677e"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/pool2/NHWC/flow/probe",
+  "generated_to_original": {
+    "t9": "n",
+    "t11": "out_y",
+    "t13": "out_x",
+    "t15": "c"
+  },
+  "band_original_axes": [
+    "n",
+    "out_y",
+    "out_x",
+    "c"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "75cf38901780e08f56149d2ddc79b9d1f9f2643f3e4c4d53907f37051b663b5f",
+    "kernel.py": "6553a6d8aaf0827da02db3e2c877a9bbf8706f792aa1587a0765dff70e67a729",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42"
+  }
+}

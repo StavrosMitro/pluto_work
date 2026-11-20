@@ -1,0 +1,23 @@
+{
+  "identity": "bn4_NHWC_training",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/bn4/NHWC/training/tiled.c",
+  "source_sha256": "2e57955e2f36887aa29f0b143553e2078f9de44909fae9e0f3fd91cb3f22ee77",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "2c53140227f809bf65f035b3251fccfb7d48750e93d341738f77980b46281fab"
+}

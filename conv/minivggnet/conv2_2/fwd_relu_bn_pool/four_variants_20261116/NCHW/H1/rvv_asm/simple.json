@@ -1,0 +1,246 @@
+{
+  "layout": "NCHW",
+  "variant": "H1",
+  "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1",
+  "vlen": 512,
+  "lmul": 1,
+  "factors": {
+    "n": 1,
+    "k": 1,
+    "h": 1,
+    "v": 1
+  },
+  "maximal": false,
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv_asm/simple.c",
+  "tiled_source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/tiled.c",
+  "tiled_sha256": "8998c0fa2dac45454c868839c4989d139bc164406c03bdb45a0ee9fe7966ab57",
+  "source_sha256": "b0534e612dc78302fc50072edc59c28841005da5d0d98f6e14a06918b32d3b62",
+  "assembly_only": true,
+  "unrolled": false,
+  "bn_channel_factor": 1,
+  "transforms": [],
+  "regions": [
+    {
+      "kind": "conv",
+      "vector_axis": "t17",
+      "ordered_reduction": false,
+      "span": 16,
+      "lmul": 1,
+      "strip_unroll": 1,
+      "peak_registers": 3,
+      "double_buffer_pairs": 1,
+      "prefetch_sites": 2,
+      "slide_sites": 6,
+      "output_load_sites": 0,
+      "output_store_sites": 1,
+      "relu_in_accumulator": true,
+      "relu_extra_registers": 0,
+      "complete_product_domain": true,
+      "bias_seeded_in_registers": true,
+      "tail_policy": "ta",
+      "initialized_relu_lanes": 1,
+      "mean_reuses_relu_register": true
+    },
+    {
+      "kind": "bn",
+      "vector_axis": "t11",
+      "ordered_reduction": true,
+      "span": 16,
+      "lmul": 1,
+      "strip_unroll": 1,
+      "peak_registers": 4,
+      "double_buffer_pairs": 1,
+      "prefetch_sites": 0,
+      "slide_sites": 0,
+      "output_load_sites": 1,
+      "output_store_sites": 1,
+      "relu_in_accumulator": false,
+      "relu_extra_registers": 0,
+      "complete_product_domain": false,
+      "bias_seeded_in_registers": false,
+      "tail_policy": "ta",
+      "initialized_relu_lanes": 1,
+      "mean_reuses_relu_register": false
+    }
+  ],
+  "auxiliary_packet_peak": 14,
+  "auxiliary_lmul": 1,
+  "vector_axis": "w",
+  "no_reduction_factor_sweep": true,
+  "cache_tiles_unchanged": true,
+  "fp_policy": "Conv FMA (planar), separate dot products (NHWC c reduction); ordered BN reductions",
+  "vector_fma_expected": true,
+  "relu_extra_registers": 0,
+  "numerical_validation": "PASS_AT_LISTED_VLENS",
+  "compiled": true,
+  "fpga_executed": false,
+  "backend_sha256": "ac3b7f3c5b7e4501b80995b0b94a0bed94d15e97657fe714f2b5d3dc51560f4b",
+  "flow_sha256": "534ff1eaf40712b0ec3f423de839fdab05561308f2156408303bd5781114ef0b",
+  "placement_review": {
+    "changes": {
+      "bias_store_sites_removed": 1,
+      "relu_reload_sites_removed": 1,
+      "mean_reload_sites_folded_into_conv_epilogue": 1,
+      "repeated_sqrt_sites_replaced_by_copy": 1
+    },
+    "config_motion": {
+      "constant_configurations_normalized": 2,
+      "redundant_config_sites_removed": 16,
+      "uniform_loop_configurations_hoisted": 14
+    },
+    "regions": [
+      {
+        "kind": "conv",
+        "vector_axis": "t17",
+        "ordered_reduction": false,
+        "span": 16,
+        "lmul": 1,
+        "strip_unroll": 1,
+        "peak_registers": 3,
+        "double_buffer_pairs": 1,
+        "prefetch_sites": 2,
+        "slide_sites": 6,
+        "output_load_sites": 0,
+        "output_store_sites": 1,
+        "relu_in_accumulator": true,
+        "relu_extra_registers": 0,
+        "complete_product_domain": true,
+        "bias_seeded_in_registers": true,
+        "tail_policy": "ta",
+        "initialized_relu_lanes": 1,
+        "mean_reuses_relu_register": true
+      },
+      {
+        "kind": "bn",
+        "vector_axis": "t11",
+        "ordered_reduction": true,
+        "span": 16,
+        "lmul": 1,
+        "strip_unroll": 1,
+        "peak_registers": 4,
+        "double_buffer_pairs": 1,
+        "prefetch_sites": 0,
+        "slide_sites": 0,
+        "output_load_sites": 1,
+        "output_store_sites": 1,
+        "relu_in_accumulator": false,
+        "relu_extra_registers": 0,
+        "complete_product_domain": false,
+        "bias_seeded_in_registers": false,
+        "tail_policy": "ta",
+        "initialized_relu_lanes": 1,
+        "mean_reuses_relu_register": false
+      }
+    ],
+    "auxiliary_packet_peak": 14,
+    "packets": [
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "scalar_fallback": "Scalar function/finalization",
+        "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n}\n"
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t5",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 1
+      },
+      {
+        "axis": "t7",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 2
+      },
+      {
+        "axis": "t9",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 2
+      },
+      {
+        "axis": "t9",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 2
+      },
+      {
+        "axis": "t9",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 4
+      },
+      {
+        "axis": "t11",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 2
+      },
+      {
+        "axis": "t11",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 2
+      },
+      {
+        "axis": "t11",
+        "step": 1,
+        "ordered_reductions": 0,
+        "stores": 4
+      }
+    ],
+    "target_vlen": 512,
+    "minimum_compatible_vlen": 512,
+    "unrolled": false
+  },
+  "placement_generator_sha256": "2c1f10ce32227cc04fbcfcc3c0d5e78401617daae2c5d5b2ca36f8ee63ada098",
+  "configuration_optimizer_sha256": "fb770a46550a723f9c25d9050219ba0926211bef88a0b9a739ef25ed7850fe6b",
+  "actual_spike_vlens": [
+    512
+  ],
+  "target_profile_spike_validated": true,
+  "placement_report": "docs/FUSION_SIMPLE_PLACEMENT_REVIEW_20261116.md",
+  "placement_machine_audit": "PASS_BOTH_ABIS",
+  "validation_report": "results/fusion/four_variants_20261116/simple_placement/CHECKS.json"
+}

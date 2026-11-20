@@ -1,0 +1,27 @@
+{
+  "identity": "bn1_NHWC_inference",
+  "stage": "host",
+  "source": "operators/minivggnet/standalone_20261116/bn1/NHWC/inference/host_model.c",
+  "source_sha256": "d17dff3614c0319e21938a1e145f05dea08986c308f7d1f518b9adf161ba8283",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "373bd3f2b8b5f9b996fdb5f7c651b96b40c408a1521de9e09373abe412de7747"
+}

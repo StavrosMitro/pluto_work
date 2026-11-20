@@ -1,0 +1,124 @@
+{
+  "case": "softmax_original_forward",
+  "source": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m1/unroll_n11_v2/kernel.c",
+  "source_sha256": "9a6d2f1a25ce80d39d540e7fae0d2df11a4d7ea0cf6f70474a3a169f787b6712",
+  "host": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m1/unroll_n11_v2/host_model.c",
+  "host_sha256": "48f45a5f97f126f17b0d0327530af7c58250e44f7effffe2641480778cf4c1ff",
+  "vlen": 512,
+  "lmul": 1,
+  "factors": {
+    "n": 11,
+    "v": 2
+  },
+  "kind": "unroll",
+  "suite": "softmax_original_20261117",
+  "family": "softmax",
+  "mode": "forward",
+  "overcomputation": false,
+  "peak_registers": 31,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 4,
+    "uniform_loop_configurations_hoisted": 2
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "total[operator_batch + 0]",
+        "total[operator_batch + 1]",
+        "total[operator_batch + 2]",
+        "total[operator_batch + 3]",
+        "total[operator_batch + 4]",
+        "total[operator_batch + 5]",
+        "total[operator_batch + 6]",
+        "total[operator_batch + 7]",
+        "total[operator_batch + 8]",
+        "total[operator_batch + 9]",
+        "total[operator_batch + 10]"
+      ],
+      "scope_iterator": "t4"
+    },
+    {
+      "seeds": [
+        "total[operator_batch]"
+      ],
+      "scope_iterator": "t4"
+    }
+  ],
+  "blocking_loops": [
+    {
+      "axis": "n",
+      "iterator": "operator_batch",
+      "factor": 11,
+      "extent": 32
+    }
+  ],
+  "packets": [
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 11,
+      "retained_seeds": 11,
+      "deferred_stores": false,
+      "peak": 20
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 11,
+      "retained_seeds": 11,
+      "deferred_stores": false,
+      "peak": 20
+    },
+    {
+      "axis": "t4",
+      "stores": 22,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 31
+    },
+    {
+      "axis": "t4",
+      "stores": 11,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 19
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 1,
+      "retained_seeds": 1,
+      "deferred_stores": false,
+      "peak": 10
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 1,
+      "retained_seeds": 1,
+      "deferred_stores": false,
+      "peak": 10
+    },
+    {
+      "axis": "t4",
+      "stores": 2,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 11
+    },
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": false,
+      "peak": 9
+    }
+  ],
+  "original_tiled": "operators/minivggnet/softmax_original_20261117/forward/tiled.c",
+  "tiled_sha256": "f22707cdc8e070700bdec1db5dda00471d62fb5243dc208046fdffeebbb8f723"
+}

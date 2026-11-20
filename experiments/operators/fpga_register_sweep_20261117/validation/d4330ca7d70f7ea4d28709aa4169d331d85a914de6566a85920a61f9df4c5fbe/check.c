@@ -1,0 +1,87 @@
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+#include <math.h>
+#include "/home/stavros/pluto_work/operators/minivggnet/register_sweep_20261117/softmax_ce_loss/v512_m1/simple/host_model.c"
+#ifndef RVV_EXECUTION
+#include "/home/stavros/pluto_work/experiments/operators/softmax_ce_20261117/reference.c"
+#endif
+static float ri[3200],ry[3200],rdx[3200],rloss;
+static int rlabels[32];
+static unsigned bits(float x){unsigned b;memcpy(&b,&x,4);return b;}
+static void initialize(int data){
+ for(int n=0;n<32;n++){
+  labels[n]=rlabels[n]=(n*17+3)%100;
+  for(int i=0;i<100;i++){
+   int k=n*100+i;
+   float value=data==0?0.0f:data==1?1000.0f+(float)((n*17+i*7)%127-63)*0.0625f:(float)((n*19+i*11)%2001-1000);
+   I[n][i]=ri[k]=value;Y[n][i]=-9.0f;DX[n][i]=17.0f;
+  }
+ }
+ loss[0]=-99.0f;
+}
+#ifndef RVV_EXECUTION
+static void oracle(void){rloss=cross_entropy_loss(rdx,ry,ri,rlabels,100,32);}
+#endif
+#ifdef RVV_EXECUTION
+extern const unsigned char expected_data[];static size_t expected_offset;
+#endif
+int main(int argc,char **argv){int failed=0;
+#ifndef RVV_EXECUTION
+FILE *dump=argc>1?fopen(argv[1],"wb"):NULL;
+#endif
+for(int data=0;data<3;data++){initialize(data);
+#ifndef RVV_EXECUTION
+oracle();
+#endif
+kernel();int bad=0;float max_scaled=0.0f;
+for(int k=0;k<3200;k++){float want;
+#ifdef RVV_EXECUTION
+memcpy(&want,expected_data+expected_offset,4);expected_offset+=4;
+#else
+want=ry[k];if(dump)fwrite(&want,4,1,dump);
+#endif
+float got=((float*)Y)[k];float error=fabsf(got-want);float scaled=error/fmaxf(1.0f,fabsf(want));if(scaled>max_scaled)max_scaled=scaled;
+#ifdef APPROX_EXP
+if(!isfinite(got)||error>2.0e-6f+2.0e-6f*fabsf(want))bad++;
+#else
+if(bits(got)!=bits(want))bad++;
+#endif
+}
+for(int k=0;k<3200;k++){float want;
+#ifdef RVV_EXECUTION
+memcpy(&want,expected_data+expected_offset,4);expected_offset+=4;
+#else
+want=rdx[k];if(dump)fwrite(&want,4,1,dump);
+#endif
+float got=((float*)DX)[k];float error=fabsf(got-want);float scaled=error/fmaxf(1.0f,fabsf(want));if(scaled>max_scaled)max_scaled=scaled;
+#ifdef APPROX_EXP
+if(!isfinite(got)||error>2.0e-6f+2.0e-6f*fabsf(want))bad++;
+#else
+if(bits(got)!=bits(want))bad++;
+#endif
+}
+for(int k=0;k<1;k++){float want;
+#ifdef RVV_EXECUTION
+memcpy(&want,expected_data+expected_offset,4);expected_offset+=4;
+#else
+want=(&rloss)[k];if(dump)fwrite(&want,4,1,dump);
+#endif
+float got=((float*)loss)[k];float error=fabsf(got-want);float scaled=error/fmaxf(1.0f,fabsf(want));if(scaled>max_scaled)max_scaled=scaled;
+#ifdef APPROX_EXP
+if(!isfinite(got)||error>2.0e-6f+2.0e-6f*fabsf(want))bad++;
+#else
+if(bits(got)!=bits(want))bad++;
+#endif
+}
+for(int n=0;n<32;n++){
+ float psum=0.0f,gsum=0.0f;
+ for(int i=0;i<100;i++){psum+=Y[n][i];gsum+=DX[n][i];}
+ if(fabsf(psum-1.0f)>2e-5f||fabsf(gsum)>2e-6f)bad++;
+}
+printf("CHECK data=%d bad=%d max_scaled_ppb=%d\n",data,bad,(int)(fminf(1.0f,max_scaled)*1.0e9f));failed+=bad;
+}
+#ifndef RVV_EXECUTION
+if(dump)fclose(dump);
+#endif
+printf("OPERATORS %s\n",failed?"FAIL":"PASS");return failed!=0;}

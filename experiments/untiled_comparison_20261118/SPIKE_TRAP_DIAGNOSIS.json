@@ -1,0 +1,31 @@
+{
+  "case": "conv1_2_nchw_dweights_untiled",
+  "architecture": "L2_V1024",
+  "failed_image_key": "9bc94e85f3687c82e409666a2153fb5c396bc96f85e1b48d73641e9bfa115a90",
+  "failed_source_sha256": "84bad3c65c07312bda368628133d068fd415894d5195ad02606fc6e62adb608b",
+  "fixed_source_sha256": "44fb3e941cfbc254a52e14076e502bd381126e0e7088c3956274dc145f44d162",
+  "spike": {
+    "isa": "rv64gcv_zfh",
+    "vlen": 1024,
+    "memory_mib": 128,
+    "mcause": 5,
+    "mepc": "0x8001d31a",
+    "mtval": "0x8800dd00",
+    "instruction": "vle32.v v9, (a2)",
+    "ram_start": "0x80000000",
+    "ram_end_inclusive": "0x87ffffff"
+  },
+  "cause": "Untiling adapter removed nb cache loop but replaced only first n panel loop; remainder loop still used uninitialized nb. NHWC first-panel guards also needed substitution.",
+  "fix": "All n panel loops, including cleanup, cover 0..31. Removed nb declaration and substituted single panel coordinate zero in first-panel guards. Same LMUL, unroll factors, vector packets.",
+  "kernel_original_changed": false,
+  "fpga_failed_image_executed": false,
+  "validation": "PASS",
+  "validation_evidence": {
+    "image_key": "4b2842a5bb8c7da51fc6c9fdbe047741b5096182ce775616ff2e401ec3db79bb",
+    "spike_validation_datasets": 3,
+    "actual_fpga_object_spike_pass": true,
+    "measurement_spike_pass": true,
+    "manifest": "BUILT_SPIKE_FIX_PILOT_PLAN.json",
+    "actual_fpga_object_log_sha256": "7cc54d26584a23f76ac634de14964ec3f4fe09819d103511e5c4e26a4415a3bc"
+  }
+}

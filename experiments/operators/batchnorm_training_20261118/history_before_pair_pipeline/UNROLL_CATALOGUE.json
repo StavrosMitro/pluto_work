@@ -1,0 +1,1504 @@
+[
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/simple.c",
+    "source_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "bf9c29e1a14553da539ec20ae8cd751b7508d3cc98787eba69dbae9e3cbf21a8",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 31,
+      "variance": 31,
+      "normalization_first": 4,
+      "normalization_rest": 16
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 31,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 31,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "365375ad0cb34423e994840ec8e5c9776c42f8e68324db3283bdafbbefbc0386",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 15,
+      "variance": 15,
+      "normalization_first": 2,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 15,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 15,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "8da3882d724e9ded351ddfa08c327658a4a0b72170ca643c6c7a2ad542a1231f",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 7,
+      "variance": 7,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 7,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 7,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "bea2b63cf33aadbc7b848453c0a68cde428a7c4a8fe6eb567bc4c5a8e013697a",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 3,
+      "variance": 3,
+      "normalization_first": 1,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 3,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 3,
+        "full_strip_tail": 1,
+        "peak_registers": 32,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "90876692a835aad916354df43d0d0f7415465050f5afc82a83517a98157bd2fa",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 16,
+      "variance": 16,
+      "normalization_first": 2,
+      "normalization_rest": 16
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 17,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 17,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "ad1f0a66bc5cc1a4277faebc4861fb82a9ffe5c2994a146a8cdc29a827844bd7",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 1,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 18,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 18,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "5f024d43c5ae6221bdb6a4a0ab11d375eb1745bc452d3e8e1de1bf5f428d7420",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m8/kernel.c",
+    "source_sha256": "16c611766095e735a1904c6b28843c9316c11743cd0107a8218ce575a2c740dc",
+    "lmul": 8,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 1,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "6f3f1ad7b6a086b8b996f801c0a8fcd428a08f8f441bd590b6a1e91cc5a341f2",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 1,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 9,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 9,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "4e43237659ca78f8388552d8180fe0ccca0fb067acadc0351d6991367588e92f",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m4/kernel.c",
+    "source_sha256": "021b073ff860541dd9ca1fc96424d72d5688a4ff7c16999ae32950b2370c267a",
+    "lmul": 4,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 1,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m8/kernel.c",
+    "source_sha256": "dd6292e10aa190a8fafec2b31df92ae1934e41be798572266ac3026635da0a16",
+    "lmul": 8,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/simple.c",
+    "source_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "e52516908d04301173fbacaec502347813cfed4742f2211007c99f361533a64c",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 8,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 9,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 9,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "097f38de20580565b2e3d629f5233268b6b4f4bc3161474270cef11f5484fb12",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 4,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "cf79839fdb35f19f6a09d31409b28ae6f6161efdb0e225fb986e7cba5a9726d9",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "6cabf04f726711a1ee739b59d5f9e8cd4c62142685b5ec638a457322e76e63a5",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "fe2556dd8c16372ae018419ddadade616014ccccf9de022ec6e1fda52bf1c463",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 4,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "9c90781fcf57d0aa2e66446f5bb85861c3bf5b9a444054947f7be908b7657365",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 6,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 6,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "4057cf23e63fd61463cf140d23c18a1cde6814a1ae6689dc265956cdbc794cec",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "793ff4c6c995f71282fcb170de0622034348899a389e77d307076bedbab2a5e2",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 3,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 3,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "329c588ad5d1560cf2cb7005021b48e4226a36841f09f2c7c184ae01cef3ed40",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": "v31",
+        "maximal": true
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "seed_register": null,
+        "maximal": true
+      }
+    ]
+  }
+]

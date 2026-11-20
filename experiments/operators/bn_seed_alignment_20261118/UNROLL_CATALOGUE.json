@@ -1,0 +1,3509 @@
+[
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/simple.c",
+    "source_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {},
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "a8b218e77fef8a8a8d4cfdd993c2043c6549c4b9991b5b0fef9de30e324ea9ad",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 32,
+      "variance": 32,
+      "normalization_first": 4,
+      "normalization_rest": 32
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 32,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 32,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 32,
+        "unroll": 32,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "deeae02b33f73a8461f08af39f23b96861f4f6de1bedfe65368ac9a65f2f0f72",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 16,
+      "variance": 16,
+      "normalization_first": 2,
+      "normalization_rest": 16
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "91e6ffa0e41c840e4f523beebd638e95d86dd40585ff978b28a072c8f1be8fe9",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 1,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "030ac7a171d72a66f48b89e7a1f3d7c57f3e4b3ed0e9f79d7a1b77b30d84fb0b",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 32,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "32bbf97c2906d8c23d34ba9793dc54f131d707d4cdc121eb39e4a824b958bc10",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 16,
+      "variance": 16,
+      "normalization_first": 2,
+      "normalization_rest": 16
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 16,
+        "unroll": 16,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "6df36ccfc64829f78c6897bdf96ce496baf54b479a7552b3bbb2f416d59dfa7f",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 1,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "849fc9660b7b7c9b47685b89a267ca0993fc14b34a9a41e5abd97df2ce755755",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 20,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v2048_m8/kernel.c",
+    "source_sha256": "52d9f0f2b48929ae76c2fd5a349acaa35ebd8ea54e03ff1c849bb12c45db1020",
+    "lmul": 8,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 1,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 24,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "d1cfe06e4a6853c7872c01d0eb2f121b43fbd5c99c80510246a370c95b5c6359",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 1,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 1,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "a7cfaba7426e227b973438be65c80695019a28e618b5d159a1b835c8c4f3a0c5",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 1,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 1,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m4/kernel.c",
+    "source_sha256": "0a8be3607310725b8863768f7326840cbacbe9aff36502a343db94ef93fb6e5a",
+    "lmul": 4,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 1,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 1,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 4,
+        "vl": 512,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn1_bn2",
+    "channels": 32,
+    "spatial": 1024,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn1_bn2/unrolls/v4096_m8/kernel.c",
+    "source_sha256": "6f456df2874b82eff3a4893601527413e2083f2db220db8ab2a18d5e95f0521a",
+    "lmul": 8,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "d843b35ea5729302297671ecef5a947409b039bee8006d345cae39170f803b91",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 128,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 1,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 1024,
+        "lmul": 8,
+        "vl": 1024,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 32,
+    "S": 1024,
+    "mode": "forward",
+    "name": "bn1_bn2_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/simple.c",
+    "source_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {},
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "1bee5efbd666816d67af1f70f060f2fc5c0639fa96dde8943ccf3e59e275d87c",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 8,
+      "variance": 8,
+      "normalization_first": 8,
+      "normalization_rest": 8
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 32,
+        "strips": 8,
+        "unroll": 8,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "e68f52044c16465a98e7028e19eae6f76b885ca55c5cbc68a415965ad616a4e1",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 4,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 10,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "26fb3556aef2d706ce399f48e01816d742aabb349401319d141281dc2e4c05b4",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 12,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 4,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "64ed4c46cc4db24f2ec21cbfbe33efb6fceb3af97e1bfe3849f66d55d613e5fc",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 16,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v24",
+        "seed_group_registers": [
+          "v24",
+          "v25",
+          "v26",
+          "v27",
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 8,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "42030cd7630c98f599bb7f99539193f9b6feed8c131f39f8a62ef4f63e1bf9c0",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 4,
+      "variance": 4,
+      "normalization_first": 4,
+      "normalization_rest": 4
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 5,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 64,
+        "strips": 4,
+        "unroll": 4,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "98a187e0d64005f0172f3b6e9ca81005d15e4c0c869930d0a49ec91c70eb1327",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 6,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 6,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "20e7a2cd167a690890af0057e7c3bd7cb4376c8d3698e65fc0a91454f2bbccb2",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v28",
+        "seed_group_registers": [
+          "v28",
+          "v29",
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 4,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "f5c1d3fe95ff84a16616e192077aadb621c847053a4745c619dad67d8120abba",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 2,
+      "variance": 2,
+      "normalization_first": 2,
+      "normalization_rest": 2
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 3,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 3,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": "v31",
+        "seed_group_registers": [
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 1,
+        "vl": 128,
+        "strips": 2,
+        "unroll": 2,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "shape": "bn3_bn4",
+    "channels": 64,
+    "spatial": 256,
+    "batch": 32,
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/training_20261118/bn3_bn4/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "32d708be4060f8137676de5a5f40d393fa94ac651dc7cee66d558b39159cd9c8",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "sum": 1,
+      "variance": 1,
+      "normalization_first": 1,
+      "normalization_rest": 1
+    },
+    "simple_sha256": "51fa33663cc5880b327f2363903ebd3bc72f85d9c9037525c3c983776b7ac998",
+    "phases": [
+      {
+        "loop": "sum",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "variance",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": "v30",
+        "seed_group_registers": [
+          "v30",
+          "v31"
+        ],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_first",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      },
+      {
+        "loop": "normalization_rest",
+        "span": 256,
+        "lmul": 2,
+        "vl": 256,
+        "strips": 1,
+        "unroll": 1,
+        "full_strip_tail": 0,
+        "peak_registers": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "seed_register": null,
+        "seed_group_registers": [],
+        "maximal": true,
+        "scheduling": "Paired ping-pong banks; next group loads before current group arithmetic/stores"
+      }
+    ],
+    "C": 64,
+    "S": 256,
+    "mode": "forward",
+    "name": "bn3_bn4_NCHW_training_forward"
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/simple.c",
+    "source_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "8e0d9c32040268d7d08371125b14739171a51dab9b3cf6969c38ba2bb73b1bdf",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "first_sample_features": 16
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 16,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 5,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "127bc2b8b7fe7ffc597640195577fa2d5e189b04270987fa99eb8497a836b8ac",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "first_sample_features": 8
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 10,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "0200d7fcad35e82fb2caa10018ddbdfe807d8fb1f2f10e1fee24e2e1b8037c50",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "first_sample_features": 4
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 20,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "0aa124d6cf0a8ea2d9bb94fc10b0d5f88e06065854aae784a101ce7d36eb71e9",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "first_sample_features": 2
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 2,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 24,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "a31bb7d7bd5495ae325bf3b80abe59d7e2902d6edd7da50420b60c7f2e425641",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "first_sample_features": 8
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 5,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "311b6836a7b56720b48d906b4bb5c3131e523e498ef71f28f6ffa675c1655a16",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "first_sample_features": 4
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 10,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "81391fdbff5a879c979362a83aaafd753f09e7d874aaff31c602a0eff38ab9b2",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "first_sample_features": 2
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 2,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 12,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v2048_m8/kernel.c",
+    "source_sha256": "22e9c9cbee97a577f36996fcab3f9ca96ae99d813cd1237e95f322b8d890754c",
+    "lmul": 8,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "first_sample_features": 1
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 1,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 16,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "9bef4baf0ea2590060f04d82440509b550e1b6e2e0606c9d2b8425132b59f368",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "first_sample_features": 4
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 5,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "12c9e272f7366bd9116ba0a6a17a896b996f5adf62e387639b266f15ac068db6",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "first_sample_features": 2
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 2,
+        "lmul": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 6,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_forward",
+    "mode": "forward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_forward/unrolls/v4096_m4/kernel.c",
+    "source_sha256": "20f751377b4cdf7caec2e0ddb65da8d503650a8e8611bd8d960de54d24d3b675",
+    "lmul": 4,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "first_sample_features": 1
+    },
+    "simple_sha256": "6dc73c02c62c7bb62b78ee298d4659be1e2e317582510863c6068b94d00cd4dc",
+    "phases": [
+      {
+        "unroll": 1,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 8,
+        "loop": "first_sample_features",
+        "span": 512
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/simple.c",
+    "source_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "58e484da117b5c70ff60bcef6ab19736bd48277c74c0413069f3f89e1201d242",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 32,
+      "d_input": 32
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 32,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 13,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 32,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "9b6b271091bbd9240c3f5986f00965cd983619c5a2c844d4fcf9f02b063b5c2c",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 16,
+      "d_input": 16
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 16,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 16,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "89149bee7903d199711c03433797e56d78c19298649377c3dbd6e13b66eb84af",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 16,
+      "d_input": 8
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 16,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 8,
+        "lmul": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 32,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "703fb5717c0c7f2d2adb74446da32211543c43745af30dc87e524afac16a802f",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 16,
+      "d_input": 4
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 16,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 4,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 32,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "92398d83b6244e618a475f284fbda7ae2a6c23ec4e98a193ca1ba29ec0048342",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 16,
+      "d_input": 16
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 16,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 13,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 16,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "10a9b5a1ebc7a9337dc4fcaf5d82113794dd27b0af42475d57303278788fe2b9",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 8,
+      "d_input": 8
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 8,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "92c5ff96605208dd7b15f37fe4b80d4e83fa4b6c6d9fa5bc185344fd4a5ae408",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 8,
+      "d_input": 4
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 4,
+        "lmul": 4,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 32,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v2048_m8/kernel.c",
+    "source_sha256": "6519cb257a3ddd6b396a994097a8b38fe0262e51be35fbc3f891765f4bfb0cc2",
+    "lmul": 8,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 8,
+      "d_input": 2
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 2,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 32,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "14071b2a8bccfe3a50dabeb53c46158460c22fa1662202045464a20a44538930",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 8,
+      "d_input": 8
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 13,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 8,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "00bdf77ba5f746e78db5da058b5786fae661517a663e1fd5a28084dc36938ee6",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 4
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v4096_m4/kernel.c",
+    "source_sha256": "cebd640460f60bb360e8a9d51a0235950aea2167faa6202b11bcda67f1ebb015",
+    "lmul": 4,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 2
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 2,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn1_bn2_NCHW_backward_full",
+    "mode": "backward",
+    "C": 32,
+    "S": 1024,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn1_bn2_NCHW_backward_full/unrolls/v4096_m8/kernel.c",
+    "source_sha256": "bd574fd75a49173c5404ab7098b0d36690bf4bf5166f704cd1b7b69fa68d1b20",
+    "lmul": 8,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 1
+    },
+    "simple_sha256": "8f93bb53fb5c89b38b63f49f6d41fa269ac2afc3a0d0a630f2af6b2348d69101",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 1024
+      },
+      {
+        "unroll": 1,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 1024
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/simple.c",
+    "source_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v1024_m1/kernel.c",
+    "source_sha256": "aeb246c6c955b6e2d91e6925c0a6f5c61686ed6c3d8f6b8a11ee751c77bec203",
+    "lmul": 1,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 8,
+      "d_input": 8
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 8,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 13,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 8,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v1024_m2/kernel.c",
+    "source_sha256": "52b33b0d3f558f87eb47ebd6f81ee0263713f5665146ec18b0daa77bc7203534",
+    "lmul": 2,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 4
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v1024_m4/kernel.c",
+    "source_sha256": "c24eb3c8807f0e89287217234e6357a19ab6f2bdb5c61002e150e0a4e014ed7a",
+    "lmul": 4,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 2
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 2,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v1024_m8/kernel.c",
+    "source_sha256": "478a0f205ca0f82ca39f83860136a20a6dc3d4bbfc82d8e3b32400b443e9d8dc",
+    "lmul": 8,
+    "vlens": [
+      1024
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 1
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 2,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 26,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 1,
+        "lmul": 8,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 16,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v2048_m1/kernel.c",
+    "source_sha256": "9c105a8ef7395476ed711639aafbe6269f5cc2b2cfadbb9e440404ae995c95e5",
+    "lmul": 1,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 4,
+      "d_input": 4
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 4,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 13,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 4,
+        "lmul": 1,
+        "bank_width": 2,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v2048_m2/kernel.c",
+    "source_sha256": "8d5c96cf6f64218d5498f70236abbe58b302f3852863707639a64bbad8cc8555",
+    "lmul": 2,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 2,
+      "d_input": 2
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 2,
+        "lmul": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 18,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 2,
+        "lmul": 2,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v2048_m4/kernel.c",
+    "source_sha256": "1ee2ce8362e02fe40804df684439bae9b72b5617c75e09a72e3f45ab872f4d29",
+    "lmul": 4,
+    "vlens": [
+      2048
+    ],
+    "factors": {
+      "coupled": 1,
+      "d_input": 1
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 1,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 28,
+        "seed_registers": [
+          16,
+          20,
+          24,
+          28
+        ],
+        "seed_reserved_registers": 16,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 1,
+        "lmul": 4,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 8,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v4096_m1/kernel.c",
+    "source_sha256": "1158b4eac9e0851b07b21d2466125908347a45cf08cad4dcb76061d6b72cf049",
+    "lmul": 1,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 2,
+      "d_input": 2
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 2,
+        "lmul": 1,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 9,
+        "seed_registers": [
+          28,
+          29,
+          30,
+          31
+        ],
+        "seed_reserved_registers": 4,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 2,
+        "lmul": 1,
+        "bank_width": 1,
+        "banks": 2,
+        "peak_registers": 4,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn3_bn4_NCHW_backward_full",
+    "mode": "backward",
+    "C": 64,
+    "S": 256,
+    "layout": "NCHW",
+    "kind": "unroll",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn3_bn4_NCHW_backward_full/unrolls/v4096_m2/kernel.c",
+    "source_sha256": "eb087ae84f746035d0e4ed6a53dacf81ba2e5363a39670c3debc566b2bf7d7e2",
+    "lmul": 2,
+    "vlens": [
+      4096
+    ],
+    "factors": {
+      "coupled": 1,
+      "d_input": 1
+    },
+    "simple_sha256": "b75a0ce4bbea566954900a3a20d0fa6e6006c1b7255b68111a9d596678bf4e54",
+    "phases": [
+      {
+        "unroll": 1,
+        "lmul": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 14,
+        "seed_registers": [
+          24,
+          26,
+          28,
+          30
+        ],
+        "seed_reserved_registers": 8,
+        "loop": "coupled",
+        "span": 256
+      },
+      {
+        "unroll": 1,
+        "lmul": 2,
+        "bank_width": 1,
+        "banks": 1,
+        "peak_registers": 4,
+        "seed_registers": [],
+        "seed_reserved_registers": 0,
+        "loop": "d_input",
+        "span": 256
+      }
+    ]
+  },
+  {
+    "name": "bn5_NC_backward_full",
+    "mode": "backward",
+    "C": 512,
+    "S": 1,
+    "layout": "NC",
+    "kind": "simple",
+    "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_backward_full/simple.c",
+    "source_sha256": "dce9edd9efa0e0202f2206f28f390fde78e6e398559d2585a25d84335fc0cd97",
+    "lmul": 1,
+    "vlens": [
+      1024,
+      2048,
+      4096
+    ],
+    "factors": {}
+  }
+]

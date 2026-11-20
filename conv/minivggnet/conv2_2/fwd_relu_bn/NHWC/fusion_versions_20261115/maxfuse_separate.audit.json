@@ -1,0 +1,278 @@
+{
+  "vector_pragmas": 0,
+  "loops": [
+    {
+      "line": 30,
+      "iterator": "t1",
+      "condition": "t1 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 31,
+      "iterator": "t2",
+      "condition": "t2 <= 15",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 32,
+      "iterator": "t3",
+      "condition": "t3 <= 15",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 33,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] = bias[t4]",
+        "R[t1][t2][t3][t4] = (O[t1][t2][t3][t4] > 0.0f) ? (O[t1][t2][t3][t4]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 35,
+      "iterator": "t5",
+      "condition": "t5 <= 2",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 36,
+      "iterator": "t6",
+      "condition": "t6 <= ((2 * t5) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 37,
+      "iterator": "t8",
+      "condition": "t8 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] += I[t1][t2 + t5][(t3 - (2 * t5)) + t6][t8] * W[t5][((-2) * t5) + t6][t8][t4]"
+      ]
+    },
+    {
+      "line": 60,
+      "iterator": "t1",
+      "condition": "t1 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] = 0.0f",
+        "bn_sum[t1] = 0.0f",
+        "bn_mean[t1] = bn_sum[t1] * (1.0f / 8192)",
+        "bn_running_mean[t1] = ((1.0f - 0.1f) * bn_running_mean[t1]) + (0.1f * bn_mean[t1])",
+        "bn_var[t1] = bn_sqsum[t1] * (1.0f / 8192)",
+        "bn_invstd[0][t1] = 1.0f / sqrtf(bn_var[t1] + 0.00001)",
+        "Xnorm[0][0][0][t1] = (R[0][0][0][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][0][0][t1] = (bn_gamma[t1] * Xnorm[0][0][0][t1]) + bn_beta[t1]",
+        "bn_running_var[t1] = ((1.0f - 0.1f) * bn_running_var[t1]) + (0.1f * (bn_var[t1] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+      ]
+    },
+    {
+      "line": 63,
+      "iterator": "t2",
+      "condition": "t2 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 64,
+      "iterator": "t3",
+      "condition": "t3 <= 15",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 65,
+      "iterator": "t4",
+      "condition": "t4 <= 15",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sum[t1] += R[t2][t3][t4][t1]"
+      ]
+    },
+    {
+      "line": 72,
+      "iterator": "t2",
+      "condition": "t2 <= 62",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 73,
+      "iterator": "t3",
+      "condition": "t3 <= 30",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 74,
+      "iterator": "t4",
+      "condition": "t4 <= 30",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] += (R[t2 - 31][t3 - 15][t4 - 15][t1] - bn_mean[t1]) * (R[t2 - 31][t3 - 15][t4 - 15][t1] - bn_mean[t1])"
+      ]
+    },
+    {
+      "line": 84,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[0][0][t4 - 30][t1] = (R[0][0][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][0][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[0][0][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    },
+    {
+      "line": 88,
+      "iterator": "t3",
+      "condition": "t3 <= 45",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 89,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[0][t3 - 30][t4 - 30][t1] = (R[0][t3 - 30][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][t3 - 30][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[0][t3 - 30][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    },
+    {
+      "line": 94,
+      "iterator": "t2",
+      "condition": "t2 <= 93",
+      "vector_pragma": false,
+      "statements": [
+        "bn_invstd[t2 - 62][t1] = 1.0f / sqrtf(bn_var[t1] + 0.00001)"
+      ]
+    },
+    {
+      "line": 96,
+      "iterator": "t3",
+      "condition": "t3 <= 45",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 97,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[t2 - 62][t3 - 30][t4 - 30][t1] = (R[t2 - 62][t3 - 30][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[t2 - 62][t1]",
+        "Y[t2 - 62][t3 - 30][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[t2 - 62][t3 - 30][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 37,
+      "iterator": "t8",
+      "condition": "t8 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] += I[t1][t2 + t5][(t3 - (2 * t5)) + t6][t8] * W[t5][((-2) * t5) + t6][t8][t4]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 0,
+  "relu_loops": [
+    {
+      "line": 33,
+      "iterator": "t4",
+      "condition": "t4 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "O[t1][t2][t3][t4] = bias[t4]",
+        "R[t1][t2][t3][t4] = (O[t1][t2][t3][t4] > 0.0f) ? (O[t1][t2][t3][t4]) : (0.0f)"
+      ]
+    }
+  ],
+  "relu_vector_loops": 0,
+  "compaction_loops": [],
+  "compaction_vector_loops": 0,
+  "mean_loops": [
+    {
+      "line": 65,
+      "iterator": "t4",
+      "condition": "t4 <= 15",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sum[t1] += R[t2][t3][t4][t1]"
+      ]
+    }
+  ],
+  "mean_vector_loops": 0,
+  "variance_loops": [
+    {
+      "line": 74,
+      "iterator": "t4",
+      "condition": "t4 <= 30",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] += (R[t2 - 31][t3 - 15][t4 - 15][t1] - bn_mean[t1]) * (R[t2 - 31][t3 - 15][t4 - 15][t1] - bn_mean[t1])"
+      ]
+    }
+  ],
+  "variance_vector_loops": 0,
+  "normalization_loops": [
+    {
+      "line": 60,
+      "iterator": "t1",
+      "condition": "t1 <= 63",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] = 0.0f",
+        "bn_sum[t1] = 0.0f",
+        "bn_mean[t1] = bn_sum[t1] * (1.0f / 8192)",
+        "bn_running_mean[t1] = ((1.0f - 0.1f) * bn_running_mean[t1]) + (0.1f * bn_mean[t1])",
+        "bn_var[t1] = bn_sqsum[t1] * (1.0f / 8192)",
+        "bn_invstd[0][t1] = 1.0f / sqrtf(bn_var[t1] + 0.00001)",
+        "Xnorm[0][0][0][t1] = (R[0][0][0][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][0][0][t1] = (bn_gamma[t1] * Xnorm[0][0][0][t1]) + bn_beta[t1]",
+        "bn_running_var[t1] = ((1.0f - 0.1f) * bn_running_var[t1]) + (0.1f * (bn_var[t1] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+      ]
+    },
+    {
+      "line": 84,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[0][0][t4 - 30][t1] = (R[0][0][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][0][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[0][0][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    },
+    {
+      "line": 89,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[0][t3 - 30][t4 - 30][t1] = (R[0][t3 - 30][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[0][t1]",
+        "Y[0][t3 - 30][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[0][t3 - 30][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    },
+    {
+      "line": 97,
+      "iterator": "t4",
+      "condition": "t4 <= 45",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[t2 - 62][t3 - 30][t4 - 30][t1] = (R[t2 - 62][t3 - 30][t4 - 30][t1] - bn_mean[t1]) * bn_invstd[t2 - 62][t1]",
+        "Y[t2 - 62][t3 - 30][t4 - 30][t1] = (bn_gamma[t1] * Xnorm[t2 - 62][t3 - 30][t4 - 30][t1]) + bn_beta[t1]"
+      ]
+    }
+  ],
+  "normalization_vector_loops": 0,
+  "source_sha256": "527dd2893ac7fdafaa55fec9f831c3ecc19647265769b472a02507b1c9579ea7"
+}

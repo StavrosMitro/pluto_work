@@ -1,0 +1,76 @@
+{
+  "case": "conv1_1_nhwc_dweights",
+  "compile": {
+    "variants": 16,
+    "unique_sources": 15,
+    "all_compiled": true,
+    "jobs": 5,
+    "memory_mib_per_process": 2048,
+    "context": {
+      "compiler": "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+      "compiler_size": 147130960,
+      "compiler_mtime_ns": 1778841144000000000,
+      "flags": [
+        "-march=rv64gcv_zfh_zvfh",
+        "-mabi=lp64d",
+        "-mno-relax",
+        "-fuse-ld=lld",
+        "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-mllvm",
+        "-scalable-vectorization=off",
+        "-mllvm",
+        "-riscv-v-vector-bits-min=0",
+        "-mno-implicit-float",
+        "-mcmodel=medany",
+        "-O3",
+        "-ffast-math",
+        "-fno-common",
+        "-fno-builtin-printf",
+        "-DPREALLOCATE=1",
+        "-DSPIKE=1",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-std=gnu99",
+        "-Wno-unused-command-line-argument",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/common",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/riscv-tests/benchmarks/common",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/riscv-tests/env"
+      ]
+    }
+  },
+  "checks": {
+    "v512_m2_ur2_us2_uc3_upw2_uvk1_db": {
+      "native": {
+        "variant": "v512_m2_ur2_us2_uc3_upw2_uvk1_db",
+        "host_sha256": "05dfbf72541f217885e5e8c7f3caa144ef8d1059ef5a0ba569d97f9c899eede6",
+        "result": "CHECK outputs=864 bad=0 max_error=0.0",
+        "all_outputs": true
+      },
+      "spike": {
+        "variant": "v512_m2_ur2_us2_uc3_upw2_uvk1_db",
+        "rvv_sha256": "e90323d4a305094d77a055b01cbb94b646befdf6a6e63201474a8a03c6c39946",
+        "result": "RVV outputs=864 bad=0",
+        "all_outputs": true
+      }
+    },
+    "v512_m1_ur2_us2_uc3_upw2_uvk2_db": {
+      "native": {
+        "variant": "v512_m1_ur2_us2_uc3_upw2_uvk2_db",
+        "host_sha256": "d4f1c3239d603f6bbcbc0a166297dabee1c2111f41168920a6e47ef1c651564d",
+        "result": "CHECK outputs=864 bad=0 max_error=0.0",
+        "all_outputs": true
+      },
+      "spike": {
+        "variant": "v512_m1_ur2_us2_uc3_upw2_uvk2_db",
+        "rvv_sha256": "f24c3a19e645b53e5bcc7fcb142acb87b9231e030925ba42bda7d98274b0fb8d",
+        "result": "RVV outputs=864 bad=0",
+        "all_outputs": true
+      }
+    }
+  }
+}

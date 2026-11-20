@@ -1,0 +1,23 @@
+{
+  "identity": "bn2_NCHW_inference",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/bn2/NCHW/inference/tiled.c",
+  "source_sha256": "bd04f4d6a1b03235891a1ae19a00e9e07563122ce45cc70b508e0c007548b4c4",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "373bd3f2b8b5f9b996fdb5f7c651b96b40c408a1521de9e09373abe412de7747"
+}

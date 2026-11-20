@@ -1,0 +1,23 @@
+{
+  "identity": "bn5_NC_backward_input",
+  "stage": "fused",
+  "source": "operators/minivggnet/standalone_20261116/bn5/NC/backward_input/fused.c",
+  "source_sha256": "8eec3e83eed871a902d11327173e9b5f562607e28685dc4ad8527417be6630a3",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "68fa0cc8b59af8525878d669720d61b185f2482938f7739158d2fc5847bc647c"
+}

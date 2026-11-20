@@ -1,0 +1,143 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 0: for (int t5 = 0; t5 <= 31; t5++)
+Extracted block 1 from lines 0 to 24
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 4 loops in block 0
+Loop variable: t5 (unique: t5_b0), range: 0 <= 31, increment: t5++
+Calculated size for t5_b0: 32
+Loop variable: t6 (unique: t6_b0), range: 0 <= 7, increment: t6++
+Calculated size for t6_b0: 8
+Loop t6_b0 is nested inside t5_b0
+Loop variable: t7 (unique: t7_b0), range: 0 <= 7, increment: t7++
+Calculated size for t7_b0: 8
+Loop t7_b0 is nested inside t5_b0
+Loop t7_b0 is nested inside t6_b0
+Loop variable: t8 (unique: t8_b0), range: 0 <= 63, increment: t8++
+Calculated size for t8_b0: 64
+Loop t8_b0 is nested inside t5_b0
+Loop t8_b0 is nested inside t6_b0
+Loop t8_b0 is nested inside t7_b0
+Found 4 raw statements in block 0
+  Raw statement 0: DX[t5][2 * t6][2 * t7][t8] = (((((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) && (!(I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) && (!(I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) || (!((((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) || (I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) || (I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) || (I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))))) ? (DX[t5][2 * t6][2 * t7][t8] + DY[t5][t6][t7][t8]) : (DX[t5][2 * t6][2 * t7][t8])
+  Raw statement 1: DX[t5][(2 * t6) + 1][2 * t7][t8] = (((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) && (!(I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) ? (DX[t5][(2 * t6) + 1][2 * t7][t8] + DY[t5][t6][t7][t8]) : (DX[t5][(2 * t6) + 1][2 * t7][t8])
+  Raw statement 2: DX[t5][2 * t6][(2 * t7) + 1][t8] = ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) ? (DX[t5][2 * t6][(2 * t7) + 1][t8] + DY[t5][t6][t7][t8]) : (DX[t5][2 * t6][(2 * t7) + 1][t8])
+  Raw statement 3: DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8] = (I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) ? (DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8] + DY[t5][t6][t7][t8]) : (DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8])
+  Checking 'DX[t5][2 * t6][2 * t7][t8] = (((((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) && (!(I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) && (!(I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) || (!((((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) || (I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) || (I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) || (I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))))) ? (DX[t5][2 * t6][2 * t7][t8] + DY[t5][t6][t7][t8]) : (DX[t5][2 * t6][2 * t7][t8])': Has array access
+  Checking 'DX[t5][(2 * t6) + 1][2 * t7][t8] = (((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) && (!(I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) ? (DX[t5][(2 * t6) + 1][2 * t7][t8] + DY[t5][t6][t7][t8]) : (DX[t5][(2 * t6) + 1][2 * t7][t8])': Has array access
+  Checking 'DX[t5][2 * t6][(2 * t7) + 1][t8] = ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) && (!(I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))))) ? (DX[t5][2 * t6][(2 * t7) + 1][t8] + DY[t5][t6][t7][t8]) : (DX[t5][2 * t6][(2 * t7) + 1][t8])': Has array access
+  Checking 'DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8] = (I[t5][(2 * t6) + 1][(2 * t7) + 1][t8] > ((I[t5][2 * t6][(2 * t7) + 1][t8] > ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f)))) ? (I[t5][2 * t6][(2 * t7) + 1][t8]) : ((I[t5][(2 * t6) + 1][2 * t7][t8] > ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))) ? (I[t5][(2 * t6) + 1][2 * t7][t8]) : ((I[t5][2 * t6][2 * t7][t8] > (-1111111.0f)) ? (I[t5][2 * t6][2 * t7][t8]) : (-1111111.0f))))) ? (DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8] + DY[t5][t6][t7][t8]) : (DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8])': Has array access
+Filtered statements with array access: 4
+Block 0 has nested loops (max level: 3)
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 4
+Unique loop variables (with block identifiers): ['t5_b0', 't6_b0', 't7_b0', 't8_b0']
+Original loop variables: ['t5', 't6', 't7', 't8']
+
+Block information:
+Block 0: 4 loops with nested loops, 4 statements
+  Loop variables: ['t5_b0', 't6_b0', 't7_b0', 't8_b0']
+Using 4 statements from loop_info
+Block 0 has 4 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'I', 'DX', 'DY'}
+  Read-write arrays (will use L2 cache): {'DX'}
+  Read-only arrays (will use L1 cache): {'I', 'DY'}
+Multiple arrays detected (3 arrays). Using differentiated cache allocation:
+  - Read-only arrays (2): L1 cache
+  - Read-write arrays (1): L2 cache
+
+==== Analyzing Array Access for Block 0 ====
+Using 4 statements directly from loop_info for block 0
+  Array DX write in DX[t5][2 * t6][2 * t7][t8]: 1 access
+  Array I read in RHS: 52 access(es)
+  Array DX read in RHS: 2 access(es)
+  Array DY read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+  Processing cache access for stmt 0 in block 0
+  Array I read(52) in stmt 0 of block 0: 52*L1 access (read-only array)
+  Array DX read(2) in stmt 0 of block 0: 2*L2 access (read-write array)
+  Array DY read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Stmt 0 in block 0 calculated cost: 86.00 ns with 53 L1, 2 L2
+  Operations: 1 adds, 30 subs, 0 muls, 0 divs
+  Array DX write in DX[t5][(2 * t6) + 1][2 * t7][t8]: 1 access
+  Array I read in RHS: 25 access(es)
+  Array DX read in RHS: 2 access(es)
+  Array DY read in RHS: 1 access(es)
+
+Analyzing math functions in statement 1 in block 0:
+  Processing cache access for stmt 1 in block 0
+  Array I read(25) in stmt 1 of block 0: 25*L1 access (read-only array)
+  Array DX read(2) in stmt 1 of block 0: 2*L2 access (read-write array)
+  Array DY read(1) in stmt 1 of block 0: 1*L1 access (read-only array)
+  Stmt 1 in block 0 calculated cost: 43.00 ns with 26 L1, 2 L2
+  Operations: 1 adds, 14 subs, 0 muls, 0 divs
+  Array DX write in DX[t5][2 * t6][(2 * t7) + 1][t8]: 1 access
+  Array I read in RHS: 22 access(es)
+  Array DX read in RHS: 2 access(es)
+  Array DY read in RHS: 1 access(es)
+
+Analyzing math functions in statement 2 in block 0:
+  Processing cache access for stmt 2 in block 0
+  Array I read(22) in stmt 2 of block 0: 22*L1 access (read-only array)
+  Array DX read(2) in stmt 2 of block 0: 2*L2 access (read-write array)
+  Array DY read(1) in stmt 2 of block 0: 1*L1 access (read-only array)
+  Stmt 2 in block 0 calculated cost: 38.00 ns with 23 L1, 2 L2
+  Operations: 1 adds, 12 subs, 0 muls, 0 divs
+  Array DX write in DX[t5][(2 * t6) + 1][(2 * t7) + 1][t8]: 1 access
+  Array I read in RHS: 15 access(es)
+  Array DX read in RHS: 2 access(es)
+  Array DY read in RHS: 1 access(es)
+
+Analyzing math functions in statement 3 in block 0:
+  Processing cache access for stmt 3 in block 0
+  Array I read(15) in stmt 3 of block 0: 15*L1 access (read-only array)
+  Array DX read(2) in stmt 3 of block 0: 2*L2 access (read-write array)
+  Array DY read(1) in stmt 3 of block 0: 1*L1 access (read-only array)
+  Stmt 3 in block 0 calculated cost: 27.00 ns with 16 L1, 2 L2
+  Operations: 1 adds, 8 subs, 0 muls, 0 divs
+Found 4 computation statements in block 0
+Array DX in block 0: 8 reads, 4 writes, cache type: L2 (read-write array)
+Array I in block 0: 114 reads, 0 writes, cache type: L1 (read-only array)
+Array DY in block 0: 4 reads, 0 writes, cache type: L1 (read-only array)
+Operations in block 0:
+  Basic: 4 adds, 64 subs
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t5 (mapped to t5_b0) in statement 0 in block 0
+  Found loop variable t6 (mapped to t6_b0) in statement 0 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 0 in block 0
+  Found loop variable t8 (mapped to t8_b0) in statement 0 in block 0
+Statement 0 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 0 in block 0: t5_b0, t6_b0, t7_b0, t8_b0
+  Found loop variable t5 (mapped to t5_b0) in statement 1 in block 0
+  Found loop variable t6 (mapped to t6_b0) in statement 1 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 1 in block 0
+  Found loop variable t8 (mapped to t8_b0) in statement 1 in block 0
+Statement 1 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 1 in block 0: t5_b0, t6_b0, t7_b0, t8_b0
+  Found loop variable t5 (mapped to t5_b0) in statement 2 in block 0
+  Found loop variable t6 (mapped to t6_b0) in statement 2 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 2 in block 0
+  Found loop variable t8 (mapped to t8_b0) in statement 2 in block 0
+Statement 2 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 2 in block 0: t5_b0, t6_b0, t7_b0, t8_b0
+  Found loop variable t5 (mapped to t5_b0) in statement 3 in block 0
+  Found loop variable t6 (mapped to t6_b0) in statement 3 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 3 in block 0
+  Found loop variable t8 (mapped to t8_b0) in statement 3 in block 0
+Statement 3 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 3 in block 0: t5_b0, t6_b0, t7_b0, t8_b0
+
+=== Categorizing Arrays for Tiling ===
+Array I is used in multi-loop statements - will generate constraints
+Array DX is used in multi-loop statements - will generate constraints
+Array DY is used in multi-loop statements - will generate constraints
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): set()
+Arrays used in multi-loop statements (will generate constraints): {'I', 'DX', 'DY'}

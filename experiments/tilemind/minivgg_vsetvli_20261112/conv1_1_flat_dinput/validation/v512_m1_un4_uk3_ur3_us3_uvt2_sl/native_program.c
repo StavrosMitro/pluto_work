@@ -1,0 +1,4 @@
+float I[32][32][1158];
+float W[3][32][3][3];
+float O[32][3][1088];
+#include "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/tilemind/minivgg_vsetvli_20261112/conv1_1_flat_dinput/unrolls/v512_m1_un4_uk3_ur3_us3_uvt2_sl/host.c"

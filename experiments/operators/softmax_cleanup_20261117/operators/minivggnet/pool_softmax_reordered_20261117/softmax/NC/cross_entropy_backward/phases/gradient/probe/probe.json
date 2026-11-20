@@ -1,0 +1,81 @@
+{
+  "source": "/home/stavros/pluto_work/operators/minivggnet/pool_softmax_reordered_20261117/softmax/NC/cross_entropy_backward/phases/gradient/input.c",
+  "source_sha256": "c68463d82c1711be394adb947bbe7aa72aa69e55bdbd367d0e4e746b4926aaa3",
+  "function": "kernel",
+  "band": [
+    "n",
+    "i"
+  ],
+  "probe_tile_sizes": [
+    32,
+    100
+  ],
+  "vector_axis": "i",
+  "generated_to_original": {
+    "t3": "n",
+    "t4": "i"
+  },
+  "tiling_band": [
+    "t3",
+    "t4"
+  ],
+  "tiling_band_original_axes": [
+    "n",
+    "i"
+  ],
+  "generated_loop_order": [
+    [
+      "t3",
+      "t4"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "n",
+      "i"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "a66f1cc8e26e79b9ade9ba5cb5bf36cbf17186a12e464ac7e450f93b8742a7c2",
+  "normalized_sha256": "2bcabb9912b433c1081f78d2eec055425ed1e33dbac6608634c5995db79d8a8c",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t3_b0": 32,
+      "t4_b0": 100
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "DX",
+      "Y",
+      "onehot"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--intratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "a984cf9fd44f286811b83b45d8c67caa16059981e504b83cbe4fef34f154b445",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42",
+    "kernel.py": "8abe607ca636a4a1938d401e6fbc57053d736eb843826d231a50997b9de3472d",
+    "frontend.py": "6e9466b7661f2b56d7953e9e3e932528e64988c71ee02cc098ef00d4b1286fd1"
+  },
+  "rvv_validated": false,
+  "board_run": false
+}

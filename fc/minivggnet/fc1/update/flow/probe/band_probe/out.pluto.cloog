@@ -1,0 +1,81 @@
+# CLooG script generated automatically by PLUTO 0.12.0-33-gdc46216
+# language: C
+c
+
+0 2
+
+1
+
+
+# Number of statements
+3
+
+# S1 (velocity[t5][t7] = ((0.9f * velocity[t5][t7]) - (learning_rate * (d_weights[t5][t7] + (5e-4f * weights[t5][t7]))));)
+8 6
+1 0 0 1 0 0 
+1 0 0 -1 0 4095 
+1 0 0 0 -1 511 
+1 0 0 0 1 0 
+1 -32 0 1 0 0 
+1 32 0 -1 0 31 
+1 0 -32 0 1 0 
+1 0 32 0 -1 31 
+0 0 0
+
+# S2 (velocity[t5][t7] = ((velocity[t5][t7] > 1.0f) ? 1.0f : ((velocity[t5][t7] < (-1.0f)) ? (-1.0f) : velocity[t5][t7]));)
+8 6
+1 0 0 1 0 0 
+1 0 0 -1 0 4095 
+1 0 0 0 -1 511 
+1 0 0 0 1 0 
+1 -32 0 1 0 0 
+1 32 0 -1 0 31 
+1 0 -32 0 1 0 
+1 0 32 0 -1 31 
+0 0 0
+
+# S3 (weights[t5][t7] += velocity[t5][t7];)
+8 6
+1 0 0 1 0 0 
+1 0 0 -1 0 4095 
+1 0 0 0 -1 511 
+1 0 0 0 1 0 
+1 -32 0 1 0 0 
+1 32 0 -1 0 31 
+1 0 -32 0 1 0 
+1 0 32 0 -1 31 
+0 0 0
+
+# we want cloog to set the iterator names
+0
+
+# Number of scattering functions
+3
+
+# T(S1)
+5 11
+0 1 0 0 0 0 -1 0 0 0 0 
+0 0 1 0 0 0 0 -1 0 0 0 
+0 0 0 1 0 0 0 0 -1 0 0 
+0 0 0 0 1 0 0 0 0 -1 0 
+0 0 0 0 0 1 0 0 0 0 0 
+
+# T(S2)
+5 11
+0 1 0 0 0 0 -1 0 0 0 0 
+0 0 1 0 0 0 0 -1 0 0 0 
+0 0 0 1 0 0 0 0 -1 0 0 
+0 0 0 0 1 0 0 0 0 -1 0 
+0 0 0 0 0 1 0 0 0 0 -1 
+
+# T(S3)
+5 11
+0 1 0 0 0 0 -1 0 0 0 0 
+0 0 1 0 0 0 0 -1 0 0 0 
+0 0 0 1 0 0 0 0 -1 0 0 
+0 0 0 0 1 0 0 0 0 -1 0 
+0 0 0 0 0 1 0 0 0 0 -2 
+
+# we will set the scattering dimension names
+5
+t1 t2 t3 t4 t5 

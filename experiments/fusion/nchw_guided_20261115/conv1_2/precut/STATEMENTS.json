@@ -1,0 +1,307 @@
+[
+  {
+    "id": 0,
+    "loops": [
+      "orig_t15",
+      "orig_t17",
+      "orig_t19",
+      "orig_t27"
+    ],
+    "statement": "O[orig_t15][orig_t17][orig_t19][orig_t27] = bias[orig_t17]",
+    "schedule": [
+      "orig_t17",
+      1,
+      "orig_t15",
+      0,
+      "orig_t19",
+      0,
+      0,
+      0,
+      0,
+      "orig_t27",
+      0
+    ]
+  },
+  {
+    "id": 1,
+    "loops": [
+      "orig_t15",
+      "orig_t17",
+      "orig_t19",
+      "orig_t22",
+      "orig_t24",
+      "orig_t26",
+      "orig_t27"
+    ],
+    "statement": "O[orig_t15][orig_t17][orig_t19][orig_t27] += I[orig_t15][orig_t22][(orig_t19 - (2 * orig_t22)) + orig_t24][((orig_t27 - (2 * orig_t22)) - (2 * orig_t24)) + orig_t26] * W[orig_t17][orig_t22][((-2) * orig_t22) + orig_t24][(((-2) * orig_t22) - (2 * orig_t24)) + orig_t26]",
+    "schedule": [
+      "orig_t17",
+      1,
+      "orig_t15",
+      0,
+      "orig_t19",
+      1,
+      "orig_t22",
+      "orig_t24",
+      "orig_t26",
+      "orig_t27",
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "loops": [
+      "orig_t15",
+      "orig_t17",
+      "orig_t19",
+      "orig_t27"
+    ],
+    "statement": "R[orig_t15][orig_t17][orig_t19][orig_t27] = (O[orig_t15][orig_t17][orig_t19][orig_t27] > 0.0f) ? (O[orig_t15][orig_t17][orig_t19][orig_t27]) : (0.0f)",
+    "schedule": [
+      "orig_t17",
+      1,
+      "orig_t15",
+      0,
+      "orig_t19",
+      2,
+      0,
+      0,
+      0,
+      "orig_t27",
+      0
+    ]
+  },
+  {
+    "id": 3,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_sum[k] = 0.0f",
+    "schedule": [
+      "k",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 4,
+    "loops": [
+      "k",
+      "n",
+      "y",
+      "x"
+    ],
+    "statement": "bn_sum[k] += R[n][k][y][x]",
+    "schedule": [
+      "k",
+      1,
+      "n",
+      0,
+      "y",
+      3,
+      0,
+      0,
+      0,
+      "x",
+      0
+    ]
+  },
+  {
+    "id": 5,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_mean[k] = bn_sum[k] * (1.0f / 32768)",
+    "schedule": [
+      "k",
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 6,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_sqsum[k] = 0.0f",
+    "schedule": [
+      "k",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 7,
+    "loops": [
+      "k",
+      "n",
+      "y",
+      "x"
+    ],
+    "statement": "bn_sqsum[k] += (R[n][k][y][x] - bn_mean[k]) * (R[n][k][y][x] - bn_mean[k])",
+    "schedule": [
+      "k",
+      4,
+      "n",
+      0,
+      "y",
+      0,
+      0,
+      0,
+      0,
+      "x",
+      0
+    ]
+  },
+  {
+    "id": 8,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_var[k] = bn_sqsum[k] * (1.0f / 32768)",
+    "schedule": [
+      "k",
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 9,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_running_mean[k] = ((1.0f - 0.1f) * bn_running_mean[k]) + (0.1f * bn_mean[k])",
+    "schedule": [
+      "k",
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 10,
+    "loops": [
+      "k"
+    ],
+    "statement": "bn_running_var[k] = ((1.0f - 0.1f) * bn_running_var[k]) + (0.1f * (bn_var[k] * (((float) 32768) / (((float) 32768) - 1.0f))))",
+    "schedule": [
+      "k",
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 11,
+    "loops": [
+      "n",
+      "k"
+    ],
+    "statement": "bn_invstd[n][k] = 1.0f / sqrtf(bn_var[k] + 0.00001)",
+    "schedule": [
+      "k",
+      7,
+      "n",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 12,
+    "loops": [
+      "n",
+      "k",
+      "y",
+      "x"
+    ],
+    "statement": "Xnorm[n][k][y][x] = (R[n][k][y][x] - bn_mean[k]) * bn_invstd[n][k]",
+    "schedule": [
+      "k",
+      7,
+      "n",
+      1,
+      "y",
+      0,
+      0,
+      0,
+      0,
+      "x",
+      0
+    ]
+  },
+  {
+    "id": 13,
+    "loops": [
+      "n",
+      "k",
+      "y",
+      "x"
+    ],
+    "statement": "Y[n][k][y][x] = (bn_gamma[k] * Xnorm[n][k][y][x]) + bn_beta[k]",
+    "schedule": [
+      "k",
+      7,
+      "n",
+      1,
+      "y",
+      0,
+      0,
+      0,
+      0,
+      "x",
+      1
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+# CLooG script generated automatically by PLUTO 0.12.0-33-gdc46216
+# language: C
+c
+
+4 4
+1 1 0 2147483648 
+1 -1 0 2147483647 
+1 0 1 0 
+1 0 -1 2147483647 
+
+1
+units label 
+
+# Number of statements
+3
+
+# S1 (total += expf(preds[i] - max_val);)
+2 5
+1 1 0 0 0 
+1 -1 1 0 -1 
+0 0 0
+
+# S2 (lossbuf[0] = (-logf(expf(preds[label] - max_val) / total));)
+1 4
+0 0 0 0 
+0 0 0
+
+# S3 (delta[i] = (((expf(preds[i] - max_val) / total) - ((i == label ? 1 : 0) ? 1.0f : 0.0f)) * inv_batch);)
+2 5
+1 1 0 0 0 
+1 -1 1 0 -1 
+0 0 0
+
+# we want cloog to set the iterator names
+0
+
+# Number of scattering functions
+3
+
+# T(S1)
+3 8
+0 1 0 0 0 0 0 0 
+0 0 1 0 0 0 0 0 
+0 0 0 1 -1 0 0 0 
+
+# T(S2)
+3 7
+0 1 0 0 0 0 -1 
+0 0 1 0 0 0 0 
+0 0 0 1 0 0 0 
+
+# T(S3)
+3 8
+0 1 0 0 0 0 0 0 
+0 0 1 0 0 0 0 -1 
+0 0 0 1 -1 0 0 0 
+
+# we will set the scattering dimension names
+3
+t1 t2 t3 

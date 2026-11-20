@@ -1,0 +1,50 @@
+[
+  {
+    "comparison_id": 2007,
+    "family": "legacy_conv",
+    "case": "conv1_2_nchw_dweights_untiled",
+    "logical_case": "conv1_2_nchw_dweights",
+    "architecture": "L2_V1024",
+    "directory": "experiments/untiled_comparison_20261118/dense_sources/2007",
+    "outputs": 9216,
+    "untiled_source": "experiments/untiled_comparison_20261118/dense_sources/2007/kernel.c",
+    "untiled_sha256": "44fb3e941cfbc254a52e14076e502bd381126e0e7088c3956274dc145f44d162",
+    "row": {
+      "case": "conv1_2_nchw_dweights",
+      "variant": "k3c1r3s3_n1_m1_sl",
+      "source": "conv1_2_nchw_dweights/legacy/k3c1r3s3_n1_m1_sl/rvv.c",
+      "rvv_sha256": "58379fdc04077a0484b5a2066907d057e171588a2b754b7c62952c1f50c6c31f",
+      "entry": "dweight",
+      "output_symbol": "O",
+      "extra_defines": [
+        "-DG=W"
+      ],
+      "extra_sources": [],
+      "implementation": "direct",
+      "lmul": 1,
+      "vlen": 1024,
+      "lanes": 2,
+      "bitstream": "L2_V1024",
+      "factors": {},
+      "tiles": [],
+      "baseline": true,
+      "registers_reserved": null,
+      "origin": "previous_measured_winner",
+      "original_sha256": "879dfce5537a358ac372fec9dfbdd7b811f6eed0bfb1f81bdf0e65ec95cadec8",
+      "kernel_batch": 32,
+      "logical_batch": 32,
+      "historical_cycles": 222809025,
+      "id": 22
+    },
+    "original_source": "conv/tilemind_prepared_20261113_baseline_sources/conv1_2_nchw_dweights/legacy/k3c1r3s3_n1_m1_sl/rvv.c",
+    "original_sha256": "58379fdc04077a0484b5a2066907d057e171588a2b754b7c62952c1f50c6c31f",
+    "changes": [
+      "Removed N cache loop; extended all 2 main/cleanup reduction loops to N=32; first-panel guards fixed to panel zero; same microkernel/unroll"
+    ],
+    "already_untiled": false,
+    "variant": "untiled",
+    "cache_tiling": false,
+    "historical_cycles": 222809025,
+    "historical_timing_comparable": false
+  }
+]

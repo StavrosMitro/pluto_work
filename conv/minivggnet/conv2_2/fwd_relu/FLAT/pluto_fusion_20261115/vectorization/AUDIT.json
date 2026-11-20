@@ -1,0 +1,167 @@
+{
+  "vector_pragmas": 3,
+  "mac_vector_loops": 1,
+  "relu_vector_loops": 1,
+  "forward_and_relu_vector_order": true,
+  "expected_axis": "width/flat stream",
+  "loops": [
+    {
+      "line": 21,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t11",
+            "t13",
+            "t21"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "bias",
+          "indices": [
+            "t13"
+          ],
+          "coefficients": [
+            0
+          ],
+          "invariant": true,
+          "unit_stride": false
+        }
+      ],
+      "statements": [
+        "O[t11][t13][t21] = bias[t13]"
+      ]
+    },
+    {
+      "line": 31,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t11",
+            "t13",
+            "t21"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "I",
+          "indices": [
+            "t11",
+            "t16",
+            "((t21 - (36 * t16)) + (18 * t18)) + t20"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "W",
+          "indices": [
+            "t13",
+            "t16",
+            "((-2) * t16) + t18",
+            "t20"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "invariant": true,
+          "unit_stride": false
+        }
+      ],
+      "statements": [
+        "O[t11][t13][t21] += I[t11][t16][((t21 - (36 * t16)) + (18 * t18)) + t20] * W[t13][t16][((-2) * t16) + t18][t20]"
+      ]
+    },
+    {
+      "line": 41,
+      "iterator": "t21",
+      "condition": "t21 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "R",
+          "indices": [
+            "t11",
+            "t13",
+            "t21"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t11",
+            "t13",
+            "t21"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t11",
+            "t13",
+            "t21"
+          ],
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        }
+      ],
+      "statements": [
+        "R[t11][t13][t21] = (O[t11][t13][t21] > 0.0f) ? (O[t11][t13][t21]) : (0.0f)"
+      ]
+    }
+  ],
+  "prior_output": "conv/minivggnet/conv2_2/fwd_relu/FLAT/pluto_fusion_20261115/out.c",
+  "prior_sha256": "c47450ed92b54f70e48ea926a925e78039a9564c68a118e23c9dc5062f9acf1e",
+  "source_sha256": "e6eec388feb49da7a2ac6749e0ef3969d74aa903b7a6be2bd174040714347bde",
+  "cache_tiling": false,
+  "rvv_generated": false,
+  "numeric_validation": "PASS: three native datasets",
+  "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+}

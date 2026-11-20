@@ -1,0 +1,23 @@
+{
+  "case": "conv2_1_nhwc_dinput",
+  "batch": 32,
+  "kernel_batch": 32,
+  "dtype": "fp32",
+  "inputs": "dO and original forward weights",
+  "output": "dX",
+  "timed": [
+    "input padding",
+    "weight rotation/transpose once per batch",
+    "kernel"
+  ],
+  "outside_timing": [
+    "dataset/weight initialization per kernel",
+    "validation poison",
+    "dense reference check",
+    "logging"
+  ],
+  "raw_layout": "nhwc",
+  "layout_conversion_between_layers_included": false,
+  "full_output_validation": true,
+  "fpga_pass": false
+}

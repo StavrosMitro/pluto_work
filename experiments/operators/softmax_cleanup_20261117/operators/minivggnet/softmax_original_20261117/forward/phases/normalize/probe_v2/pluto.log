@@ -1,0 +1,70 @@
+[pluto] Pet SCoP context
+Set #1
+Universal polyhedron -- No constraints (0 dims)!
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 1
+[pluto] Total number of loops: 2
+[pluto] Number of deps: 0
+[pluto] Maximum domain dimensionality: 2
+[pluto] Number of parameters: 0
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, i)
+loop types (loop, loop)
+
+[pluto_tile] Outermost tilable bands
+(t1, t2, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+(t1, t2, ) with stmts {S1, }
+[pluto] Reading 2 tile sizes
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 0 dep(s) satisfied
+[Pluto] After tiling:
+T(S1): (n/32, i/100, n, i)
+loop types (loop, loop, loop, loop)
+
+Bands for intra tile optimization 
+(t1, t2, ) with stmts {S1, }
+Getting loop at depth  2
+[pluto-intra-tile-opt] Score for loop 0: 16
+t4 {loop with stmts: S1, }
+[pluto-intra-tile-opt] Score for loop 1: -30
+t3 {loop with stmts: S1, }
+[pluto] generating Cloog file...
+[pluto] using statement-wise -fs/-ls options: S1(3,4), 
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[pluto_mark_vector] parallel loops
+t4 {loop with stmts: S1, }
+t3 {loop with stmts: S1, }
+t2 {loop with stmts: S1, }
+t1 {loop with stmts: S1, }
+[pluto_mark_vector] marking loop vectorizable
+t4 {loop with stmts: S1, }
+[Pluto] Output written to scheduled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.002477s
+[pluto] Auto-transformation time: 0.000000s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.000000s
+[pluto] Code generation time: 0.001509s
+[pluto] Other/Misc time: 0.025649s
+[pluto] Total time: 0.029635s
+[pluto] All times: 0.002477 0.000000 0.001509 0.025649

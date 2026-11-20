@@ -1,0 +1,258 @@
+
+/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/rvv_checks/pool1_NCHW/spike.o:	file format elf64-littleriscv
+
+Disassembly of section .text.mp_pool1_nchw_batch32:
+
+0000000000000000 <mp_pool1_nchw_batch32>:
+       0: 711d         	addi	sp, sp, -0x60
+       2: eca2         	sd	s0, 0x58(sp)
+       4: e8a6         	sd	s1, 0x50(sp)
+       6: e4ca         	sd	s2, 0x48(sp)
+       8: e0ce         	sd	s3, 0x40(sp)
+       a: fc52         	sd	s4, 0x38(sp)
+       c: f856         	sd	s5, 0x30(sp)
+       e: f45a         	sd	s6, 0x28(sp)
+      10: f05e         	sd	s7, 0x20(sp)
+      12: ec62         	sd	s8, 0x18(sp)
+      14: e866         	sd	s9, 0x10(sp)
+      16: e46a         	sd	s10, 0x8(sp)
+      18: e06e         	sd	s11, 0x0(sp)
+      1a: 4801         	li	a6, 0x0
+      1c: 4a41         	li	s4, 0x10
+      1e: 49a1         	li	s3, 0x8
+      20: 02000893     	li	a7, 0x20
+      24: 4e01         	li	t3, 0x0
+      26: 01181293     	slli	t0, a6, 0x11
+      2a: 00f81393     	slli	t2, a6, 0xf
+      2e: 92aa         	add	t0, t0, a0
+      30: 00758333     	add	t1, a1, t2
+      34: 93b2         	add	t2, t2, a2
+      36: 4901         	li	s2, 0x0
+      38: 00ce1e93     	slli	t4, t3, 0xc
+      3c: 00ae1f93     	slli	t6, t3, 0xa
+      40: 9e96         	add	t4, t4, t0
+      42: 01f30f33     	add	t5, t1, t6
+      46: 9f9e         	add	t6, t6, t2
+      48: 4401         	li	s0, 0x0
+      4a: 00891493     	slli	s1, s2, 0x8
+      4e: 00691793     	slli	a5, s2, 0x6
+      52: 009e8ab3     	add	s5, t4, s1
+      56: 00ff0b33     	add	s6, t5, a5
+      5a: 00ff8bb3     	add	s7, t6, a5
+      5e: 408a0733     	sub	a4, s4, s0
+      62: 00341493     	slli	s1, s0, 0x3
+      66: 00241693     	slli	a3, s0, 0x2
+      6a: 0d077c57     	vsetvli	s8, a4, e32, m1, ta, ma
+      6e: 94d6         	add	s1, s1, s5
+      70: 00db0cb3     	add	s9, s6, a3
+      74: 00db8d33     	add	s10, s7, a3
+      78: 08048713     	addi	a4, s1, 0x80
+      7c: 00448793     	addi	a5, s1, 0x4
+      80: 08448693     	addi	a3, s1, 0x84
+      84: 0b34e087     	vlse32.v	v1, (s1), s3
+      88: 5e0031d7     	vmv.v.i	v3, 0x0
+      8c: 0b37e107     	vlse32.v	v2, (a5), s3
+      90: 6e111057     	vmflt.vv	v0, v1, v2
+      94: 5c30b1d7     	vmerge.vim	v3, v3, 0x1, v0
+      98: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      9c: 0b376107     	vlse32.v	v2, (a4), s3
+      a0: 6e111057     	vmflt.vv	v0, v1, v2
+      a4: 5c3131d7     	vmerge.vim	v3, v3, 0x2, v0
+      a8: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      ac: 0b36e107     	vlse32.v	v2, (a3), s3
+      b0: 6e111057     	vmflt.vv	v0, v1, v2
+      b4: 5c31b1d7     	vmerge.vim	v3, v3, 0x3, v0
+      b8: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      bc: 020ce0a7     	vse32.v	v1, (s9)
+      c0: 020d61a7     	vse32.v	v3, (s10)
+      c4: 9462         	add	s0, s0, s8
+      c6: f9446ce3     	bltu	s0, s4, 0x5e <mp_pool1_nchw_batch32+0x5e>
+      ca: 0905         	addi	s2, s2, 0x1
+      cc: f7491ee3     	bne	s2, s4, 0x48 <mp_pool1_nchw_batch32+0x48>
+      d0: 0e05         	addi	t3, t3, 0x1
+      d2: f71e12e3     	bne	t3, a7, 0x36 <mp_pool1_nchw_batch32+0x36>
+      d6: 0805         	addi	a6, a6, 0x1
+      d8: f53816e3     	bne	a6, s3, 0x24 <mp_pool1_nchw_batch32+0x24>
+      dc: 49a1         	li	s3, 0x8
+      de: 4a41         	li	s4, 0x10
+      e0: 02000893     	li	a7, 0x20
+      e4: 4821         	li	a6, 0x8
+      e6: 4e01         	li	t3, 0x0
+      e8: 01181293     	slli	t0, a6, 0x11
+      ec: 00f81393     	slli	t2, a6, 0xf
+      f0: 92aa         	add	t0, t0, a0
+      f2: 00758333     	add	t1, a1, t2
+      f6: 93b2         	add	t2, t2, a2
+      f8: 4901         	li	s2, 0x0
+      fa: 00ce1e93     	slli	t4, t3, 0xc
+      fe: 00ae1f93     	slli	t6, t3, 0xa
+     102: 9e96         	add	t4, t4, t0
+     104: 01f30f33     	add	t5, t1, t6
+     108: 9f9e         	add	t6, t6, t2
+     10a: 4401         	li	s0, 0x0
+     10c: 00891493     	slli	s1, s2, 0x8
+     110: 00691693     	slli	a3, s2, 0x6
+     114: 009e8ab3     	add	s5, t4, s1
+     118: 00df0b33     	add	s6, t5, a3
+     11c: 00df8bb3     	add	s7, t6, a3
+     120: 408a0733     	sub	a4, s4, s0
+     124: 00341493     	slli	s1, s0, 0x3
+     128: 00241793     	slli	a5, s0, 0x2
+     12c: 0d077c57     	vsetvli	s8, a4, e32, m1, ta, ma
+     130: 94d6         	add	s1, s1, s5
+     132: 00fb0cb3     	add	s9, s6, a5
+     136: 00fb8d33     	add	s10, s7, a5
+     13a: 08048713     	addi	a4, s1, 0x80
+     13e: 00448693     	addi	a3, s1, 0x4
+     142: 08448793     	addi	a5, s1, 0x84
+     146: 0b34e087     	vlse32.v	v1, (s1), s3
+     14a: 5e0031d7     	vmv.v.i	v3, 0x0
+     14e: 0b36e107     	vlse32.v	v2, (a3), s3
+     152: 6e111057     	vmflt.vv	v0, v1, v2
+     156: 5c30b1d7     	vmerge.vim	v3, v3, 0x1, v0
+     15a: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     15e: 0b376107     	vlse32.v	v2, (a4), s3
+     162: 6e111057     	vmflt.vv	v0, v1, v2
+     166: 5c3131d7     	vmerge.vim	v3, v3, 0x2, v0
+     16a: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     16e: 0b37e107     	vlse32.v	v2, (a5), s3
+     172: 6e111057     	vmflt.vv	v0, v1, v2
+     176: 5c31b1d7     	vmerge.vim	v3, v3, 0x3, v0
+     17a: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     17e: 020ce0a7     	vse32.v	v1, (s9)
+     182: 020d61a7     	vse32.v	v3, (s10)
+     186: 9462         	add	s0, s0, s8
+     188: f9446ce3     	bltu	s0, s4, 0x120 <mp_pool1_nchw_batch32+0x120>
+     18c: 0905         	addi	s2, s2, 0x1
+     18e: f7491ee3     	bne	s2, s4, 0x10a <mp_pool1_nchw_batch32+0x10a>
+     192: 0e05         	addi	t3, t3, 0x1
+     194: f71e12e3     	bne	t3, a7, 0xf8 <mp_pool1_nchw_batch32+0xf8>
+     198: 0805         	addi	a6, a6, 0x1
+     19a: f54816e3     	bne	a6, s4, 0xe6 <mp_pool1_nchw_batch32+0xe6>
+     19e: 4ac1         	li	s5, 0x10
+     1a0: 4a21         	li	s4, 0x8
+     1a2: 02000293     	li	t0, 0x20
+     1a6: 4861         	li	a6, 0x18
+     1a8: 48c1         	li	a7, 0x10
+     1aa: 4e81         	li	t4, 0x0
+     1ac: 01189313     	slli	t1, a7, 0x11
+     1b0: 00f89e13     	slli	t3, a7, 0xf
+     1b4: 932a         	add	t1, t1, a0
+     1b6: 01c583b3     	add	t2, a1, t3
+     1ba: 9e32         	add	t3, t3, a2
+     1bc: 4981         	li	s3, 0x0
+     1be: 00ce9f13     	slli	t5, t4, 0xc
+     1c2: 00ae9913     	slli	s2, t4, 0xa
+     1c6: 9f1a         	add	t5, t5, t1
+     1c8: 01238fb3     	add	t6, t2, s2
+     1cc: 9972         	add	s2, s2, t3
+     1ce: 4481         	li	s1, 0x0
+     1d0: 00899413     	slli	s0, s3, 0x8
+     1d4: 00699713     	slli	a4, s3, 0x6
+     1d8: 008f0b33     	add	s6, t5, s0
+     1dc: 00ef8bb3     	add	s7, t6, a4
+     1e0: 00e90c33     	add	s8, s2, a4
+     1e4: 409a86b3     	sub	a3, s5, s1
+     1e8: 00349413     	slli	s0, s1, 0x3
+     1ec: 00249793     	slli	a5, s1, 0x2
+     1f0: 0d06fcd7     	vsetvli	s9, a3, e32, m1, ta, ma
+     1f4: 945a         	add	s0, s0, s6
+     1f6: 00fb8d33     	add	s10, s7, a5
+     1fa: 00fc0db3     	add	s11, s8, a5
+     1fe: 08040693     	addi	a3, s0, 0x80
+     202: 00440713     	addi	a4, s0, 0x4
+     206: 08440793     	addi	a5, s0, 0x84
+     20a: 0b446087     	vlse32.v	v1, (s0), s4
+     20e: 5e0031d7     	vmv.v.i	v3, 0x0
+     212: 0b476107     	vlse32.v	v2, (a4), s4
+     216: 6e111057     	vmflt.vv	v0, v1, v2
+     21a: 5c30b1d7     	vmerge.vim	v3, v3, 0x1, v0
+     21e: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     222: 0b46e107     	vlse32.v	v2, (a3), s4
+     226: 6e111057     	vmflt.vv	v0, v1, v2
+     22a: 5c3131d7     	vmerge.vim	v3, v3, 0x2, v0
+     22e: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     232: 0b47e107     	vlse32.v	v2, (a5), s4
+     236: 6e111057     	vmflt.vv	v0, v1, v2
+     23a: 5c31b1d7     	vmerge.vim	v3, v3, 0x3, v0
+     23e: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     242: 020d60a7     	vse32.v	v1, (s10)
+     246: 020de1a7     	vse32.v	v3, (s11)
+     24a: 94e6         	add	s1, s1, s9
+     24c: f954ece3     	bltu	s1, s5, 0x1e4 <mp_pool1_nchw_batch32+0x1e4>
+     250: 0985         	addi	s3, s3, 0x1
+     252: f7599ee3     	bne	s3, s5, 0x1ce <mp_pool1_nchw_batch32+0x1ce>
+     256: 0e85         	addi	t4, t4, 0x1
+     258: f65e92e3     	bne	t4, t0, 0x1bc <mp_pool1_nchw_batch32+0x1bc>
+     25c: 0885         	addi	a7, a7, 0x1
+     25e: f50896e3     	bne	a7, a6, 0x1aa <mp_pool1_nchw_batch32+0x1aa>
+     262: 4861         	li	a6, 0x18
+     264: 4a41         	li	s4, 0x10
+     266: 49a1         	li	s3, 0x8
+     268: 02000893     	li	a7, 0x20
+     26c: 4e01         	li	t3, 0x0
+     26e: 01181293     	slli	t0, a6, 0x11
+     272: 00f81393     	slli	t2, a6, 0xf
+     276: 92aa         	add	t0, t0, a0
+     278: 00758333     	add	t1, a1, t2
+     27c: 93b2         	add	t2, t2, a2
+     27e: 4901         	li	s2, 0x0
+     280: 00ce1e93     	slli	t4, t3, 0xc
+     284: 00ae1f93     	slli	t6, t3, 0xa
+     288: 9e96         	add	t4, t4, t0
+     28a: 01f30f33     	add	t5, t1, t6
+     28e: 9f9e         	add	t6, t6, t2
+     290: 4481         	li	s1, 0x0
+     292: 00891413     	slli	s0, s2, 0x8
+     296: 00691793     	slli	a5, s2, 0x6
+     29a: 008e8ab3     	add	s5, t4, s0
+     29e: 00ff0b33     	add	s6, t5, a5
+     2a2: 00ff8bb3     	add	s7, t6, a5
+     2a6: 409a0733     	sub	a4, s4, s1
+     2aa: 00349413     	slli	s0, s1, 0x3
+     2ae: 00249693     	slli	a3, s1, 0x2
+     2b2: 0d077c57     	vsetvli	s8, a4, e32, m1, ta, ma
+     2b6: 9456         	add	s0, s0, s5
+     2b8: 00db0cb3     	add	s9, s6, a3
+     2bc: 00db8d33     	add	s10, s7, a3
+     2c0: 08040713     	addi	a4, s0, 0x80
+     2c4: 00440793     	addi	a5, s0, 0x4
+     2c8: 08440693     	addi	a3, s0, 0x84
+     2cc: 0b346087     	vlse32.v	v1, (s0), s3
+     2d0: 5e0031d7     	vmv.v.i	v3, 0x0
+     2d4: 0b37e107     	vlse32.v	v2, (a5), s3
+     2d8: 6e111057     	vmflt.vv	v0, v1, v2
+     2dc: 5c30b1d7     	vmerge.vim	v3, v3, 0x1, v0
+     2e0: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     2e4: 0b376107     	vlse32.v	v2, (a4), s3
+     2e8: 6e111057     	vmflt.vv	v0, v1, v2
+     2ec: 5c3131d7     	vmerge.vim	v3, v3, 0x2, v0
+     2f0: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     2f4: 0b36e107     	vlse32.v	v2, (a3), s3
+     2f8: 6e111057     	vmflt.vv	v0, v1, v2
+     2fc: 5c31b1d7     	vmerge.vim	v3, v3, 0x3, v0
+     300: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+     304: 020ce0a7     	vse32.v	v1, (s9)
+     308: 020d61a7     	vse32.v	v3, (s10)
+     30c: 94e2         	add	s1, s1, s8
+     30e: f944ece3     	bltu	s1, s4, 0x2a6 <mp_pool1_nchw_batch32+0x2a6>
+     312: 0905         	addi	s2, s2, 0x1
+     314: f7491ee3     	bne	s2, s4, 0x290 <mp_pool1_nchw_batch32+0x290>
+     318: 0e05         	addi	t3, t3, 0x1
+     31a: f71e12e3     	bne	t3, a7, 0x27e <mp_pool1_nchw_batch32+0x27e>
+     31e: 0805         	addi	a6, a6, 0x1
+     320: f51816e3     	bne	a6, a7, 0x26c <mp_pool1_nchw_batch32+0x26c>
+     324: 6466         	ld	s0, 0x58(sp)
+     326: 64c6         	ld	s1, 0x50(sp)
+     328: 6926         	ld	s2, 0x48(sp)
+     32a: 6986         	ld	s3, 0x40(sp)
+     32c: 7a62         	ld	s4, 0x38(sp)
+     32e: 7ac2         	ld	s5, 0x30(sp)
+     330: 7b22         	ld	s6, 0x28(sp)
+     332: 7b82         	ld	s7, 0x20(sp)
+     334: 6c62         	ld	s8, 0x18(sp)
+     336: 6cc2         	ld	s9, 0x10(sp)
+     338: 6d22         	ld	s10, 0x8(sp)
+     33a: 6d82         	ld	s11, 0x0(sp)
+     33c: 6125         	addi	sp, sp, 0x60
+     33e: 8082         	ret

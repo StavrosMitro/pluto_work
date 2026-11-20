@@ -1,0 +1,155 @@
+[pluto] Pet SCoP context
+Set #1
+[2 dims; 5 constraints]
+c_i+2147483648 >= 0
+-c_j+2147483647 >= 0
+c_j+2147483648 >= 0
+-c_i+21474837 >= 0
+-100c_i-c_j+2147483748 >= 0
+
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 2
+[pluto] Total number of loops: 3
+[pluto] Number of deps: 4
+[pluto] Maximum domain dimensionality: 2
+[pluto] Number of parameters: 2
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 2
+	SCC 1: size: 1: max stmt dim: 1
+[pluto] parameter context from domains
+Set #1
+[2 dims; 2 constraints]
+c_j-1 >= 0
+c_i-1 >= 0
+
+[pluto] find_permutable_hyperplanes: max solution(s): 2; band depth: 0
+[pluto] compute permutability constraints: Dep 1
+	For dep 1; num_constraints: 9
+[pluto] compute permutability constraints: Dep 2
+	For dep 2; num_constraints: 9
+[pluto] compute permutability constraints: Dep 3
+	For dep 3; num_constraints: 9
+[pluto] compute permutability constraints: Dep 4
+	For dep 4; num_constraints: 6
+	After dep 1; num_constraints: 9
+	After dep 2; num_constraints: 18
+	After dep 3; num_constraints: 27
+	After dep 4; num_constraints: 33
+	After all dependences: num constraints: 9, num variables: 9
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] (Band 1) Solving for hyperplane #1
+[pluto] pluto_prog_constraints_lexmin (9 variables, 22 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 22 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = p, h(S2) = p
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] (Band 1) Solving for hyperplane #2
+[pluto] pluto_prog_constraints_lexmin (9 variables, 20 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 20 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = 0, h(S2) = 100p+i
+[pluto] pluto_auto_transform: band level 0; 2 hyperplane(s) found
+[pluto] pluto_diamond_tile
+	After dep 1; num_constraints: 9
+	After dep 2; num_constraints: 18
+	After dep 3; num_constraints: 27
+	After dep 4; num_constraints: 33
+	After all dependences: num constraints: 9, num variables: 9
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 4 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] updating DDG
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] updating DDG
+[pluto] Diamond tiling not possible/useful
+[pluto] pluto_auto_transform: successful, done
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 4 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (p, 0)
+loop types (loop, scalar)
+
+T(S2): (p, 100p+i)
+loop types (loop, loop)
+
+[pluto_tile] Outermost tilable bands
+(t1, t2, ) with stmts {S1, S2, }
+[pluto_tile] Innermost tilable bands
+(t1, t2, ) with stmts {S1, S2, }
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 4 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 0 dep(s) satisfied
+[Pluto] After tiling:
+T(S1): (p/32, 0, p, 0)
+loop types (loop, scalar, loop, scalar)
+
+T(S2): (p/32, (100p+i)/32, p, 100p+i)
+loop types (loop, loop, loop, loop)
+
+Total number of fused bands 1
+Band 0 to be fused with band 0
+Band 1 to be fused with band 0
+Bands for intra tile optimization 
+(t1, t2, ) with stmts {S1, S2, }
+Getting loop at depth  2
+[pluto-intra-tile-opt] Score for loop 0: 22
+t4 {loop with stmts: S2, }
+[pluto-intra-tile-opt] Score for loop 1: 72
+t3 {loop with stmts: S1, S2, }
+[pluto] intra_tile_opt: loop to be made innermost: t3 {loop with stmts: S1, S2, }
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 4 dep(s) satisfied
+[Pluto] After intra-tile optimize
+T(S1): (p/32, 0, 0, p)
+loop types (loop, scalar, loop, scalar)
+
+T(S2): (p/32, (100p+i)/32, 100p+i, p)
+loop types (loop, loop, loop, loop)
+
+[pluto] generating Cloog file...
+[pluto] using statement-wise -fs/-ls options: S1(3,4), S2(3,4), 
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[Pluto] Output written to out.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.026149s
+[pluto] Auto-transformation time: 0.001214s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.000366s
+[pluto] Code generation time: 0.046627s
+[pluto] Other/Misc time: 0.121573s
+[pluto] Total time: 0.195563s
+[pluto] All times: 0.026149 0.001214 0.046627 0.121573

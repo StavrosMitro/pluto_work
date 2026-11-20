@@ -1,0 +1,235 @@
+{
+  "version": 3,
+  "function": "kernel",
+  "adapter": "retained_fusion_groups",
+  "band": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "tiling_band": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "fixed_band_tiles": {},
+  "extents": {
+    "b0": 32,
+    "b1": 32,
+    "b2": 16,
+    "b3": 16
+  },
+  "keep_whole": [],
+  "coordinate_depths": {
+    "b0": 0,
+    "b1": 1,
+    "b2": 2,
+    "b3": 3
+  },
+  "coordinate_ranges": {
+    "b0": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "n"
+      ]
+    },
+    "b1": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "c"
+      ]
+    },
+    "b2": {
+      "lower": 0,
+      "upper": 15,
+      "source_iterators": [
+        "y"
+      ]
+    },
+    "b3": {
+      "lower": 0,
+      "upper": 15,
+      "source_iterators": [
+        "x"
+      ]
+    }
+  },
+  "schedule": {
+    "1": [
+      "n",
+      "c",
+      "y",
+      "x",
+      "0"
+    ],
+    "2": [
+      "n",
+      "c",
+      "y",
+      "x",
+      "1"
+    ],
+    "3": [
+      "n",
+      "c",
+      "y",
+      "x",
+      "2"
+    ],
+    "4": [
+      "n",
+      "c",
+      "y",
+      "x",
+      "3"
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "DX": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "Y": [
+      32,
+      16,
+      16,
+      32
+    ],
+    "DY": [
+      32,
+      16,
+      16,
+      32
+    ]
+  },
+  "array_element_bytes": {
+    "I": 4,
+    "DX": 4,
+    "Y": 4,
+    "DY": 4
+  },
+  "footprints": {
+    "I": "16*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+    "DX": "16*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+    "DY": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile"
+  },
+  "footprint_expression": "36*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+  "footprint_spans": {
+    "I": {
+      "spans": [
+        "d0_b0_tile",
+        "2*d2_b0_tile",
+        "2*d3_b0_tile",
+        "d1_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "DX": {
+      "spans": [
+        "d0_b0_tile",
+        "2*d2_b0_tile",
+        "2*d3_b0_tile",
+        "d1_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "DY": {
+      "spans": [
+        "d0_b0_tile",
+        "d2_b0_tile",
+        "d3_b0_tile",
+        "d1_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    }
+  },
+  "capacity_model": "Conservative union of accessed array byte boxes per outer tile; full dimensions for mixed/untiled/non-affine accesses. No cache residency or DRAM-traffic guarantee.",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vector_axis": "phase_specific_unchanged",
+  "vector_policy": "none",
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "objective_caveat": "Tile count of the conservative schedule-coordinate envelope, not measured cycles or exact executed tile count.",
+  "untiled_extents": {},
+  "tiling_flags": [
+    "--pet",
+    "--lastwriter",
+    "--maxfuse",
+    "--tile",
+    "--nointratileopt",
+    "--noprevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "statement_count": 4,
+  "outer_band_depths": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "numerical_validation": "pending",
+  "rvv_validated": false,
+  "board_run": false,
+  "reference": {
+    "combinations": 900,
+    "feasible": 885,
+    "minimum_tile_count": 8
+  },
+  "fusion_spec": {
+    "source": "/home/stavros/pluto_work/operators/minivggnet/standalone_20261116/pool1/NHWC/backward/scalar.c",
+    "source_sha256": "20e381a978cc4bc6e35186c7bd659e87a74669bb3b6ba354fcd8d89b0751157c",
+    "function": "kernel",
+    "layout": "NHWC",
+    "group": "maxpool_backward"
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/operators/minivggnet/standalone_20261116/pool1/NHWC/backward/scalar.c",
+      "sha256": "20e381a978cc4bc6e35186c7bd659e87a74669bb3b6ba354fcd8d89b0751157c"
+    }
+  },
+  "schedule_preservation": "Exact source identity schedule replayed through .precut to restore scalar/loop hyperplane types; no new affine scheduling choice",
+  "precut_sha256": "ddb178c8b984838725f2b17d990a0f38da8a2f411d612a85caf6fe1963d6566d",
+  "adapter_source_hashes": {
+    "fusion.py": "0f3878ddcf115d831d18679d7f3f68f5d7702940c758bccf7eabbccdce48a41f",
+    "flow.py": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe.py": "a984cf9fd44f286811b83b45d8c67caa16059981e504b83cbe4fef34f154b445",
+    "frontend.py": "6e9466b7661f2b56d7953e9e3e932528e64988c71ee02cc098ef00d4b1286fd1",
+    "solve.py": "fa5cc06471f518eedb3f73d3e92c36f81d75eee3200a3aa5dbf80eab1b50343f"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "vector_pragmas": 3,
+  "mac_vector_loops": 1,
+  "relu_vector_loops": 1,
+  "forward_and_relu_vector_order": true,
+  "expected_axis": "width/flat stream",
+  "loops": [
+    {
+      "line": 22,
+      "iterator": "t27",
+      "condition": "t27 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t15",
+            "t17",
+            "t19",
+            "t27"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "bias",
+          "indices": [
+            "t17"
+          ],
+          "coefficients": [
+            0
+          ],
+          "invariant": true,
+          "unit_stride": false
+        }
+      ],
+      "statements": [
+        "O[t15][t17][t19][t27] = bias[t17]"
+      ]
+    },
+    {
+      "line": 32,
+      "iterator": "t27",
+      "condition": "t27 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t15",
+            "t17",
+            "t19",
+            "t27"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "I",
+          "indices": [
+            "t15",
+            "t22",
+            "(t19 - (2 * t22)) + t24",
+            "((t27 - (2 * t22)) - (2 * t24)) + t26"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "W",
+          "indices": [
+            "t17",
+            "t22",
+            "((-2) * t22) + t24",
+            "(((-2) * t22) - (2 * t24)) + t26"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "invariant": true,
+          "unit_stride": false
+        }
+      ],
+      "statements": [
+        "O[t15][t17][t19][t27] += I[t15][t22][(t19 - (2 * t22)) + t24][((t27 - (2 * t22)) - (2 * t24)) + t26] * W[t17][t22][((-2) * t22) + t24][(((-2) * t22) - (2 * t24)) + t26]"
+      ]
+    },
+    {
+      "line": 42,
+      "iterator": "t27",
+      "condition": "t27 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "R",
+          "indices": [
+            "t15",
+            "t17",
+            "t19",
+            "t27"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t15",
+            "t17",
+            "t19",
+            "t27"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t15",
+            "t17",
+            "t19",
+            "t27"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        }
+      ],
+      "statements": [
+        "R[t15][t17][t19][t27] = (O[t15][t17][t19][t27] > 0.0f) ? (O[t15][t17][t19][t27]) : (0.0f)"
+      ]
+    }
+  ],
+  "prior_output": "conv/minivggnet/conv1_2/fwd_relu/NCHW/pluto_fusion_20261115/out.c",
+  "prior_sha256": "0b625856c1d2ceb048555a748cadec37f7ac07d7e4ddb21fd67a49ad5eaff8f4",
+  "source_sha256": "5c5e11c769741ecd188a06b08bc582156557c13b3122f935bb4a3feca050b8da",
+  "cache_tiling": false,
+  "rvv_generated": false,
+  "numeric_validation": "PASS: three native datasets",
+  "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+}

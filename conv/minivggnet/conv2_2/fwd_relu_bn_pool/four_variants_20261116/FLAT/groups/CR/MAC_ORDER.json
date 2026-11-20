@@ -1,0 +1,13 @@
+{
+  "changed": true,
+  "changes": [
+    {
+      "axis": "t3",
+      "before": "for (t3 = 0; t3 <= 287; t3++)\n{\n  O[t1][t2][t3] = bias[t2];\n  ;\n  for (t4 = 0; t4 <= 63; t4++)\n  {\n    for (t5 = 2 * t4; t5 <= ((2 * t4) + 2); t5++)\n    {\n      for (t6 = 0; t6 <= 2; t6++)\n      {\n        O[t1][t2][t3] += I[t1][t4][(t3 + (18 * (((-2) * t4) + t5))) + t6] * W[t2][t4][((-2) * t4) + t5][t6];\n        ;\n      }\n\n    }\n\n  }\n\n  R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f);\n  ;\n}\n",
+      "after": "for (t3 = 0; t3 <= 287; t3++)\n{\n  O[t1][t2][t3] = bias[t2];\n}\n\nfor (t4 = 0; t4 <= 63; t4++)\n{\n  for (t5 = 2 * t4; t5 <= ((2 * t4) + 2); t5++)\n  {\n    for (t6 = 0; t6 <= 2; t6++)\n    {\n      for (t3 = 0; t3 <= 287; t3++)\n      {\n        O[t1][t2][t3] += I[t1][t4][(t3 + (18 * (((-2) * t4) + t5))) + t6] * W[t2][t4][((-2) * t4) + t5][t6];\n        ;\n      }\n\n    }\n\n  }\n\n}\n\nfor (t3 = 0; t3 <= 287; t3++)\n{\n  R[t1][t2][t3] = (O[t1][t2][t3] > 0.0f) ? (O[t1][t2][t3]) : (0.0f);\n}\n",
+      "changed": true
+    }
+  ],
+  "policy": "output x/t innermost only in MAC; original reduction order retained",
+  "compiler_vectorization_claim": false
+}

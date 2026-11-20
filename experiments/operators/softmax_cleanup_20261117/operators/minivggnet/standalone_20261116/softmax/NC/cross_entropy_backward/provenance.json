@@ -1,0 +1,167 @@
+{
+  "layer": "softmax",
+  "family": "softmax",
+  "channels": 100,
+  "height": 1,
+  "layout": "NC",
+  "mode": "cross_entropy_backward",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "E": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "DY": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "DX": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "maximum": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "total": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "dot": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "loss": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "labels": [
+      "int",
+      [
+        32
+      ]
+    ],
+    "onehot": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ]
+  },
+  "body": "for(int n=0;n<32;n++){\nfor(int i=0;i<100;i++) DX[n][i]=(Y[n][i]-onehot[n][i])*(1.0f/32);\n}",
+  "observed": [
+    "DX"
+  ],
+  "identity": "softmax_NC_cross_entropy_backward",
+  "directory": "operators/minivggnet/standalone_20261116/softmax/NC/cross_entropy_backward",
+  "scalar_sha256": "a3ef448b0cb830b05872d040dd48341300f32465c6d8e2a4ab5ff525b2085d57",
+  "overcomputation": false,
+  "tiling": "PASS",
+  "tiled_sha256": "395bfc5a39bff26c1a66a2fb2c5cc8427d106c6b30bae73b52027d42bd2ae528",
+  "tiling_report": "experiments/operators/vggnet_20261116/tiling_fused/a3ef448b0cb830b05872d040dd48341300f32465c6d8e2a4ab5ff525b2085d57/result.json",
+  "cache_tiles": [
+    32,
+    100
+  ],
+  "cache_band": [
+    "b0",
+    "b1"
+  ],
+  "simple_sha256": "870e5a2f3331c1a3ac0a7b699605cd9d77ef9ba13b9129341d1a1228a1ad0593",
+  "host_sha256": "4cfefeabf5490ab06755452540b20618a00049cf1a116767c0e22ff545171dbb",
+  "register_unrolling": false,
+  "target_vlen": 512,
+  "lmul": 1,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 1,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [],
+  "packet_register_peak": 4,
+  "packet_sites": [
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0
+    }
+  ],
+  "approximate_exp": false,
+  "compiled_abis": [
+    "spike_lp64d",
+    "fpga_lp64"
+  ],
+  "native_validated": true,
+  "actual_spike_vlens": [
+    512
+  ],
+  "numerical_validation": "PASS_3_DATASETS",
+  "numerical_policy": "BIT_EXACT",
+  "actual_machine_audit": "PASS_BOTH_ABIS",
+  "fpga_executed": false,
+  "tiled_leaf_geometry": [
+    {
+      "iterator": "t4",
+      "writes": [
+        "DX"
+      ],
+      "accesses": [
+        {
+          "array": "DX",
+          "logical_axes": [
+            "t4"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "Y",
+          "logical_axes": [
+            "t4"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "onehot",
+          "logical_axes": [
+            "t4"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    }
+  ],
+  "rvv_report": "results/operators/vggnet_20261116/rvv/CHECKS.json",
+  "machine_directory": "results/operators/vggnet_20261116/rvv/870e5a2f3331c1a3ac0a7b699605cd9d77ef9ba13b9129341d1a1228a1ad0593"
+}

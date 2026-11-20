@@ -1,5 +1,10 @@
 # Tile sizes με TileMind (χωρίς patches)
 
+**2026-11-14, FC1:** νέο πλήρες forward/dWeights flow, vector tile512 από το εφικτό pool και15 επιλέξιμα VLEN/LMUL profiles ανά pass.
+Το υπάρχον FC `unroll.py` επεκτάθηκε σε maximal row×SIMD-strip blocks με double buffering.
+110 physical sources,132 architecture entries: όλες host/Spike PASS, δύο datasets και πλήρη outputs, όλα FPGA-ABI compiled.
+Δεν έγινε FPGA εκτέλεση. [Report](../fc/minivggnet/fc1/TILEMIND.md).
+
 **Τρέχουσα οργάνωση:**128 kernels αποδεδειγμένα κοινά για VLEN256–8192,
 με φακέλους χωρίς `vXXX`, και4.446 dependent folders με αρχικό όνομα.
 Διαγράφηκαν170 αντίγραφα κοινών kernels χωρίς αλλαγή RVV C. Πρόσθετα20
@@ -12,8 +17,8 @@ Spike checks με το ίδιο binary/kernel πέρασαν έωςVLEN4096. Ο 
 variants από18 MiniVGG cases, με αμετάβλητα cache tiles. Όλα compiled στον
 coroni και69 full-output native/Spike δείγματα πέρασαν. Δεν εφαρμόστηκαν
 minimum-register/coverage thresholds ή το runtime pass-count φίλτρο στην
-παραγωγή. [Report](../tss/tilemind/minivgg/README.md) και
-[clickable index](../tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/INDEX.md).
+παραγωγή. [Report](../conv/minivggnet/_shared/tilemind_suite/README.md) και
+[clickable index](../results/tilemind/minivgg_conv1_1_conv2_1_n32/INDEX.md).
 
 **Προηγούμενη εντολή:** διαγράφηκαν όλα τα generated unrolls του τελευταίου
 conv1_1/conv2_1 flow, τοπικά και στον coroni, μαζί με τα παράγωγα RVV builds
@@ -26,22 +31,22 @@ forward/dInput/dWeights, NCHW/FLAT/NHWC, N=32), με tiled scalar C και νέ�
 unroll scripts. 2.143 variants / 1.330 διαφορετικά sources, compilation και
 στον coroni με 20 workers, full-output scalar checks 18/18 και representative
 native/Spike checks 18/18. Δεν έγινε board run ή επιλογή ταχύτερου U με κύκλους.
-[Report](../tss/tilemind/minivgg/README.md) ·
-[Αρχεία](../tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/INDEX.md).
+[Report](../conv/minivggnet/_shared/tilemind_suite/README.md) ·
+[Αρχεία](../results/tilemind/minivgg_conv1_1_conv2_1_n32/INDEX.md).
 Η αναφορά παρακάτω ότι δεν έγινε RVV/Spike αφορά την παλιότερη εκτέλεση NHWC S2.
 
-Χάρτης αρχείων: [tss/tilemind/](../tss/tilemind/README.md). Αξιολόγηση: 2026-11-09. Οργάνωση αρχείων: 2026-11-10.
+Χάρτης αρχείων: [tss/tilemind/](../tools/tilemind/README.md). Αξιολόγηση: 2026-11-09. Οργάνωση αρχείων: 2026-11-10.
 Το αυθεντικό repository εγκαταστάθηκε στο `~/TileMind`, στο commit `29eccd85ad47751124593f07d158099d15c035a4`, χωρίς patches.
 Ολόκληρο το παλιό demo, μαζί με `run.py`, `tilemind.patch`, patched solver copies και logs, μεταφέρθηκε στο
 `/tmp/tilemind_patches_2026-11-10_tjfcrflj/demo_tilemind_dinput/`. Η μεταφορά ελέγχθηκε με hashes.
 Τα runs χωρίς patch υπήρχαν μόνο στο scratchpad: `s2_flow.py`, `s2_dinput.py`, `review_model.py`. **Χάθηκαν με την επανεκκίνηση της 2026-11-10.** Τα αποτελέσματά τους σώζονται μόνο σε αυτό το αρχείο και στο memory.
 Το ιστορικό `run.py` εφαρμόζει 2 patches· δεν αποτελεί τον νέο adapter.
-Ο νέος adapter χωρίς patches υλοποιήθηκε στο `tss/tilemind/{kernel.py,frontend.py,solve.py}`.
+Ο νέος adapter χωρίς patches υλοποιήθηκε στο `tools/tilemind{kernel.py,frontend.py,solve.py}`.
 Το `input_parser.py` κανονικοποιεί αντίγραφο του δικού μας C και καλεί τις αυθεντικές
 TileMind συναρτήσεις loop/access analysis, χωρίς host probes ή αλλαγές upstream.
 Υποστηρίζει ορθογώνια affine kernels, permutation schedules και μία fused band,
 με συντηρητικά byte footprints και objective πλήθους tiles. Δεν ανακτά τη χαμένη traffic heuristic.
-Επεξήγηση: [CODEBASE.md](../tss/tilemind/CODEBASE.md).
+Επεξήγηση: [CODEBASE.md](../tools/tilemind/CODEBASE.md).
 Το νέο `flow.py` συνδέει retained C → πραγματική Pluto band από log → TileMind
 με μεταβλητές μόνο για την band → stock Pluto με τα ίδια input/flags.
 Οι εκτός-band άξονες συνεισφέρουν πλήρη extents στο LLC footprint.

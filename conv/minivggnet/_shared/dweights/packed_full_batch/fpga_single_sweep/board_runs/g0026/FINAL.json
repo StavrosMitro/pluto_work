@@ -1,0 +1,61 @@
+{
+  "task_id": 26,
+  "row": {
+    "layer": "conv1_2",
+    "vlen": 512,
+    "entry": "conv1_2_dweights_v512_packed_full_batch",
+    "name": "v512_historical_packed_full_batch",
+    "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/packed_full_batch/n32_fp32/kernels/v512/rvv.c",
+    "rvv_sha256": "adadc5872abb8ba896fc31d3dd26073f0c1acb32267328ad56f1c58a1c40dbe2",
+    "operation": "dweights",
+    "implementation": "packed_full_batch",
+    "lmul": 1,
+    "rows": 16,
+    "strips": 1,
+    "N": 32,
+    "C": 32,
+    "K": 32,
+    "H": 32,
+    "W": 32,
+    "outputs": 9216,
+    "batch_tile": 32,
+    "batch_panels": 1,
+    "old_batch_tile": 1,
+    "scratch_buffers": {
+      "dw_a": 4194304,
+      "dw_b": 37749888,
+      "dw_partial": 36864
+    },
+    "original_source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v512_packed.c",
+    "original_source_sha256": "d34aeae9b4891fb7fa95c250248016c5b9df2f64dd9dd447e516fb057a55289b",
+    "gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+    "hardware_changes": [
+      "DW_TN changed to32",
+      "Entry function renamed"
+    ],
+    "task_id": 26,
+    "bitstream": "L4_V512",
+    "repeat": 3
+  },
+  "binary_sha256": "d037ebf83048a35693858c533fa711bfbfe8ed8d101d3c76570486ae5806ce67",
+  "image_key": "g0024",
+  "result": "TIMEOUT",
+  "attempts": [
+    {
+      "result": "TIMEOUT",
+      "records": [],
+      "timestamp_utc": "2026-11-16T12:05:22.881337+00:00",
+      "timeout_seconds": 60,
+      "programmed_pl": false,
+      "pl_epoch": 5,
+      "bitstream": {
+        "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+        "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+      },
+      "reset_load": true,
+      "ddr_binary_verified": true,
+      "result_sha256": "3575a4479ff974386e2e6cba62290913494c3aeb83680242fb45352a77ef990f",
+      "invocation_id": "246961c81bc147b99bbcbeb344254da7"
+    }
+  ]
+}

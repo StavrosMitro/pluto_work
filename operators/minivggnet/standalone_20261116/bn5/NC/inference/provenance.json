@@ -1,0 +1,258 @@
+{
+  "layer": "bn5",
+  "family": "batchnorm",
+  "channels": 512,
+  "height": 1,
+  "layout": "NC",
+  "mode": "inference",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "Xnorm": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "DY": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "DX": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "DXnorm": [
+      "float",
+      [
+        32,
+        1,
+        1,
+        512
+      ]
+    ],
+    "bn_gamma": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "bn_beta": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "bn_mean": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "bn_var": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "running_mean": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "running_var": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "bn_sum": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "bn_sqsum": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "invstd": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "DG": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "DB": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "S1": [
+      "float",
+      [
+        512
+      ]
+    ],
+    "S2": [
+      "float",
+      [
+        512
+      ]
+    ]
+  },
+  "body": "for(int c=0;c<512;c++){\ninvstd[c]=1.0f/sqrtf(running_var[c]+0.00001);\nfor(int n=0;n<32;n++){\nY[n][0][0][c]=(bn_gamma[c]*(I[n][0][0][c]-running_mean[c]))*invstd[c]+bn_beta[c];\n}\n}",
+  "observed": [
+    "Y",
+    "Xnorm",
+    "bn_mean",
+    "bn_var",
+    "running_mean",
+    "running_var"
+  ],
+  "identity": "bn5_NC_inference",
+  "directory": "operators/minivggnet/standalone_20261116/bn5/NC/inference",
+  "scalar_sha256": "6faeb9ef05c7fcca9dccf9f69a0b7795c9c14dc8e036c666a5585e08456e45e8",
+  "overcomputation": false,
+  "fusion": "PLUTO_MAXFUSE",
+  "fused_sha256": "3754b8430119e62e2f1c362e1c9f5d322fa0ca4b4bb022313ae2c075d72b9cfb",
+  "fusion_directory": "experiments/operators/vggnet_20261116/fusion/6faeb9ef05c7fcca9dccf9f69a0b7795c9c14dc8e036c666a5585e08456e45e8",
+  "tiling": "PASS",
+  "tiled_sha256": "4f0753cb7ff3e7be6341d14337552161e6640193e2ebd10d69f59e5b073a237a",
+  "tiling_report": "experiments/operators/vggnet_20261116/tiling_fused/3754b8430119e62e2f1c362e1c9f5d322fa0ca4b4bb022313ae2c075d72b9cfb/result.json",
+  "cache_tiles": [
+    512,
+    32
+  ],
+  "cache_band": [
+    "b0",
+    "b1"
+  ],
+  "simple_sha256": "0da9c3656b710cfbe381a6d87db567592883ff85c85b66e389d97d6f00b8c4a7",
+  "host_sha256": "7d07f2a488105de72117046edf6e0fbecc91dfefc5126e5a007f1ba1c4249455",
+  "register_unrolling": false,
+  "target_vlen": 512,
+  "lmul": 1,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 1,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [],
+  "packet_register_peak": 5,
+  "packet_sites": [
+    {
+      "scalar_finalization": [
+        "sqrtf"
+      ],
+      "axis": "t5"
+    },
+    {
+      "axis": "t7",
+      "stores": 1,
+      "reductions": 0
+    }
+  ],
+  "approximate_exp": false,
+  "pluto_maxfuse_sha256": "3754b8430119e62e2f1c362e1c9f5d322fa0ca4b4bb022313ae2c075d72b9cfb",
+  "compiled_abis": [
+    "spike_lp64d",
+    "fpga_lp64"
+  ],
+  "native_validated": true,
+  "actual_spike_vlens": [
+    512
+  ],
+  "numerical_validation": "PASS_3_DATASETS",
+  "numerical_policy": "BIT_EXACT",
+  "actual_machine_audit": "PASS_BOTH_ABIS",
+  "fpga_executed": false,
+  "tiled_leaf_geometry": [
+    {
+      "iterator": "t5",
+      "writes": [
+        "invstd"
+      ],
+      "accesses": [
+        {
+          "array": "invstd",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "running_var",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": true
+    },
+    {
+      "iterator": "t7",
+      "writes": [
+        "Y"
+      ],
+      "accesses": [
+        {
+          "array": "Y",
+          "logical_axes": [
+            "n"
+          ],
+          "byte_stride": 2048
+        },
+        {
+          "array": "I",
+          "logical_axes": [
+            "n"
+          ],
+          "byte_stride": 2048
+        }
+      ],
+      "scalar_finalization": false
+    }
+  ],
+  "rvv_report": "results/operators/vggnet_20261116/rvv/CHECKS.json",
+  "machine_directory": "results/operators/vggnet_20261116/rvv/0da9c3656b710cfbe381a6d87db567592883ff85c85b66e389d97d6f00b8c4a7"
+}

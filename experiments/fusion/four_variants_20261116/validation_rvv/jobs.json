@@ -1,0 +1,2542 @@
+[
+  {
+    "layout": "NCHW",
+    "variant": "H1",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/tiled.c",
+      "source_sha256": "8998c0fa2dac45454c868839c4989d139bc164406c03bdb45a0ee9fe7966ab57",
+      "output_sha256": "5c0b1d602a80a97b73c3e0be6f77ca27a1ff3952a5f6fb52e6cc0c2ae22a3384",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9][t11] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t17",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9][t17] += I[t7][t11][(t9 - (2 * t11)) + t13][((((-2) * t11) - (2 * t13)) + t15) + t17] * W[t5][t11][((-2) * t11) + t13][(((-2) * t11) - (2 * t13)) + t15]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 1,
+          "source": [
+            "R[t7][t5][t9][t11] = (O[t7][t5][t9][t11] > 0.0f) ? (O[t7][t5][t9][t11]) : (0.0f)",
+            "bn_sum[t5] += R[t7][t5][t9][t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5]) * (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][0][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]",
+            "PoolIdx[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75])) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (0) : (((Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) && (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (2) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (1) : (3)))",
+            "P[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) >= ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))) ? ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]",
+            "PoolIdx[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75])) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (0) : (((Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) && (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (2) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (1) : (3)))",
+            "P[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) >= ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))) ? ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 19,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NCHW_H1",
+    "source_sha256": "5c0b1d602a80a97b73c3e0be6f77ca27a1ff3952a5f6fb52e6cc0c2ae22a3384",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "0d1abef4ad6ea81b978010d2c03b0d24d9f3dd1b725d2deb1d4e5bfcf6222f2e",
+    "spike_driver_sha256": "78ec5da879ab88db79e4721adb3ee44c3fa2a4c08bb2e6639929157d42a46577"
+  },
+  {
+    "layout": "NCHW",
+    "variant": "H2",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H2",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H2/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H2/tiled.c",
+      "source_sha256": "9e7bc60d181b56bbc4d729bcfff8282034472977396dc4f20964d59306ef3cb5",
+      "output_sha256": "cf0667ec42d3cef35b3116fae10ae1466894dc1d0ba4dc0ff104f87354abebdb",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t21",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t15][t17][t19][t21] = bias[t17]"
+          ]
+        },
+        {
+          "axis": "t27",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t15][t17][t19][t27] += I[t15][t21][(t19 - (2 * t21)) + t23][((((-2) * t21) - (2 * t23)) + t25) + t27] * W[t17][t21][((-2) * t21) + t23][(((-2) * t21) - (2 * t23)) + t25]"
+          ]
+        },
+        {
+          "axis": "t21",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t15][t17][t19][t21] = (O[t15][t17][t19][t21] > 0.0f) ? (O[t15][t17][t19][t21]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][t9][t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5]) * (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][0][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]",
+            "PoolIdx[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75])) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (0) : (((Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) && (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (2) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (1) : (3)))",
+            "P[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) >= ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))) ? ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]",
+            "PoolIdx[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75])) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (0) : (((Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) && (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (2) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (1) : (3)))",
+            "P[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) >= ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))) ? ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 20,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NCHW_H2",
+    "source_sha256": "cf0667ec42d3cef35b3116fae10ae1466894dc1d0ba4dc0ff104f87354abebdb",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "0d1abef4ad6ea81b978010d2c03b0d24d9f3dd1b725d2deb1d4e5bfcf6222f2e",
+    "spike_driver_sha256": "78ec5da879ab88db79e4721adb3ee44c3fa2a4c08bb2e6639929157d42a46577"
+  },
+  {
+    "layout": "NCHW",
+    "variant": "H3",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H3",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H3/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H3/tiled.c",
+      "source_sha256": "e237a2505a9f8f319c32a7f80c5f7f2926365670a07947b5a3a2f243a46fa4b5",
+      "output_sha256": "0a31be0082f9f7414f681bcd665310dd573957d0e487f6510fc191babe556cc4",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t21",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t15][t17][t19][t21] = bias[t17]"
+          ]
+        },
+        {
+          "axis": "t27",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t15][t17][t19][t27] += I[t15][t21][(t19 - (2 * t21)) + t23][((((-2) * t21) - (2 * t23)) + t25) + t27] * W[t17][t21][((-2) * t21) + t23][(((-2) * t21) - (2 * t23)) + t25]"
+          ]
+        },
+        {
+          "axis": "t21",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t15][t17][t19][t21] = (O[t15][t17][t19][t21] > 0.0f) ? (O[t15][t17][t19][t21]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][t9][t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5]) * (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][0][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) >= ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))) ? ((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1])) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (0) : (((Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1]) && (Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (2) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 17,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NCHW_H3",
+    "source_sha256": "0a31be0082f9f7414f681bcd665310dd573957d0e487f6510fc191babe556cc4",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "0d1abef4ad6ea81b978010d2c03b0d24d9f3dd1b725d2deb1d4e5bfcf6222f2e",
+    "spike_driver_sha256": "78ec5da879ab88db79e4721adb3ee44c3fa2a4c08bb2e6639929157d42a46577"
+  },
+  {
+    "layout": "NCHW",
+    "variant": "H4",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4/tiled.c",
+      "source_sha256": "45dcc869e9b5bc3757974550483d2d7fe96d737eb8609ce3c7a3dbd6a43426c6",
+      "output_sha256": "679c8f08d06ccb6dc89122729a7345ce0648f66fa2615afc788a1f4e9384dba2",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9][t11] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t17",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9][t17] += I[t7][t11][(t9 - (2 * t11)) + t13][((((-2) * t11) - (2 * t13)) + t15) + t17] * W[t5][t11][((-2) * t11) + t13][(((-2) * t11) - (2 * t13)) + t15]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 1,
+          "source": [
+            "R[t7][t5][t9][t11] = (O[t7][t5][t9][t11] > 0.0f) ? (O[t7][t5][t9][t11]) : (0.0f)",
+            "bn_sum[t5] += R[t7][t5][t9][t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5]) * (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][0][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) >= ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))) ? ((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1])) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (0) : (((Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1]) && (Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (2) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 16,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NCHW_H4",
+    "source_sha256": "679c8f08d06ccb6dc89122729a7345ce0648f66fa2615afc788a1f4e9384dba2",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "0d1abef4ad6ea81b978010d2c03b0d24d9f3dd1b725d2deb1d4e5bfcf6222f2e",
+    "spike_driver_sha256": "78ec5da879ab88db79e4721adb3ee44c3fa2a4c08bb2e6639929157d42a46577"
+  },
+  {
+    "layout": "FLAT",
+    "variant": "H1",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/tiled.c",
+      "source_sha256": "445730f0ba077dabcec63f21394decfe149cfca669be2dd7ea8523fd4d09b837",
+      "output_sha256": "9c80d6af0d83c3da74f0eb36ea34de7b0a6168a597c6f67c345e3c8af1f50f25",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t15] += I[t7][t9][((((-38) * t9) + (16 * t11)) + t13) + t15] * W[t5][t9][((-2) * t9) + t11][(((-2) * t9) - (2 * t11)) + t13]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t7][t5][t9] = (O[t7][t5][t9] > 0.0f) ? (O[t7][t5][t9]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][(3 * t9) + t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][(3 * t9) + t11] - bn_mean[t5]) * (R[t7 - 31][t5][(3 * t9) + t11] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7] = (R[0][t5][t7] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7] = (bn_gamma[t5] * Xnorm[0][t5][0][t7]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][2 * t4][t9] = (R[0][t5][((18 * 2) * t4) + t9] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][2 * t4][t9] = (bn_gamma[t5] * Xnorm[0][t5][2 * t4][t9]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][(2 * t4) + 1][t9] = (R[0][t5][(18 * ((2 * t4) + 1)) + t9] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][(2 * t4) + 1][t9] = (bn_gamma[t5] * Xnorm[0][t5][(2 * t4) + 1][t9]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "PoolIdx[0][t5][(((2 * t4) + 1) - 1) / 2][(t9 - 1) / 2] = (((Y[0][t5][((2 * t4) + 1) - 1][t9 - 1] >= Y[0][t5][(2 * t4) + 1][t9 - 1]) && (Y[0][t5][((2 * t4) + 1) - 1][t9 - 1] >= Y[0][t5][((2 * t4) + 1) - 1][t9])) && (Y[0][t5][((2 * t4) + 1) - 1][t9 - 1] >= Y[0][t5][(2 * t4) + 1][t9])) ? (0) : (((Y[0][t5][(2 * t4) + 1][t9 - 1] >= Y[0][t5][((2 * t4) + 1) - 1][t9]) && (Y[0][t5][(2 * t4) + 1][t9 - 1] >= Y[0][t5][(2 * t4) + 1][t9])) ? (2) : ((Y[0][t5][((2 * t4) + 1) - 1][t9] >= Y[0][t5][(2 * t4) + 1][t9]) ? (1) : (3)))"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "P[0][t5][(((2 * t4) + 1) - 1) / 2][(t9 - 1) / 2] = (((Y[0][t5][((2 * t4) + 1) - 1][t9 - 1] >= Y[0][t5][(2 * t4) + 1][t9 - 1]) ? (Y[0][t5][((2 * t4) + 1) - 1][t9 - 1]) : (Y[0][t5][(2 * t4) + 1][t9 - 1])) >= ((Y[0][t5][((2 * t4) + 1) - 1][t9] >= Y[0][t5][(2 * t4) + 1][t9]) ? (Y[0][t5][((2 * t4) + 1) - 1][t9]) : (Y[0][t5][(2 * t4) + 1][t9]))) ? ((Y[0][t5][((2 * t4) + 1) - 1][t9 - 1] >= Y[0][t5][(2 * t4) + 1][t9 - 1]) ? (Y[0][t5][((2 * t4) + 1) - 1][t9 - 1]) : (Y[0][t5][(2 * t4) + 1][t9 - 1])) : ((Y[0][t5][((2 * t4) + 1) - 1][t9] >= Y[0][t5][(2 * t4) + 1][t9]) ? (Y[0][t5][((2 * t4) + 1) - 1][t9]) : (Y[0][t5][(2 * t4) + 1][t9]))"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][1][t9] = (R[0][t5][(18 * 1) + t9] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][1][t9] = (bn_gamma[t5] * Xnorm[0][t5][1][t9]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "PoolIdx[0][t5][(1 - 1) / 2][(t9 - 1) / 2] = (((Y[0][t5][1 - 1][t9 - 1] >= Y[0][t5][1][t9 - 1]) && (Y[0][t5][1 - 1][t9 - 1] >= Y[0][t5][1 - 1][t9])) && (Y[0][t5][1 - 1][t9 - 1] >= Y[0][t5][1][t9])) ? (0) : (((Y[0][t5][1][t9 - 1] >= Y[0][t5][1 - 1][t9]) && (Y[0][t5][1][t9 - 1] >= Y[0][t5][1][t9])) ? (2) : ((Y[0][t5][1 - 1][t9] >= Y[0][t5][1][t9]) ? (1) : (3)))"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "P[0][t5][(1 - 1) / 2][(t9 - 1) / 2] = (((Y[0][t5][1 - 1][t9 - 1] >= Y[0][t5][1][t9 - 1]) ? (Y[0][t5][1 - 1][t9 - 1]) : (Y[0][t5][1][t9 - 1])) >= ((Y[0][t5][1 - 1][t9] >= Y[0][t5][1][t9]) ? (Y[0][t5][1 - 1][t9]) : (Y[0][t5][1][t9]))) ? ((Y[0][t5][1 - 1][t9 - 1] >= Y[0][t5][1][t9 - 1]) ? (Y[0][t5][1 - 1][t9 - 1]) : (Y[0][t5][1][t9 - 1])) : ((Y[0][t5][1 - 1][t9] >= Y[0][t5][1][t9]) ? (Y[0][t5][1 - 1][t9]) : (Y[0][t5][1][t9]))"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][0][t9] = (R[t7 - 62][t5][t9] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][0][t9] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][0][t9]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9][t11] = (R[t7 - 62][t5][(18 * t9) + t11] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9][t11] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9][t11]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "PoolIdx[t7 - 62][t5][(t9 - 1) / 2][(t11 - 1) / 2] = (((Y[t7 - 62][t5][t9 - 1][t11 - 1] >= Y[t7 - 62][t5][t9][t11 - 1]) && (Y[t7 - 62][t5][t9 - 1][t11 - 1] >= Y[t7 - 62][t5][t9 - 1][t11])) && (Y[t7 - 62][t5][t9 - 1][t11 - 1] >= Y[t7 - 62][t5][t9][t11])) ? (0) : (((Y[t7 - 62][t5][t9][t11 - 1] >= Y[t7 - 62][t5][t9 - 1][t11]) && (Y[t7 - 62][t5][t9][t11 - 1] >= Y[t7 - 62][t5][t9][t11])) ? (2) : ((Y[t7 - 62][t5][t9 - 1][t11] >= Y[t7 - 62][t5][t9][t11]) ? (1) : (3)))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 2,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "P[t7 - 62][t5][(t9 - 1) / 2][(t11 - 1) / 2] = (((Y[t7 - 62][t5][t9 - 1][t11 - 1] >= Y[t7 - 62][t5][t9][t11 - 1]) ? (Y[t7 - 62][t5][t9 - 1][t11 - 1]) : (Y[t7 - 62][t5][t9][t11 - 1])) >= ((Y[t7 - 62][t5][t9 - 1][t11] >= Y[t7 - 62][t5][t9][t11]) ? (Y[t7 - 62][t5][t9 - 1][t11]) : (Y[t7 - 62][t5][t9][t11]))) ? ((Y[t7 - 62][t5][t9 - 1][t11 - 1] >= Y[t7 - 62][t5][t9][t11 - 1]) ? (Y[t7 - 62][t5][t9 - 1][t11 - 1]) : (Y[t7 - 62][t5][t9][t11 - 1])) : ((Y[t7 - 62][t5][t9 - 1][t11] >= Y[t7 - 62][t5][t9][t11]) ? (Y[t7 - 62][t5][t9 - 1][t11]) : (Y[t7 - 62][t5][t9][t11]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 23,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "FLAT_H1",
+    "source_sha256": "9c80d6af0d83c3da74f0eb36ea34de7b0a6168a597c6f67c345e3c8af1f50f25",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "de127a9f04adb7f0404c3bddfdae4318e98510b9d6039c0b740cbe7422704dc8",
+    "spike_driver_sha256": "e56a8e7b88373053679a031cdbba26baf61ca985ba3b299cfde3a41056e9a193"
+  },
+  {
+    "layout": "FLAT",
+    "variant": "H2",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H2",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H2/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H2/tiled.c",
+      "source_sha256": "dc07d36dc11ef4ee483c365e60c71fbdb947d0ecb1c822d22a73cc3f9c38966a",
+      "output_sha256": "2b4d76f0d21a6b5798aa3132592e9fb1e9e1b994fe0ced800b0e00ddd84058e3",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t9][t11][t13] = bias[t11]"
+          ]
+        },
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t9][t11][t19] += I[t9][t13][((((-36) * t13) + (18 * t15)) + t17) + t19] * W[t11][t13][((-2) * t13) + t15][t17]"
+          ]
+        },
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t9][t11][t13] = (O[t9][t11][t13] > 0.0f) ? (O[t9][t11][t13]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][(18 * t9) + t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][((18 * t9) + t11) - 285] - bn_mean[t5]) * (R[t7 - 31][t5][((18 * t9) + t11) - 285] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][((18 * t7) + t9) - 570] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][((18 * t7) + t9) - 570] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][((18 * t7) + t9) - 570] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]",
+            "PoolIdx[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75])) && (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (0) : (((Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) && (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75])) ? (2) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (1) : (3)))",
+            "P[0][t5][t7 - 38][t9 - 38] = (((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) >= ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))) ? ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 76] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 76]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 76]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 76])) : ((Y[0][t5][(2 * t7) - 76][(2 * t9) - 75] >= Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]) ? (Y[0][t5][(2 * t7) - 76][(2 * t9) - 75]) : (Y[0][t5][(2 * t7) - 75][(2 * t9) - 75]))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][((18 * t9) + t11) - 570] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][((18 * t9) + t11) - 570] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][((18 * t9) + t11) - 570] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]",
+            "PoolIdx[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75])) && (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (0) : (((Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) && (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75])) ? (2) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (1) : (3)))",
+            "P[t7 - 62][t5][t9 - 38][t11 - 38] = (((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) >= ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))) ? ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 76]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 76])) : ((Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75] >= Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]) ? (Y[t7 - 62][t5][(2 * t9) - 76][(2 * t11) - 75]) : (Y[t7 - 62][t5][(2 * t9) - 75][(2 * t11) - 75]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 20,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "FLAT_H2",
+    "source_sha256": "2b4d76f0d21a6b5798aa3132592e9fb1e9e1b994fe0ced800b0e00ddd84058e3",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "de127a9f04adb7f0404c3bddfdae4318e98510b9d6039c0b740cbe7422704dc8",
+    "spike_driver_sha256": "e56a8e7b88373053679a031cdbba26baf61ca985ba3b299cfde3a41056e9a193"
+  },
+  {
+    "layout": "FLAT",
+    "variant": "H3",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H3",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H3/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H3/tiled.c",
+      "source_sha256": "466f83448328c9eab3ef1f520c635efb684ed6b06e5240febc753767f7ca9ad0",
+      "output_sha256": "3ffd33805f5867007f1afc1b782173464f07f4519d7dd8b30215a2849b89042e",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t9][t11][t13] = bias[t11]"
+          ]
+        },
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t9][t11][t19] += I[t9][t13][((((-36) * t13) + (18 * t15)) + t17) + t19] * W[t11][t13][((-2) * t13) + t15][t17]"
+          ]
+        },
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t9][t11][t13] = (O[t9][t11][t13] > 0.0f) ? (O[t9][t11][t13]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][(18 * t9) + t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][((18 * t9) + t11) - 285] - bn_mean[t5]) * (R[t7 - 31][t5][((18 * t9) + t11) - 285] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][t5][0][0] = (R[0][t5][0] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][t5][0][0] = (bn_gamma[t5] * Xnorm[0][t5][0][0]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][((18 * t7) + t9) - 570] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][((18 * t9) + t11) - 570] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) >= ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))) ? ((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1])) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (0) : (((Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1]) && (Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (2) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 17,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "FLAT_H3",
+    "source_sha256": "3ffd33805f5867007f1afc1b782173464f07f4519d7dd8b30215a2849b89042e",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "de127a9f04adb7f0404c3bddfdae4318e98510b9d6039c0b740cbe7422704dc8",
+    "spike_driver_sha256": "e56a8e7b88373053679a031cdbba26baf61ca985ba3b299cfde3a41056e9a193"
+  },
+  {
+    "layout": "FLAT",
+    "variant": "H4",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H4",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H4/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H4/tiled.c",
+      "source_sha256": "587dc0e5603e059b428ad83dbb78512b195a7a0f92c8820042e2408e1d6dcf96",
+      "output_sha256": "57bb8059953d9b1931a7733b94d2ab5c00ac6b33f4208519d64e83f92b983ef5",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t9] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t7][t5][t15] += I[t7][t9][((((-38) * t9) + (16 * t11)) + t13) + t15] * W[t5][t9][((-2) * t9) + t11][(((-2) * t9) - (2 * t11)) + t13]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t7][t5][t9] = (O[t7][t5][t9] > 0.0f) ? (O[t7][t5][t9]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t5][(3 * t9) + t11]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][(3 * t9) + t11] - bn_mean[t5]) * (R[t7 - 31][t5][(3 * t9) + t11] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t5][t7][t9] = (R[0][t5][(18 * t7) + t9] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7][t9] = (bn_gamma[t5] * Xnorm[0][t5][t7][t9]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t5][t9][t11] = (R[t7 - 62][t5][(18 * t9) + t11] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9][t11] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9][t11]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) >= ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))) ? ((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) ? (Y[t9][t11][2 * t13][2 * t15]) : (Y[t9][t11][(2 * t13) + 1][2 * t15])) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (Y[t9][t11][2 * t13][(2 * t15) + 1]) : (Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][2 * t15]) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1])) && (Y[t9][t11][2 * t13][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (0) : (((Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][2 * t13][(2 * t15) + 1]) && (Y[t9][t11][(2 * t13) + 1][2 * t15] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1])) ? (2) : ((Y[t9][t11][2 * t13][(2 * t15) + 1] >= Y[t9][t11][(2 * t13) + 1][(2 * t15) + 1]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 14,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "FLAT_H4",
+    "source_sha256": "57bb8059953d9b1931a7733b94d2ab5c00ac6b33f4208519d64e83f92b983ef5",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "de127a9f04adb7f0404c3bddfdae4318e98510b9d6039c0b740cbe7422704dc8",
+    "spike_driver_sha256": "e56a8e7b88373053679a031cdbba26baf61ca985ba3b299cfde3a41056e9a193"
+  },
+  {
+    "layout": "NHWC",
+    "variant": "H1",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H1",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H1/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H1/tiled.c",
+      "source_sha256": "2b4a00afe7d4a214ef47dcdcb4c0ee3be0e73f36743b5386d86e8788d29e4d30",
+      "output_sha256": "6aa87181367985440e3b675e8e4fb5423536eecb949823ff0f23759959b4390b",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[0][0][0][t5] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][0][t7][t9] * W[0][t7][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][1][t7 - 2][t9] * W[1][t7 - 2][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][2][t7 - 4][t9] * W[2][t7 - 4][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[0][0][0][t5] = (O[0][0][0][t5] > 0.0f) ? (O[0][0][0][t5]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] += R[0][0][0][t5]"
+          ]
+        },
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][t7][t5] += I[0][t9][(t7 - (2 * t9)) + t11][t13] * W[t9][((-2) * t9) + t11][t13][t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][t7][t9][t5] += I[0][t7 + t11][(t9 - (2 * t11)) + t13][t15] * W[t11][((-2) * t11) + t13][t15][t5]"
+          ]
+        },
+        {
+          "axis": "t17",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[t7][t9][t11][t5] += I[t7][t9 + t13][(t11 - (2 * t13)) + t15][t17] * W[t13][((-2) * t13) + t15][t17][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5]) * (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][0][0][t5] = (R[0][0][0][t5] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][0][0][t5] = (bn_gamma[t5] * Xnorm[0][0][0][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][0][t7 - 30][t5] = (R[0][0][t7 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][0][t7 - 30][t5] = (bn_gamma[t5] * Xnorm[0][0][t7 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]",
+            "PoolIdx[0][t7 - 38][t9 - 38][t5] = (((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) && (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 76][(2 * t9) - 75][t5])) && (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5])) ? (0) : (((Y[0][(2 * t7) - 75][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) && (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5])) ? (2) : ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (1) : (3)))",
+            "P[0][t7 - 38][t9 - 38][t5] = (((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5])) >= ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]))) ? ((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5])) : ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]",
+            "PoolIdx[t7 - 62][t9 - 38][t11 - 38][t5] = (((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) && (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5])) && (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5])) ? (0) : (((Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) && (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5])) ? (2) : ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (1) : (3)))",
+            "P[t7 - 62][t9 - 38][t11 - 38][t5] = (((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5])) >= ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]))) ? ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5])) : ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 25,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NHWC_H1",
+    "source_sha256": "6aa87181367985440e3b675e8e4fb5423536eecb949823ff0f23759959b4390b",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "a950ee1d16f90bc8079dc5eb5eb4872a2e4ee8c7926c1114307f502af06020b1",
+    "spike_driver_sha256": "138578284f5ddb972a354de339b1f12b6f41f59448094a79c0733c6d9fb43e3e"
+  },
+  {
+    "layout": "NHWC",
+    "variant": "H2",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H2",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H2/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H2/tiled.c",
+      "source_sha256": "9def34505c187374ce08486550b23d4fb610aeb85142ac81048c8869e787fb12",
+      "output_sha256": "cda20abcedf7526106e967b02fdf9487c9011909277187f08ae7fae3c7c9800d",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t13][t15][t17][t19] = bias[t19]"
+          ]
+        },
+        {
+          "axis": "t25",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[t13][t15][t17][t19] += I[t13][t15 + t21][(t17 - (2 * t21)) + t23][t25] * W[t21][((-2) * t21) + t23][t25][t19]"
+          ]
+        },
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t13][t15][t17][t19] = (O[t13][t15][t17][t19] > 0.0f) ? (O[t13][t15][t17][t19]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t9][t11][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5]) * (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][0][0][t5] = (R[0][0][0][t5] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][0][0][t5] = (bn_gamma[t5] * Xnorm[0][0][0][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][0][t7 - 30][t5] = (R[0][0][t7 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][0][t7 - 30][t5] = (bn_gamma[t5] * Xnorm[0][0][t7 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]",
+            "PoolIdx[0][t7 - 38][t9 - 38][t5] = (((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) && (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 76][(2 * t9) - 75][t5])) && (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5])) ? (0) : (((Y[0][(2 * t7) - 75][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) && (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5])) ? (2) : ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (1) : (3)))",
+            "P[0][t7 - 38][t9 - 38][t5] = (((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5])) >= ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]))) ? ((Y[0][(2 * t7) - 76][(2 * t9) - 76][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 76][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 76][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 76][t5])) : ((Y[0][(2 * t7) - 76][(2 * t9) - 75][t5] >= Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]) ? (Y[0][(2 * t7) - 76][(2 * t9) - 75][t5]) : (Y[0][(2 * t7) - 75][(2 * t9) - 75][t5]))"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 4,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]",
+            "PoolIdx[t7 - 62][t9 - 38][t11 - 38][t5] = (((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) && (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5])) && (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5])) ? (0) : (((Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) && (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5])) ? (2) : ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (1) : (3)))",
+            "P[t7 - 62][t9 - 38][t11 - 38][t5] = (((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5])) >= ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]))) ? ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 76][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 76][t5])) : ((Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5] >= Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]) ? (Y[t7 - 62][(2 * t9) - 76][(2 * t11) - 75][t5]) : (Y[t7 - 62][(2 * t9) - 75][(2 * t11) - 75][t5]))"
+          ]
+        }
+      ],
+      "vectorized_packets": 20,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NHWC_H2",
+    "source_sha256": "cda20abcedf7526106e967b02fdf9487c9011909277187f08ae7fae3c7c9800d",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "a950ee1d16f90bc8079dc5eb5eb4872a2e4ee8c7926c1114307f502af06020b1",
+    "spike_driver_sha256": "138578284f5ddb972a354de339b1f12b6f41f59448094a79c0733c6d9fb43e3e"
+  },
+  {
+    "layout": "NHWC",
+    "variant": "H3",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H3",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H3/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H3/tiled.c",
+      "source_sha256": "e9e2e39d6747f3d8dcc3d5798d78a82bca999099420fe47b2eb80f8419a37dea",
+      "output_sha256": "282e023b4c5512cbb4a568fd924da0e1387e94082924154d0b213a9332b1898f",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[t13][t15][t17][t19] = bias[t19]"
+          ]
+        },
+        {
+          "axis": "t25",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[t13][t15][t17][t19] += I[t13][t15 + t21][(t17 - (2 * t21)) + t23][t25] * W[t21][((-2) * t21) + t23][t25][t19]"
+          ]
+        },
+        {
+          "axis": "t19",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[t13][t15][t17][t19] = (O[t13][t15][t17][t19] > 0.0f) ? (O[t13][t15][t17][t19]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sum[t5] += R[t7][t9][t11][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5]) * (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][0][0][t5] = (R[0][0][0][t5] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][0][0][t5] = (bn_gamma[t5] * Xnorm[0][0][0][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][0][t7 - 30][t5] = (R[0][0][t7 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][0][t7 - 30][t5] = (bn_gamma[t5] * Xnorm[0][0][t7 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) ? (Y[t9][2 * t11][2 * t13][t15]) : (Y[t9][(2 * t11) + 1][2 * t13][t15])) >= ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (Y[t9][2 * t11][(2 * t13) + 1][t15]) : (Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]))) ? ((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) ? (Y[t9][2 * t11][2 * t13][t15]) : (Y[t9][(2 * t11) + 1][2 * t13][t15])) : ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (Y[t9][2 * t11][(2 * t13) + 1][t15]) : (Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) && (Y[t9][2 * t11][2 * t13][t15] >= Y[t9][2 * t11][(2 * t13) + 1][t15])) && (Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15])) ? (0) : (((Y[t9][(2 * t11) + 1][2 * t13][t15] >= Y[t9][2 * t11][(2 * t13) + 1][t15]) && (Y[t9][(2 * t11) + 1][2 * t13][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15])) ? (2) : ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 17,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NHWC_H3",
+    "source_sha256": "282e023b4c5512cbb4a568fd924da0e1387e94082924154d0b213a9332b1898f",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "a950ee1d16f90bc8079dc5eb5eb4872a2e4ee8c7926c1114307f502af06020b1",
+    "spike_driver_sha256": "138578284f5ddb972a354de339b1f12b6f41f59448094a79c0733c6d9fb43e3e"
+  },
+  {
+    "layout": "NHWC",
+    "variant": "H4",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H4",
+    "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H4/rvv/simple.c",
+    "metadata": {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H4/tiled.c",
+      "source_sha256": "37e3381a47f846e540c9f61946ae4525a2be8f097d720492283f4b55ed83b8c7",
+      "output_sha256": "564fbcf69ae622d9fde54a87b5e48e9138ca9dfe79d7f9d1efb339be8c34a206",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "generator_sha256": "d4ac32cf1509613f8c8b43742a28a41da09af58fedb1cd62d1e6a98796b86c65",
+      "lmul": 1,
+      "unrolled": false,
+      "floating_point": "separate FP32 multiply/add; ordered reductions; scalar sqrt/finalization",
+      "sites": [
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sqsum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "O[0][0][0][t5] = bias[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][0][t7][t9] * W[0][t7][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][1][t7 - 2][t9] * W[1][t7 - 2][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] = 0.0f"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][0][t5] += I[0][2][t7 - 4][t9] * W[2][t7 - 4][t9][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "R[0][0][0][t5] = (O[0][0][0][t5] > 0.0f) ? (O[0][0][0][t5]) : (0.0f)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_sum[t5] += R[0][0][0][t5]"
+          ]
+        },
+        {
+          "axis": "t13",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][0][t7][t5] += I[0][t9][(t7 - (2 * t9)) + t11][t13] * W[t9][((-2) * t9) + t11][t13][t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[0][t7][t9][t5] += I[0][t7 + t11][(t9 - (2 * t11)) + t13][t15] * W[t11][((-2) * t11) + t13][t15][t5]"
+          ]
+        },
+        {
+          "axis": "t17",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "O[t7][t9][t11][t5] += I[t7][t9 + t13][(t11 - (2 * t13)) + t15][t17] * W[t13][((-2) * t13) + t15][t17][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_mean[t5] = bn_sum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_mean[t5] = ((1.0f - 0.1f) * bn_running_mean[t5]) + (0.1f * bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 1,
+          "stores": 0,
+          "source": [
+            "bn_sqsum[t5] += (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5]) * (R[t7 - 31][t9 - 15][t11 - 15][t5] - bn_mean[t5])"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_var[t5] = bn_sqsum[t5] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "axis": "t5",
+          "scalar_fallback": "Scalar function/finalization",
+          "source": "{\n  bn_invstd[0][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001);\n  ;\n}\n"
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Xnorm[0][0][0][t5] = (R[0][0][0][t5] - bn_mean[t5]) * bn_invstd[0][t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "Y[0][0][0][t5] = (bn_gamma[t5] * Xnorm[0][0][0][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t5",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 1,
+          "source": [
+            "bn_running_var[t5] = ((1.0f - 0.1f) * bn_running_var[t5]) + (0.1f * (bn_var[t5] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "axis": "t7",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][0][t7 - 30][t5] = (R[0][0][t7 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][0][t7 - 30][t5] = (bn_gamma[t5] * Xnorm[0][0][t7 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t9",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[0][t7 - 30][t9 - 30][t5] = (R[0][t7 - 30][t9 - 30][t5] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t7 - 30][t9 - 30][t5] = (bn_gamma[t5] * Xnorm[0][t7 - 30][t9 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t11",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "Xnorm[t7 - 62][t9 - 30][t11 - 30][t5] = (R[t7 - 62][t9 - 30][t11 - 30][t5] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t9 - 30][t11 - 30][t5] = (bn_gamma[t5] * Xnorm[t7 - 62][t9 - 30][t11 - 30][t5]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "axis": "t15",
+          "step": 1,
+          "ordered_reductions": 0,
+          "stores": 2,
+          "source": [
+            "P[t9][t11][t13][t15] = (((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) ? (Y[t9][2 * t11][2 * t13][t15]) : (Y[t9][(2 * t11) + 1][2 * t13][t15])) >= ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (Y[t9][2 * t11][(2 * t13) + 1][t15]) : (Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]))) ? ((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) ? (Y[t9][2 * t11][2 * t13][t15]) : (Y[t9][(2 * t11) + 1][2 * t13][t15])) : ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (Y[t9][2 * t11][(2 * t13) + 1][t15]) : (Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]))",
+            "PoolIdx[t9][t11][t13][t15] = (((Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][2 * t13][t15]) && (Y[t9][2 * t11][2 * t13][t15] >= Y[t9][2 * t11][(2 * t13) + 1][t15])) && (Y[t9][2 * t11][2 * t13][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15])) ? (0) : (((Y[t9][(2 * t11) + 1][2 * t13][t15] >= Y[t9][2 * t11][(2 * t13) + 1][t15]) && (Y[t9][(2 * t11) + 1][2 * t13][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15])) ? (2) : ((Y[t9][2 * t11][(2 * t13) + 1][t15] >= Y[t9][(2 * t11) + 1][(2 * t13) + 1][t15]) ? (1) : (3)))"
+          ]
+        }
+      ],
+      "vectorized_packets": 22,
+      "scalar_fallbacks": 1,
+      "numerical_validation": "pending",
+      "fpga_executed": false
+    },
+    "identity": "NHWC_H4",
+    "source_sha256": "564fbcf69ae622d9fde54a87b5e48e9138ca9dfe79d7f9d1efb339be8c34a206",
+    "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+    "driver_sha256": "a950ee1d16f90bc8079dc5eb5eb4872a2e4ee8c7926c1114307f502af06020b1",
+    "spike_driver_sha256": "138578284f5ddb972a354de339b1f12b6f41f59448094a79c0733c6d9fb43e3e"
+  }
+]

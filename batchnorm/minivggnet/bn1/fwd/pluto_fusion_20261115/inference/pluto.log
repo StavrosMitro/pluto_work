@@ -1,0 +1,119 @@
+{  :  }
+{  :  }
+[CLooG] INFO: 1 dimensions (over 4) are scalar.
+[pluto] Pet SCoP context
+Set #1
+Universal polyhedron -- No constraints (0 dims)!
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 2
+[pluto] Total number of loops: 5
+[pluto] Number of deps: 1
+[pluto] Maximum domain dimensionality: 3
+[pluto] Number of parameters: 0
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 2
+	SCC 1: size: 1: max stmt dim: 3
+	No global context
+[pluto] find_permutable_hyperplanes: max solution(s): 3; band depth: 0
+[pluto] compute permutability constraints: Dep 1
+	For dep 1; num_constraints: 18
+	After dep 1; num_constraints: 18
+	After all dependences: num constraints: 16, num variables: 9
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] (Band 1) Solving for hyperplane #1
+[pluto] pluto_prog_constraints_lexmin (9 variables, 37 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 37 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = n, h(S2) = n
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] (Band 1) Solving for hyperplane #2
+[pluto] pluto_prog_constraints_lexmin (9 variables, 37 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 37 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = c, h(S2) = c
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] (Band 1) Solving for hyperplane #3
+[pluto] pluto_prog_constraints_lexmin (9 variables, 35 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 35 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = 0, h(S2) = s
+[pluto] pluto_auto_transform: band level 0; 3 hyperplane(s) found
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] updating DDG
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] updating DDG
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] updating DDG
+[pluto] find_permutable_hyperplanes: max solution(s): 0; band depth: 1
+[pluto] pluto_auto_transform: band level 1; 0 hyperplane(s) found
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 2
+	SCC 1: size: 1: max stmt dim: 3
+Cutting based on SCC dimensionalities
+[pluto] dep_satisfaction_update (level 3)
+	 1 dep(s) satisfied
+h(S1) = 0, h(S2) = 1
+[pluto] updating DDG
+[pluto] pluto_auto_transform: successful, done
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 1 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, c, 0, 0)
+loop types (loop, loop, scalar, scalar)
+
+T(S2): (n, c, s, 1)
+loop types (loop, loop, loop, scalar)
+
+Total number of fused bands 1
+Band 0 to be fused with band 0
+Band 1 to be fused with band 0
+Bands for intra tile optimization 
+(t1, t2, t3, ) with stmts {S1, S2, }
+Getting loop at depth  0
+[pluto-intra-tile-opt] Score for loop 0: 28
+t3 {loop with stmts: S2, }
+[pluto-intra-tile-opt] Score for loop 1: -40
+t2 {loop with stmts: S1, S2, }
+[pluto-intra-tile-opt] Score for loop 2: -96
+t1 {loop with stmts: S1, S2, }
+[pluto] generating Cloog file...
+[pluto] using Cloog -f/-l options: 1 4
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[pluto_mark_vector] parallel loops
+t3 {loop with stmts: S2, }
+t2 {loop with stmts: S1, S2, }
+t1 {loop with stmts: S1, S2, }
+[pluto_mark_vector] marking loop vectorizable
+t3 {loop with stmts: S2, }
+[Pluto] Output written to out.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.005240s
+[pluto] Auto-transformation time: 0.005090s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.002220s
+[pluto] Code generation time: 0.002287s
+[pluto] Other/Misc time: 0.007454s
+[pluto] Total time: 0.020071s
+[pluto] All times: 0.005240 0.005090 0.002287 0.007454

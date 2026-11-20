@@ -1,0 +1,23 @@
+{
+  "identity": "bn3_NHWC_inference",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/bn3/NHWC/inference/tiled.c",
+  "source_sha256": "21d21490f5226abb2a72132af2d1bd18dca511c4b8139d3d8bd7b50ff4c95c24",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "b98e62465deb9ca6679e0a494e3b43008371c3e858b7b4eb84d5f9d09ab00dec"
+}

@@ -1,0 +1,28 @@
+#include <math.h>
+
+static float cross_entropy_loss(float *delta_preds, const float *preds,
+                                const int *labels, int units, int BATCH_SIZE)
+{
+    float ce_loss = 0.0f;
+    const float inv_batch = 1.0f / (float)BATCH_SIZE;
+
+    #pragma scop
+    for (int p = 0; p < BATCH_SIZE; p++) {
+        float max_val = preds[p * 100];
+
+        float esum = 0.0f;
+        for (int i = 0; i < units; i++)
+            esum += expf(preds[i + p * 100] - max_val);
+
+        ce_loss += -logf(expf(preds[0 + p * 100] - max_val) / esum);
+
+        for (int i = 0; i < units; i++) {
+            float softmax_i = expf(preds[i + p * 100] - max_val) / esum;
+            delta_preds[p * 100 + i] =
+                (softmax_i - (i == 0 ? 1.0f : 0.0f)) * inv_batch;
+        }
+    }
+
+    #pragma endscop
+    return ce_loss / BATCH_SIZE;
+}

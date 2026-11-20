@@ -1,0 +1,62 @@
+{
+  "name": "conv1_2_flat_fwd",
+  "layer": "conv1_2",
+  "layout": "flat",
+  "operation": "fwd",
+  "shape": {
+    "N": 32,
+    "C": 32,
+    "K": 32,
+    "H": 32
+  },
+  "arrays": {
+    "I": [
+      32,
+      32,
+      1158
+    ],
+    "W": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "O": [
+      32,
+      32,
+      1088
+    ],
+    "bias": [
+      32
+    ]
+  },
+  "ranges": {
+    "n": 32,
+    "c": 32,
+    "k": 32,
+    "h": 32,
+    "w": 32,
+    "r": 3,
+    "s": 3,
+    "t": 1088
+  },
+  "order": [
+    "n",
+    "k",
+    "t",
+    "c",
+    "r",
+    "s"
+  ],
+  "reduction_axes": [
+    "c",
+    "r",
+    "s"
+  ],
+  "vector_axis": "t",
+  "vector_kind": "output",
+  "unroll_axis": "k",
+  "statement": "O[n][k][t] += I[n][c][t+r*34+s] * W[k][c][r][s];",
+  "baseline": true,
+  "kernel_batch": 1
+}

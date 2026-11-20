@@ -1,0 +1,27 @@
+{
+  "identity": "softmax_original_forward",
+  "stage": "host",
+  "source": "operators/minivggnet/softmax_original_20261117/forward/host_model.c",
+  "source_sha256": "9f0259f6a6cd73deb403cbec14ef1daed2ab0d70800d016556f4a305c5ef7379",
+  "reference_sha256": "63ffb044b9ddfe450a7156cdfd51f49cf83f058b3dd4b0926b2d56ca89473088",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_scaled_ppb=0\nCHECK data=1 bad=0 max_scaled_ppb=101\nCHECK data=2 bad=0 max_scaled_ppb=78\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ]
+}

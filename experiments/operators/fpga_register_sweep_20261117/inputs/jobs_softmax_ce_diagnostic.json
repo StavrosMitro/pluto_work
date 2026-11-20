@@ -1,0 +1,137 @@
+[
+  {
+    "image_key": "softmax_ce_phase_diagnostic",
+    "identity": "softmax_ce_phase_diagnostic",
+    "aliases": [
+      {
+        "case": "softmax_ce_phase_diagnostic",
+        "source": "experiments/operators/fpga_register_sweep_20261117/inputs/softmax_ce_phase_diagnostic/source.c",
+        "source_sha256": "350143506b1be1aa18804247d8081808b5de63ef4c27211973e8d633d4660ff7",
+        "host": "operators/minivggnet/register_sweep_20261117/softmax_ce_loss/v512_m1/simple/host_model.c",
+        "host_sha256": "1ed617f61bc996ec2b1a77890063d7f5979554abeeb99846f0418b1e5a24c19e",
+        "vlen": 512,
+        "lmul": 1,
+        "factors": {},
+        "kind": "diagnostic",
+        "suite": "softmax_ce_20261117",
+        "family": "softmax",
+        "mode": "cross_entropy_loss",
+        "overcomputation": false,
+        "peak_registers": 9,
+        "config_motion": {
+          "constant_configurations_normalized": 0,
+          "redundant_config_sites_removed": 5,
+          "uniform_loop_configurations_hoisted": 3
+        },
+        "retained_reductions": [
+          {
+            "seeds": [
+              "maximum[operator_batch]"
+            ],
+            "scope_iterator": "t4"
+          },
+          {
+            "seeds": [
+              "total[operator_batch]"
+            ],
+            "scope_iterator": "t4"
+          }
+        ],
+        "blocking_loops": [],
+        "packets": [
+          {
+            "axis": "t4",
+            "stores": 0,
+            "reductions": 1,
+            "retained_seeds": 1,
+            "deferred_stores": false,
+            "peak": 3
+          },
+          {
+            "axis": "t4",
+            "stores": 0,
+            "reductions": 1,
+            "retained_seeds": 1,
+            "deferred_stores": false,
+            "peak": 3
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 9
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 9
+          },
+          {
+            "axis": "t4",
+            "stores": 0,
+            "reductions": 1,
+            "retained_seeds": 1,
+            "deferred_stores": false,
+            "peak": 3
+          },
+          {
+            "axis": "t4",
+            "stores": 0,
+            "reductions": 1,
+            "retained_seeds": 1,
+            "deferred_stores": false,
+            "peak": 3
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 4
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 4
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 6
+          },
+          {
+            "axis": "t4",
+            "stores": 1,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": false,
+            "peak": 6
+          }
+        ]
+      }
+    ],
+    "vlen": 512,
+    "outputs": 6401,
+    "input_hashes": {
+      "source.c": "350143506b1be1aa18804247d8081808b5de63ef4c27211973e8d633d4660ff7",
+      "source.h": "e7310d66117b631c257e2b0bf8856ba172d4ce6a781bcf846b499995d8ffed66",
+      "expected.bin": "4a68edf615053cefae8f609db5866576821b37aafaa471196c66eb9aa7e18775",
+      "expected.S": "42a9d19d604cdb915416b86eb490962bad1797858094908e9589a04f39743dd6",
+      "driver.c": "3769b76f9490118e47e0042cb834ba046d28a5a01b66219dddcaa4a9b65886d1",
+      "measurement.c": "dcff17518bccb16b2544c1f72a3bbc5cf9b0ea900971d72225ed87bed146c86e"
+    },
+    "diagnostic": true
+  }
+]

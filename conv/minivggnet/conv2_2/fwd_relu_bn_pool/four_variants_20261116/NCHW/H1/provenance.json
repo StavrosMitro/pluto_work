@@ -1,0 +1,177 @@
+{
+  "layer": "conv2_2",
+  "layout": "NCHW",
+  "variant": "H1",
+  "groups": [
+    "CRBP"
+  ],
+  "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1",
+  "batch": 32,
+  "channels": 64,
+  "outputs": 64,
+  "height": 16,
+  "width": 16,
+  "bn_channels": 64,
+  "stage": "03_bn_direct",
+  "function": "forward_relu_bn_pool",
+  "numerical_validation": "PASS",
+  "tiling": "generated",
+  "status": "generated",
+  "source_sha256": "c6e23ee317d1ee09a95426f54e0021a553bf4349b95b2d6dfab20e336547828c",
+  "stock_pluto_sha256": "bb2fe10ede5c7f14da3fea71115d94c39d1bcae1909192a42368be10ef609515",
+  "manual_mac_interchange": true,
+  "tiled_sha256": "8998c0fa2dac45454c868839c4989d139bc164406c03bdb45a0ee9fe7966ab57",
+  "tiling_groups": [
+    {
+      "layout": "NCHW",
+      "group": "CRBP",
+      "source_sha256": "ffcb87344deb1cc842dad49ba306eb231825150159bcd43629d03a5affdac0d4",
+      "adapter_sha256": "76e1ab006514413fb87d4a2e7feb82fe698e07fe3da72e6f50c98b37a28a636a",
+      "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/groups/CRBP/tiling/attempt_04",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tools/tilemind/flow.py",
+        "--fusion-spec",
+        "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/groups/CRBP/fusion_spec.json",
+        "--out-dir",
+        "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/groups/CRBP/tiling/attempt_04",
+        "--cache-bytes",
+        "2097152",
+        "--timeout",
+        "180",
+        "--max-combinations",
+        "1000000"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "result": {
+        "tiles": [
+          32,
+          2
+        ],
+        "band": [
+          "b0",
+          "b1"
+        ],
+        "footprint_bytes": 1601024,
+        "budget_bytes": 2097152,
+        "tile_count": 94,
+        "upstream_solver_sha256": "9368b9d83cf2644c5aa935183b8998b82fd9c9445b226653629247bfdde8549c",
+        "params_sha256": "b42e56c78c402e3e83a4049062439c0e41fdbb2b93b51ec6ae06865aeb930dff",
+        "model_sha256": "960d2d64c196e759f63f89edf26822a8ba427ee236d38e0d9bd38c198301ab96",
+        "solve_sha256": "fa5cc06471f518eedb3f73d3e92c36f81d75eee3200a3aa5dbf80eab1b50343f",
+        "validation": "PASS",
+        "tiled_c_generated": true,
+        "rvv_validated": false,
+        "board_run": false,
+        "source_sha256": "ffcb87344deb1cc842dad49ba306eb231825150159bcd43629d03a5affdac0d4",
+        "tiled_source": "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/groups/CRBP/tiling/attempt_04/pluto/out.c",
+        "output_sha256": "d8e18fd16ac11ccdec4f821a8f88727f0cbf9e166062684e439ac78ccc50b3e8",
+        "retained_point_schedule_verified": true,
+        "layout": "NCHW",
+        "group": "CRBP",
+        "vector_axis_policy": "No new vector-axis selection; preserve actual scalar point order",
+        "numerical_validation": "PASS_in_complete_block_cases",
+        "solver_band": [
+          "b0",
+          "b1"
+        ],
+        "solver_tiles": [
+          32,
+          2
+        ],
+        "fixed_band_tiles": {}
+      },
+      "numerical_validation": "PASS_in_complete_block_cases",
+      "validated_variants": [
+        "H1"
+      ]
+    }
+  ],
+  "tiled_numerical_validation": "PASS",
+  "numeric_report": "results/fusion/four_variants_20261116/scalar/CHECKS.json",
+  "scalar_report": "results/fusion/four_variants_20261116/scalar/CHECKS.json",
+  "tiled_report": "results/fusion/four_variants_20261116/tiled/CHECKS.json",
+  "mac_output_axis_audits": {
+    "scalar.c": {
+      "source_sha256": "c6e23ee317d1ee09a95426f54e0021a553bf4349b95b2d6dfab20e336547828c",
+      "mac_sites": [
+        {
+          "loop_order": [
+            "t1",
+            "t2",
+            "t3",
+            "t6",
+            "t7",
+            "t8",
+            "t4"
+          ],
+          "innermost": "t4",
+          "output": "O[t2][t1][t3][t4]",
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "contiguous_output": true
+        }
+      ],
+      "all_mac_sites_contiguous_output": true,
+      "rvv_generated": false
+    },
+    "tiled.c": {
+      "source_sha256": "8998c0fa2dac45454c868839c4989d139bc164406c03bdb45a0ee9fe7966ab57",
+      "mac_sites": [
+        {
+          "loop_order": [
+            "t2",
+            "t4",
+            "t5",
+            "t7",
+            "t9",
+            "t11",
+            "t13",
+            "t15",
+            "t17"
+          ],
+          "innermost": "t17",
+          "output": "O[t7][t5][t9][t17]",
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "contiguous_output": true
+        }
+      ],
+      "all_mac_sites_contiguous_output": true,
+      "rvv_generated": false
+    }
+  },
+  "rvv_generated": true,
+  "fpga_executed": false,
+  "rvv_source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv_asm/simple.c",
+  "rvv_sha256": "b0534e612dc78302fc50072edc59c28841005da5d0d98f6e14a06918b32d3b62",
+  "rvv_numerical_validation": "PASS",
+  "rvv_report": "results/fusion/four_variants_20261116/simple_placement/CHECKS.json",
+  "active_rvv_backend": "inline_assembly",
+  "assembly_maximal_configurations": 116,
+  "assembly_historical_controls": 0,
+  "assembly_index": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv_asm/INDEX.md",
+  "legacy_intrinsic_unrolled": [
+    {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv/u2.c",
+      "factor": 2,
+      "status": "PASS"
+    },
+    {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv/u4.c",
+      "factor": 4,
+      "status": "PASS"
+    }
+  ],
+  "simple_placement_report": "docs/FUSION_SIMPLE_PLACEMENT_REVIEW_20261116.md"
+}

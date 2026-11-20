@@ -1,0 +1,23 @@
+{
+  "identity": "bn1_NCHW_backward_full",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/bn1/NCHW/backward_full/tiled.c",
+  "source_sha256": "e8cf91fbab40f197323078c98d04709b8ad160d8f8a904f1488b21f953432990",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "995562d887dd49678ce4300006ff3980995cf74a6fcb19e9153c668b44c24254"
+}

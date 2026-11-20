@@ -1,0 +1,179 @@
+{
+  "vector_pragmas": 3,
+  "mac_vector_loops": 1,
+  "relu_vector_loops": 1,
+  "forward_and_relu_vector_order": true,
+  "expected_axis": "feature/channel",
+  "loops": [
+    {
+      "line": 22,
+      "iterator": "t25",
+      "condition": "t25 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t13",
+            "t15",
+            "t17",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "bias",
+          "indices": [
+            "t25"
+          ],
+          "coefficients": [
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        }
+      ],
+      "statements": [
+        "O[t13][t15][t17][t25] = bias[t25]"
+      ]
+    },
+    {
+      "line": 32,
+      "iterator": "t25",
+      "condition": "t25 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "O",
+          "indices": [
+            "t13",
+            "t15",
+            "t17",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "I",
+          "indices": [
+            "t13",
+            "t15 + t20",
+            "(t17 - (2 * t20)) + t22",
+            "t24"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "invariant": true,
+          "unit_stride": false
+        },
+        {
+          "array": "W",
+          "indices": [
+            "t20",
+            "((-2) * t20) + t22",
+            "t24",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        }
+      ],
+      "statements": [
+        "O[t13][t15][t17][t25] += I[t13][t15 + t20][(t17 - (2 * t20)) + t22][t24] * W[t20][((-2) * t20) + t22][t24][t25]"
+      ]
+    },
+    {
+      "line": 42,
+      "iterator": "t25",
+      "condition": "t25 <= ubv",
+      "vector_pragma": true,
+      "accesses": [
+        {
+          "array": "R",
+          "indices": [
+            "t13",
+            "t15",
+            "t17",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t13",
+            "t15",
+            "t17",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        },
+        {
+          "array": "O",
+          "indices": [
+            "t13",
+            "t15",
+            "t17",
+            "t25"
+          ],
+          "coefficients": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "invariant": false,
+          "unit_stride": true
+        }
+      ],
+      "statements": [
+        "R[t13][t15][t17][t25] = (O[t13][t15][t17][t25] > 0.0f) ? (O[t13][t15][t17][t25]) : (0.0f)"
+      ]
+    }
+  ],
+  "prior_output": "conv/minivggnet/conv2_2/fwd_relu/NHWC/pluto_fusion_20261115/out.c",
+  "prior_sha256": "b04cfa114bca4ab68c0f86289b469ff7fcd40f5acec7152f077f47ab57944c4b",
+  "source_sha256": "603c9e4a618818956108e937223ed8b55e36b9a5e4bfea86e5aa493a0be25837",
+  "cache_tiling": false,
+  "rvv_generated": false,
+  "numeric_validation": "PASS: three native datasets",
+  "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+}

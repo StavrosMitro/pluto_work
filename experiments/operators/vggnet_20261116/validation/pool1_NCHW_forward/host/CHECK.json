@@ -1,0 +1,27 @@
+{
+  "identity": "pool1_NCHW_forward",
+  "stage": "host",
+  "source": "operators/minivggnet/standalone_20261116/pool1/NCHW/forward/host_model.c",
+  "source_sha256": "03b22849e7a72a158535713404c610ce2310bc5b5635df8a65d1b466f38104fb",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "526c7bc5c61a0e818348e14aa3b20b042b119e51cf744802ef97d5ce0598e921"
+}

@@ -1,0 +1,90 @@
+{
+  "layer": "conv2_2",
+  "layout": "NHWC",
+  "batch": 32,
+  "channels": 64,
+  "outputs": 64,
+  "height": 16,
+  "arithmetic": "FP32 forward -> ReLU -> training spatial BN",
+  "common_input": "conv/minivggnet/conv2_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/input.c",
+  "common_input_sha256": "81be362e55c4869cf0013c787810749e44a7364d718395d0faffbdf81dd80733",
+  "cache_tiling": false,
+  "rvv_generated": false,
+  "fpga_executed": false,
+  "versions": [
+    {
+      "name": "maxfuse_all",
+      "file": "maxfuse_all.c",
+      "source_sha256": "278826332bae5bf07fe418fefdabc7511a75a20cd7ffd8059464efc325b97101",
+      "origin": "conv/minivggnet/conv2_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/out.c",
+      "command": [
+        "/home/stavros/pluto/polycc",
+        "input.c",
+        "--pet",
+        "--lastwriter",
+        "--maxfuse",
+        "--notile",
+        "--prevector",
+        "--noparallel",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "verification": {
+        "report": "results/fusion/vector_review_20261115/CHECKS.json",
+        "source_sha256": "278826332bae5bf07fe418fefdabc7511a75a20cd7ffd8059464efc325b97101",
+        "datasets": 3,
+        "validation": "PASS",
+        "bounds_sanitizer": false,
+        "evidence": "reused previous native verification; copied C is byte-identical"
+      }
+    },
+    {
+      "name": "maxfuse_separate",
+      "file": "maxfuse_separate.c",
+      "source_sha256": "527dd2893ac7fdafaa55fec9f831c3ecc19647265769b472a02507b1c9579ea7",
+      "origin": [
+        "experiments/fusion/nhwc_conv2_2_versions_20261115/conv_relu/out.c",
+        "experiments/fusion/nhwc_conv2_2_versions_20261115/batchnorm/out.c"
+      ],
+      "preparation": "actual independent Pluto outputs, unchanged bodies, separate compound blocks",
+      "verification": {
+        "validation": "PASS",
+        "datasets": 3,
+        "bounds_sanitizer": true,
+        "report": "results/fusion/nhwc_conv2_2_versions_20261115/new_separate/CHECKS.json",
+        "evidence": "new native coroni bitwise/bounds check of the composed program"
+      }
+    },
+    {
+      "name": "typedfuse_all",
+      "file": "typedfuse_all.c",
+      "source_sha256": "b0b539b8be69c421d959f5a10f025786120d5f2a67572a5d4e3d7af70e720ab8",
+      "origin": "experiments/fusion/nhwc_policy_20261115/conv2_2/typedfuse/out.c",
+      "command": [
+        "/home/stavros/pluto_glpk/polycc",
+        "input.c",
+        "--pet",
+        "--lastwriter",
+        "--typedfuse",
+        "--notile",
+        "--prevector",
+        "--noparallel",
+        "--nounrolljam",
+        "--debug",
+        "--glpk",
+        "-o",
+        "out.c"
+      ],
+      "verification": {
+        "report": "results/fusion/nhwc_policy_20261115/CHECKS.json",
+        "source_sha256": "b0b539b8be69c421d959f5a10f025786120d5f2a67572a5d4e3d7af70e720ab8",
+        "datasets": 3,
+        "validation": "PASS",
+        "bounds_sanitizer": true,
+        "evidence": "reused previous native verification; copied C is byte-identical"
+      }
+    }
+  ]
+}

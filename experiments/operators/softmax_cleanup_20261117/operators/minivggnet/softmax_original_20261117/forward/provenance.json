@@ -1,0 +1,128 @@
+{
+  "identity": "softmax_original_forward",
+  "mode": "forward",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "total": [
+      "float",
+      [
+        32
+      ]
+    ]
+  },
+  "family": "softmax",
+  "directory": "operators/minivggnet/softmax_original_20261117/forward",
+  "phases": [
+    {
+      "name": "sum",
+      "directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum",
+      "input_sha256": "020fbb26a8302c41224a8146547675f857f183b00d81d1538640245dd37a535e",
+      "automatic_vector_pragma": false,
+      "automatic_original_axis_order": [
+        "n",
+        "i"
+      ],
+      "automatic_probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/automatic_reduction_probe",
+      "vector_axis_kind": "custom_ordered_reduction",
+      "probe": "PASS",
+      "vector_axis": "i",
+      "original_axis_order": [
+        [
+          "n",
+          "i"
+        ]
+      ],
+      "generated_to_original": {
+        "t3": "n",
+        "t4": "i"
+      },
+      "effectively_untiled": true,
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        32,
+        100
+      ],
+      "cache_band_original": [
+        "n",
+        "i"
+      ],
+      "tiled_vector_axis": "t4",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/tiling/result.json"
+    },
+    {
+      "name": "normalize",
+      "directory": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize",
+      "input_sha256": "f3262c603f6414fd4d53db0e5f0a6e4e71097a3833386be1f6342120fc4bcc92",
+      "probe": "PASS",
+      "vector_axis": "i",
+      "original_axis_order": [
+        [
+          "n",
+          "i"
+        ]
+      ],
+      "generated_to_original": {
+        "t3": "n",
+        "t4": "i"
+      },
+      "effectively_untiled": true,
+      "vector_axis_kind": "pluto_parallel_pragma",
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        32,
+        100
+      ],
+      "cache_band_original": [
+        "n",
+        "i"
+      ],
+      "tiled_vector_axis": "t4",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/tiling/result.json"
+    }
+  ],
+  "approximate_exp": true,
+  "original_backward_has_batch_loop": false,
+  "reference_sha256": "63ffb044b9ddfe450a7156cdfd51f49cf83f058b3dd4b0926b2d56ca89473088",
+  "scalar_sha256": "c0281239ce48c360d137865db241d5066c47fda59ba7569d6e428c7c3da0375c",
+  "reordered_sha256": "b848efc5d2dc049232fbd887d403258b7ac35c2124ed84b2360c92333c670c1a",
+  "tiled_sha256": "f22707cdc8e070700bdec1db5dda00471d62fb5243dc208046fdffeebbb8f723",
+  "tiling": "PASS",
+  "simple_sha256": "f6f1d99516160b20e0043802f3d83854e94b007980a2bb55e0414a69adf8d6fe",
+  "host_sha256": "9f0259f6a6cd73deb403cbec14ef1daed2ab0d70800d016556f4a305c5ef7379",
+  "packet_register_peak": 10,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 2,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "total[operator_batch]"
+      ],
+      "scope_iterator": "t4"
+    }
+  ],
+  "masked_backward_arithmetic": false,
+  "register_unrolling": false,
+  "overcomputation": false,
+  "minimum_vlen": 512,
+  "lmul": 1
+}

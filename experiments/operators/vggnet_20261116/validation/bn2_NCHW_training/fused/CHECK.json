@@ -1,0 +1,23 @@
+{
+  "identity": "bn2_NCHW_training",
+  "stage": "fused",
+  "source": "operators/minivggnet/standalone_20261116/bn2/NCHW/training/fused.c",
+  "source_sha256": "19af430882e4631c3e8aec78fedb22aa4c616ee845c9df08af78608fb03a8208",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "0776fa32864b7c088ae7db87bbce6cc1abf13f301d38adcc46f1af127dc8bc55"
+}

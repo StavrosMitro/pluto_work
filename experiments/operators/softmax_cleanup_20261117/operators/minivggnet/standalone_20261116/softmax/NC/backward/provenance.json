@@ -1,0 +1,217 @@
+{
+  "layer": "softmax",
+  "family": "softmax",
+  "channels": 100,
+  "height": 1,
+  "layout": "NC",
+  "mode": "backward",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "E": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "DY": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "DX": [
+      "float",
+      [
+        32,
+        100
+      ]
+    ],
+    "maximum": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "total": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "dot": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "loss": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "labels": [
+      "int",
+      [
+        32
+      ]
+    ]
+  },
+  "body": "for(int n=0;n<32;n++){\ndot[n]=0.0f;\nfor(int i=0;i<100;i++) dot[n]+=DY[n][i]*Y[n][i];\nfor(int i=0;i<100;i++) DX[n][i]=Y[n][i]*(DY[n][i]-dot[n]);\n}",
+  "observed": [
+    "DX",
+    "dot"
+  ],
+  "identity": "softmax_NC_backward",
+  "directory": "operators/minivggnet/standalone_20261116/softmax/NC/backward",
+  "scalar_sha256": "b136f483dcc0628243e76685d6d4b47d68655c156b9cbe31ab43dcdf36cb82c9",
+  "overcomputation": false,
+  "tiling": "PASS",
+  "tiled_sha256": "1b26bc57018460e08f4f11cb1f4849a8a612222b029e0c820f1edb62b8568e31",
+  "tiling_report": "experiments/operators/vggnet_20261116/tiling_fused/b136f483dcc0628243e76685d6d4b47d68655c156b9cbe31ab43dcdf36cb82c9/result.json",
+  "cache_tiles": [
+    32,
+    100
+  ],
+  "cache_band": [
+    "b0",
+    "b1"
+  ],
+  "simple_sha256": "66132a668d098463ba191fb003cf91bdce2e098dd506a877c80f46d8be6674d4",
+  "host_sha256": "c7fafab224c10d16df5aff1b98b69fa0eefbab908c3366e6c72d786a398e2022",
+  "register_unrolling": false,
+  "target_vlen": 512,
+  "lmul": 1,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 3,
+    "uniform_loop_configurations_hoisted": 2
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "dot[t4]"
+      ],
+      "scope_iterator": "t6"
+    }
+  ],
+  "packet_register_peak": 5,
+  "packet_sites": [
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0
+    },
+    {
+      "axis": "t6",
+      "stores": 0,
+      "reductions": 1
+    },
+    {
+      "axis": "t6",
+      "stores": 1,
+      "reductions": 0
+    }
+  ],
+  "approximate_exp": false,
+  "compiled_abis": [
+    "spike_lp64d",
+    "fpga_lp64"
+  ],
+  "native_validated": true,
+  "actual_spike_vlens": [
+    512
+  ],
+  "numerical_validation": "PASS_3_DATASETS",
+  "numerical_policy": "BIT_EXACT",
+  "actual_machine_audit": "PASS_BOTH_ABIS",
+  "fpga_executed": false,
+  "tiled_leaf_geometry": [
+    {
+      "iterator": "t4",
+      "writes": [
+        "dot"
+      ],
+      "accesses": [
+        {
+          "array": "dot",
+          "logical_axes": [
+            "t4"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t6",
+      "writes": [
+        "dot"
+      ],
+      "accesses": [
+        {
+          "array": "DY",
+          "logical_axes": [
+            "t6"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "Y",
+          "logical_axes": [
+            "t6"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t6",
+      "writes": [
+        "DX"
+      ],
+      "accesses": [
+        {
+          "array": "DX",
+          "logical_axes": [
+            "t6"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "Y",
+          "logical_axes": [
+            "t6"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "DY",
+          "logical_axes": [
+            "t6"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    }
+  ],
+  "rvv_report": "results/operators/vggnet_20261116/rvv/CHECKS.json",
+  "machine_directory": "results/operators/vggnet_20261116/rvv/66132a668d098463ba191fb003cf91bdce2e098dd506a877c80f46d8be6674d4"
+}

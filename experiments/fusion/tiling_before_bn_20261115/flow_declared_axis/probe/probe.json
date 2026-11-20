@@ -1,0 +1,141 @@
+{
+  "source": "/home/stavros/pluto_work/experiments/fusion/tiling_before_bn_20261115/input.c",
+  "source_sha256": "9968ae474994d4244deb3f358ed3726b7cf2e4b4921de372911e7d9aa0689427",
+  "function": "forward_relu",
+  "band": [
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "probe_tile_sizes": [
+    32,
+    32,
+    32,
+    32,
+    3
+  ],
+  "vector_axis": "a3",
+  "generated_to_original": {
+    "t7": "a0",
+    "t8": "a1",
+    "t9": "a2",
+    "t10": "a3",
+    "t12": "a4",
+    "t13": "a5",
+    "t14": "a6"
+  },
+  "tiling_band": [
+    "t7",
+    "t8",
+    "t9",
+    "t10",
+    "t12"
+  ],
+  "tiling_band_original_axes": [
+    "a0",
+    "a1",
+    "a2",
+    "a3",
+    "a4"
+  ],
+  "generated_loop_order": [
+    [
+      "t7",
+      "t8",
+      "t9",
+      "t10"
+    ],
+    [
+      "t7",
+      "t8",
+      "t9",
+      "t10",
+      "t12",
+      "t13",
+      "t14"
+    ],
+    [
+      "t7",
+      "t8",
+      "t9",
+      "t10"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "a0",
+      "a1",
+      "a2",
+      "a3"
+    ],
+    [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6"
+    ],
+    [
+      "a0",
+      "a1",
+      "a2",
+      "a3"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "4ac5320e8192735a915b7dcaf882f72f4e3de36004c7961cf9d1387467554f07",
+  "normalized_sha256": "20314826d23d77b22a7912fe4e45a79578d433ab4c9c209425ff84e3afde159f",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t7_b0": 32,
+      "t8_b0": 32,
+      "t9_b0": 32,
+      "t10_b0": 32,
+      "t12_b0": 3,
+      "t13_b0": 3,
+      "t14_b0": 32
+    },
+    "source_blocks": 1,
+    "statements": 3,
+    "arrays": [
+      "I",
+      "O",
+      "R",
+      "W",
+      "bias"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "60ee1af308424ff02b762b831f3dafaef8bc0cfb1786fc7fec50b622f308400f",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42",
+    "kernel.py": "b1d5d7351f1af2d23e6ec87458ac7cb2f26cd1b9e8108f9a15ba17703c830f71",
+    "frontend.py": "6e9466b7661f2b56d7953e9e3e932528e64988c71ee02cc098ef00d4b1286fd1"
+  },
+  "rvv_validated": false,
+  "board_run": false,
+  "explicit_vector_axis": "a3",
+  "vector_axis_kind": "declared_parallel"
+}

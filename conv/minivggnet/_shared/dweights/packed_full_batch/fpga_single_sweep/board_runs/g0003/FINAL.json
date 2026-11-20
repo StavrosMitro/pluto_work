@@ -1,0 +1,75 @@
+{
+  "task_id": 3,
+  "row": {
+    "layer": "conv2_2",
+    "vlen": 1024,
+    "entry": "conv2_2_dweights_v1024_packed_full_batch",
+    "name": "v1024_historical_packed_full_batch",
+    "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/packed_full_batch/n32_fp32/kernels/v1024/rvv.c",
+    "rvv_sha256": "c008121c150e921f3c7b68e29ee7efb67346356c09ff39c844c14f54a03231be",
+    "operation": "dweights",
+    "implementation": "packed_full_batch",
+    "lmul": 1,
+    "rows": 16,
+    "strips": 1,
+    "N": 32,
+    "C": 64,
+    "K": 64,
+    "H": 16,
+    "W": 16,
+    "outputs": 36864,
+    "batch_tile": 32,
+    "batch_panels": 1,
+    "old_batch_tile": 2,
+    "scratch_buffers": {
+      "dw_a": 2097152,
+      "dw_b": 18876672,
+      "dw_partial": 147456
+    },
+    "original_source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v1024_packed.c",
+    "original_source_sha256": "d2c056f2e57f16d6ac8a0d8e1473ba7b04cc16732ce9c3174e1496d86983f82c",
+    "gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+    "hardware_changes": [
+      "DW_TN changed to32",
+      "Entry function renamed"
+    ],
+    "task_id": 3,
+    "bitstream": "L2_V1024",
+    "repeat": 1
+  },
+  "binary_sha256": "9d68d5090891b1d9717013a4b9cd1acc9cc68e77dd5dbc508cc3e091fa0bb2e9",
+  "image_key": "g0003",
+  "result": "PASS",
+  "attempts": [
+    {
+      "result": "PASS",
+      "records": [
+        [
+          "0",
+          "0",
+          "259954945",
+          "36864",
+          "0"
+        ]
+      ],
+      "timestamp_utc": "2026-11-16T11:50:28.251243+00:00",
+      "timeout_seconds": 60,
+      "programmed_pl": false,
+      "pl_epoch": 1,
+      "bitstream": {
+        "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+        "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+      },
+      "reset_load": true,
+      "ddr_binary_verified": true,
+      "result_sha256": "ced464f5cf1ad2183528b96e933acfa76f63604eec0f4976e052bea7233ff777",
+      "full_batch_profile": {
+        "pack": 36272986,
+        "gemm": 216610927,
+        "combine": 112129,
+        "panels": 1
+      },
+      "invocation_id": "246961c81bc147b99bbcbeb344254da7"
+    }
+  ]
+}

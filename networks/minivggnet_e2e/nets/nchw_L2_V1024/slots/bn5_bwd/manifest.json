@@ -1,0 +1,26 @@
+{
+ "family": "bn_bwd",
+ "flags": [],
+ "fpga_flags": [
+  "-fno-unroll-loops",
+  "-fno-math-errno"
+ ],
+ "kernel_files": [
+  "kernel.c"
+ ],
+ "kernel_in_glue": false,
+ "kernel_function": "kernel",
+ "protos": [
+  "void bn5_bwd_run(float *d_output, float *x_norm, float *gamma, float *variance, float *d_gamma, float *d_beta, float *d_input);"
+ ],
+ "macros": [
+  "#define bn5_bwd_CALL(NAME, dy, xn, g, var, dg, dbeta, dx) E2E_OP(NAME, 1, bn5_bwd_run(dy, xn, g, var, dg, dbeta, dx))"
+ ],
+ "slot": "bn5.bwd",
+ "id": "bn5_bwd",
+ "source": "operators/minivggnet/batchnorm/full_20261118/bn5_NC_backward_full/simple.c",
+ "sha256": "dce9edd9efa0e0202f2206f28f390fde78e6e398559d2585a25d84335fc0cd97",
+ "layout": "NC",
+ "kernel": "simple",
+ "kernel_copy": "kernel.c"
+}

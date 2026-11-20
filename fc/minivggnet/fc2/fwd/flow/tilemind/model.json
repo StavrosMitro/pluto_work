@@ -1,0 +1,138 @@
+{
+  "version": 2,
+  "function": "fc2_forward_kernel",
+  "band": [
+    "t7",
+    "t9",
+    "t11"
+  ],
+  "schedule": {
+    "1": [
+      "t7",
+      "t9",
+      "t11"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t7_b0": 32,
+      "t9_b0": 512,
+      "t11_b0": 100
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "a",
+      "b",
+      "c"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "24ed469f093c583ec543339ccd1b654f46627318c2af4aa3a45173aa65707542",
+  "ranges": {
+    "t7": [
+      0,
+      31
+    ],
+    "t9": [
+      0,
+      511
+    ],
+    "t11": [
+      0,
+      99
+    ]
+  },
+  "array_shapes": {
+    "a": [
+      32,
+      512
+    ],
+    "b": [
+      512,
+      100
+    ],
+    "c": [
+      32,
+      100
+    ],
+    "bias": [
+      100
+    ]
+  },
+  "vector_axis": "t11",
+  "extents": {
+    "t7": 32,
+    "t9": 512,
+    "t11": 100
+  },
+  "footprints": {
+    "c": "4*d0_b0_tile*d2_b0_tile",
+    "b": "4*d1_b0_tile*d2_b0_tile",
+    "a": "4*d0_b0_tile*d1_b0_tile"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile + 4*d0_b0_tile*d2_b0_tile + 4*d1_b0_tile*d2_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "none",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {},
+  "reference": {
+    "combinations": 540,
+    "feasible": 540,
+    "minimum_tile_count": 1
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/experiments/tilemind/fc2_20261114/fwd/flow/probe/normalized_input.c",
+      "sha256": "24ed469f093c583ec543339ccd1b654f46627318c2af4aa3a45173aa65707542"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/experiments/tilemind/fc2_20261114/fwd/flow/probe/band_probe/pluto.log",
+      "sha256": "49344d504039953645c59b9165c88a9d390a6657b0ecfed8728dd001b80b9c08"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/experiments/tilemind/fc2_20261114/fwd/flow/probe/band_probe/out.c",
+      "sha256": "00b2dfe62f7e0251c7c62b2654bd43623603e3b9075c33d4f373847337c20903"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/experiments/tilemind/fc2_20261114/fwd/flow/probe",
+  "generated_to_original": {
+    "t7": "i",
+    "t9": "j",
+    "t11": "p"
+  },
+  "band_original_axes": [
+    "i",
+    "j",
+    "p"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "ede18c2f025c11948cb29c2a2a26ef2809aa492475b07a80f7ac2ac2c3393fa2",
+    "kernel.py": "b1d5d7351f1af2d23e6ec87458ac7cb2f26cd1b9e8108f9a15ba17703c830f71",
+    "input_parser.py": "3f29883a0556e71727b28d9e6ffd71c535f3a4bad9236340ad2d7e2ded94e112"
+  }
+}

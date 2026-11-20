@@ -1,0 +1,387 @@
+{
+  "version": 3,
+  "function": "kernel",
+  "adapter": "retained_fusion_groups",
+  "band": [
+    "b0",
+    "b1"
+  ],
+  "tiling_band": [
+    "b0",
+    "b1"
+  ],
+  "fixed_band_tiles": {},
+  "extents": {
+    "b0": 32,
+    "b1": 32
+  },
+  "keep_whole": [],
+  "coordinate_depths": {
+    "b0": 1,
+    "b1": 3
+  },
+  "coordinate_ranges": {
+    "b0": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "s1"
+      ]
+    },
+    "b1": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "s4"
+      ]
+    }
+  },
+  "schedule": {
+    "1": [
+      "1",
+      "s1",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "2": [
+      "1",
+      "s1",
+      "2",
+      "s4",
+      "1",
+      "s5",
+      "3",
+      "s6",
+      "0"
+    ],
+    "3": [
+      "1",
+      "s1",
+      "3",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "4": [
+      "1",
+      "s1",
+      "5",
+      "s4",
+      "1",
+      "s5",
+      "1",
+      "s6",
+      "0"
+    ],
+    "5": [
+      "1",
+      "s1",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "6": [
+      "1",
+      "s1",
+      "8",
+      "s4",
+      "1",
+      "s5",
+      "1",
+      "s6",
+      "0"
+    ],
+    "7": [
+      "1",
+      "s1",
+      "10",
+      "s4",
+      "1",
+      "s5",
+      "3",
+      "s6",
+      "0"
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "Y": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "Xnorm": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "DY": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "DX": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "DXnorm": [
+      32,
+      32,
+      32,
+      32
+    ],
+    "bn_gamma": [
+      32
+    ],
+    "bn_beta": [
+      32
+    ],
+    "bn_mean": [
+      32
+    ],
+    "bn_var": [
+      32
+    ],
+    "running_mean": [
+      32
+    ],
+    "running_var": [
+      32
+    ],
+    "bn_sum": [
+      32
+    ],
+    "bn_sqsum": [
+      32
+    ],
+    "invstd": [
+      32
+    ],
+    "DG": [
+      32
+    ],
+    "DB": [
+      32
+    ],
+    "S1": [
+      32
+    ],
+    "S2": [
+      32
+    ]
+  },
+  "array_element_bytes": {
+    "I": 4,
+    "Y": 4,
+    "Xnorm": 4,
+    "DY": 4,
+    "DX": 4,
+    "DXnorm": 4,
+    "bn_gamma": 4,
+    "bn_beta": 4,
+    "bn_mean": 4,
+    "bn_var": 4,
+    "running_mean": 4,
+    "running_var": 4,
+    "bn_sum": 4,
+    "bn_sqsum": 4,
+    "invstd": 4,
+    "DG": 4,
+    "DB": 4,
+    "S1": 4,
+    "S2": 4
+  },
+  "footprints": {
+    "Xnorm": "4096*d0_b0_tile*d1_b0_tile",
+    "DY": "4096*d0_b0_tile*d1_b0_tile",
+    "DX": "4096*d0_b0_tile*d1_b0_tile",
+    "DXnorm": "4096*d0_b0_tile*d1_b0_tile",
+    "bn_gamma": "4*d0_b0_tile",
+    "bn_var": "4*d0_b0_tile",
+    "invstd": "4*d0_b0_tile",
+    "S1": "4*d0_b0_tile",
+    "S2": "4*d0_b0_tile"
+  },
+  "footprint_expression": "16384*d0_b0_tile*d1_b0_tile + 20*d0_b0_tile",
+  "footprint_spans": {
+    "Xnorm": {
+      "spans": [
+        "d1_b0_tile",
+        "d0_b0_tile",
+        "32",
+        "32"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "DY": {
+      "spans": [
+        "d1_b0_tile",
+        "d0_b0_tile",
+        "32",
+        "32"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "DX": {
+      "spans": [
+        "d1_b0_tile",
+        "d0_b0_tile",
+        "32",
+        "32"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "DXnorm": {
+      "spans": [
+        "d1_b0_tile",
+        "d0_b0_tile",
+        "32",
+        "32"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "sum of affine projection-cardinality bounds, grouped by band coefficients",
+        "full declared dimension: untiled/mixed/non-affine mapping",
+        "full declared dimension: untiled/mixed/non-affine mapping"
+      ]
+    },
+    "bn_gamma": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "bn_var": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "invstd": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "S1": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    },
+    "S2": {
+      "spans": [
+        "d0_b0_tile"
+      ],
+      "reasons": [
+        "sum of affine projection-cardinality bounds, grouped by band coefficients"
+      ]
+    }
+  },
+  "capacity_model": "Conservative union of accessed array byte boxes per outer tile; full dimensions for mixed/untiled/non-affine accesses. No cache residency or DRAM-traffic guarantee.",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vector_axis": "phase_specific_unchanged",
+  "vector_policy": "none",
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "objective_caveat": "Tile count of the conservative schedule-coordinate envelope, not measured cycles or exact executed tile count.",
+  "untiled_extents": {},
+  "tiling_flags": [
+    "--pet",
+    "--lastwriter",
+    "--maxfuse",
+    "--tile",
+    "--nointratileopt",
+    "--noprevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "statement_count": 7,
+  "outer_band_depths": [
+    2,
+    3,
+    4
+  ],
+  "numerical_validation": "pending",
+  "rvv_validated": false,
+  "board_run": false,
+  "reference": {
+    "combinations": 36,
+    "feasible": 26,
+    "minimum_tile_count": 16
+  },
+  "fusion_spec": {
+    "source": "/home/stavros/pluto_work/operators/minivggnet/standalone_20261116/bn2/NCHW/backward_input/fused.c",
+    "source_sha256": "9e6363bf2a9647925f75b2a6a6412a08b684543940373daedcf78e4977e7e674",
+    "function": "kernel",
+    "layout": "NCHW",
+    "group": "batchnorm_backward_input"
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/operators/minivggnet/standalone_20261116/bn2/NCHW/backward_input/fused.c",
+      "sha256": "9e6363bf2a9647925f75b2a6a6412a08b684543940373daedcf78e4977e7e674"
+    }
+  },
+  "schedule_preservation": "Exact source identity schedule replayed through .precut to restore scalar/loop hyperplane types; no new affine scheduling choice",
+  "precut_sha256": "a4d8629bfe83c897f5fb3bd6a36a2e049170076f0759ed49dd7fafefcbdcfa0c",
+  "adapter_source_hashes": {
+    "fusion.py": "0f3878ddcf115d831d18679d7f3f68f5d7702940c758bccf7eabbccdce48a41f",
+    "flow.py": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe.py": "a984cf9fd44f286811b83b45d8c67caa16059981e504b83cbe4fef34f154b445",
+    "frontend.py": "6e9466b7661f2b56d7953e9e3e932528e64988c71ee02cc098ef00d4b1286fd1",
+    "solve.py": "fa5cc06471f518eedb3f73d3e92c36f81d75eee3200a3aa5dbf80eab1b50343f"
+  }
+}

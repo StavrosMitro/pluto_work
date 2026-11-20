@@ -1,6 +1,6 @@
 # Continue stride-2 NHWC: Pluto tile.sizes pipeline is ready for the board
 
-Work in `~/pluto_work/conv/`. Speak Greek to the user, briefly. Read `~/pluto_work/todo/nhwc_s2.md` and `conv/nhwc_s2/README.md`.
+Work in `~/pluto_work/conv/`. Speak Greek to the user, briefly. Read `~/pluto_work/todo/nhwc_s2.md` and `conv/resnet18/layer4_0_conv1/fwd/NHWC/README.md`.
 
 ## Goal and fixed decisions
 

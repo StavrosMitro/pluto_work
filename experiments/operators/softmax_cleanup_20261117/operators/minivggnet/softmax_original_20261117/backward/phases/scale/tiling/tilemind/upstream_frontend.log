@@ -1,0 +1,57 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 2:   for (int t2 = 0; t2 <= 99; t2++)
+Extracted block 1 from lines 2 to 6
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 1 loops in block 0
+Loop variable: t2 (unique: t2_b0), range: 0 <= 99, increment: t2++
+Calculated size for t2_b0: 100
+Found 1 raw statements in block 0
+  Raw statement 0: DX[0][t2] = DX[0][t2] / 100
+  Checking 'DX[0][t2] = DX[0][t2] / 100': Has array access
+Filtered statements with array access: 1
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 1
+Unique loop variables (with block identifiers): ['t2_b0']
+Original loop variables: ['t2']
+
+Block information:
+Block 0: 1 loops with sequential loops, 1 statements
+  Loop variables: ['t2_b0']
+Using 1 statements from loop_info
+Block 0 has 1 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'DX'}
+  Read-write arrays (will use L2 cache): {'DX'}
+  Read-only arrays (will use L1 cache): set()
+Single array optimization: Only one array (DX) accessed in entire computation. Using L1 cache for all accesses.
+
+==== Analyzing Array Access for Block 0 ====
+Using 1 statements directly from loop_info for block 0
+  Array DX write in DX[0][t2]: 1 access
+  Array DX read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+  Processing cache access for stmt 0 in block 0
+  Array DX read(1) in stmt 0 of block 0: 1*L1 access (single array optimization)
+  Stmt 0 in block 0 calculated cost: 2.00 ns with 1 L1, 0 L2
+  Operations: 0 adds, 0 subs, 0 muls, 1 divs
+Found 1 computation statements in block 0
+Array DX in block 0: 1 reads, 1 writes, cache type: L1 (single array optimization)
+Operations in block 0:
+  Basic: 1 divs
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t2 (mapped to t2_b0) in statement 0 in block 0
+Statement 0 in block 0: In single outermost loop - SKIP TILING
+  Loop variables for statement 0 in block 0: t2_b0
+
+=== Categorizing Arrays for Tiling ===
+Array DX is used ONLY in statements to be skipped (single loop or no loop)
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): {'DX'}
+Arrays used in multi-loop statements (will generate constraints): set()

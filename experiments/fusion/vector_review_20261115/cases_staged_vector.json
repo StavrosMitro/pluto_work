@@ -1,0 +1,4338 @@
+[
+  {
+    "layer": "fc1",
+    "layout": "matrix",
+    "directory": "fc/minivggnet/fc1/fwd_relu_bn/pluto_fusion_20261115/from_vector_relu/vectorization",
+    "batch": 32,
+    "inputs": 4096,
+    "outputs": 512,
+    "forward_relu_source": "fc/minivggnet/fc1/fwd_relu/pluto_fusion_20261115/vectorization/out.c",
+    "forward_relu_sha256": "0dfa721a8393bc00dfdb524cae863361b118999599b7b6437d8284d635d502c4",
+    "bn_channels": 512,
+    "bn_spatial_size": 1,
+    "bn_reduction_elements": 32,
+    "forward_input_kind": "vector_ordered_pluto_output",
+    "bn_traversal": "channel_outer",
+    "kind": "relu_bn",
+    "audit": {
+      "vector_pragmas": 17,
+      "mac_vector_loops": 1,
+      "relu_vector_loops": 1,
+      "forward_and_relu_vector_order": true,
+      "expected_axis": "feature/channel",
+      "loops": [
+        {
+          "line": 24,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t11] = 0.0f"
+          ]
+        },
+        {
+          "line": 31,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t11] = 0.0f"
+          ]
+        },
+        {
+          "line": 39,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t8][t11] = bias[t11]"
+          ]
+        },
+        {
+          "line": 47,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "t8",
+                "t10"
+              ],
+              "coefficients": [
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t10",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t8][t11] += I[t8][t10] * W[t10][t11]"
+          ]
+        },
+        {
+          "line": 55,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[t8][t11] = (O[t8][t11] > 0.0f) ? (O[t8][t11]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 62,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t8",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t11] += R[t8][t11]"
+          ]
+        },
+        {
+          "line": 70,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_mean[t11] = bn_sum[t11] * (1.0f / 32)"
+          ]
+        },
+        {
+          "line": 77,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_mean[t11] = ((1.0f - 0.1f) * bn_running_mean[t11]) + (0.1f * bn_mean[t11])"
+          ]
+        },
+        {
+          "line": 85,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t8 - 31",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t8 - 31",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t11] += (R[t8 - 31][t11] - bn_mean[t11]) * (R[t8 - 31][t11] - bn_mean[t11])"
+          ]
+        },
+        {
+          "line": 93,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_var[t11] = bn_sqsum[t11] * (1.0f / 32)"
+          ]
+        },
+        {
+          "line": 100,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_invstd[0][t11] = 1.0f / sqrtf(bn_var[t11] + 0.00001)"
+          ]
+        },
+        {
+          "line": 107,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[0][t11] = (R[0][t11] - bn_mean[t11]) * bn_invstd[0][t11]"
+          ]
+        },
+        {
+          "line": 114,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[0][t11] = (bn_gamma[t11] * Xnorm[0][t11]) + bn_beta[t11]"
+          ]
+        },
+        {
+          "line": 121,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_var[t11] = ((1.0f - 0.1f) * bn_running_var[t11]) + (0.1f * (bn_var[t11] * (((float) 32) / (((float) 32) - 1.0f))))"
+          ]
+        },
+        {
+          "line": 129,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_invstd[t8 - 62][t11] = 1.0f / sqrtf(bn_var[t11] + 0.00001)"
+          ]
+        },
+        {
+          "line": 136,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[t8 - 62][t11] = (R[t8 - 62][t11] - bn_mean[t11]) * bn_invstd[t8 - 62][t11]"
+          ]
+        },
+        {
+          "line": 143,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t8 - 62",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t11"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[t8 - 62][t11] = (bn_gamma[t11] * Xnorm[t8 - 62][t11]) + bn_beta[t11]"
+          ]
+        }
+      ],
+      "prior_output": "fc/minivggnet/fc1/fwd_relu_bn/pluto_fusion_20261115/from_vector_relu/out.c",
+      "prior_sha256": "ec0db0b7e632aff05d73a5f76b22ac3f87a8820b0acce00d24080375512c3edc",
+      "source_sha256": "e51ef710fc3ef2b118db09803309cc88ede3ce4c19aaa2e648b811b03a94ddde",
+      "cache_tiling": false,
+      "rvv_generated": false,
+      "numeric_validation": "PASS: three native datasets",
+      "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+    }
+  },
+  {
+    "layer": "conv1_2",
+    "layout": "NCHW",
+    "directory": "conv/minivggnet/conv1_2/fwd_relu_bn/NCHW/pluto_fusion_20261115/from_vector_relu/vectorization",
+    "batch": 32,
+    "channels": 32,
+    "outputs": 32,
+    "height": 32,
+    "width": 32,
+    "forward_relu_source": "conv/minivggnet/conv1_2/fwd_relu/NCHW/pluto_fusion_20261115/vectorization/out.c",
+    "forward_relu_sha256": "5c5e11c769741ecd188a06b08bc582156557c13b3122f935bb4a3feca050b8da",
+    "bn_channels": 32,
+    "bn_spatial_size": 1024,
+    "bn_reduction_elements": 32768,
+    "forward_input_kind": "vector_ordered_pluto_output",
+    "bn_traversal": "channel_outer",
+    "kind": "relu_bn",
+    "audit": {
+      "vector_pragmas": 3,
+      "mac_vector_loops": 0,
+      "relu_vector_loops": 0,
+      "forward_and_relu_vector_order": false,
+      "expected_axis": "width/flat stream",
+      "loops": [
+        {
+          "line": 30,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "O[t7][t5][t9][t11] = bias[t5]"
+          ]
+        },
+        {
+          "line": 40,
+          "iterator": "t17",
+          "condition": "t17 <= (((2 * t11) + (2 * t15)) + 2)",
+          "vector_pragma": false,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t13"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "I",
+              "indices": [
+                "t7",
+                "t11",
+                "(t9 - (2 * t11)) + t15",
+                "((((-2) * t11) + t13) - (2 * t15)) + t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t5",
+                "t11",
+                "((-2) * t11) + t15",
+                "(((-2) * t11) - (2 * t15)) + t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t7][t5][t9][t13] += I[t7][t11][(t9 - (2 * t11)) + t15][((((-2) * t11) + t13) - (2 * t15)) + t17] * W[t5][t11][((-2) * t11) + t15][(((-2) * t11) - (2 * t15)) + t17]"
+          ]
+        },
+        {
+          "line": 50,
+          "iterator": "t11",
+          "condition": "t11 <= 31",
+          "vector_pragma": false,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[t7][t5][t9][t11] = (O[t7][t5][t9][t11] > 0.0f) ? (O[t7][t5][t9][t11]) : (0.0f)",
+            "bn_sum[t5] += R[t7][t5][t9][t11]"
+          ]
+        },
+        {
+          "line": 60,
+          "iterator": "t11",
+          "condition": "t11 <= 31",
+          "vector_pragma": false,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t5] += (R[t7][t5][t9][t11] - bn_mean[t5]) * (R[t7][t5][t9][t11] - bn_mean[t5])"
+          ]
+        },
+        {
+          "line": 70,
+          "iterator": "t7",
+          "condition": "t7 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t7",
+                "t5"
+              ],
+              "coefficients": [
+                1,
+                0
+              ],
+              "invariant": false,
+              "unit_stride": false
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "bn_invstd[t7][t5] = 1.0f / sqrtf(bn_var[t5] + 0.00001)"
+          ]
+        },
+        {
+          "line": 79,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t7",
+                "t5"
+              ],
+              "coefficients": [
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Y",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "Xnorm[t7][t5][t9][t11] = (R[t7][t5][t9][t11] - bn_mean[t5]) * bn_invstd[t7][t5]",
+            "Y[t7][t5][t9][t11] = (bn_gamma[t5] * Xnorm[t7][t5][t9][t11]) + bn_beta[t5]"
+          ]
+        }
+      ],
+      "prior_output": "conv/minivggnet/conv1_2/fwd_relu_bn/NCHW/pluto_fusion_20261115/from_vector_relu/out.c",
+      "prior_sha256": "d0e79f981c04e24a6219eb07a2f6346c0c06705ad3d007751cbe9102d824c980",
+      "source_sha256": "d52da15ef496cd4dca7d9853695d4846aed7139bc8871792de16455a175c0672",
+      "cache_tiling": false,
+      "rvv_generated": false,
+      "numeric_validation": "PASS: three native datasets",
+      "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+    }
+  },
+  {
+    "layer": "conv1_2",
+    "layout": "NHWC",
+    "directory": "conv/minivggnet/conv1_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/vectorization",
+    "batch": 32,
+    "channels": 32,
+    "outputs": 32,
+    "height": 32,
+    "width": 32,
+    "forward_relu_source": "conv/minivggnet/conv1_2/fwd_relu/NHWC/pluto_fusion_20261115/vectorization/out.c",
+    "forward_relu_sha256": "bdf40ffdefc748764ac21d17225516540fc291467f67002c91bdf58ac6fd3e84",
+    "bn_channels": 32,
+    "bn_spatial_size": 1024,
+    "bn_reduction_elements": 32768,
+    "forward_input_kind": "vector_ordered_pluto_output",
+    "bn_traversal": "n_y_x_k",
+    "kind": "relu_bn",
+    "audit": {
+      "vector_pragmas": 14,
+      "mac_vector_loops": 1,
+      "relu_vector_loops": 1,
+      "forward_and_relu_vector_order": true,
+      "expected_axis": "feature/channel",
+      "loops": [
+        {
+          "line": 25,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t17] = 0.0f"
+          ]
+        },
+        {
+          "line": 32,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] = 0.0f"
+          ]
+        },
+        {
+          "line": 42,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t6][t8][t10][t17] = bias[t17]"
+          ]
+        },
+        {
+          "line": 58,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "t6",
+                "t8 + t12",
+                "(t10 - (2 * t12)) + t14",
+                "t16"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t12",
+                "((-2) * t12) + t14",
+                "t16",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t6][t8][t10][t17] += I[t6][t8 + t12][(t10 - (2 * t12)) + t14][t16] * W[t12][((-2) * t12) + t14][t16][t17]"
+          ]
+        },
+        {
+          "line": 74,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[t6][t8][t10][t17] = (O[t6][t8][t10][t17] > 0.0f) ? (O[t6][t8][t10][t17]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 81,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] += R[t6][t8][t10][t17]"
+          ]
+        },
+        {
+          "line": 91,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_mean[t17] = bn_sum[t17] * (1.0f / 32768)"
+          ]
+        },
+        {
+          "line": 98,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_mean[t17] = ((1.0f - 0.1f) * bn_running_mean[t17]) + (0.1f * bn_mean[t17])"
+          ]
+        },
+        {
+          "line": 108,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t17] += (R[t6][t8][t10][t17] - bn_mean[t17]) * (R[t6][t8][t10][t17] - bn_mean[t17])"
+          ]
+        },
+        {
+          "line": 118,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_var[t17] = bn_sqsum[t17] * (1.0f / 32768)"
+          ]
+        },
+        {
+          "line": 126,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_invstd[t6][t17] = 1.0f / sqrtf(bn_var[t17] + 0.00001)"
+          ]
+        },
+        {
+          "line": 137,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[t6][t8][t10][t17] = (R[t6][t8][t10][t17] - bn_mean[t17]) * bn_invstd[t6][t17]"
+          ]
+        },
+        {
+          "line": 144,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[t6][t8][t10][t17] = (bn_gamma[t17] * Xnorm[t6][t8][t10][t17]) + bn_beta[t17]"
+          ]
+        },
+        {
+          "line": 154,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_var[t17] = ((1.0f - 0.1f) * bn_running_var[t17]) + (0.1f * (bn_var[t17] * (((float) 32768) / (((float) 32768) - 1.0f))))"
+          ]
+        }
+      ],
+      "prior_output": "conv/minivggnet/conv1_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/out.c",
+      "prior_sha256": "a3521a152ce7aa4994f9cd3885a6828776181a08060553aebab4a645274cb23e",
+      "source_sha256": "3ef8c24f5a13a0d2a8b2e2736b44261f9829b62adb8a5c64d404c15ed5cbffaa",
+      "cache_tiling": false,
+      "rvv_generated": false,
+      "numeric_validation": "PASS: three native datasets",
+      "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+    }
+  },
+  {
+    "layer": "conv2_2",
+    "layout": "NCHW",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn/NCHW/pluto_fusion_20261115/from_vector_relu/vectorization",
+    "batch": 32,
+    "channels": 64,
+    "outputs": 64,
+    "height": 16,
+    "width": 16,
+    "forward_relu_source": "conv/minivggnet/conv2_2/fwd_relu/NCHW/pluto_fusion_20261115/vectorization/out.c",
+    "forward_relu_sha256": "626d677130d1529848a902d38ae77fd8dedb4c5a48e26a8d3ec83d108e6ad18e",
+    "bn_channels": 64,
+    "bn_spatial_size": 256,
+    "bn_reduction_elements": 8192,
+    "forward_input_kind": "vector_ordered_pluto_output",
+    "bn_traversal": "channel_outer",
+    "kind": "relu_bn",
+    "audit": {
+      "vector_pragmas": 3,
+      "mac_vector_loops": 0,
+      "relu_vector_loops": 0,
+      "forward_and_relu_vector_order": false,
+      "expected_axis": "width/flat stream",
+      "loops": [
+        {
+          "line": 30,
+          "iterator": "t17",
+          "condition": "t17 <= (((2 * t13) + (2 * t15)) + 2)",
+          "vector_pragma": false,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t7",
+                "t5",
+                "t9",
+                "t11"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "I",
+              "indices": [
+                "t7",
+                "t13",
+                "(t9 - (2 * t13)) + t15",
+                "((t11 - (2 * t13)) - (2 * t15)) + t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t5",
+                "t13",
+                "((-2) * t13) + t15",
+                "(((-2) * t13) - (2 * t15)) + t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t7][t5][t9][t11] += I[t7][t13][(t9 - (2 * t13)) + t15][((t11 - (2 * t13)) - (2 * t15)) + t17] * W[t5][t13][((-2) * t13) + t15][(((-2) * t13) - (2 * t15)) + t17]"
+          ]
+        },
+        {
+          "line": 44,
+          "iterator": "t11",
+          "condition": "t11 <= 30",
+          "vector_pragma": false,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7 - 31",
+                "t5",
+                "t9 - 15",
+                "t11 - 15"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7 - 31",
+                "t5",
+                "t9 - 15",
+                "t11 - 15"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t5] += (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5]) * (R[t7 - 31][t5][t9 - 15][t11 - 15] - bn_mean[t5])"
+          ]
+        },
+        {
+          "line": 58,
+          "iterator": "t7",
+          "condition": "t7 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t5",
+                "0",
+                "t7 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t5",
+                "0",
+                "t7 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t5"
+              ],
+              "coefficients": [
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "t5",
+                "0",
+                "t7 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t5",
+                "0",
+                "t7 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "Xnorm[0][t5][0][t7 - 30] = (R[0][t5][0][t7 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][0][t7 - 30] = (bn_gamma[t5] * Xnorm[0][t5][0][t7 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "line": 67,
+          "iterator": "t9",
+          "condition": "t9 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t5",
+                "t7 - 30",
+                "t9 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t5",
+                "t7 - 30",
+                "t9 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t5"
+              ],
+              "coefficients": [
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "t5",
+                "t7 - 30",
+                "t9 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t5",
+                "t7 - 30",
+                "t9 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "Xnorm[0][t5][t7 - 30][t9 - 30] = (R[0][t5][t7 - 30][t9 - 30] - bn_mean[t5]) * bn_invstd[0][t5]",
+            "Y[0][t5][t7 - 30][t9 - 30] = (bn_gamma[t5] * Xnorm[0][t5][t7 - 30][t9 - 30]) + bn_beta[t5]"
+          ]
+        },
+        {
+          "line": 79,
+          "iterator": "t11",
+          "condition": "t11 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t7 - 62",
+                "t5",
+                "t9 - 30",
+                "t11 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t7 - 62",
+                "t5",
+                "t9 - 30",
+                "t11 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t7 - 62",
+                "t5"
+              ],
+              "coefficients": [
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Y",
+              "indices": [
+                "t7 - 62",
+                "t5",
+                "t9 - 30",
+                "t11 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t7 - 62",
+                "t5",
+                "t9 - 30",
+                "t11 - 30"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t5"
+              ],
+              "coefficients": [
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            }
+          ],
+          "statements": [
+            "Xnorm[t7 - 62][t5][t9 - 30][t11 - 30] = (R[t7 - 62][t5][t9 - 30][t11 - 30] - bn_mean[t5]) * bn_invstd[t7 - 62][t5]",
+            "Y[t7 - 62][t5][t9 - 30][t11 - 30] = (bn_gamma[t5] * Xnorm[t7 - 62][t5][t9 - 30][t11 - 30]) + bn_beta[t5]"
+          ]
+        }
+      ],
+      "prior_output": "conv/minivggnet/conv2_2/fwd_relu_bn/NCHW/pluto_fusion_20261115/from_vector_relu/out.c",
+      "prior_sha256": "afa22b8d81959a26cfb270469b3d311c7749663dec2aefd3825dc10b57521c75",
+      "source_sha256": "a80fe33e3d47d9084533fcae7831eca252468ed6d9c24397837ad6c20c540a6f",
+      "cache_tiling": false,
+      "rvv_generated": false,
+      "numeric_validation": "PASS: three native datasets",
+      "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+    }
+  },
+  {
+    "layer": "conv2_2",
+    "layout": "NHWC",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/vectorization",
+    "batch": 32,
+    "channels": 64,
+    "outputs": 64,
+    "height": 16,
+    "width": 16,
+    "forward_relu_source": "conv/minivggnet/conv2_2/fwd_relu/NHWC/pluto_fusion_20261115/vectorization/out.c",
+    "forward_relu_sha256": "603c9e4a618818956108e937223ed8b55e36b9a5e4bfea86e5aa493a0be25837",
+    "bn_channels": 64,
+    "bn_spatial_size": 256,
+    "bn_reduction_elements": 8192,
+    "forward_input_kind": "vector_ordered_pluto_output",
+    "bn_traversal": "n_y_x_k",
+    "kind": "relu_bn",
+    "audit": {
+      "vector_pragmas": 35,
+      "mac_vector_loops": 6,
+      "relu_vector_loops": 4,
+      "forward_and_relu_vector_order": true,
+      "expected_axis": "feature/channel",
+      "loops": [
+        {
+          "line": 25,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t17] = 0.0f"
+          ]
+        },
+        {
+          "line": 32,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][0][t17] = bias[t17]"
+          ]
+        },
+        {
+          "line": 41,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t8"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][0][t17] += I[0][0][t6][t8] * W[0][t6][t8][t17]"
+          ]
+        },
+        {
+          "line": 52,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "0",
+                "1",
+                "t6 - 2",
+                "t8"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "1",
+                "t6 - 2",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][0][t17] += I[0][1][t6 - 2][t8] * W[1][t6 - 2][t8][t17]"
+          ]
+        },
+        {
+          "line": 61,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] = 0.0f"
+          ]
+        },
+        {
+          "line": 70,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "0",
+                "2",
+                "t6 - 4",
+                "t8"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "2",
+                "t6 - 4",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][0][t17] += I[0][2][t6 - 4][t8] * W[2][t6 - 4][t8][t17]"
+          ]
+        },
+        {
+          "line": 79,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[0][0][0][t17] = (O[0][0][0][t17] > 0.0f) ? (O[0][0][0][t17]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 86,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] += R[0][0][0][t17]"
+          ]
+        },
+        {
+          "line": 94,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][t6][t17] = bias[t17]"
+          ]
+        },
+        {
+          "line": 104,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "0",
+                "t8",
+                "(t6 - (2 * t8)) + t10",
+                "t12"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t8",
+                "((-2) * t8) + t10",
+                "t12",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][0][t6][t17] += I[0][t8][(t6 - (2 * t8)) + t10][t12] * W[t8][((-2) * t8) + t10][t12][t17]"
+          ]
+        },
+        {
+          "line": 114,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[0][0][t6][t17] = (O[0][0][t6][t17] > 0.0f) ? (O[0][0][t6][t17]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 121,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "t6",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] += R[0][0][t6][t17]"
+          ]
+        },
+        {
+          "line": 131,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][t6][t8][t17] = bias[t17]"
+          ]
+        },
+        {
+          "line": 141,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "0",
+                "t6 + t10",
+                "(t8 - (2 * t10)) + t12",
+                "t14"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t10",
+                "((-2) * t10) + t12",
+                "t14",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[0][t6][t8][t17] += I[0][t6 + t10][(t8 - (2 * t10)) + t12][t14] * W[t10][((-2) * t10) + t12][t14][t17]"
+          ]
+        },
+        {
+          "line": 151,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[0][t6][t8][t17] = (O[0][t6][t8][t17] > 0.0f) ? (O[0][t6][t8][t17]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 158,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t6",
+                "t8",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] += R[0][t6][t8][t17]"
+          ]
+        },
+        {
+          "line": 170,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bias",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t6][t8][t10][t17] = bias[t17]"
+          ]
+        },
+        {
+          "line": 180,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "I",
+              "indices": [
+                "t6",
+                "t8 + t12",
+                "(t10 - (2 * t12)) + t14",
+                "t16"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "invariant": true,
+              "unit_stride": false
+            },
+            {
+              "array": "W",
+              "indices": [
+                "t12",
+                "((-2) * t12) + t14",
+                "t16",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "O[t6][t8][t10][t17] += I[t6][t8 + t12][(t10 - (2 * t12)) + t14][t16] * W[t12][((-2) * t12) + t14][t16][t17]"
+          ]
+        },
+        {
+          "line": 190,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "O",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "R[t6][t8][t10][t17] = (O[t6][t8][t10][t17] > 0.0f) ? (O[t6][t8][t10][t17]) : (0.0f)"
+          ]
+        },
+        {
+          "line": 197,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6",
+                "t8",
+                "t10",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sum[t17] += R[t6][t8][t10][t17]"
+          ]
+        },
+        {
+          "line": 207,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_mean[t17] = bn_sum[t17] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "line": 214,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_mean[t17] = ((1.0f - 0.1f) * bn_running_mean[t17]) + (0.1f * bn_mean[t17])"
+          ]
+        },
+        {
+          "line": 224,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6 - 31",
+                "t8 - 15",
+                "t10 - 15",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6 - 31",
+                "t8 - 15",
+                "t10 - 15",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_sqsum[t17] += (R[t6 - 31][t8 - 15][t10 - 15][t17] - bn_mean[t17]) * (R[t6 - 31][t8 - 15][t10 - 15][t17] - bn_mean[t17])"
+          ]
+        },
+        {
+          "line": 234,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_sqsum",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_var[t17] = bn_sqsum[t17] * (1.0f / 8192)"
+          ]
+        },
+        {
+          "line": 241,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_invstd[0][t17] = 1.0f / sqrtf(bn_var[t17] + 0.00001)"
+          ]
+        },
+        {
+          "line": 248,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[0][0][0][t17] = (R[0][0][0][t17] - bn_mean[t17]) * bn_invstd[0][t17]"
+          ]
+        },
+        {
+          "line": 255,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "0",
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[0][0][0][t17] = (bn_gamma[t17] * Xnorm[0][0][0][t17]) + bn_beta[t17]"
+          ]
+        },
+        {
+          "line": 262,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_running_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_running_var[t17] = ((1.0f - 0.1f) * bn_running_var[t17]) + (0.1f * (bn_var[t17] * (((float) 8192) / (((float) 8192) - 1.0f))))"
+          ]
+        },
+        {
+          "line": 270,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "0",
+                "t6 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "0",
+                "t6 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[0][0][t6 - 30][t17] = (R[0][0][t6 - 30][t17] - bn_mean[t17]) * bn_invstd[0][t17]"
+          ]
+        },
+        {
+          "line": 277,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "0",
+                "t6 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "0",
+                "t6 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[0][0][t6 - 30][t17] = (bn_gamma[t17] * Xnorm[0][0][t6 - 30][t17]) + bn_beta[t17]"
+          ]
+        },
+        {
+          "line": 287,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t6 - 30",
+                "t8 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "0",
+                "t6 - 30",
+                "t8 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "0",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[0][t6 - 30][t8 - 30][t17] = (R[0][t6 - 30][t8 - 30][t17] - bn_mean[t17]) * bn_invstd[0][t17]"
+          ]
+        },
+        {
+          "line": 294,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "0",
+                "t6 - 30",
+                "t8 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "0",
+                "t6 - 30",
+                "t8 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[0][t6 - 30][t8 - 30][t17] = (bn_gamma[t17] * Xnorm[0][t6 - 30][t8 - 30][t17]) + bn_beta[t17]"
+          ]
+        },
+        {
+          "line": 304,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t6 - 62",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_var",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "bn_invstd[t6 - 62][t17] = 1.0f / sqrtf(bn_var[t17] + 0.00001)"
+          ]
+        },
+        {
+          "line": 313,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t6 - 62",
+                "t8 - 30",
+                "t10 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "R",
+              "indices": [
+                "t6 - 62",
+                "t8 - 30",
+                "t10 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_mean",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_invstd",
+              "indices": [
+                "t6 - 62",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Xnorm[t6 - 62][t8 - 30][t10 - 30][t17] = (R[t6 - 62][t8 - 30][t10 - 30][t17] - bn_mean[t17]) * bn_invstd[t6 - 62][t17]"
+          ]
+        },
+        {
+          "line": 320,
+          "iterator": "t17",
+          "condition": "t17 <= ubv",
+          "vector_pragma": true,
+          "accesses": [
+            {
+              "array": "Y",
+              "indices": [
+                "t6 - 62",
+                "t8 - 30",
+                "t10 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_gamma",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "Xnorm",
+              "indices": [
+                "t6 - 62",
+                "t8 - 30",
+                "t10 - 30",
+                "t17"
+              ],
+              "coefficients": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            },
+            {
+              "array": "bn_beta",
+              "indices": [
+                "t17"
+              ],
+              "coefficients": [
+                1
+              ],
+              "invariant": false,
+              "unit_stride": true
+            }
+          ],
+          "statements": [
+            "Y[t6 - 62][t8 - 30][t10 - 30][t17] = (bn_gamma[t17] * Xnorm[t6 - 62][t8 - 30][t10 - 30][t17]) + bn_beta[t17]"
+          ]
+        }
+      ],
+      "prior_output": "conv/minivggnet/conv2_2/fwd_relu_bn/NHWC/pluto_fusion_20261115/from_vector_relu/out.c",
+      "prior_sha256": "278826332bae5bf07fe418fefdabc7511a75a20cd7ffd8059464efc325b97101",
+      "source_sha256": "959b7ebc769aa42c38b6edd964cda0f78b0164439a1704ceb41cc16863813813",
+      "cache_tiling": false,
+      "rvv_generated": false,
+      "numeric_validation": "PASS: three native datasets",
+      "numeric_report": "results/fusion/vector_review_20261115/CHECKS.json"
+    }
+  }
+]

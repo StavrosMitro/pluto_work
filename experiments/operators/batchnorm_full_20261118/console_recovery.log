@@ -1,0 +1,16 @@
+^C
+/ # 
+/ # echo; test -d /sys/class/gpio/gpio412 || echo 412 > /sys/class/gpio/export; 
+echo out > /sys/class/gpio/gpio412/direction; mkdir -p /mnt/sd; mountpoint -q /m
+nt/sd || mount -t vfat /dev/mmcblk0p1 /mnt/sd; echo 1 > /sys/class/gpio/gpio412/
+value; stty -echo; printf 'BN_CONSOLE_%s
+> ' 'RECOVERED'; echo RESET=$(cat /sys/class/gpio/gpio412/value); uname -r; ls /
+mnt/sd/conv/*memread* /tmp/conv_memread 2>/dev/null; printf 'BN_RECOVERY_%s
+> ' 'DONE'
+
+[   79.573866] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+BN_CONSOLE_RECOVERED
+RESET=1
+5.10.0-xilinx-v2021.1
+BN_RECOVERY_DONE
+/ # / # 

@@ -1,0 +1,77 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 0: for (int t7 = 0; t7 <= 31; t7++)
+Extracted block 1 from lines 0 to 14
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 3 loops in block 0
+Loop variable: t7 (unique: t7_b0), range: 0 <= 31, increment: t7++
+Calculated size for t7_b0: 32
+Loop variable: t9 (unique: t9_b0), range: 0 <= 511, increment: t9++
+Calculated size for t9_b0: 512
+Loop t9_b0 is nested inside t7_b0
+Loop variable: t11 (unique: t11_b0), range: 0 <= 99, increment: t11++
+Calculated size for t11_b0: 100
+Loop t11_b0 is nested inside t7_b0
+Loop t11_b0 is nested inside t9_b0
+Found 1 raw statements in block 0
+  Raw statement 0: c[t7][t11] += b[t9][t11] * a[t7][t9]
+  Checking 'c[t7][t11] += b[t9][t11] * a[t7][t9]': Has array access
+Filtered statements with array access: 1
+Block 0 has nested loops (max level: 2)
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 3
+Unique loop variables (with block identifiers): ['t7_b0', 't9_b0', 't11_b0']
+Original loop variables: ['t7', 't9', 't11']
+
+Block information:
+Block 0: 3 loops with nested loops, 1 statements
+  Loop variables: ['t7_b0', 't9_b0', 't11_b0']
+Using 1 statements from loop_info
+Block 0 has 1 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'a', 'b', 'c'}
+  Read-write arrays (will use L2 cache): {'c'}
+  Read-only arrays (will use L1 cache): {'a', 'b'}
+Multiple arrays detected (3 arrays). Using differentiated cache allocation:
+  - Read-only arrays (2): L1 cache
+  - Read-write arrays (1): L2 cache
+
+==== Analyzing Array Access for Block 0 ====
+Using 1 statements directly from loop_info for block 0
+  Array c write in c[t7][t11]: 1 access
+  Array c read in c[t7][t11] (compound op): 1 access
+  Array b read in RHS: 1 access(es)
+  Array a read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+  Processing cache access for stmt 0 in block 0
+  Array c read(1) in stmt 0 of block 0: 1*L2 access (read-write array)
+  Array b read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Array a read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Stmt 0 in block 0 calculated cost: 4.00 ns with 2 L1, 1 L2
+  Operations: 1 adds, 0 subs, 1 muls, 0 divs
+Found 1 computation statements in block 0
+Array c in block 0: 1 reads, 1 writes, cache type: L2 (read-write array)
+Array b in block 0: 1 reads, 0 writes, cache type: L1 (read-only array)
+Array a in block 0: 1 reads, 0 writes, cache type: L1 (read-only array)
+Operations in block 0:
+  Basic: 1 muls
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t7 (mapped to t7_b0) in statement 0 in block 0
+  Found loop variable t9 (mapped to t9_b0) in statement 0 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 0 in block 0
+Statement 0 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 0 in block 0: t7_b0, t9_b0, t11_b0
+
+=== Categorizing Arrays for Tiling ===
+Array a is used in multi-loop statements - will generate constraints
+Array b is used in multi-loop statements - will generate constraints
+Array c is used in multi-loop statements - will generate constraints
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): set()
+Arrays used in multi-loop statements (will generate constraints): {'a', 'b', 'c'}

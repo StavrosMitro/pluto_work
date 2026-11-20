@@ -1,0 +1,84 @@
+In file included from source.c:76:
+In file included from ./kernel.c:22:
+./dweights.h:21:9: warning: 'WP' macro redefined [-Wmacro-redefined]
+   21 | #define WP (Q+2)
+      |         ^
+source.c:18:9: note: previous definition is here
+   18 | #define WP 18
+      |         ^
+In file included from source.c:77:
+./gemm32.c:26:59: error: expected ')'
+   26 |                    unsigned long int M, unsigned long int N,
+      |                                                           ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+./gemm32.c:25:16: note: to match this '('
+   25 | void dw_gemm_32(float *c, const float *a, const float *b,
+      |                ^
+./gemm32.c:25:6: error: conflicting types for 'dw_gemm_32'
+   25 | void dw_gemm_32(float *c, const float *a, const float *b,
+      |      ^
+./kernel.c:36:6: note: previous declaration is here
+   36 | void dw_gemm_32(elt_t*,const elt_t*,const elt_t*,unsigned long,unsigned long,unsigned long);
+      |      ^
+In file included from source.c:77:
+./gemm32.c:30:48: error: expected ')'
+   30 |                        const unsigned long int N, const unsigned long int P);
+      |                                                ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+./gemm32.c:29:22: note: to match this '('
+   29 | void dw_gemm_micro_32(float *c, const float *a, const float *b,
+      |                      ^
+./gemm32.c:33:59: error: expected ')'
+   33 |                    unsigned long int M, unsigned long int N,
+      |                                                           ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+./gemm32.c:32:16: note: to match this '('
+   32 | void dw_gemm_32(float *c, const float *a, const float *b,
+      |                ^
+./gemm32.c:32:6: error: conflicting types for 'dw_gemm_32'
+   32 | void dw_gemm_32(float *c, const float *a, const float *b,
+      |      ^
+./kernel.c:36:6: note: previous declaration is here
+   36 | void dw_gemm_32(elt_t*,const elt_t*,const elt_t*,unsigned long,unsigned long,unsigned long);
+      |      ^
+In file included from source.c:77:
+./gemm32.c:33:59: warning: omitting the parameter name in a function definition is a C23 extension [-Wc23-extensions]
+   33 |                    unsigned long int M, unsigned long int N,
+      |                                                           ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+In file included from source.c:77:
+./gemm32.c:60:40: error: too many arguments to function call, expected 4, have 5
+   60 |       dw_gemm_micro_32(c__, a_, b_, N, P);
+      |       ~~~~~~~~~~~~~~~~                 ^
+./kernel.c:12:11: note: expanded from macro 'P'
+   12 | #define P 16
+      |           ^~
+./gemm32.c:29:6: note: 'dw_gemm_micro_32' declared here
+   29 | void dw_gemm_micro_32(float *c, const float *a, const float *b,
+      |      ^                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   30 |                        const unsigned long int N, const unsigned long int P);
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~
+./gemm32.c:85:48: error: expected ')'
+   85 |                        const unsigned long int N, const unsigned long int P) {
+      |                                                ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+./gemm32.c:84:22: note: to match this '('
+   84 | void dw_gemm_micro_32(float *c, const float *a, const float *b,
+      |                      ^
+./gemm32.c:85:48: warning: omitting the parameter name in a function definition is a C23 extension [-Wc23-extensions]
+   85 |                        const unsigned long int N, const unsigned long int P) {
+      |                                                ^
+source.c:12:11: note: expanded from macro 'N'
+   12 | #define N 32
+      |           ^
+3 warnings and 7 errors generated.

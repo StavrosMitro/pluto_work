@@ -1,0 +1,83 @@
+In file included from source.c:78:
+In file included from ./kernel.c:11:
+./legacy.h:13:14: error: redeclaration of 'I' with a different type: 'float[1][1][34][34][32]' vs 'float[1][34][34][32]'
+   13 | extern float I[1][1][P+2][Q+2][C];
+      |              ^
+source.c:19:7: note: previous definition is here
+   19 | float I[1][34][34][32] __attribute__((aligned(64)));
+      |       ^
+In file included from source.c:78:
+In file included from ./kernel.c:11:
+./legacy.h:14:14: error: redeclaration of 'W' with a different type: 'float[1][1][3][3][32][32]' vs 'float[3][3][32][32]'
+   14 | extern float W[1][1][3][3][C][K];
+      |              ^
+source.c:20:7: note: previous definition is here
+   20 | float W[3][3][32][32] __attribute__((aligned(64)));
+      |       ^
+In file included from source.c:78:
+In file included from ./kernel.c:11:
+./legacy.h:15:14: error: redeclaration of 'bias' with a different type: 'float[1][32]' vs 'float[32]'
+   15 | extern float bias[1][K];
+      |              ^
+source.c:23:7: note: previous definition is here
+   23 | float bias[32] __attribute__((aligned(64)));
+      |       ^
+In file included from source.c:78:
+In file included from ./kernel.c:11:
+./legacy.h:16:14: error: redeclaration of 'ONE' with a different type: 'float[1][1][32][32][32]' vs 'float[1][32][32][32]'
+   16 | extern float O[1][1][P][Q][K];
+      |              ^
+source.c:76:11: note: expanded from macro 'O'
+   76 | #define O ONE
+      |           ^
+source.c:24:7: note: previous definition is here
+   24 | float ONE[1][32][32][32] __attribute__((aligned(64)));
+      |       ^
+In file included from source.c:78:
+./kernel.c:27:62: error: subscripted value is not an array, pointer, or vector
+   27 |         asm volatile("vle" SEWS ".v v0, (%0)" :: "r"(&bias[0][lbv]) : "memory");
+      |                                                       ~~~~~~~^~~~
+./kernel.c:46:77: error: subscripted value is not an array, pointer, or vector
+   46 |               asm volatile("vle" SEWS ".v v16, (%0)" :: "r"(&W[0][0][t6][t8][t10][lbv]) : "memory");
+      |                                                              ~~~~~~~~~~~~~~~^~~~
+./kernel.c:47:104: error: subscripted value is not an array, pointer, or vector
+   47 |               asm volatile("vfmacc.vf v0, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (0)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:48:77: error: subscripted value is not an array, pointer, or vector
+   48 |               asm volatile("vle" SEWS ".v v17, (%0)" :: "r"(&W[0][0][t6][t8][(t10 + 1)][lbv]) : "memory");
+      |                                                              ~~~~~~~~~~~~~~~^~~~~~~~~~
+./kernel.c:49:104: error: subscripted value is not an array, pointer, or vector
+   49 |               asm volatile("vfmacc.vf v1, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (1)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:50:104: error: subscripted value is not an array, pointer, or vector
+   50 |               asm volatile("vfmacc.vf v2, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (2)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:51:104: error: subscripted value is not an array, pointer, or vector
+   51 |               asm volatile("vfmacc.vf v3, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (3)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:52:104: error: subscripted value is not an array, pointer, or vector
+   52 |               asm volatile("vfmacc.vf v4, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (4)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:53:104: error: subscripted value is not an array, pointer, or vector
+   53 |               asm volatile("vfmacc.vf v5, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (5)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:54:104: error: subscripted value is not an array, pointer, or vector
+   54 |               asm volatile("vfmacc.vf v6, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (6)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:55:104: error: subscripted value is not an array, pointer, or vector
+   55 |               asm volatile("vfmacc.vf v7, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (0)][8 * t4 + t8 + (7)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:56:104: error: subscripted value is not an array, pointer, or vector
+   56 |               asm volatile("vfmacc.vf v8, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (1)][8 * t4 + t8 + (0)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:57:104: error: subscripted value is not an array, pointer, or vector
+   57 |               asm volatile("vfmacc.vf v9, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (1)][8 * t4 + t8 + (1)][t10]));
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:58:105: error: subscripted value is not an array, pointer, or vector
+   58 |               asm volatile("vfmacc.vf v10, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (1)][8 * t4 + t8 + (2)][t10]));
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+./kernel.c:59:105: error: subscripted value is not an array, pointer, or vector
+   59 |               asm volatile("vfmacc.vf v11, %0, v16" :: "f"(I[0][0][2 * t2 + t6 + (1)][8 * t4 + t8 + (3)][t10]));
+      |                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.

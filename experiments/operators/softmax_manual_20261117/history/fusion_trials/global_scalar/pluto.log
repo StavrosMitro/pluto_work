@@ -1,0 +1,140 @@
+[pluto] Pet SCoP context
+Set #1
+[2 dims; 4 constraints]
+c_j >= 0
+-c_i+2147483647 >= 0
+c_i+2147483648 >= 0
+-c_j+2147483647 >= 0
+
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 2
+[pluto] Number of deps: 5
+[pluto] Maximum domain dimensionality: 1
+[pluto] Number of parameters: 2
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 1
+	SCC 1: size: 1: max stmt dim: 1
+	SCC 2: size: 1: max stmt dim: 0
+[pluto] parameter context from domains
+Set #1
+[2 dims; 1 constraints]
+c_i-1 >= 0
+
+[pluto] find_permutable_hyperplanes: max solution(s): 1; band depth: 0
+[pluto] compute permutability constraints: Dep 1
+	For dep 1; num_constraints: 8
+[pluto] compute permutability constraints: Dep 2
+	For dep 2; num_constraints: 10
+[pluto] compute permutability constraints: Dep 3
+	For dep 3; num_constraints: 6
+[pluto] compute permutability constraints: Dep 4
+	For dep 4; num_constraints: 6
+[pluto] compute permutability constraints: Dep 5
+	For dep 5; num_constraints: 6
+	After dep 1; num_constraints: 8
+	After dep 2; num_constraints: 18
+	After dep 3; num_constraints: 24
+	After dep 4; num_constraints: 30
+	After dep 5; num_constraints: 36
+	After all dependences: num constraints: 15, num variables: 9
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] get_stmt_ortho constraints S3
+[pluto] (Band 1) Solving for hyperplane #1
+[pluto] pluto_prog_constraints_lexmin (9 variables, 28 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 28 constraints)
+[pluto] find_permutable_hyperplanes: No hyperplane found
+[pluto] pluto_auto_transform: band level 0; 0 hyperplane(s) found
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 1
+	SCC 1: size: 1: max stmt dim: 1
+	SCC 2: size: 1: max stmt dim: 0
+Cutting based on SCC dimensionalities
+[pluto] dep_satisfaction_update (level 0)
+	 1 dep(s) satisfied
+h(S1) = 0, h(S2) = 1, h(S3) = 0
+[pluto] updating DDG
+[pluto] find_permutable_hyperplanes: max solution(s): 1; band depth: 1
+	After dep 2; num_constraints: 10
+	After dep 3; num_constraints: 16
+	After dep 4; num_constraints: 22
+	After dep 5; num_constraints: 28
+	After all dependences: num constraints: 13, num variables: 9
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] get_stmt_ortho constraints S3
+[pluto] (Band 2) Solving for hyperplane #1
+[pluto] pluto_prog_constraints_lexmin (9 variables, 26 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 26 constraints)
+[pluto] find_permutable_hyperplanes: No hyperplane found
+[pluto] pluto_auto_transform: band level 1; 0 hyperplane(s) found
+[pluto] ddg_compute_scc
+	SCC 0: size: 1: max stmt dim: 0
+	SCC 1: size: 1: max stmt dim: 1
+	SCC 2: size: 1: max stmt dim: 1
+Cutting based on SCC dimensionalities
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] Cutting between SCC id 1 and id 2
+[pluto] dep_satisfaction_update (level 1)
+	 1 dep(s) satisfied
+h(S1) = 0, h(S2) = 0, h(S3) = 1
+[pluto] updating DDG
+[pluto] find_permutable_hyperplanes: max solution(s): 1; band depth: 2
+	After dep 3; num_constraints: 6
+	After dep 4; num_constraints: 12
+	After dep 5; num_constraints: 18
+	After all dependences: num constraints: 6, num variables: 9
+[pluto] get_linear_ind_constraints
+[pluto] get_stmt_ortho constraints S1
+[pluto] get_stmt_ortho constraints S2
+[pluto] get_stmt_ortho constraints S3
+[pluto] (Band 3) Solving for hyperplane #1
+[pluto] pluto_prog_constraints_lexmin (9 variables, 19 constraints)
+[pluto] pluto_constraints_lexmin_isl (8 variables, 19 constraints)
+[pluto] find_permutable_hyperplanes: found a hyperplane
+h(S1) = i, h(S2) = 0, h(S3) = i
+[pluto] pluto_auto_transform: band level 2; 1 hyperplane(s) found
+[pluto] dep_satisfaction_update (level 2)
+	 3 dep(s) satisfied
+[pluto] updating DDG
+[pluto] pluto_auto_transform: successful, done
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 1 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 1 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 3 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (0, 0, i)
+loop types (scalar, scalar, loop)
+
+T(S2): (1, 0, 0)
+loop types (scalar, scalar, scalar)
+
+T(S3): (0, 1, i)
+loop types (scalar, scalar, loop)
+
+[pluto] generating Cloog file...
+[pluto] using Cloog -f/-l options: 1 3
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[Pluto] Output written to out.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.005119s
+[pluto] Auto-transformation time: 0.000858s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.000194s
+[pluto] Code generation time: 0.001136s
+[pluto] Other/Misc time: 0.016283s
+[pluto] Total time: 0.023396s
+[pluto] All times: 0.005119 0.000858 0.001136 0.016283

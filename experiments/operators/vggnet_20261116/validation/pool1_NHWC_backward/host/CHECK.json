@@ -1,0 +1,27 @@
+{
+  "identity": "pool1_NHWC_backward",
+  "stage": "host",
+  "source": "operators/minivggnet/standalone_20261116/pool1/NHWC/backward/host_model.c",
+  "source_sha256": "54477b0dfead5f8629611f2c1dae10fc3dc4e519b092b21e94338e7bc5df9439",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "e9d71eee4ea34bb50c9babdfd0fa03696669067fe817ec688264c792b83de809"
+}

@@ -1,0 +1,73 @@
+{
+  "task_id": 42,
+  "row": {
+    "name": "historical_packed_im2col_gemm_e32",
+    "entry": "conv2_2_dweights_v4096_packed",
+    "vlen": 4096,
+    "lmul": 1,
+    "rows": 16,
+    "strips": 1,
+    "registers": 32,
+    "feature_width": 576,
+    "main_vl": 128,
+    "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+    "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+    "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+    "compiled": true,
+    "numerically_validated": false,
+    "native_validated": true,
+    "spike_validated": false,
+    "evidence": [
+      {
+        "report": "validationcompile_native.json",
+        "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+      }
+    ],
+    "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+    "bitstream": "L2_V4096",
+    "layer": "conv2_2",
+    "operation": "dweights",
+    "C": 64,
+    "K": 64,
+    "H": 16,
+    "W": 16,
+    "outputs": 36864,
+    "task_id": 42,
+    "implementation": "packed",
+    "original_gather_task_id": 150,
+    "selection_reason": "best prior PASS cycles",
+    "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+    "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+    "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+    "repeat": 1
+  },
+  "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+  "image_key": "g0042",
+  "result": "PASS",
+  "attempts": [
+    {
+      "result": "PASS",
+      "records": [
+        [
+          "0",
+          "0",
+          "117636547",
+          "36864",
+          "0"
+        ]
+      ],
+      "timestamp_utc": "2026-11-15T22:18:59.164215+00:00",
+      "timeout_seconds": 60,
+      "programmed_pl": false,
+      "pl_epoch": 4,
+      "bitstream": {
+        "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+        "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+      },
+      "reset_load": true,
+      "ddr_binary_verified": true,
+      "result_sha256": "d3896b199245792337bc2c28dae011c1490acbda4c25132d5e5477feae9a6aa1",
+      "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+    }
+  ]
+}

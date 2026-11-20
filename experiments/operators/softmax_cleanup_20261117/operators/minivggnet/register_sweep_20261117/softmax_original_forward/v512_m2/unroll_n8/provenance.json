@@ -1,0 +1,83 @@
+{
+  "case": "softmax_original_forward",
+  "source": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m2/unroll_n8/kernel.c",
+  "source_sha256": "bddc7e9e69cd243aa1c922bfde14616e544f9577dfcf513dc08d11cb9f0bb5f8",
+  "host": "operators/minivggnet/register_sweep_20261117/softmax_original_forward/v512_m2/unroll_n8/host_model.c",
+  "host_sha256": "487dc14f3f7241b3fe2094f9faf743f038e1547ab4849c93c9444b01286e954e",
+  "vlen": 512,
+  "lmul": 2,
+  "factors": {
+    "n": 8,
+    "v": 1
+  },
+  "kind": "unroll",
+  "suite": "softmax_original_20261117",
+  "family": "softmax",
+  "mode": "forward",
+  "overcomputation": false,
+  "peak_registers": 31,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 2,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "total[operator_batch + 0]",
+        "total[operator_batch + 1]",
+        "total[operator_batch + 2]",
+        "total[operator_batch + 3]",
+        "total[operator_batch + 4]",
+        "total[operator_batch + 5]",
+        "total[operator_batch + 6]",
+        "total[operator_batch + 7]"
+      ],
+      "scope_iterator": "t4"
+    }
+  ],
+  "blocking_loops": [
+    {
+      "axis": "n",
+      "iterator": "operator_batch",
+      "factor": 8,
+      "extent": 32
+    }
+  ],
+  "packets": [
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 8,
+      "retained_seeds": 8,
+      "deferred_stores": false,
+      "peak": 25
+    },
+    {
+      "axis": "t4",
+      "stores": 0,
+      "reductions": 8,
+      "retained_seeds": 8,
+      "deferred_stores": false,
+      "peak": 25
+    },
+    {
+      "axis": "t4",
+      "stores": 8,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 31
+    },
+    {
+      "axis": "t4",
+      "stores": 8,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 31
+    }
+  ],
+  "original_tiled": "operators/minivggnet/softmax_original_20261117/forward/tiled.c",
+  "tiled_sha256": "f22707cdc8e070700bdec1db5dda00471d62fb5243dc208046fdffeebbb8f723"
+}

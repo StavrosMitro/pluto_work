@@ -1,0 +1,397 @@
+{
+  "layer": "bn1",
+  "family": "batchnorm",
+  "channels": 32,
+  "height": 32,
+  "layout": "NCHW",
+  "mode": "backward_input",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "Xnorm": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "DY": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "DX": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "DXnorm": [
+      "float",
+      [
+        32,
+        32,
+        32,
+        32
+      ]
+    ],
+    "bn_gamma": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "bn_beta": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "bn_mean": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "bn_var": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "running_mean": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "running_var": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "bn_sum": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "bn_sqsum": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "invstd": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "DG": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "DB": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "S1": [
+      "float",
+      [
+        32
+      ]
+    ],
+    "S2": [
+      "float",
+      [
+        32
+      ]
+    ]
+  },
+  "body": "for(int c=0;c<32;c++){\nS1[c]=0.0f;S2[c]=0.0f;\nfor(int n=0;n<32;n++){\nfor(int y=0;y<32;y++){\nfor(int x=0;x<32;x++){\nDXnorm[n][c][y][x]=DY[n][c][y][x]*bn_gamma[c];\nS1[c]+=DXnorm[n][c][y][x];\nS2[c]+=DXnorm[n][c][y][x]*Xnorm[n][c][y][x];\n}}}\ninvstd[c]=1.0f/sqrtf(bn_var[c]+0.00001);\nfor(int n=0;n<32;n++){\nfor(int y=0;y<32;y++){\nfor(int x=0;x<32;x++){\nDX[n][c][y][x]=invstd[c]*(DXnorm[n][c][y][x]-(S1[c]+Xnorm[n][c][y][x]*S2[c])/(float)32768);\n}}}\n}",
+  "observed": [
+    "DX",
+    "DXnorm",
+    "S1",
+    "S2",
+    "DG",
+    "DB"
+  ],
+  "identity": "bn1_NCHW_backward_input",
+  "directory": "operators/minivggnet/standalone_20261116/bn1/NCHW/backward_input",
+  "scalar_sha256": "5c625e56305423647ae49f7b8733c6f977574396f3451d054eaf35d903e5d8f8",
+  "overcomputation": false,
+  "tiling": "PASS",
+  "tiling_report": "experiments/operators/vggnet_20261116/tiling_fused/9e6363bf2a9647925f75b2a6a6412a08b684543940373daedcf78e4977e7e674/result.json",
+  "cache_tiles": [
+    8,
+    8
+  ],
+  "cache_band": [
+    "b0",
+    "b1"
+  ],
+  "tiled_sha256": "b73b50dc9bb95577f0c880560462e960dc5edcaf046f906e47e2dbd1659c1e7f",
+  "fusion": "PLUTO_MAXFUSE",
+  "fused_sha256": "9e6363bf2a9647925f75b2a6a6412a08b684543940373daedcf78e4977e7e674",
+  "fusion_directory": "experiments/operators/vggnet_20261116/fusion/5c625e56305423647ae49f7b8733c6f977574396f3451d054eaf35d903e5d8f8",
+  "simple_sha256": "78de3a2ea368c857ad0690cad972aa8c4966e77e57ff990b487a4eba1ef31fac",
+  "host_sha256": "aeefe2bb3aa3a288c621788185bcd12273790ed26f0660bcf71fde39ecc6c6e6",
+  "register_unrolling": false,
+  "target_vlen": 512,
+  "lmul": 1,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 4,
+    "uniform_loop_configurations_hoisted": 4
+  },
+  "retained_reductions": [
+    {
+      "seeds": [
+        "S2[t5]"
+      ],
+      "scope_iterator": "t7"
+    },
+    {
+      "seeds": [
+        "S1[t5]"
+      ],
+      "scope_iterator": "t7"
+    }
+  ],
+  "packet_register_peak": 7,
+  "packet_sites": [
+    {
+      "scalar_finalization": [
+        "sqrtf"
+      ],
+      "axis": "t5"
+    },
+    {
+      "axis": "t11",
+      "stores": 1,
+      "reductions": 0
+    },
+    {
+      "axis": "t5",
+      "stores": 1,
+      "reductions": 0
+    },
+    {
+      "axis": "t11",
+      "stores": 0,
+      "reductions": 1
+    },
+    {
+      "axis": "t5",
+      "stores": 1,
+      "reductions": 0
+    },
+    {
+      "axis": "t11",
+      "stores": 0,
+      "reductions": 1
+    },
+    {
+      "axis": "t11",
+      "stores": 1,
+      "reductions": 0
+    }
+  ],
+  "approximate_exp": false,
+  "pluto_maxfuse_sha256": "9e6363bf2a9647925f75b2a6a6412a08b684543940373daedcf78e4977e7e674",
+  "compiled_abis": [
+    "spike_lp64d",
+    "fpga_lp64"
+  ],
+  "native_validated": true,
+  "actual_spike_vlens": [
+    512
+  ],
+  "numerical_validation": "PASS_3_DATASETS",
+  "numerical_policy": "BIT_EXACT",
+  "actual_machine_audit": "PASS_BOTH_ABIS",
+  "fpga_executed": false,
+  "tiled_leaf_geometry": [
+    {
+      "iterator": "t5",
+      "writes": [
+        "invstd"
+      ],
+      "accesses": [
+        {
+          "array": "invstd",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "bn_var",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": true
+    },
+    {
+      "iterator": "t11",
+      "writes": [
+        "DXnorm"
+      ],
+      "accesses": [
+        {
+          "array": "DXnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "DY",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t5",
+      "writes": [
+        "S2"
+      ],
+      "accesses": [
+        {
+          "array": "S2",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t11",
+      "writes": [
+        "S2"
+      ],
+      "accesses": [
+        {
+          "array": "DXnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "Xnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t5",
+      "writes": [
+        "S1"
+      ],
+      "accesses": [
+        {
+          "array": "S1",
+          "logical_axes": [
+            "t5"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t11",
+      "writes": [
+        "S1"
+      ],
+      "accesses": [
+        {
+          "array": "DXnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    },
+    {
+      "iterator": "t11",
+      "writes": [
+        "DX"
+      ],
+      "accesses": [
+        {
+          "array": "DX",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "DXnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        },
+        {
+          "array": "Xnorm",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 4
+        }
+      ],
+      "scalar_finalization": false
+    }
+  ],
+  "rvv_report": "results/operators/vggnet_20261116/rvv/CHECKS.json",
+  "machine_directory": "results/operators/vggnet_20261116/rvv/78de3a2ea368c857ad0690cad972aa8c4966e77e57ff990b487a4eba1ef31fac"
+}

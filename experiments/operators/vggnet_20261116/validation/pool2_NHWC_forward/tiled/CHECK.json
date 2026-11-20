@@ -1,0 +1,23 @@
+{
+  "identity": "pool2_NHWC_forward",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/pool2/NHWC/forward/tiled.c",
+  "source_sha256": "50d412160ba7dbc64bfc09378fca07713a5e8331e260a7e78f6711705ada4b13",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "c34b1952217503966458da77e5579801146524ea21d834179111db6527a70a3f"
+}

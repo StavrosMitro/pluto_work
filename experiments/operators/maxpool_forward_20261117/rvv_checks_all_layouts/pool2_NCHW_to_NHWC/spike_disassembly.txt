@@ -1,0 +1,101 @@
+
+/home/stavros/pluto_work/experiments/operators/maxpool_forward_20261117/rvv_checks_all_layouts/pool2_NCHW_to_NHWC/spike.o:	file format elf64-littleriscv
+
+Disassembly of section .text.mp_pool2_nchw_to_nhwc_batch32:
+
+0000000000000000 <mp_pool2_nchw_to_nhwc_batch32>:
+       0: 7159         	addi	sp, sp, -0x70
+       2: f486         	sd	ra, 0x68(sp)
+       4: f0a2         	sd	s0, 0x60(sp)
+       6: eca6         	sd	s1, 0x58(sp)
+       8: e8ca         	sd	s2, 0x50(sp)
+       a: e4ce         	sd	s3, 0x48(sp)
+       c: e0d2         	sd	s4, 0x40(sp)
+       e: fc56         	sd	s5, 0x38(sp)
+      10: f85a         	sd	s6, 0x30(sp)
+      12: f45e         	sd	s7, 0x28(sp)
+      14: f062         	sd	s8, 0x20(sp)
+      16: ec66         	sd	s9, 0x18(sp)
+      18: e86a         	sd	s10, 0x10(sp)
+      1a: e46e         	sd	s11, 0x8(sp)
+      1c: 4881         	li	a7, 0x0
+      1e: 4705         	li	a4, 0x1
+      20: 42c1         	li	t0, 0x10
+      22: 04000b93     	li	s7, 0x40
+      26: 40000b13     	li	s6, 0x400
+      2a: 4fa1         	li	t6, 0x8
+      2c: e03a         	sd	a4, 0x0(sp)
+      2e: 8346         	mv	t1, a7
+      30: 4381         	li	t2, 0x0
+      32: 01031e13     	slli	t3, t1, 0x10
+      36: 00e31f13     	slli	t5, t1, 0xe
+      3a: 9e2a         	add	t3, t3, a0
+      3c: 01e58eb3     	add	t4, a1, t5
+      40: 9f32         	add	t5, t5, a2
+      42: 4a81         	li	s5, 0x0
+      44: 00739913     	slli	s2, t2, 0x7
+      48: 00b39a13     	slli	s4, t2, 0xb
+      4c: 9972         	add	s2, s2, t3
+      4e: 014e89b3     	add	s3, t4, s4
+      52: 9a7a         	add	s4, s4, t5
+      54: 4481         	li	s1, 0x0
+      56: 003a9413     	slli	s0, s5, 0x3
+      5a: 008a9693     	slli	a3, s5, 0x8
+      5e: 00890c33     	add	s8, s2, s0
+      62: 00d98cb3     	add	s9, s3, a3
+      66: 00da0d33     	add	s10, s4, a3
+      6a: 409b87b3     	sub	a5, s7, s1
+      6e: 00a49413     	slli	s0, s1, 0xa
+      72: 00249713     	slli	a4, s1, 0x2
+      76: 0d07fdd7     	vsetvli	s11, a5, e32, m1, ta, ma
+      7a: 9462         	add	s0, s0, s8
+      7c: 00ec80b3     	add	ra, s9, a4
+      80: 976a         	add	a4, a4, s10
+      82: 04040793     	addi	a5, s0, 0x40
+      86: 00440693     	addi	a3, s0, 0x4
+      8a: 04440813     	addi	a6, s0, 0x44
+      8e: 0b646087     	vlse32.v	v1, (s0), s6
+      92: 5e0031d7     	vmv.v.i	v3, 0x0
+      96: 0b66e107     	vlse32.v	v2, (a3), s6
+      9a: 6e111057     	vmflt.vv	v0, v1, v2
+      9e: 5c30b1d7     	vmerge.vim	v3, v3, 0x1, v0
+      a2: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      a6: 0b67e107     	vlse32.v	v2, (a5), s6
+      aa: 6e111057     	vmflt.vv	v0, v1, v2
+      ae: 5c3131d7     	vmerge.vim	v3, v3, 0x2, v0
+      b2: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      b6: 0b686107     	vlse32.v	v2, (a6), s6
+      ba: 6e111057     	vmflt.vv	v0, v1, v2
+      be: 5c31b1d7     	vmerge.vim	v3, v3, 0x3, v0
+      c2: 5c1100d7     	vmerge.vvm	v1, v1, v2, v0
+      c6: 0200e0a7     	vse32.v	v1, (ra)
+      ca: 020761a7     	vse32.v	v3, (a4)
+      ce: 94ee         	add	s1, s1, s11
+      d0: f974ede3     	bltu	s1, s7, 0x6a <mp_pool2_nchw_to_nhwc_batch32+0x6a>
+      d4: 0a85         	addi	s5, s5, 0x1
+      d6: f7fa9fe3     	bne	s5, t6, 0x54 <mp_pool2_nchw_to_nhwc_batch32+0x54>
+      da: 0385         	addi	t2, t2, 0x1
+      dc: f7f393e3     	bne	t2, t6, 0x42 <mp_pool2_nchw_to_nhwc_batch32+0x42>
+      e0: 0305         	addi	t1, t1, 0x1
+      e2: f45317e3     	bne	t1, t0, 0x30 <mp_pool2_nchw_to_nhwc_batch32+0x30>
+      e6: 08c1         	addi	a7, a7, 0x10
+      e8: 6682         	ld	a3, 0x0(sp)
+      ea: 8a85         	andi	a3, a3, 0x1
+      ec: 02c1         	addi	t0, t0, 0x10
+      ee: 4701         	li	a4, 0x0
+      f0: fe95         	bnez	a3, 0x2c <mp_pool2_nchw_to_nhwc_batch32+0x2c>
+      f2: 70a6         	ld	ra, 0x68(sp)
+      f4: 7406         	ld	s0, 0x60(sp)
+      f6: 64e6         	ld	s1, 0x58(sp)
+      f8: 6946         	ld	s2, 0x50(sp)
+      fa: 69a6         	ld	s3, 0x48(sp)
+      fc: 6a06         	ld	s4, 0x40(sp)
+      fe: 7ae2         	ld	s5, 0x38(sp)
+     100: 7b42         	ld	s6, 0x30(sp)
+     102: 7ba2         	ld	s7, 0x28(sp)
+     104: 7c02         	ld	s8, 0x20(sp)
+     106: 6ce2         	ld	s9, 0x18(sp)
+     108: 6d42         	ld	s10, 0x10(sp)
+     10a: 6da2         	ld	s11, 0x8(sp)
+     10c: 6165         	addi	sp, sp, 0x70
+     10e: 8082         	ret

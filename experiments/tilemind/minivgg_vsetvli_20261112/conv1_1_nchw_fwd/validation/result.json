@@ -1,0 +1,90 @@
+{
+  "case": "conv1_1_nchw_fwd",
+  "compile": {
+    "variants": 160,
+    "unique_sources": 129,
+    "all_compiled": true,
+    "jobs": 5,
+    "memory_mib_per_process": 2048,
+    "context": {
+      "compiler": "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+      "compiler_size": 147130960,
+      "compiler_mtime_ns": 1778841144000000000,
+      "flags": [
+        "-march=rv64gcv_zfh_zvfh",
+        "-mabi=lp64d",
+        "-mno-relax",
+        "-fuse-ld=lld",
+        "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-mllvm",
+        "-scalable-vectorization=off",
+        "-mllvm",
+        "-riscv-v-vector-bits-min=0",
+        "-mno-implicit-float",
+        "-mcmodel=medany",
+        "-O3",
+        "-ffast-math",
+        "-fno-common",
+        "-fno-builtin-printf",
+        "-DPREALLOCATE=1",
+        "-DSPIKE=1",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-std=gnu99",
+        "-Wno-unused-command-line-argument",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/common",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/riscv-tests/benchmarks/common",
+        "-I",
+        "/home/smitropoulos/ara_alnet/apps/riscv-tests/env"
+      ]
+    }
+  },
+  "checks": {
+    "v512_m2_un2_uk2_uh3_ur3_us3_uvw1_sl": {
+      "native": {
+        "variant": "v512_m2_un2_uk2_uh3_ur3_us3_uvw1_sl",
+        "host_sha256": "42876b432ac30c9f81177c5010a24eda47e14f80642f796be6673219c06820d7",
+        "result": "CHECK outputs=1048576 bad=0 max_error=0.0",
+        "all_outputs": true
+      },
+      "spike": {
+        "variant": "v512_m2_un2_uk2_uh3_ur3_us3_uvw1_sl",
+        "rvv_sha256": "1aec72ae2f9748c65147273597031268ddcb389f1c58308f2a6eff8fe316ccb2",
+        "result": "RVV outputs=1048576 bad=0",
+        "all_outputs": true
+      }
+    },
+    "v512_m1_un2_uk2_uh3_ur3_us3_uvw2_sl": {
+      "native": {
+        "variant": "v512_m1_un2_uk2_uh3_ur3_us3_uvw2_sl",
+        "host_sha256": "a62004208962d5c0ed70ac9913a395a06189d7f6df920577c4cd5450f273f88a",
+        "result": "CHECK outputs=1048576 bad=0 max_error=0.0",
+        "all_outputs": true
+      },
+      "spike": {
+        "variant": "v512_m1_un2_uk2_uh3_ur3_us3_uvw2_sl",
+        "rvv_sha256": "8b607d7c3378d889d3ba591971adefe0c8f2860b4179d855539323079daaaaf1",
+        "result": "RVV outputs=1048576 bad=0",
+        "all_outputs": true
+      }
+    },
+    "v512_m1_un3_uk3_uh3_ur3_us3_uvw1_sl": {
+      "native": {
+        "variant": "v512_m1_un3_uk3_uh3_ur3_us3_uvw1_sl",
+        "host_sha256": "47ff2d4de5d0adee6b0de0a6bbdb6ed436abb0822c844ff47c96d5bb4e4c059b",
+        "result": "CHECK outputs=1048576 bad=0 max_error=0.0",
+        "all_outputs": true
+      },
+      "spike": {
+        "variant": "v512_m1_un3_uk3_uh3_ur3_us3_uvw1_sl",
+        "rvv_sha256": "2f085036578fc95f0eaa26ac8020e2e0f1becd997e435ea68765f1d576104e94",
+        "result": "RVV outputs=1048576 bad=0",
+        "all_outputs": true
+      }
+    }
+  }
+}

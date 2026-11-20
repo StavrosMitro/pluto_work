@@ -1,0 +1,70 @@
+{
+  "layer": "pool2",
+  "layout": "NHWC_to_NCHW",
+  "channels": 64,
+  "height": 16,
+  "batch": 32,
+  "function": "mp_pool2_nhwc_to_nchw_backward_batch32",
+  "input_elements": 131072,
+  "indices_elements": 131072,
+  "output_elements": 524288,
+  "whole_batch_bytes": 3145728,
+  "source": "operators/minivggnet/maxpool/backward/pool2/NHWC_to_NCHW/pluto_input.c",
+  "source_sha256": "7cbb11fc78f50b5b1f79245ee540c9303d66d4d5902a405ae0076ee35bb9725a",
+  "scalar_reference": "operators/minivggnet/maxpool/backward/pool2/NHWC_to_NCHW/scalar.c",
+  "reference_sha256": "9d8f5c93b608e45603a76293e9a62f5cdf8673349b1e0635f4762ef4cf3884a1",
+  "flow": "experiments/operators/maxpool_backward_20261118/pool2/NHWC_to_NCHW/flow",
+  "zero_pass_removed_by_coverage_proof": true,
+  "pluto_zero_route_fusion_claimed": false,
+  "tiling": {
+    "band": [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    "tiles": [
+      16,
+      8,
+      8,
+      64
+    ],
+    "vector_axis": "t8",
+    "applied_tile_coordinates": [
+      "t5/16",
+      "t6/8",
+      "t7/8",
+      "t8/64"
+    ],
+    "input_sha256": "952c2e25b964064cf5c86ab2b141770b77a24b1fa95c9149e1bd6782cf85c1bc",
+    "output_sha256": "83e43bb241e8e29bb4bfb02e931bb56d2b2816322940c7de9f97013483c87fd3",
+    "flags": [
+      "--pet",
+      "--tile",
+      "--identity",
+      "--nointratileopt",
+      "--prevector",
+      "--noparallel",
+      "--nodiamond-tile",
+      "--nounrolljam",
+      "--debug"
+    ],
+    "validation": "PASS",
+    "tiled_c_generated": true,
+    "rvv_validated": false,
+    "board_run": false,
+    "band_original_axes": [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ],
+    "untiled_extents": {},
+    "footprint_bytes": 1572864,
+    "budget_bytes": 2097152,
+    "flow_sha256": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe": "/home/stavros/pluto_work/experiments/operators/maxpool_backward_20261118/pool2/NHWC_to_NCHW/flow/probe"
+  },
+  "zero_removed": "Complete disjoint 2x2 coverage proof; not assumed Pluto fusion",
+  "fpga_executed": false
+}

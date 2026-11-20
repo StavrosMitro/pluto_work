@@ -1,0 +1,23 @@
+{
+  "case": "conv1_2_flat_dweights",
+  "batch": 32,
+  "kernel_batch": 32,
+  "dtype": "fp32",
+  "inputs": "activations and dO",
+  "output": "dW",
+  "timed": [
+    "input padding",
+    "dO Flat packing and zero guard columns",
+    "kernel"
+  ],
+  "outside_timing": [
+    "dataset/weight initialization per kernel",
+    "validation poison",
+    "dense reference check",
+    "logging"
+  ],
+  "raw_layout": "flat",
+  "layout_conversion_between_layers_included": false,
+  "full_output_validation": true,
+  "fpga_pass": false
+}

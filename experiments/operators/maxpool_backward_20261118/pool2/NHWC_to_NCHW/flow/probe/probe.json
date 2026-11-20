@@ -1,0 +1,133 @@
+{
+  "source": "/home/stavros/pluto_work/operators/minivggnet/maxpool/backward/pool2/NHWC_to_NCHW/pluto_input.c",
+  "source_sha256": "7cbb11fc78f50b5b1f79245ee540c9303d66d4d5902a405ae0076ee35bb9725a",
+  "function": "mp_pool2_nhwc_to_nchw_backward_batch32",
+  "band": [
+    "n",
+    "out_y",
+    "out_x",
+    "c"
+  ],
+  "probe_tile_sizes": [
+    32,
+    8,
+    8,
+    64
+  ],
+  "vector_axis": "c",
+  "generated_to_original": {
+    "t5": "n",
+    "t6": "out_y",
+    "t7": "out_x",
+    "t8": "c"
+  },
+  "tiling_band": [
+    "t5",
+    "t6",
+    "t7",
+    "t8"
+  ],
+  "tiling_band_original_axes": [
+    "n",
+    "out_y",
+    "out_x",
+    "c"
+  ],
+  "generated_loop_order": [
+    [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ],
+    [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ],
+    [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ],
+    [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "e351b866d6fbbd70ffd0ce41b93b01db4b3ad238eef8fe0fb953e81d3c48e38a",
+  "normalized_sha256": "952c2e25b964064cf5c86ab2b141770b77a24b1fa95c9149e1bd6782cf85c1bc",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t5_b0": 32,
+      "t6_b0": 8,
+      "t7_b0": 8,
+      "t8_b0": 64
+    },
+    "source_blocks": 1,
+    "statements": 4,
+    "arrays": [
+      "d_input",
+      "d_output",
+      "indices"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--intratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "1b0cfe0cddc1c8d0b2dc42402f6d4fb4aa025745cb211f9c88e315856495610d",
+    "input_parser.py": "a644424e83378285c8f3a241bfb48e669421e0612e139df7dfc01ef223732c42",
+    "kernel.py": "6553a6d8aaf0827da02db3e2c877a9bbf8706f792aa1587a0765dff70e67a729",
+    "frontend.py": "75cf38901780e08f56149d2ddc79b9d1f9f2643f3e4c4d53907f37051b663b5f"
+  },
+  "rvv_validated": false,
+  "board_run": false
+}

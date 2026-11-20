@@ -1,0 +1,4244 @@
+[
+  {
+    "task_id": 0,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "d34aeae9b4891fb7fa95c250248016c5b9df2f64dd9dd447e516fb057a55289b",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 0,
+      "implementation": "packed",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0000",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T20:37:15.953988+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "6f186cf795f92b1c5dddda3cca288e3b5994496e99967f281f0007febd53a49e",
+        "invocation_id": "58af35e57c4d4c3e8c3fe1e1f9db91bc"
+      }
+    ]
+  },
+  {
+    "task_id": 1,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "685922c822420af195719ea285f0701e20c068f64bb470f5f5d4863530585146",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 1,
+      "implementation": "gather",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 1
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0001",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "373702537",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T20:38:05.141786+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "cea04dd8b1384fa082a9cfdbf0d9d8fadc6faf5beffd72840d45940c3b39f2a0",
+        "invocation_id": "58af35e57c4d4c3e8c3fe1e1f9db91bc"
+      }
+    ]
+  },
+  {
+    "task_id": 2,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "685922c822420af195719ea285f0701e20c068f64bb470f5f5d4863530585146",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 2,
+      "implementation": "gather",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 2
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0001",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "373690315",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T20:38:39.030807+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "dd37f27a47fe285bee76f2d0a7ef8ae4d3702b8abcba48358571cc6b0197bf4a",
+        "invocation_id": "58af35e57c4d4c3e8c3fe1e1f9db91bc"
+      }
+    ]
+  },
+  {
+    "task_id": 3,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "d34aeae9b4891fb7fa95c250248016c5b9df2f64dd9dd447e516fb057a55289b",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 3,
+      "implementation": "packed",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0000",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T20:39:52.494802+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "9f04e1751bb9cf5cd4b3e1080dc3f6867b081ae689a0155b92f06fdfcd56ce1c",
+        "invocation_id": "58af35e57c4d4c3e8c3fe1e1f9db91bc"
+      }
+    ]
+  },
+  {
+    "task_id": 4,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "d34aeae9b4891fb7fa95c250248016c5b9df2f64dd9dd447e516fb057a55289b",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 4,
+      "implementation": "packed",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0000",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T20:41:11.581044+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "cac3e3024ff2427645a94581a0a1973fe025f8145f250659e34fcc2b2de439fd",
+        "invocation_id": "58af35e57c4d4c3e8c3fe1e1f9db91bc"
+      }
+    ]
+  },
+  {
+    "task_id": 5,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 32,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "685922c822420af195719ea285f0701e20c068f64bb470f5f5d4863530585146",
+      "host_sha256": "96ee87fa5865fd949d1236123fb9bdf31afac111fb456fb95bcca0e8afcd3480",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 5,
+      "implementation": "gather",
+      "original_gather_task_id": 16,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 3
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0001",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "373690582",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:03:19.136664+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "359b9446398306b00aab531f7895e000e7f8e37684113cd55e7cdc128c0bc8db",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 6,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d8246986375905ca4f2ac8b7b5615b892d3ff2587aa212d029eaa3dd8f2b2881",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 6,
+      "implementation": "packed",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0006",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T22:04:34.958835+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "1c9ee431ff85373b6314673dd6e3946f8f28517cf79b2e58b2e6085b21bd9780",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 7,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9804673d650becbe6334545b3ae4e9a1bb68fe6595346414967611e8ae82113f",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 7,
+      "implementation": "gather",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0007",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "275293933",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:04:54.657919+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "3a535a7cf36762ce1582bdf4a257200f96917d9d9b7edb2c17dc5b2301997d43",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 8,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9804673d650becbe6334545b3ae4e9a1bb68fe6595346414967611e8ae82113f",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 8,
+      "implementation": "gather",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0007",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "275267248",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:05:12.307611+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "5b313617a084f833cb17b4efe7fdda2e16aa06085a17d925526e997edaee32f1",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 9,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d8246986375905ca4f2ac8b7b5615b892d3ff2587aa212d029eaa3dd8f2b2881",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 9,
+      "implementation": "packed",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0006",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T22:06:26.015927+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "33460b2c537a9b33179cb97411f61b118ccd4198a061541d058451e2354b682e",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 10,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v512_packed",
+      "vlen": 512,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d8246986375905ca4f2ac8b7b5615b892d3ff2587aa212d029eaa3dd8f2b2881",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v512_packed.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 10,
+      "implementation": "packed",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0006",
+    "result": "TIMEOUT",
+    "attempts": [
+      {
+        "result": "TIMEOUT",
+        "records": [],
+        "timestamp_utc": "2026-11-15T22:07:37.693914+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "4d887fe960fecb7df78f78225e91867552afea3a9df16d2dcbae659792051014",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 11,
+    "row": {
+      "name": "v512_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v512_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 512,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 32,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9804673d650becbe6334545b3ae4e9a1bb68fe6595346414967611e8ae82113f",
+      "host_sha256": "2ad1e1a21bfd35439bbaddc21ca6fd3fdc7da11fde39cf229acea82793053a2a",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v512_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V512",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 11,
+      "implementation": "gather",
+      "original_gather_task_id": 54,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0007",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "275292933",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:07:55.345814+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 1,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "46e4718f3eade15ab9efbf8fecb0c1a1bc3e4ffac31c63dff6eebdd43571259c",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 12,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "a3db1c8de1a56f8788da19d35e784439bc920a83271ce44e007ee74e0086a900",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 12,
+      "implementation": "packed",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0012",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "266119157",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:08:40.200676+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "c59ba5d0243d85e2ce007312813988477ec5d396cbd150ce3028aaf86d619e11",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 13,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "14cc30fd2b2dc3e1ccedac7de27d42de465d043619b9981714284ba37cb2ceaa",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 13,
+      "implementation": "gather",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 1
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0013",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "307589916",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:09:02.857443+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "61126bc759dfa0e020e0689767618c3b77763957d13ee68b137770d4ab9695dc",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 14,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "14cc30fd2b2dc3e1ccedac7de27d42de465d043619b9981714284ba37cb2ceaa",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 14,
+      "implementation": "gather",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 2
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0013",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "307641365",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:09:23.491918+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "f5c7f91f4e99225801941ae1029c6d79541040f43b7602ae106b4c3cf2af9cfd",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 15,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "a3db1c8de1a56f8788da19d35e784439bc920a83271ce44e007ee74e0086a900",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 15,
+      "implementation": "packed",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0012",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "266104156",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:09:47.213159+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "6ce18dd55f5028f16ad62c4c15dd48ff5dacedfaa898a201005b5854be66f4b3",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 16,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "a3db1c8de1a56f8788da19d35e784439bc920a83271ce44e007ee74e0086a900",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 16,
+      "implementation": "packed",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0012",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "266106903",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:10:07.896270+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "7aa278e85c440e75acef359844c9c6b7a52ec3b5369815a9c90c13f1584ea2a4",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 17,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "14cc30fd2b2dc3e1ccedac7de27d42de465d043619b9981714284ba37cb2ceaa",
+      "host_sha256": "3808157c71288cb713928fd4b13a12aa01dc63ee166917a75236e52f1b7a7ffd",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 17,
+      "implementation": "gather",
+      "original_gather_task_id": 70,
+      "selection_reason": "R13 S1 m2 selected before matched runs; all prior candidates timed out",
+      "repeat": 3
+    },
+    "binary_sha256": "be4218ccbddad92219502f2146abdee5654efa5346a921ccf11338b6496bd5e4",
+    "image_key": "g0013",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "307614376",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:10:28.568953+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "46c19335cd2c75bc1d7bdf7d5bebc46c43c11054a4e302f67bb8a582bdfdc3f9",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 18,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d2c056f2e57f16d6ac8a0d8e1473ba7b04cc16732ce9c3174e1496d86983f82c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 18,
+      "implementation": "packed",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0018",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "236489870",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:10:49.188995+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "1177ddd19e8e4ad31d02704081715bc7ba25d534675709e5a4f713fd74516bfe",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 19,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "59099e7074bad491cfb1bba5bd635afd79f8d64a730b725478e5161dba38e23c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 19,
+      "implementation": "gather",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0019",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "200456973",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:11:06.805848+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "1c29f72234540fc9da342205fd5e6bb91f91b1be5f7e52fab213b35f89af5409",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 20,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "59099e7074bad491cfb1bba5bd635afd79f8d64a730b725478e5161dba38e23c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 20,
+      "implementation": "gather",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0019",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "200421313",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:11:24.407839+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "05618e737fcdbc9281aafd46743b5ee9c6dbeb714ac147dcf3c3eab8cdc30e8a",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 21,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d2c056f2e57f16d6ac8a0d8e1473ba7b04cc16732ce9c3174e1496d86983f82c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 21,
+      "implementation": "packed",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0018",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "236453865",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:11:43.037850+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "0bf1780bc4b4d174cbe2e358d829010f91874f71674ab461e2482a3559509099",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 22,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v1024_packed",
+      "vlen": 1024,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "d2c056f2e57f16d6ac8a0d8e1473ba7b04cc16732ce9c3174e1496d86983f82c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v1024_packed.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 22,
+      "implementation": "packed",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0018",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "236469759",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:12:00.608812+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "3e2cc0f666e212c47bf0c20ac4e3e72243da821969678e9a4705fb854889f1b0",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 23,
+    "row": {
+      "name": "v1024_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v1024_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 1024,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 64,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "59099e7074bad491cfb1bba5bd635afd79f8d64a730b725478e5161dba38e23c",
+      "host_sha256": "ebce6d884bd6c55c9f78baad0fed7969cef4d29c81e5ea3ba46fde38e585437b",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v1024_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V1024",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 23,
+      "implementation": "gather",
+      "original_gather_task_id": 102,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0019",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "200448595",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:12:20.258666+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 2,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V1024_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261014.bit",
+          "sha256": "6f01911e14fad90c1e5bf1e3a1051790925aa814b3f9479368ef5e84ca260a10"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "6261eda0fb059cfa08b4f454a46a6e7c137b4053fb89b1589b97359c2908a784",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 24,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "282de36ca8511e292114a8a36c54b189812fd389cd908e464d1c841ea30294a3",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 24,
+      "implementation": "packed",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0024",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "159718149",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:12:59.462650+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "659263b3800f0887e693e5fb15eabe4a8f24b4175aa1c25fce629ab22ca40e0f",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 25,
+    "row": {
+      "name": "v2048_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v2048_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "cac9c817099c2b3dfa08faba0b535bc3d7bc2c955d534525d8aabce15b1672fb",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 25,
+      "implementation": "gather",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0025",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "225447709",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:13:20.275652+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "3899cb67b1a0983ac5bbbb26730a387d1140d103fd6d7d910890c209bd2fb2ec",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 26,
+    "row": {
+      "name": "v2048_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v2048_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "cac9c817099c2b3dfa08faba0b535bc3d7bc2c955d534525d8aabce15b1672fb",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 26,
+      "implementation": "gather",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0025",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "225438592",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:13:40.072926+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "f1154dd61221962babf9f9bdba426d9e1ae03c6035e9b40eff4b840aa9690d63",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 27,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "282de36ca8511e292114a8a36c54b189812fd389cd908e464d1c841ea30294a3",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 27,
+      "implementation": "packed",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0024",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "159726588",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:14:01.249881+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "da52a5f88d03b8f0204dd6444a018420a191ac40b43a0969ee5912a0abee401b",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 28,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "282de36ca8511e292114a8a36c54b189812fd389cd908e464d1c841ea30294a3",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 28,
+      "implementation": "packed",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0024",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "159706498",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:14:21.533913+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "80596f53cc4d70d2c9d7ccd682069e72d3c3986500f542f3727a971b7b93e57a",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 29,
+    "row": {
+      "name": "v2048_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v2048_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 64,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "cac9c817099c2b3dfa08faba0b535bc3d7bc2c955d534525d8aabce15b1672fb",
+      "host_sha256": "1a80c8ebc28f35ae4949f552b82c2a032d7f00ee96d5d301d2aeb5503436d712",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 29,
+      "implementation": "gather",
+      "original_gather_task_id": 111,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0025",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "225461842",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:14:44.394613+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "05ddbc7c10e5b502245e0c4c76541989a771fcaad3f162473ccda967cbc66b99",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 30,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "1fe457bfe459d192d02792bb7ac8494fba12ce041b9701ffa59b2d748c32cf36",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 30,
+      "implementation": "packed",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0030",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "121264368",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:15:00.163190+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "7f2726b8c4abec9283982d9f2b2fb5888e888d6e486c6eed636aaf6da3d3d32a",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 31,
+    "row": {
+      "name": "v2048_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v2048_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9c50bed546cd0d871dd061cdfc1f56224272806d0588c790f0a8c7baabaa12d0",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 31,
+      "implementation": "gather",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0031",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144712340",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:15:15.882840+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "ccfcb46c53eab0c9fc7b71b1d401216d44bde65fd1d8ef1dda50fc7b34e76314",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 32,
+    "row": {
+      "name": "v2048_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v2048_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9c50bed546cd0d871dd061cdfc1f56224272806d0588c790f0a8c7baabaa12d0",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 32,
+      "implementation": "gather",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0031",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144710323",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:15:31.645619+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "36867280f4ec49c9aa454f37b83bf8f5e8d6779a715825f68d5fead0eb2473df",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 33,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "1fe457bfe459d192d02792bb7ac8494fba12ce041b9701ffa59b2d748c32cf36",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 33,
+      "implementation": "packed",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0030",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "121283107",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:15:49.413934+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "13fc1ec0cf6a4ae573e3dfdef18e393a17a911e6e69d469871b82f54f5f9304c",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 34,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v2048_packed",
+      "vlen": 2048,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "1fe457bfe459d192d02792bb7ac8494fba12ce041b9701ffa59b2d748c32cf36",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v2048_packed.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 34,
+      "implementation": "packed",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0030",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "121294913",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:16:05.121871+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "6d387b901162f7f9a3e8a1d44a197cad151cec710c0a380313d63c90cc866448",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 35,
+    "row": {
+      "name": "v2048_m2_uk13_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v2048_m2_uk13_uvd1_upq2_db_gather",
+      "vlen": 2048,
+      "lmul": 2,
+      "rows": 13,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "9c50bed546cd0d871dd061cdfc1f56224272806d0588c790f0a8c7baabaa12d0",
+      "host_sha256": "713a996f55265ace0306a9146576f06b60fe7d4234cf5289917a8a753ec05ca3",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v2048_m2_uk13_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V2048",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 35,
+      "implementation": "gather",
+      "original_gather_task_id": 134,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "1aaf430d91b9102e474fd94e2b1586aeb97e20cb1dda71101006fe5aa3152c2e",
+    "image_key": "g0031",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144702833",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:16:21.882797+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 3,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V2048_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "9abc1f265567f8a0da8e3d6b6070d17988125b0a95360ec8a86b80b44d587c19"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "b545feaf5da9561dec60a6de1e172c19fbd07a50ee9c953bab8b60e2099cfa93",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 36,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 36,
+      "implementation": "packed",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "157770383",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:17:04.130786+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "ca8dd9ab6ffcdeb1f6899d91b307320c33cbecf463cb6dc9f71cf65785e57b96",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 37,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 37,
+      "implementation": "gather",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "199946827",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:17:22.952108+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "7f21889302b903f3e5c79917e1372f832f5c9b09e6151ec3bf70863ea66e8c39",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 38,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 38,
+      "implementation": "gather",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "199940808",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:17:41.871820+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "b6a9943a82d03ff4eb5bf0aba55a4df02b19d2723768bc20e71bae946459478c",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 39,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 39,
+      "implementation": "packed",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "158114111",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:18:03.655823+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "20c92e6e559b09d15a6d383686343391cca395dffc02a364fc6626839b406af1",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 40,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 40,
+      "implementation": "packed",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "157954381",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:18:23.490819+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "d74fe7b950f3f76b3433c6d16132cc62096843f001f20c952d4333f37fcf061c",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 41,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 41,
+      "implementation": "gather",
+      "original_gather_task_id": 140,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "199956203",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:18:43.325949+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "bee7fffc97b1546abc24214756e1bd621b86acacf494065d830bec191a1f443d",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 42,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 42,
+      "implementation": "packed",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "117636547",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:18:59.164215+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "d3896b199245792337bc2c28dae011c1490acbda4c25132d5e5477feae9a6aa1",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 43,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 43,
+      "implementation": "gather",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144720723",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:19:16.055846+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "12646c4b392104cb6a58f59fe3ae46455c3f76f689dbeeb6fb2f77775eb3dcd0",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 44,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 44,
+      "implementation": "gather",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144720426",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:19:31.879068+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "36980417ab95e827407c17fb68f0f473e955313848d77530c43648156eed5d4e",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 45,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 45,
+      "implementation": "packed",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "117635280",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:19:50.725546+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "7a4257450cdb66457540f7e37081d6252df2945a0b6d451524267d04f2e31105",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 46,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 46,
+      "implementation": "packed",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "117821231",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:20:08.615965+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "2433331283b5e40f70ce9aa5a90bef5b230dd4dc8beade03cbb4f6369ad3cf4a",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 47,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L2_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 47,
+      "implementation": "gather",
+      "original_gather_task_id": 150,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "144698052",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:20:27.535520+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 4,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L2_V4096_LLC2M_FPUS_DMA1_AXI64_noAtomics_noDbg_allfixes_20261015.bit",
+          "sha256": "a5d03d20624eb839265c58d63d6871b60756e94025307ff78fbf29822a881eed"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "21fb84ca13e34e06d76ddebb33111b832ff200e3aa8cc9eb2dcc7ecfec1a5554",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 48,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 48,
+      "implementation": "packed",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "122094327",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:21:11.548952+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": true,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "2e6c38a2cf42e3c696c2981daf27e28223356013634fcaf81df4c87d6967fe20",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 49,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 49,
+      "implementation": "gather",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "174276468",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:21:29.953515+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "40a376188c6c4beea931d14755dcf5afc8c403079d262afa379cce9faee5aa1b",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 50,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 50,
+      "implementation": "gather",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "174270838",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:21:48.941739+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "04507eb35529b5f1de92929bb9aa5a330e509e0ad389977272f5d098b1da5e37",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 51,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 51,
+      "implementation": "packed",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "122114769",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:22:07.160709+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "47462783a2ef719278f594d16c489af8cb8126a3757790e4851bf6722b92e1ac",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 52,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv1_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "83029668bf58202231713c9a8c74989fc373a62438377f881eab5e4fb0241fa1",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv1_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 52,
+      "implementation": "packed",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "3e99ee3e43dc869f9930e747c70f1078f28f388a54470312b432836f3c33dff9",
+    "image_key": "g0036",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "122097364",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:22:25.158713+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "19942edc44759d7ee7155342e009bbffc0bc8c16ce054a1081be1e13283b88ae",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 53,
+    "row": {
+      "name": "v4096_m1_uk16_uvd1_upq2_db_gather",
+      "entry": "conv1_2_dweights_v4096_m1_uk16_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 19,
+      "feature_width": 288,
+      "main_vl": 128,
+      "scalar_sha256": "dce5e4db0c79e11363fdc977402303ffe7f2fc5234f5b4f8cf7018439940c9db",
+      "rvv_sha256": "ab1dfd93db9ef0f0fd4621462207e2d0393552f095182d36cd947992fbba9b3c",
+      "host_sha256": "4fb3eb5cf2446ae0102164a746228b37185cca5ce3c0ca60a0b6a25c262224db",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "f94d7a45e46a5a69d0693b14f0acda637701789f5117537ce3f3d5f82414bc75"
+        }
+      ],
+      "source": "conv/minivggnet/conv1_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk16_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv1_2",
+      "operation": "dweights",
+      "C": 32,
+      "K": 32,
+      "H": 32,
+      "W": 32,
+      "outputs": 9216,
+      "task_id": 53,
+      "implementation": "gather",
+      "original_gather_task_id": 157,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "d1b33390ceba1984c2593ba3c599732f9b0bb5471f4012448ea6cd2cb20a04f3",
+    "image_key": "g0037",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "174283965",
+            "9216",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:22:45.483693+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "6e6c989f0ad964abfe907147a49a32d5be6862cbd5af2aa28dc8babe35c19282",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 54,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 54,
+      "implementation": "packed",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 1
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "83637246",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:23:03.519887+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "f380588298a834e566a6b3b5a54b886ae1c30eb2e52d89cc522207b296e95515",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 55,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 55,
+      "implementation": "gather",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 1
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "123349329",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:23:21.866078+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "59dd9de4d73ce622823a4b09dbf06ec27459fe55d66118a9d664ca57c0a9adbd",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 56,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 56,
+      "implementation": "gather",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 2
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "123349517",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:23:42.840775+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "f046e4fd926b6b5d4abc8065453fa0ea9e42471847dc29d5bb4c707ff1e647a5",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 57,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 57,
+      "implementation": "packed",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 2
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "83643938",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:24:03.390771+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "a379cbf91cd8312143d144b3bfb477d714943d9a2191517de04ae90b962dce0d",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 58,
+    "row": {
+      "name": "historical_packed_im2col_gemm_e32",
+      "entry": "conv2_2_dweights_v4096_packed",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 16,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "c8794136e92e44fbb6f9bdf7d7ce592ad1c52c3812c1e30d360c119b1cb87b56",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/_shared/dweights/direct_gather/fpga_single_sweep/matched/sources/conv2_2_v4096_packed.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 58,
+      "implementation": "packed",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "original_packed_source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+      "original_packed_sha256": "893f44b74ef216ebe8bc4145a157f1c2699983a54ca623a44f8b38134443e40a",
+      "original_gemm_sha256": "1aa1250da6e4f0cbde09c49807bd040b08f88d0421dcf596c3617145b4c3cf04",
+      "repeat": 3
+    },
+    "binary_sha256": "f3414e0fd180c3af59ea8f5d7290c115375ba55abaaf7b8cb093acfd7c1a8243",
+    "image_key": "g0042",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "83648254",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:24:21.595771+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "e37ddec44d4b40bd171e6e501ab86e66c4702092dfb60d2859233747042a68cd",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  },
+  {
+    "task_id": 59,
+    "row": {
+      "name": "v4096_m1_uk29_uvd1_upq2_db_gather",
+      "entry": "conv2_2_dweights_v4096_m1_uk29_uvd1_upq2_db_gather",
+      "vlen": 4096,
+      "lmul": 1,
+      "rows": 29,
+      "strips": 1,
+      "registers": 32,
+      "feature_width": 576,
+      "main_vl": 128,
+      "scalar_sha256": "7835feea4bff635fdcf07077fe9d50b4def61beb6d11356cc612a341f196529d",
+      "rvv_sha256": "de9d6c36b0cb90c46f856e3a1fed562ffe21285ae33e7f65d744b2c312f372da",
+      "host_sha256": "9e25ed1f840a3f9473ea50977b852bd1adc410ef0a5ce4224cb25e359b0b1590",
+      "compiled": true,
+      "numerically_validated": false,
+      "native_validated": true,
+      "spike_validated": false,
+      "evidence": [
+        {
+          "report": "validationcompile_native.json",
+          "sha256": "da989e445f91ff3c7318f700e012b12404d85f71fd89d86ba154b1692200ccb7"
+        }
+      ],
+      "source": "conv/minivggnet/conv2_2/dWeights/NCHW/implementations/direct_gather/n32_fp32/unrolls/v4096_m1_uk29_uvd1_upq2_db_gather/rvv.c",
+      "bitstream": "L4_V4096",
+      "layer": "conv2_2",
+      "operation": "dweights",
+      "C": 64,
+      "K": 64,
+      "H": 16,
+      "W": 16,
+      "outputs": 36864,
+      "task_id": 59,
+      "implementation": "gather",
+      "original_gather_task_id": 167,
+      "selection_reason": "best prior PASS cycles",
+      "repeat": 3
+    },
+    "binary_sha256": "a486939462455799b38103c0c2aaa9c530ae93adb1077619b008ba63a18bcf6b",
+    "image_key": "g0043",
+    "result": "PASS",
+    "attempts": [
+      {
+        "result": "PASS",
+        "records": [
+          [
+            "0",
+            "0",
+            "123334820",
+            "36864",
+            "0"
+          ]
+        ],
+        "timestamp_utc": "2026-11-15T22:24:36.973854+00:00",
+        "timeout_seconds": 60,
+        "programmed_pl": false,
+        "pl_epoch": 5,
+        "bitstream": {
+          "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V4096_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261114.bit",
+          "sha256": "b681977c942e6ebb8a79fa61cfdfe083a2c401ed2fbfe6a8ec18c7c78debab11"
+        },
+        "reset_load": true,
+        "ddr_binary_verified": true,
+        "result_sha256": "fa883d08d72a098b98885e727e3d10824a0bc00b56ef6e4a80ff947463528aae",
+        "invocation_id": "b8323c4b1eed4779a247e3185413d3c2"
+      }
+    ]
+  }
+]

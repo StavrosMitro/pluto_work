@@ -1,0 +1,70 @@
+{
+  "layer": "pool2",
+  "layout": "NHWC",
+  "channels": 64,
+  "height": 16,
+  "batch": 32,
+  "function": "mp_pool2_nhwc_backward_batch32",
+  "input_elements": 131072,
+  "indices_elements": 131072,
+  "output_elements": 524288,
+  "whole_batch_bytes": 3145728,
+  "source": "operators/minivggnet/maxpool/backward/pool2/NHWC/pluto_input.c",
+  "source_sha256": "093d1a554038164f2b331d5fb8030c5654d85e758a977bd923b03ed5c1820800",
+  "scalar_reference": "operators/minivggnet/maxpool/backward/pool2/NHWC/scalar.c",
+  "reference_sha256": "9313f2d6832c9753bf15234c13f6f06fc296ff16a6e0ad3a376aa82cc6b5ace1",
+  "flow": "experiments/operators/maxpool_backward_20261118/pool2/NHWC/flow",
+  "zero_pass_removed_by_coverage_proof": true,
+  "pluto_zero_route_fusion_claimed": false,
+  "tiling": {
+    "band": [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    "tiles": [
+      16,
+      8,
+      8,
+      64
+    ],
+    "vector_axis": "t8",
+    "applied_tile_coordinates": [
+      "t5/16",
+      "t6/8",
+      "t7/8",
+      "t8/64"
+    ],
+    "input_sha256": "4adf5450b21c9f8ba9c9951736b8796d9f12eccb708e624c2a4cb675a7d75e6e",
+    "output_sha256": "b3134e167c2aa28849ed32481e5a746461dd0ed37823852f99d9f37e06dc28cc",
+    "flags": [
+      "--pet",
+      "--tile",
+      "--identity",
+      "--nointratileopt",
+      "--prevector",
+      "--noparallel",
+      "--nodiamond-tile",
+      "--nounrolljam",
+      "--debug"
+    ],
+    "validation": "PASS",
+    "tiled_c_generated": true,
+    "rvv_validated": false,
+    "board_run": false,
+    "band_original_axes": [
+      "n",
+      "out_y",
+      "out_x",
+      "c"
+    ],
+    "untiled_extents": {},
+    "footprint_bytes": 1572864,
+    "budget_bytes": 2097152,
+    "flow_sha256": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe": "/home/stavros/pluto_work/experiments/operators/maxpool_backward_20261118/pool2/NHWC/flow/probe"
+  },
+  "zero_removed": "Complete disjoint 2x2 coverage proof; not assumed Pluto fusion",
+  "fpga_executed": false
+}

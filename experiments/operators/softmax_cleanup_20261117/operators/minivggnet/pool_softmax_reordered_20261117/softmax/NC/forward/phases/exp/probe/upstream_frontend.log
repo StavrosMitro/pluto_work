@@ -1,0 +1,74 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 0: for (int t3 = 0; t3 <= 31; t3++)
+Extracted block 1 from lines 0 to 10
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 2 loops in block 0
+Loop variable: t3 (unique: t3_b0), range: 0 <= 31, increment: t3++
+Calculated size for t3_b0: 32
+Loop variable: t4 (unique: t4_b0), range: 0 <= 99, increment: t4++
+Calculated size for t4_b0: 100
+Loop t4_b0 is nested inside t3_b0
+Found 1 raw statements in block 0
+  Raw statement 0: E[t3][t4] = expf(I[t3][t4] - maximum[t3])
+  Checking 'E[t3][t4] = expf(I[t3][t4] - maximum[t3])': Has array access
+Filtered statements with array access: 1
+Block 0 has nested loops (max level: 1)
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 2
+Unique loop variables (with block identifiers): ['t3_b0', 't4_b0']
+Original loop variables: ['t3', 't4']
+
+Block information:
+Block 0: 2 loops with nested loops, 1 statements
+  Loop variables: ['t3_b0', 't4_b0']
+Using 1 statements from loop_info
+Block 0 has 1 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'E', 'maximum', 'I'}
+  Read-write arrays (will use L2 cache): {'E'}
+  Read-only arrays (will use L1 cache): {'maximum', 'I'}
+Multiple arrays detected (3 arrays). Using differentiated cache allocation:
+  - Read-only arrays (2): L1 cache
+  - Read-write arrays (1): L2 cache
+
+==== Analyzing Array Access for Block 0 ====
+Using 1 statements directly from loop_info for block 0
+  Array E write in E[t3][t4]: 1 access
+  Array I read in RHS: 1 access(es)
+  Array maximum read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+Detected 1 log/exponential function calls
+  Processing cache access for stmt 0 in block 0
+  Array I read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Array maximum read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Array E write-only(1) in stmt 0 of block 0: 1*L2 access (read-write array)
+  Stmt 0 in block 0 calculated cost: 4.00 ns with 2 L1, 1 L2
+  Operations: 0 adds, 1 subs, 0 muls, 0 divs
+  Math functions: 1 log_exp
+Found 1 computation statements in block 0
+Array E in block 0: 0 reads, 1 writes, cache type: L2 (read-write array)
+Array I in block 0: 1 reads, 0 writes, cache type: L1 (read-only array)
+Array maximum in block 0: 1 reads, 0 writes, cache type: L1 (read-only array)
+Operations in block 0:
+  Basic: 1 subs
+  Math functions: 1 log_exp
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t3 (mapped to t3_b0) in statement 0 in block 0
+  Found loop variable t4 (mapped to t4_b0) in statement 0 in block 0
+Statement 0 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 0 in block 0: t3_b0, t4_b0
+
+=== Categorizing Arrays for Tiling ===
+Array E is used in multi-loop statements - will generate constraints
+Array maximum is used in multi-loop statements - will generate constraints
+Array I is used in multi-loop statements - will generate constraints
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): set()
+Arrays used in multi-loop statements (will generate constraints): {'E', 'maximum', 'I'}

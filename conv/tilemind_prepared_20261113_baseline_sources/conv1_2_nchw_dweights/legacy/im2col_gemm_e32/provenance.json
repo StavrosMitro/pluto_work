@@ -1,0 +1,21 @@
+{
+  "layer": "conv1_2",
+  "layout": "nchw",
+  "operation": "dweights",
+  "tag": "L4_V2048",
+  "name": "im2col_gemm_e32",
+  "lmul": 1,
+  "source": "/home/stavros/pluto_work/conv/minivggnet/conv1_2/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/rvv.c",
+  "entry": "dweight",
+  "kernel_batch": 32,
+  "measured_cycles": 142136019,
+  "measurement": "fpga/dweights_n32_exhaustive/runs/20261104_165736_8988b5/dose_0118_L4_V2048_nchw_conv1_2_n32/metadata.json",
+  "historical_protocol": "dweights_n32_exhaustive",
+  "implementation": "im2col_gemm",
+  "extra_sources": [
+    "dweights/im2col_gemm/kernel/gemm32.c"
+  ],
+  "original_sha256": "9595d93d8ab04c4d405d1fde655380d462f5aad4ae26f8197a9664a2aca72bd6",
+  "adapted_sha256": "f07dbbb841a204f28687c34cb33bac9a20b2b9bf03f98324803fa459b17a387b",
+  "adaptation": "dse header include and global definitions to extern only; symbol aliases at compile time; remove internal GEMM component clocks (packing and arithmetic unchanged)"
+}

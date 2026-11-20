@@ -1,0 +1,27 @@
+{
+  "identity": "pool2_NCHW_forward",
+  "stage": "host",
+  "source": "operators/minivggnet/pool_softmax_reordered_20261117/pool2/NCHW/forward/host_model.c",
+  "source_sha256": "b98f82b20e213c458bf426fdbe54061be44265524effc515567ece2bf5fd16a5",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "expected_sha256": "c34b1952217503966458da77e5579801146524ea21d834179111db6527a70a3f"
+}

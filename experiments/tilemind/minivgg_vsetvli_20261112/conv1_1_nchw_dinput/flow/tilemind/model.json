@@ -1,0 +1,179 @@
+{
+  "version": 2,
+  "function": "kernel",
+  "band": [
+    "t11",
+    "t13",
+    "t15",
+    "t18"
+  ],
+  "schedule": {
+    "1": [
+      "t11",
+      "t13",
+      "t15",
+      "t18",
+      "t20",
+      "t22",
+      "t23"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t11_b0": 32,
+      "t13_b0": 3,
+      "t15_b0": 32,
+      "t18_b0": 32,
+      "t20_b0": 3,
+      "t22_b0": 3,
+      "t23_b0": 32
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "942e442fdad0a2b5932602e3aca98663cfeb1cdd99182b6311a9b93793c95bcf",
+  "ranges": {
+    "t11": [
+      0,
+      31
+    ],
+    "t13": [
+      0,
+      2
+    ],
+    "t15": [
+      0,
+      31
+    ],
+    "t18": [
+      0,
+      31
+    ],
+    "t20": [
+      0,
+      2
+    ],
+    "t22": [
+      0,
+      2
+    ],
+    "t23": [
+      0,
+      31
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      32,
+      34,
+      34
+    ],
+    "W": [
+      3,
+      32,
+      3,
+      3
+    ],
+    "O": [
+      32,
+      3,
+      32,
+      32
+    ]
+  },
+  "vector_axis": "t23",
+  "extents": {
+    "t11": 32,
+    "t13": 3,
+    "t15": 32,
+    "t18": 32,
+    "t20": 3,
+    "t22": 3,
+    "t23": 32
+  },
+  "footprints": {
+    "O": "128*d0_b0_tile*d1_b0_tile*d2_b0_tile",
+    "I": "136*d0_b0_tile*d2_b0_tile*d3_b0_tile + 272*d0_b0_tile*d3_b0_tile",
+    "W": "36*d1_b0_tile*d3_b0_tile"
+  },
+  "footprint_expression": "128*d0_b0_tile*d1_b0_tile*d2_b0_tile + 136*d0_b0_tile*d2_b0_tile*d3_b0_tile + 272*d0_b0_tile*d3_b0_tile + 36*d1_b0_tile*d3_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "none",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {
+    "t20": 3,
+    "t22": 3,
+    "t23": 32
+  },
+  "reference": {
+    "combinations": 432,
+    "feasible": 424,
+    "minimum_tile_count": 4
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nchw_dinput/flow/probe/normalized_input.c",
+      "sha256": "942e442fdad0a2b5932602e3aca98663cfeb1cdd99182b6311a9b93793c95bcf"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nchw_dinput/flow/probe/band_probe/pluto.log",
+      "sha256": "2c9238334cf5a63f9042dd23ddcc13a7de8376153d676656efbdc298364c9f4f"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nchw_dinput/flow/probe/band_probe/out.c",
+      "sha256": "3138509320bbabd0913b402e16dd5ba098ac43c0faae4c6323751b4e52e9e582"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv1_1_nchw_dinput/flow/probe",
+  "generated_to_original": {
+    "t11": "n",
+    "t13": "k",
+    "t15": "h",
+    "t18": "c",
+    "t20": "r",
+    "t22": "s",
+    "t23": "w"
+  },
+  "band_original_axes": [
+    "n",
+    "k",
+    "h",
+    "c"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "ed30be6d476daf9a0526b5a26b7632bced6d18d79a718169941110a8c09b4d06",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "input_parser.py": "b58a31d32c53076a0d3aa0aa7d47eace89eb68632ea049ed56d4c35a0bdee8b6"
+  }
+}

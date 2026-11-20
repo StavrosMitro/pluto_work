@@ -1,0 +1,23 @@
+{
+  "identity": "pool2_NCHW_forward",
+  "stage": "tiled",
+  "source": "operators/minivggnet/standalone_20261116/pool2/NCHW/forward/tiled.c",
+  "source_sha256": "440fa03b2a19fe0a1353ac9b4a63c76d1a54b4057315041d58b1710ab074147b",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "c34b1952217503966458da77e5579801146524ea21d834179111db6527a70a3f"
+}

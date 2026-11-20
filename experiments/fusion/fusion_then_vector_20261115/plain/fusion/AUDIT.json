@@ -1,0 +1,235 @@
+{
+  "vector_pragmas": 0,
+  "loops": [
+    {
+      "line": 25,
+      "iterator": "t1",
+      "condition": "t1 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] = 0.0f",
+        "bn_sum[t1] = 0.0f",
+        "bn_mean[t1] = bn_sum[t1] * (1.0f / 32768)",
+        "bn_running_mean[t1] = ((1.0f - 0.1f) * bn_running_mean[t1]) + (0.1f * bn_mean[t1])",
+        "bn_var[t1] = bn_sqsum[t1] * (1.0f / 32768)",
+        "bn_running_var[t1] = ((1.0f - 0.1f) * bn_running_var[t1]) + (0.1f * (bn_var[t1] * (((float) 32768) / (((float) 32768) - 1.0f))))"
+      ]
+    },
+    {
+      "line": 28,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 29,
+      "iterator": "t4",
+      "condition": "t4 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 30,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "O[t3][t4][t5][t1] = bias[t1]"
+      ]
+    },
+    {
+      "line": 35,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 36,
+      "iterator": "t4",
+      "condition": "t4 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 37,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 38,
+      "iterator": "t6",
+      "condition": "t6 <= 2",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 39,
+      "iterator": "t7",
+      "condition": "t7 <= ((2 * t6) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 40,
+      "iterator": "t8",
+      "condition": "t8 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "O[t3][t4][t5][t1] += I[t3][t4 + t6][(t5 - (2 * t6)) + t7][t8] * W[t6][((-2) * t6) + t7][t8][t1]"
+      ]
+    },
+    {
+      "line": 48,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 49,
+      "iterator": "t4",
+      "condition": "t4 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 50,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "R[t3][t4][t5][t1] = (O[t3][t4][t5][t1] > 0.0f) ? (O[t3][t4][t5][t1]) : (0.0f)",
+        "bn_sum[t1] += R[t3][t4][t5][t1]"
+      ]
+    },
+    {
+      "line": 58,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 59,
+      "iterator": "t4",
+      "condition": "t4 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 60,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] += (R[t3][t4][t5][t1] - bn_mean[t1]) * (R[t3][t4][t5][t1] - bn_mean[t1])"
+      ]
+    },
+    {
+      "line": 66,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "bn_invstd[t3][t1] = 1.0f / sqrtf(bn_var[t1] + 0.00001)"
+      ]
+    },
+    {
+      "line": 69,
+      "iterator": "t3",
+      "condition": "t3 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 70,
+      "iterator": "t4",
+      "condition": "t4 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 71,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[t3][t4][t5][t1] = (R[t3][t4][t5][t1] - bn_mean[t1]) * bn_invstd[t3][t1]",
+        "Y[t3][t4][t5][t1] = (bn_gamma[t1] * Xnorm[t3][t4][t5][t1]) + bn_beta[t1]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 40,
+      "iterator": "t8",
+      "condition": "t8 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "O[t3][t4][t5][t1] += I[t3][t4 + t6][(t5 - (2 * t6)) + t7][t8] * W[t6][((-2) * t6) + t7][t8][t1]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 0,
+  "relu_loops": [
+    {
+      "line": 50,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "R[t3][t4][t5][t1] = (O[t3][t4][t5][t1] > 0.0f) ? (O[t3][t4][t5][t1]) : (0.0f)",
+        "bn_sum[t1] += R[t3][t4][t5][t1]"
+      ]
+    }
+  ],
+  "relu_vector_loops": 0,
+  "compaction_loops": [],
+  "compaction_vector_loops": 0,
+  "mean_loops": [
+    {
+      "line": 50,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "R[t3][t4][t5][t1] = (O[t3][t4][t5][t1] > 0.0f) ? (O[t3][t4][t5][t1]) : (0.0f)",
+        "bn_sum[t1] += R[t3][t4][t5][t1]"
+      ]
+    }
+  ],
+  "mean_vector_loops": 0,
+  "variance_loops": [
+    {
+      "line": 60,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "bn_sqsum[t1] += (R[t3][t4][t5][t1] - bn_mean[t1]) * (R[t3][t4][t5][t1] - bn_mean[t1])"
+      ]
+    }
+  ],
+  "variance_vector_loops": 0,
+  "normalization_loops": [
+    {
+      "line": 71,
+      "iterator": "t5",
+      "condition": "t5 <= 31",
+      "vector_pragma": false,
+      "statements": [
+        "Xnorm[t3][t4][t5][t1] = (R[t3][t4][t5][t1] - bn_mean[t1]) * bn_invstd[t3][t1]",
+        "Y[t3][t4][t5][t1] = (bn_gamma[t1] * Xnorm[t3][t4][t5][t1]) + bn_beta[t1]"
+      ]
+    }
+  ],
+  "normalization_vector_loops": 0,
+  "source_sha256": "8ce962b90e7315ae9d70024fcef6c969aa02da9f421404f2be1960e12dd7c11f",
+  "numeric_validation": "PASS: 3 datasets, bitwise, bounds sanitizer, native coroni",
+  "numeric_report": "results/fusion/fusion_then_vector_20261115/CHECKS.json"
+}

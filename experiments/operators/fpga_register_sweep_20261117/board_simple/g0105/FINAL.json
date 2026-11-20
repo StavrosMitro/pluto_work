@@ -1,0 +1,78 @@
+{
+  "task_id": 105,
+  "row": {
+    "layer": "pool1_NCHW_backward",
+    "bitstream": "L4_V512",
+    "lmul": 1,
+    "factors": {},
+    "kind": "simple",
+    "source": "operators/minivggnet/register_sweep_20261117/pool1_NCHW_backward/v512_m1/simple/simple.c",
+    "rvv_sha256": "d04db9077d1536ad5d1afa602b4b0cb6c9b9417f0c8d4a2702111128f5901f1e",
+    "outputs": 1048576,
+    "aliases": [
+      {
+        "case": "pool1_NCHW_backward",
+        "source": "operators/minivggnet/register_sweep_20261117/pool1_NCHW_backward/v512_m1/simple/simple.c",
+        "source_sha256": "d04db9077d1536ad5d1afa602b4b0cb6c9b9417f0c8d4a2702111128f5901f1e",
+        "host": "operators/minivggnet/register_sweep_20261117/pool1_NCHW_backward/v512_m1/simple/host_model.c",
+        "host_sha256": "5cdea38b11d4a11e5ea97d1f43da13816141f1311a7d2f5d23aa8169fb0e853c",
+        "vlen": 512,
+        "lmul": 1,
+        "factors": {},
+        "kind": "simple",
+        "suite": "pool_softmax_reorder_20261117",
+        "family": "maxpool",
+        "mode": "backward",
+        "overcomputation": false,
+        "peak_registers": 11,
+        "config_motion": {
+          "constant_configurations_normalized": 0,
+          "redundant_config_sites_removed": 1,
+          "uniform_loop_configurations_hoisted": 1
+        },
+        "retained_reductions": [],
+        "blocking_loops": [],
+        "packets": [
+          {
+            "axis": "t8",
+            "stores": 4,
+            "reductions": 0,
+            "retained_seeds": 0,
+            "deferred_stores": true,
+            "peak": 11
+          }
+        ]
+      }
+    ],
+    "numerical_policy": "BIT_EXACT"
+  },
+  "binary_sha256": "87964ba143f15ca140113aa9a46ed5d5668049540ef25f9f11e014d66899b0cb",
+  "image_key": "d04db9077d1536ad5d1afa602b4b0cb6c9b9417f0c8d4a2702111128f5901f1e",
+  "result": "PASS",
+  "attempts": [
+    {
+      "result": "PASS",
+      "records": [
+        [
+          "0",
+          "0",
+          "21169801",
+          "1048576",
+          "0"
+        ]
+      ],
+      "timestamp_utc": "2026-11-17T07:36:23.330188+00:00",
+      "timeout_seconds": 8,
+      "programmed_pl": false,
+      "pl_epoch": 1,
+      "bitstream": {
+        "path": "/home/stavros/pluto_work/artifacts/conv/fpga/bitstreams/cheshire_top_xilinx_L4_V512_LLC2M_FPUS_DMA1_AXI128_noAtomics_noDbg_allfixes_20261015.bit",
+        "sha256": "30bdc441473519d92dfd78564e51fb51ae39d816dfdc25374789890f20e27d25"
+      },
+      "reset_load": true,
+      "ddr_binary_verified": true,
+      "result_sha256": "42638afd6cc4b5d3eb55ff0b71b495bc030ee0093e3b674e4b18975092b88c93",
+      "invocation_id": "f99e6d5930384322b55d33727182e970"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "identity": "softmax_original_backward",
+  "stage": "tiled",
+  "source": "operators/minivggnet/softmax_original_20261117/backward/tiled.c",
+  "source_sha256": "efb3a135f8b236a07cb2e646460ef6e3ed871a172c5da6e5e074d9fe05f0b6e7",
+  "reference_sha256": "63ffb044b9ddfe450a7156cdfd51f49cf83f058b3dd4b0926b2d56ca89473088",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_scaled_ppb=0\nCHECK data=1 bad=0 max_scaled_ppb=0\nCHECK data=2 bad=0 max_scaled_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ]
+}

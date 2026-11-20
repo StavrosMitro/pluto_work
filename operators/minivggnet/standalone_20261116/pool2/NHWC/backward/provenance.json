@@ -1,0 +1,177 @@
+{
+  "layer": "pool2",
+  "family": "maxpool",
+  "channels": 64,
+  "height": 16,
+  "layout": "NHWC",
+  "mode": "backward",
+  "arrays": {
+    "I": [
+      "float",
+      [
+        32,
+        16,
+        16,
+        64
+      ]
+    ],
+    "DX": [
+      "float",
+      [
+        32,
+        16,
+        16,
+        64
+      ]
+    ],
+    "Y": [
+      "float",
+      [
+        32,
+        8,
+        8,
+        64
+      ]
+    ],
+    "DY": [
+      "float",
+      [
+        32,
+        8,
+        8,
+        64
+      ]
+    ]
+  },
+  "body": "for(int n=0;n<32;n++){\nfor(int c=0;c<64;c++){\nfor(int y=0;y<8;y++){\nfor(int x=0;x<8;x++){\nDX[n][2*y+0][2*x+0][c]=(((I[n][2*y+0][2*x+0][c]>(-1111111.0f)) && !(I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))) && !(I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))) && !(I[n][2*y+1][2*x+1][c]>((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))?I[n][2*y+0][2*x+1][c]:((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f))))))))) || !((I[n][2*y+0][2*x+0][c]>(-1111111.0f)) || (I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))) || (I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))) || (I[n][2*y+1][2*x+1][c]>((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))?I[n][2*y+0][2*x+1][c]:((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f))))))))))?DX[n][2*y+0][2*x+0][c]+DY[n][y][x][c]:DX[n][2*y+0][2*x+0][c];\nDX[n][2*y+1][2*x+0][c]=((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))) && !(I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))) && !(I[n][2*y+1][2*x+1][c]>((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))?I[n][2*y+0][2*x+1][c]:((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))))))?DX[n][2*y+1][2*x+0][c]+DY[n][y][x][c]:DX[n][2*y+1][2*x+0][c];\nDX[n][2*y+0][2*x+1][c]=((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))) && !(I[n][2*y+1][2*x+1][c]>((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))?I[n][2*y+0][2*x+1][c]:((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))))))?DX[n][2*y+0][2*x+1][c]+DY[n][y][x][c]:DX[n][2*y+0][2*x+1][c];\nDX[n][2*y+1][2*x+1][c]=((I[n][2*y+1][2*x+1][c]>((I[n][2*y+0][2*x+1][c]>((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))?I[n][2*y+0][2*x+1][c]:((I[n][2*y+1][2*x+0][c]>((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))?I[n][2*y+1][2*x+0][c]:((I[n][2*y+0][2*x+0][c]>(-1111111.0f)?I[n][2*y+0][2*x+0][c]:(-1111111.0f)))))))))?DX[n][2*y+1][2*x+1][c]+DY[n][y][x][c]:DX[n][2*y+1][2*x+1][c];\n}}}}",
+  "observed": [
+    "DX"
+  ],
+  "identity": "pool2_NHWC_backward",
+  "directory": "operators/minivggnet/standalone_20261116/pool2/NHWC/backward",
+  "scalar_sha256": "37d1aa7e5e9b309b49130f50dfd9f013219a1e0631cfd9c33c58c8a649b0594a",
+  "overcomputation": false,
+  "tiling": "PASS",
+  "tiled_sha256": "c203ad072e0ebf34414cc459f070ad049edcea115396b7225ce41eff95652564",
+  "tiling_report": "experiments/operators/vggnet_20261116/tiling_fused/37d1aa7e5e9b309b49130f50dfd9f013219a1e0631cfd9c33c58c8a649b0594a/result.json",
+  "cache_tiles": [
+    32,
+    64,
+    8,
+    2
+  ],
+  "cache_band": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "simple_sha256": "2924e577e81bb14ff78c7c678477df864c22354725cdb7ebf99e52bc57595608",
+  "host_sha256": "a282faac7f6fcc0480665c76783d405ec76dabecd8f0acab47ea1c5421d701e9",
+  "register_unrolling": false,
+  "target_vlen": 512,
+  "lmul": 1,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 1,
+    "uniform_loop_configurations_hoisted": 1
+  },
+  "retained_reductions": [],
+  "packet_register_peak": 9,
+  "packet_sites": [
+    {
+      "axis": "t8",
+      "stores": 4,
+      "reductions": 0
+    }
+  ],
+  "approximate_exp": false,
+  "compiled_abis": [
+    "spike_lp64d",
+    "fpga_lp64"
+  ],
+  "native_validated": true,
+  "actual_spike_vlens": [
+    512
+  ],
+  "numerical_validation": "PASS_3_DATASETS",
+  "numerical_policy": "BIT_EXACT",
+  "actual_machine_audit": "PASS_BOTH_ABIS",
+  "fpga_executed": false,
+  "tiled_leaf_geometry": [
+    {
+      "iterator": "t8",
+      "writes": [
+        "DX"
+      ],
+      "accesses": [
+        {
+          "array": "DX",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "I",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "I",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "I",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "I",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "DY",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 256
+        },
+        {
+          "array": "DX",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "DX",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        },
+        {
+          "array": "DX",
+          "logical_axes": [
+            "x"
+          ],
+          "byte_stride": 512
+        }
+      ],
+      "scalar_finalization": false
+    }
+  ],
+  "rvv_report": "results/operators/vggnet_20261116/rvv/CHECKS.json",
+  "machine_directory": "results/operators/vggnet_20261116/rvv/2924e577e81bb14ff78c7c678477df864c22354725cdb7ebf99e52bc57595608"
+}

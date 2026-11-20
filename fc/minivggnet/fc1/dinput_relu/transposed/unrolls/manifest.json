@@ -1,0 +1,107 @@
+{
+  "layout": "transposed",
+  "generator_sha256": "b7fa64637a3eda7b057b85a15d7a47e408017310b0bf4a72e821a39b24c6a2ed",
+  "simple_base": "../simple.c",
+  "tiled_sha256": "eb1ed7d07127c769910d044c9ea76499c469babd45c0c6e52e9359fd49fcf927",
+  "selected_architectures": [
+    "v1024_m1",
+    "v2048_m1",
+    "v4096_m1",
+    "v512_m1",
+    "v512_m2"
+  ],
+  "physical_unroll_sources": 3,
+  "architecture_profiles": {
+    "v512_m1": [
+      "v512_m1_uk15_uvi2_uj2_db.c",
+      "m1_uk30_uvi1_uj2_db.c"
+    ],
+    "v512_m2": [
+      "m2_uk14_uvi1_uj2_db.c"
+    ],
+    "v1024_m1": [
+      "m1_uk30_uvi1_uj2_db.c"
+    ],
+    "v2048_m1": [
+      "m1_uk30_uvi1_uj2_db.c"
+    ],
+    "v4096_m1": [
+      "m1_uk30_uvi1_uj2_db.c"
+    ]
+  },
+  "policy": "TileMind-selected VLEN/LMUL; all componentwise-maximal output-row x SIMD-strip blocks; two shared operand groups; fixed reduction pipeline x2; simple 1x1 baseline is separate.",
+  "kernels": [
+    {
+      "function": "fc1_dinput_transposed_v512_m1_uk15_uvi2_uj2_db",
+      "source": "v512_m1_uk15_uvi2_uj2_db.c",
+      "lmul": 1,
+      "row_axis": "k",
+      "row_unroll": 15,
+      "vector_axis": "i",
+      "simd_strip_unroll": 2,
+      "reduction_axis": "j",
+      "reduction_pipeline": 2,
+      "registers_reserved": 32,
+      "row_extent": 4096,
+      "row_tail": 1,
+      "vector_width": 32,
+      "vlmax": 16,
+      "full_strips": 2,
+      "strip_tail": 0,
+      "tile_j": 64,
+      "sha256": "f43b5ca8bd0a3969929ca57eea91fc7d208040666fe4b2236e4fd58a110316c3",
+      "compiled": false,
+      "numerically_validated": false,
+      "board_run": false
+    },
+    {
+      "function": "fc1_dinput_transposed_m1_uk30_uvi1_uj2_db",
+      "source": "m1_uk30_uvi1_uj2_db.c",
+      "lmul": 1,
+      "row_axis": "k",
+      "row_unroll": 30,
+      "vector_axis": "i",
+      "simd_strip_unroll": 1,
+      "reduction_axis": "j",
+      "reduction_pipeline": 2,
+      "registers_reserved": 32,
+      "row_extent": 4096,
+      "row_tail": 16,
+      "vector_width": 32,
+      "vlmax": 16,
+      "full_strips": 2,
+      "strip_tail": 0,
+      "tile_j": 64,
+      "sha256": "a82bcd462c94bc9323b784265930002581fa9336630151922321e7f78b5517a7",
+      "compiled": false,
+      "numerically_validated": false,
+      "board_run": false
+    },
+    {
+      "function": "fc1_dinput_transposed_m2_uk14_uvi1_uj2_db",
+      "source": "m2_uk14_uvi1_uj2_db.c",
+      "lmul": 2,
+      "row_axis": "k",
+      "row_unroll": 14,
+      "vector_axis": "i",
+      "simd_strip_unroll": 1,
+      "reduction_axis": "j",
+      "reduction_pipeline": 2,
+      "registers_reserved": 32,
+      "row_extent": 4096,
+      "row_tail": 8,
+      "vector_width": 32,
+      "vlmax": 32,
+      "full_strips": 1,
+      "strip_tail": 0,
+      "tile_j": 64,
+      "sha256": "df38aee299b8e9991c6a11d060a6715f9f6118d18e9ff8c93494a1bb37f9cd07",
+      "compiled": false,
+      "numerically_validated": false,
+      "board_run": false
+    }
+  ],
+  "compiled": false,
+  "numerically_validated": false,
+  "board_run": false
+}

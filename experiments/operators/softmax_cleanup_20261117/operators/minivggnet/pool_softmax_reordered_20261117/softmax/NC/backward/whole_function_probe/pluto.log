@@ -1,0 +1,98 @@
+{  :  }
+{  :  }
+[CLooG] INFO: 1 dimensions (over 6) are scalar.
+[pluto] Pet SCoP context
+Set #1
+Universal polyhedron -- No constraints (0 dims)!
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 5
+[pluto] Number of deps: 7
+[pluto] Maximum domain dimensionality: 2
+[pluto] Number of parameters: 0
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 4 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 3 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, 0, 0)
+loop types (loop, loop, loop)
+
+T(S2): (n, 1, i)
+loop types (loop, loop, loop)
+
+T(S3): (n, 2, i)
+loop types (loop, loop, loop)
+
+[pluto_tile] Outermost tilable bands
+(t1, t2, t3, ) with stmts {S1, S2, S3, }
+[pluto_tile] Innermost tilable bands
+(t1, t2, t3, ) with stmts {S1, S2, S3, }
+[pluto] Reading 3 tile sizes
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 4)
+	 4 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 5)
+	 3 dep(s) satisfied
+[Pluto] After tiling:
+T(S1): (n/1000000, 0/42, 0/1000000, n, 0, 0)
+loop types (loop, loop, loop, loop, scalar, scalar)
+
+T(S2): (n/1000000, zT3, i/1000000, n, 1, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+T(S3): (n/1000000, zT3, i/1000000, n, 2, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+Total number of fused bands 1
+Band 0 to be fused with band 0
+Band 1 to be fused with band 0
+Band 2 to be fused with band 0
+Bands for intra tile optimization 
+(t1, t2, t3, ) with stmts {S1, S2, S3, }
+Getting loop at depth  3
+[pluto-intra-tile-opt] Score for loop 0: 12
+t6 {loop with stmts: S2, }
+[pluto-intra-tile-opt] Score for loop 1: 18
+t6 {loop with stmts: S3, }
+[pluto-intra-tile-opt] Score for loop 2: -216
+t4 {loop with stmts: S1, S2, S3, }
+[pluto] generating Cloog file...
+[pluto] using statement-wise -fs/-ls options: S1(4,6), S2(4,6), S3(4,6), 
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[pluto_mark_vector] parallel loops
+t6 {loop with stmts: S3, }
+t4 {loop with stmts: S1, S2, S3, }
+t3 {loop with stmts: S1, S2, S3, }
+t2 {loop with stmts: S1, S2, S3, }
+t1 {loop with stmts: S1, S2, S3, }
+[pluto_mark_vector] marking loop vectorizable
+t6 {loop with stmts: S3, }
+[Pluto] Output written to out.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.007935s
+[pluto] Auto-transformation time: 0.000000s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.000000s
+[pluto] Code generation time: 0.005138s
+[pluto] Other/Misc time: 0.035741s
+[pluto] Total time: 0.048814s
+[pluto] All times: 0.007935 0.000000 0.005138 0.035741

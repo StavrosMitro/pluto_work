@@ -1,0 +1,176 @@
+{
+  "vector_pragmas": 4,
+  "loops": [
+    {
+      "line": 20,
+      "iterator": "t13",
+      "condition": "t13 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 21,
+      "iterator": "t15",
+      "condition": "t15 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 26,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t13][t15][t23] = bias[t15]"
+      ]
+    },
+    {
+      "line": 29,
+      "iterator": "t18",
+      "condition": "t18 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 30,
+      "iterator": "t20",
+      "condition": "t20 <= ((2 * t18) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 31,
+      "iterator": "t22",
+      "condition": "t22 <= (((2 * t18) + (2 * t20)) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 36,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t13][t15][t23] += I[t13][t18][((t23 - (70 * t18)) + (32 * t20)) + t22] * W[t15][t18][((-2) * t18) + t20][(((-2) * t18) - (2 * t20)) + t22]"
+      ]
+    },
+    {
+      "line": 46,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "R[t13][t15][t23] = (O[t13][t15][t23] > 0.0f) ? (O[t13][t15][t23]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 53,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "D[t13][t15][t23 / 34][t23 % 34] = R[t13][t15][t23]"
+      ]
+    },
+    {
+      "line": 56,
+      "iterator": "t17",
+      "condition": "t17 <= 1087",
+      "vector_pragma": false,
+      "statements": [
+        "O[t13][t15][t17] = bias[t15]",
+        "R[t13][t15][t17] = (O[t13][t15][t17] > 0.0f) ? (O[t13][t15][t17]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 58,
+      "iterator": "t19",
+      "condition": "t19 <= 31",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 59,
+      "iterator": "t21",
+      "condition": "t21 <= ((2 * t19) + 2)",
+      "vector_pragma": false,
+      "statements": []
+    },
+    {
+      "line": 60,
+      "iterator": "t23",
+      "condition": "t23 <= (((2 * t19) + (2 * t21)) + 2)",
+      "vector_pragma": false,
+      "statements": [
+        "O[t13][t15][t17] += I[t13][t19][((t17 - (70 * t19)) + (32 * t21)) + t23] * W[t15][t19][((-2) * t19) + t21][(((-2) * t19) - (2 * t21)) + t23]"
+      ]
+    }
+  ],
+  "access_analysis": "statement/loop placement; floor/modulo present, no affine stride claim",
+  "mac_loops": [
+    {
+      "line": 36,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "O[t13][t15][t23] += I[t13][t18][((t23 - (70 * t18)) + (32 * t20)) + t22] * W[t15][t18][((-2) * t18) + t20][(((-2) * t18) - (2 * t20)) + t22]"
+      ]
+    },
+    {
+      "line": 60,
+      "iterator": "t23",
+      "condition": "t23 <= (((2 * t19) + (2 * t21)) + 2)",
+      "vector_pragma": false,
+      "statements": [
+        "O[t13][t15][t17] += I[t13][t19][((t17 - (70 * t19)) + (32 * t21)) + t23] * W[t15][t19][((-2) * t19) + t21][(((-2) * t19) - (2 * t21)) + t23]"
+      ]
+    }
+  ],
+  "mac_vector_loops": 1,
+  "relu_loops": [
+    {
+      "line": 46,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "R[t13][t15][t23] = (O[t13][t15][t23] > 0.0f) ? (O[t13][t15][t23]) : (0.0f)"
+      ]
+    },
+    {
+      "line": 56,
+      "iterator": "t17",
+      "condition": "t17 <= 1087",
+      "vector_pragma": false,
+      "statements": [
+        "O[t13][t15][t17] = bias[t15]",
+        "R[t13][t15][t17] = (O[t13][t15][t17] > 0.0f) ? (O[t13][t15][t17]) : (0.0f)"
+      ]
+    }
+  ],
+  "relu_vector_loops": 1,
+  "compaction_loops": [
+    {
+      "line": 53,
+      "iterator": "t23",
+      "condition": "t23 <= ubv",
+      "vector_pragma": true,
+      "statements": [
+        "D[t13][t15][t23 / 34][t23 % 34] = R[t13][t15][t23]"
+      ]
+    }
+  ],
+  "compaction_vector_loops": 1,
+  "mean_loops": [],
+  "mean_vector_loops": 0,
+  "variance_loops": [],
+  "variance_vector_loops": 0,
+  "normalization_loops": [],
+  "normalization_vector_loops": 0,
+  "source_sha256": "ba2cc7e4662c22d72febfa01a53f7dd58db1e0f7c137dce450eb398bfd3ce75d",
+  "numeric_validation": "FAIL",
+  "bounds_sanitizer": true,
+  "validation_report": "results/fusion/flat_staged_bn_20261115/CHECKS.json",
+  "validation_diagnostic": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/minivggnet/conv1_2/fwd_relu_bn/FLAT/pluto_staged_20261115/01_compaction/vectorization/out.c:54:28: runtime error: index 32 out of bounds for type 'float [32]'\n"
+}

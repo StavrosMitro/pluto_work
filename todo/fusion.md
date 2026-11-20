@@ -1,9 +1,9 @@
 # Fusion: τι μένει (σταματημένο 2026-11-05)
 
-Φάκελος δουλειάς: [conv/fused/](../conv/fused/). Τα αρχεία στον πίνακα παρακάτω είναι μέσα σε αυτόν.
+Φάκελος δουλειάς: [conv/fused/](../networks/minivggnet/fusion). Τα αρχεία στον πίνακα παρακάτω είναι μέσα σε αυτόν.
 
 Η δουλειά του fused training forward (conv → ReLU → BN → MaxPool → Dropout) σταμάτησε εδώ. Τα αποτελέσματα και οι
-εξηγήσεις είναι στο [FUSED_FORWARD.md](../conv/fused/FUSED_FORWARD.md). Εδώ είναι μόνο **τι υπάρχει** και **τι δεν έχει γίνει**.
+εξηγήσεις είναι στο [FUSED_FORWARD.md](../networks/minivggnet/fusion/FUSED_FORWARD.md). Εδώ είναι μόνο **τι υπάρχει** και **τι δεν έχει γίνει**.
 
 ## Κατάσταση
 
@@ -60,7 +60,7 @@ grep -c "pragma ivdep" out.c         # πόσοι βρόχοι πήραν vector
 
 ### 3. V1 / V2 (\*): εκκρεμεί απόφαση
 
-Περιγραφή στο [FUSED_FORWARD.md](../conv/fused/FUSED_FORWARD.md), ενότητες 4-5.
+Περιγραφή στο [FUSED_FORWARD.md](../networks/minivggnet/fusion/FUSED_FORWARD.md), ενότητες 4-5.
 - **V1:** όπως το vggnet, γράφει όλους τους πίνακες. Η αλλαγή του pool έχει ήδη γίνει.
 - **V2:** το forward δεν γράφει `x_norm`, `bn_out`, `relu_out` (12 MiB λιγότερες εγγραφές ανά batch στο conv1_2, N=32).
   Το backward τα ξαναϋπολογίζει. Ανοιχτό: αν μπαίνει και το backward στο scope.

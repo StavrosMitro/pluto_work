@@ -1,0 +1,48 @@
+{
+  "case": {
+    "layer": "conv2_2",
+    "layout": "NCHW",
+    "directory": "conv/minivggnet/conv2_2/fwd_relu_bn/NCHW/pluto_fusion_20261115",
+    "batch": 32,
+    "channels": 64,
+    "outputs": 64,
+    "height": 16,
+    "width": 16,
+    "forward_relu_source": "conv/minivggnet/conv2_2/fwd_relu/NCHW/pluto_fusion_20261115/out.c",
+    "forward_relu_sha256": "62af334a452ce9505e816a23a3f714f61587f83ac00cd6ec003751794d526ce7",
+    "bn_channels": 64,
+    "bn_spatial_size": 256,
+    "bn_reduction_elements": 8192
+  },
+  "statements": 14,
+  "final_schedule": {
+    "1": "orig_t2, orig_t1, orig_t3, orig_t4, 1, 0, 0, 0, 1, 1, 1",
+    "2": "orig_t2, orig_t1, orig_t3, orig_t4, 2, orig_t6, orig_t7, orig_t8, 1, 1, 1",
+    "3": "orig_t2, orig_t1, orig_t3, orig_t4, 3, 0, 0, 0, 1, 1, 0",
+    "4": "k, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0",
+    "5": "k, n, y, x, 3, 0, 0, 0, 1, 1, 1",
+    "6": "k, 31, 15, 15, 4, 0, 0, 0, 1, 0, 0",
+    "7": "k, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0",
+    "8": "k, n+31, y+15, x+15, 5, 0, 0, 0, 1, 0, 0",
+    "9": "k, 62, 30, 30, 6, 0, 0, 0, 1, 0, 0",
+    "10": "k, 31, 15, 15, 4, 0, 0, 0, 1, 1, 0",
+    "11": "k, 62, 30, 30, 9, 0, 0, 0, 1, 0, 0",
+    "12": "k, n+62, 30, 30, 7, 0, 0, 0, 1, 0, 0",
+    "13": "k, n+62, y+30, x+30, 8, 0, 0, 0, 0, 0, 0",
+    "14": "k, n+62, y+30, x+30, 8, 0, 0, 0, 1, 0, 0"
+  },
+  "vector_pragmas": 0,
+  "fusion_scope": "common channel/feature outer loop",
+  "pointwise_forward_relu_mean_fused": true,
+  "batchnorm": "training spatial FP32",
+  "tiling": false,
+  "unrolling": false,
+  "rvv_generated": false,
+  "fpga_executed": false,
+  "native_checks_pass": 2,
+  "datasets": 3,
+  "source_sha256": {
+    "input.c": "3e4350864019af9b70d627f55d7da0db8905836dc416c7c29daac396a5f537a5",
+    "out.c": "f70ea7ed2e0f06c1b49d97abc6e095d4be88331801b30296f64f99d555f8af0e"
+  }
+}

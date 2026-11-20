@@ -1,0 +1,26 @@
+{
+ "family": "bn_nhwc_bwd",
+ "flags": [],
+ "fpga_flags": [
+  "-fno-unroll-loops"
+ ],
+ "kernel_files": [
+  "kernel.c"
+ ],
+ "protos": [
+  "void bn1bn2_bwd_in(const float *dy, const float *xn, const float *g, const float *var);",
+  "void bn1bn2_bwd_run(void);",
+  "void bn1bn2_bwd_out(float *dx, float *dg, float *db);"
+ ],
+ "macros": [
+  "#define bn1bn2_bwd_CALL(NAME, dy, xn, g, var, dg, dbeta, dx) do { E2E_OP(NAME \".in\", 1, bn1bn2_bwd_in(dy, xn, g, var)); E2E_OP(NAME, 1, bn1bn2_bwd_run()); E2E_OP(NAME \".out\", 1, bn1bn2_bwd_out(dx, dg, dbeta)); } while (0)"
+ ],
+ "standin": true,
+ "slot": "bn1,bn2.bwd",
+ "id": "bn1bn2_bwd",
+ "source": "operators/minivggnet/register_sweep_20261117/bn1_NHWC_backward_full/v2048_m1/simple/simple.c",
+ "sha256": "8d7c48c121f8913a8e7295fbc20650529608bab341b72da89515dbfdffbf33f4",
+ "layout": "NHWC",
+ "kernel": "simple(v2048_m1)",
+ "kernel_copy": "kernel.c"
+}

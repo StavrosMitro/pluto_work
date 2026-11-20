@@ -1,0 +1,182 @@
+{
+  "version": 2,
+  "function": "kernel",
+  "band": [
+    "t11",
+    "t13",
+    "t15",
+    "t17",
+    "t19"
+  ],
+  "schedule": {
+    "1": [
+      "t11",
+      "t13",
+      "t15",
+      "t17",
+      "t19",
+      "t21",
+      "t23"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t11_b0": 64,
+      "t13_b0": 32,
+      "t15_b0": 3,
+      "t17_b0": 3,
+      "t19_b0": 32,
+      "t21_b0": 16,
+      "t23_b0": 16
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "b38f0f59097da8dbe45a31863ab1775bd07ae6aaea1a81f335cf7090e59af95d",
+  "ranges": {
+    "t11": [
+      0,
+      63
+    ],
+    "t13": [
+      0,
+      31
+    ],
+    "t15": [
+      0,
+      2
+    ],
+    "t17": [
+      0,
+      2
+    ],
+    "t19": [
+      0,
+      31
+    ],
+    "t21": [
+      0,
+      15
+    ],
+    "t23": [
+      0,
+      15
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      32,
+      18,
+      18
+    ],
+    "W": [
+      32,
+      64,
+      16,
+      16
+    ],
+    "O": [
+      64,
+      32,
+      3,
+      3
+    ]
+  },
+  "vector_axis": "t23",
+  "extents": {
+    "t11": 64,
+    "t13": 32,
+    "t15": 3,
+    "t17": 3,
+    "t19": 32,
+    "t21": 16,
+    "t23": 16
+  },
+  "footprints": {
+    "O": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+    "I": "4*d1_b0_tile*d2_b0_tile*d3_b0_tile*d4_b0_tile + 60*d1_b0_tile*d2_b0_tile*d4_b0_tile + 60*d1_b0_tile*d3_b0_tile*d4_b0_tile + 900*d1_b0_tile*d4_b0_tile",
+    "W": "1024*d0_b0_tile*d4_b0_tile"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 1024*d0_b0_tile*d4_b0_tile + 4*d1_b0_tile*d2_b0_tile*d3_b0_tile*d4_b0_tile + 60*d1_b0_tile*d2_b0_tile*d4_b0_tile + 60*d1_b0_tile*d3_b0_tile*d4_b0_tile + 900*d1_b0_tile*d4_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "none",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "untiled_extents": {
+    "t21": 16,
+    "t23": 16
+  },
+  "reference": {
+    "combinations": 1008,
+    "feasible": 980,
+    "minimum_tile_count": 2
+  },
+  "explicit_reduction_axis": "t23",
+  "vector_axis_kind": "reduction",
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv2_1_nchw_dweights/flow/probe/normalized_input.c",
+      "sha256": "b38f0f59097da8dbe45a31863ab1775bd07ae6aaea1a81f335cf7090e59af95d"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv2_1_nchw_dweights/flow/probe/band_probe/pluto.log",
+      "sha256": "44c3a6b51dea71efc3777ca8220c481993990df37b47e1b8e2622c99fc78e1e3"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv2_1_nchw_dweights/flow/probe/band_probe/out.c",
+      "sha256": "51cb0abb135146861ba31b163b9875f17cff4e76fe5f8f1226af8f5ad63be39a"
+    }
+  },
+  "probe": "/home/stavros/pluto_work/tss/tilemind/runs/minivgg_conv1_1_conv2_1_n32/conv2_1_nchw_dweights/flow/probe",
+  "generated_to_original": {
+    "t11": "k",
+    "t13": "c",
+    "t15": "r",
+    "t17": "s",
+    "t19": "n",
+    "t21": "h",
+    "t23": "w"
+  },
+  "band_original_axes": [
+    "k",
+    "c",
+    "r",
+    "s",
+    "n"
+  ],
+  "tiling_flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--nointratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "frontend_sha256": {
+    "frontend.py": "ed30be6d476daf9a0526b5a26b7632bced6d18d79a718169941110a8c09b4d06",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "input_parser.py": "b58a31d32c53076a0d3aa0aa7d47eace89eb68632ea049ed56d4c35a0bdee8b6"
+  }
+}

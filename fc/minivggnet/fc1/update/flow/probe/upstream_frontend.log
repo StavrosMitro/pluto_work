@@ -1,0 +1,102 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 0: for (int t5 = 0; t5 <= 4095; t5++)
+Extracted block 1 from lines 0 to 14
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 2 loops in block 0
+Loop variable: t5 (unique: t5_b0), range: 0 <= 4095, increment: t5++
+Calculated size for t5_b0: 4096
+Loop variable: t7 (unique: t7_b0), range: 0 <= 511, increment: t7++
+Calculated size for t7_b0: 512
+Loop t7_b0 is nested inside t5_b0
+Found 3 raw statements in block 0
+  Raw statement 0: velocity[t5][t7] = (0.9f * velocity[t5][t7]) - (learning_rate * (d_weights[t5][t7] + (5e-4f * weights[t5][t7])))
+  Raw statement 1: velocity[t5][t7] = (velocity[t5][t7] > 1.0f) ? (1.0f) : ((velocity[t5][t7] < (-1.0f)) ? (-1.0f) : (velocity[t5][t7]))
+  Raw statement 2: weights[t5][t7] += velocity[t5][t7]
+  Checking 'velocity[t5][t7] = (0.9f * velocity[t5][t7]) - (learning_rate * (d_weights[t5][t7] + (5e-4f * weights[t5][t7])))': Has array access
+  Checking 'velocity[t5][t7] = (velocity[t5][t7] > 1.0f) ? (1.0f) : ((velocity[t5][t7] < (-1.0f)) ? (-1.0f) : (velocity[t5][t7]))': Has array access
+  Checking 'weights[t5][t7] += velocity[t5][t7]': Has array access
+Filtered statements with array access: 3
+Block 0 has nested loops (max level: 1)
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 2
+Unique loop variables (with block identifiers): ['t5_b0', 't7_b0']
+Original loop variables: ['t5', 't7']
+
+Block information:
+Block 0: 2 loops with nested loops, 3 statements
+  Loop variables: ['t5_b0', 't7_b0']
+Using 3 statements from loop_info
+Block 0 has 3 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'weights', 'd_weights', 'velocity'}
+  Read-write arrays (will use L2 cache): {'weights', 'velocity'}
+  Read-only arrays (will use L1 cache): {'d_weights'}
+Multiple arrays detected (3 arrays). Using differentiated cache allocation:
+  - Read-only arrays (1): L1 cache
+  - Read-write arrays (2): L2 cache
+
+==== Analyzing Array Access for Block 0 ====
+Using 3 statements directly from loop_info for block 0
+  Array velocity write in velocity[t5][t7]: 1 access
+  Array velocity read in RHS: 1 access(es)
+  Array d_weights read in RHS: 1 access(es)
+  Array weights read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+  Processing cache access for stmt 0 in block 0
+  Array velocity read(1) in stmt 0 of block 0: 1*L2 access (read-write array)
+  Array d_weights read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Array weights read(1) in stmt 0 of block 0: 1*L2 access (read-write array)
+  Stmt 0 in block 0 calculated cost: 9.00 ns with 1 L1, 2 L2
+  Operations: 1 adds, 2 subs, 3 muls, 0 divs
+  Array velocity write in velocity[t5][t7]: 1 access
+  Array velocity read in RHS: 3 access(es)
+
+Analyzing math functions in statement 1 in block 0:
+  Processing cache access for stmt 1 in block 0
+  Array velocity read(3) in stmt 1 of block 0: 3*L2 access (read-write array)
+  Stmt 1 in block 0 calculated cost: 5.00 ns with 0 L1, 3 L2
+  Operations: 0 adds, 2 subs, 0 muls, 0 divs
+  Array weights write in weights[t5][t7]: 1 access
+  Array weights read in weights[t5][t7] (compound op): 1 access
+  Array velocity read in RHS: 1 access(es)
+
+Analyzing math functions in statement 2 in block 0:
+  Processing cache access for stmt 2 in block 0
+  Array weights read(1) in stmt 2 of block 0: 1*L2 access (read-write array)
+  Array velocity read(1) in stmt 2 of block 0: 1*L2 access (read-write array)
+  Stmt 2 in block 0 calculated cost: 2.00 ns with 0 L1, 2 L2
+  Operations: 1 adds, 0 subs, 0 muls, 0 divs
+Found 3 computation statements in block 0
+Array velocity in block 0: 5 reads, 2 writes, cache type: L2 (read-write array)
+Array d_weights in block 0: 1 reads, 0 writes, cache type: L1 (read-only array)
+Array weights in block 0: 2 reads, 1 writes, cache type: L2 (read-write array)
+Operations in block 0:
+  Basic: 1 adds, 4 subs, 3 muls
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t5 (mapped to t5_b0) in statement 0 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 0 in block 0
+Statement 0 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 0 in block 0: t5_b0, t7_b0
+  Found loop variable t5 (mapped to t5_b0) in statement 1 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 1 in block 0
+Statement 1 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 1 in block 0: t5_b0, t7_b0
+  Found loop variable t5 (mapped to t5_b0) in statement 2 in block 0
+  Found loop variable t7 (mapped to t7_b0) in statement 2 in block 0
+Statement 2 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 2 in block 0: t5_b0, t7_b0
+
+=== Categorizing Arrays for Tiling ===
+Array weights is used in multi-loop statements - will generate constraints
+Array d_weights is used in multi-loop statements - will generate constraints
+Array velocity is used in multi-loop statements - will generate constraints
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): set()
+Arrays used in multi-loop statements (will generate constraints): {'weights', 'd_weights', 'velocity'}

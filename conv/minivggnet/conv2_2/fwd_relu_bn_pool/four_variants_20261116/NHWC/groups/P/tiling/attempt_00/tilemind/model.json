@@ -1,0 +1,287 @@
+{
+  "version": 3,
+  "function": "forward_relu_bn_pool",
+  "adapter": "retained_fusion_groups",
+  "band": [
+    "b0",
+    "b1",
+    "b2",
+    "b3"
+  ],
+  "extents": {
+    "b0": 32,
+    "b1": 8,
+    "b2": 8,
+    "b3": 64
+  },
+  "keep_whole": [],
+  "coordinate_depths": {
+    "b0": 1,
+    "b1": 3,
+    "b2": 5,
+    "b3": 7
+  },
+  "coordinate_ranges": {
+    "b0": {
+      "lower": 0,
+      "upper": 31,
+      "source_iterators": [
+        "t1"
+      ]
+    },
+    "b1": {
+      "lower": 0,
+      "upper": 7,
+      "source_iterators": [
+        "t2"
+      ]
+    },
+    "b2": {
+      "lower": 0,
+      "upper": 7,
+      "source_iterators": [
+        "t3"
+      ]
+    },
+    "b3": {
+      "lower": 0,
+      "upper": 63,
+      "source_iterators": [
+        "t4"
+      ]
+    }
+  },
+  "schedule": {
+    "1": [
+      "1",
+      "t1",
+      "1",
+      "t2",
+      "1",
+      "t3",
+      "3",
+      "t4",
+      "0"
+    ],
+    "2": [
+      "1",
+      "t1",
+      "1",
+      "t2",
+      "1",
+      "t3",
+      "3",
+      "t4",
+      "1"
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      18,
+      18,
+      64
+    ],
+    "W": [
+      3,
+      3,
+      64,
+      64
+    ],
+    "bias": [
+      64
+    ],
+    "O": [
+      32,
+      16,
+      16,
+      64
+    ],
+    "R": [
+      32,
+      16,
+      16,
+      64
+    ],
+    "bn_mean": [
+      64
+    ],
+    "bn_var": [
+      64
+    ],
+    "bn_gamma": [
+      64
+    ],
+    "bn_beta": [
+      64
+    ],
+    "bn_running_mean": [
+      64
+    ],
+    "bn_running_var": [
+      64
+    ],
+    "bn_sum": [
+      64
+    ],
+    "bn_sqsum": [
+      64
+    ],
+    "bn_invstd": [
+      32,
+      64
+    ],
+    "Xnorm": [
+      32,
+      16,
+      16,
+      64
+    ],
+    "Y": [
+      32,
+      16,
+      16,
+      64
+    ],
+    "P": [
+      32,
+      8,
+      8,
+      64
+    ],
+    "PoolIdx": [
+      32,
+      8,
+      8,
+      64
+    ]
+  },
+  "array_element_bytes": {
+    "I": 4,
+    "W": 4,
+    "bias": 4,
+    "O": 4,
+    "R": 4,
+    "bn_mean": 4,
+    "bn_var": 4,
+    "bn_gamma": 4,
+    "bn_beta": 4,
+    "bn_running_mean": 4,
+    "bn_running_var": 4,
+    "bn_sum": 4,
+    "bn_sqsum": 4,
+    "bn_invstd": 4,
+    "Xnorm": 4,
+    "Y": 4,
+    "P": 4,
+    "PoolIdx": 4
+  },
+  "footprints": {
+    "Y": "16*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+    "P": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+    "PoolIdx": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile"
+  },
+  "footprint_expression": "24*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile",
+  "footprint_spans": {
+    "Y": {
+      "spans": [
+        "d0_b0_tile",
+        "2*d1_b0_tile",
+        "2*d2_b0_tile",
+        "d3_b0_tile"
+      ],
+      "reasons": [
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets"
+      ]
+    },
+    "P": {
+      "spans": [
+        "d0_b0_tile",
+        "d1_b0_tile",
+        "d2_b0_tile",
+        "d3_b0_tile"
+      ],
+      "reasons": [
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets"
+      ]
+    },
+    "PoolIdx": {
+      "spans": [
+        "d0_b0_tile",
+        "d1_b0_tile",
+        "d2_b0_tile",
+        "d3_b0_tile"
+      ],
+      "reasons": [
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets",
+        "common affine band coefficients; union of offsets"
+      ]
+    }
+  },
+  "capacity_model": "Conservative union of accessed array byte boxes per outer tile; full dimensions for mixed/untiled/non-affine accesses. No cache residency or DRAM-traffic guarantee.",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.0,
+  "budget_bytes": 2097152,
+  "vector_axis": "phase_specific_unchanged",
+  "vector_policy": "none",
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "objective_caveat": "Tile count of the conservative schedule-coordinate envelope, not measured cycles or exact executed tile count.",
+  "untiled_extents": {},
+  "tiling_flags": [
+    "--pet",
+    "--lastwriter",
+    "--identity",
+    "--tile",
+    "--nointratileopt",
+    "--noprevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "statement_count": 2,
+  "outer_band_depths": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "numerical_validation": "pending",
+  "rvv_validated": false,
+  "board_run": false,
+  "reference": {
+    "combinations": 672,
+    "feasible": 671,
+    "minimum_tile_count": 2
+  },
+  "fusion_spec": {
+    "source": "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/groups/P/ordered.c",
+    "source_sha256": "89dc07147a74dad3fe508b64b1ea71c7bcdafdd075fbab2544bb78b117786e7c",
+    "function": "forward_relu_bn_pool",
+    "layout": "NHWC",
+    "group": "P",
+    "scalar_validation_report": "/home/stavros/pluto_work/results/fusion/four_variants_20261116/scalar/CHECKS.json",
+    "scalar_validation_report_sha256": "14802df288fea18414779a27cffadac167f49b26d5a4a54683f09553c40e223c"
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/groups/P/ordered.c",
+      "sha256": "89dc07147a74dad3fe508b64b1ea71c7bcdafdd075fbab2544bb78b117786e7c"
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{  :  }
+{  :  }
+[CLooG] INFO: 1 dimensions (over 6) are scalar.
+[pluto] Pet SCoP context
+Set #1
+Universal polyhedron -- No constraints (0 dims)!
+[pluto] Pet to Pluto stmts
+[pluto] Pet SCoP context
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 6
+[pluto] Total number of loops: 10
+[pluto] Number of deps: 16
+[pluto] Maximum domain dimensionality: 2
+[pluto] Number of parameters: 0
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 10 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 6 dep(s) satisfied
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, 0, 0)
+loop types (loop, loop, loop)
+
+T(S2): (n, 1, i)
+loop types (loop, loop, loop)
+
+T(S3): (n, 2, i)
+loop types (loop, loop, loop)
+
+T(S4): (n, 3, 0)
+loop types (loop, loop, loop)
+
+T(S5): (n, 4, i)
+loop types (loop, loop, loop)
+
+T(S6): (n, 5, i)
+loop types (loop, loop, loop)
+
+[pluto_tile] Outermost tilable bands
+(t1, t2, t3, ) with stmts {S1, S2, S3, S4, S5, S6, }
+[pluto_tile] Innermost tilable bands
+(t1, t2, t3, ) with stmts {S1, S2, S3, S4, S5, S6, }
+[pluto] Reading 3 tile sizes
+[pluto] pluto_compute_dep_satisfaction
+[pluto] pluto_dep_satisfaction_reset
+[pluto] dep_satisfaction_update (level 0)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 1)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 2)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 3)
+	 0 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 4)
+	 10 dep(s) satisfied
+[pluto] dep_satisfaction_update (level 5)
+	 6 dep(s) satisfied
+[Pluto] After tiling:
+T(S1): (n/1000000, 0/42, 0/1000000, n, 0, 0)
+loop types (loop, loop, loop, loop, scalar, scalar)
+
+T(S2): (n/1000000, zT3, i/1000000, n, 1, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+T(S3): (n/1000000, zT3, i/1000000, n, 2, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+T(S4): (n/1000000, zT2, 0/1000000, n, 3, 0)
+loop types (loop, loop, loop, loop, scalar, scalar)
+
+T(S5): (n/1000000, zT3, i/1000000, n, 4, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+T(S6): (n/1000000, zT3, i/1000000, n, 5, i)
+loop types (loop, loop, loop, loop, scalar, loop)
+
+Total number of fused bands 1
+Band 0 to be fused with band 0
+Band 1 to be fused with band 0
+Band 2 to be fused with band 0
+Band 3 to be fused with band 0
+Band 4 to be fused with band 0
+Band 5 to be fused with band 0
+Bands for intra tile optimization 
+(t1, t2, t3, ) with stmts {S1, S2, S3, S4, S5, S6, }
+Getting loop at depth  3
+[pluto-intra-tile-opt] Score for loop 0: 10
+t6 {loop with stmts: S2, }
+[pluto-intra-tile-opt] Score for loop 1: 16
+t6 {loop with stmts: S3, }
+[pluto-intra-tile-opt] Score for loop 2: 10
+t6 {loop with stmts: S5, }
+[pluto-intra-tile-opt] Score for loop 3: 16
+t6 {loop with stmts: S6, }
+[pluto-intra-tile-opt] Score for loop 4: -576
+t4 {loop with stmts: S1, S2, S3, S4, S5, S6, }
+[pluto] generating Cloog file...
+[pluto] using statement-wise -fs/-ls options: S1(4,6), S2(4,6), S3(4,6), S4(4,6), S5(4,6), S6(4,6), 
+[pluto] cloog_input_read
+[pluto] cloog_clast_create
+[pluto_mark_vector] parallel loops
+t6 {loop with stmts: S3, }
+t6 {loop with stmts: S6, }
+t4 {loop with stmts: S1, S2, S3, S4, S5, S6, }
+t3 {loop with stmts: S1, S2, S3, S4, S5, S6, }
+t2 {loop with stmts: S1, S2, S3, S4, S5, S6, }
+t1 {loop with stmts: S1, S2, S3, S4, S5, S6, }
+[pluto_mark_vector] marking loop vectorizable
+t6 {loop with stmts: S3, }
+[pluto_mark_vector] marking loop vectorizable
+t6 {loop with stmts: S6, }
+[Pluto] Output written to out.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.015501s
+[pluto] Auto-transformation time: 0.000000s
+[pluto] Tile size selection time: 0.000000s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.000000s
+[pluto] Code generation time: 0.009772s
+[pluto] Other/Misc time: 0.155575s
+[pluto] Total time: 0.180848s
+[pluto] All times: 0.015501 0.000000 0.009772 0.155575
