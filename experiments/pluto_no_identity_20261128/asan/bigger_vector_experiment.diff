@@ -1,0 +1,17 @@
+--- orig.cpp	2026-12-01 14:21:41.014201578 +0200
++++ C.cpp	2026-12-01 14:21:41.107200143 +0200
+@@ -476,12 +476,13 @@
+ /// Returns dimensional reuse for each dimension as a vector of floats for the
+ /// input band.
+ static std::vector<float> get_dimensional_reuse(Band *band, PlutoProg *prog) {
+-  std::vector<float> dimReuse(band->width, 0.0f);
+   unsigned depth = band->loop->depth;
+   unsigned nloops;
+   PlutoContext *context = prog->context;
+   Ploop **loops = pluto_get_loops_under(band->loop->stmts, band->loop->nstmts,
+                                         depth, prog, &nloops);
++  unsigned mx = band->width; for (unsigned i = 0; i < nloops; i++) mx = std::max(mx, loops[i]->depth - depth + 1);
++  std::vector<float> dimReuse(mx, 0.0f);
+ 
+   for (unsigned i = 0; i < nloops; i++) {
+     dimReuse[loops[i]->depth - depth] = get_dimensional_reuse(loops[i]);

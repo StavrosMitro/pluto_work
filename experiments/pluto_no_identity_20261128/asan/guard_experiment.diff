@@ -1,0 +1,18 @@
+--- orig.cpp	2026-12-01 14:21:41.014201578 +0200
++++ B.cpp	2026-12-01 14:22:34.561402856 +0200
+@@ -265,6 +265,7 @@
+     bool has_parallel_loop = false;
+     unsigned num_pipe_parallel_access_dims = 0;
+     for (unsigned j = 0; j < nloops; j++) {
++      if (loops[j]->depth - depth >= dimReuse.size()) continue;
+       unsigned loop_depth = depth + loops[j]->depth;
+       IF_DEBUG2(printf("loop_depth: %d, loop[%d]->depth: %d\n", loop_depth, j,
+                        loops[j]->depth););
+@@ -484,6 +485,7 @@
+                                         depth, prog, &nloops);
+ 
+   for (unsigned i = 0; i < nloops; i++) {
++    if (loops[i]->depth - depth >= band->width) continue;
+     dimReuse[loops[i]->depth - depth] = get_dimensional_reuse(loops[i]);
+     // TODO: Use the following if we want to only consider distinct accesses.
+     // To be experimented if this gives better results.
