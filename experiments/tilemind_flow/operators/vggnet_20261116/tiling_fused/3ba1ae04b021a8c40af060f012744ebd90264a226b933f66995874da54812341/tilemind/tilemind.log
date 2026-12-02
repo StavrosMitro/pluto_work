@@ -1,0 +1,137 @@
+Found existing ilp_params.py file, using pre-generated parameters...
+Skipping preprocessing step to avoid duplication.
+Successfully imported parameters from ilp_params.py
+
+=== Debug imported parameters ===
+Found objective_function: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+
+All variables in ilp_params module:
+  L1_size: 2097152
+  L2_size: 0
+  T_L1: 1.0
+  T_L2: 1.0
+  T_add: 1.0
+  T_mul: 1.0
+  T_op1: 1.0
+  array_column_major_dims: {}
+  block_0_objective: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+  block_0_read_only_constraint: 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile
+  block_0_read_write_constraint: None
+  block_tileable_dims: {0: {'d0_b0': True, 'd1_b0': True, 'd2_b0': True, 'd3_b0': True}}
+  cache_line: 1
+  d0_b0_size: 64
+  d1_b0_size: 16
+  d2_b0_size: 32
+  d3_b0_size: 16
+  data_size: 4
+  data_type: float
+  loop_vars: ['d0_b0', 'd1_b0', 'd2_b0', 'd3_b0']
+  num_threads: 1
+  objective_function: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+  read_only_constraint: 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile
+  read_write_constraint: None
+
+=== Using the following parameters ===
+Loop variables and dimensions:
+  d0_b0: 64
+  d1_b0: 16
+  d2_b0: 32
+  d3_b0: 16
+Cache: L1=2048.0KB, L2=0.0KB, Line=1B
+Data type: float (4 bytes)
+Cache latencies (ns): L1=1.00, L2=1.00
+Operation latencies (ns): Add=1.00, Mul=1.00
+Statement 0 cost: 1.00 ns
+=======================================
+
+Valid tile sizes for d0_b0: [1, 2, 4, 8, 16, 32, 64]
+Valid tile sizes for d1_b0: [1, 2, 4, 8, 16]
+Valid tile sizes for d2_b0: [1, 2, 4, 8, 16, 32]
+Valid tile sizes for d3_b0: [1, 2, 4, 8, 16]
+
+==== Starting Tiling Optimization ====
+Detected 1 separate loop blocks. Will optimize each block individually.
+Found dimension size for d0_b0: 64
+Found dimension size for d1_b0: 16
+Found dimension size for d2_b0: 32
+Found dimension size for d3_b0: 16
+
+=== Found 1 blocks to optimize ===
+Block 0: ['d0_b0', 'd1_b0', 'd2_b0', 'd3_b0']
+
+==== Optimizing Block 0 ====
+Variables in this block: ['d0_b0', 'd1_b0', 'd2_b0', 'd3_b0']
+
+=== Valid tile sizes for this block ===
+d0_b0: [1, 2, 4, 8, 16, 32, 64]...
+d1_b0: [1, 2, 4, 8, 16]...
+d2_b0: [1, 2, 4, 8, 16, 32]...
+d3_b0: [1, 2, 4, 8, 16]...
+
+=== Applying cache constraints ===
+Found block-specific read-only constraint: 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile
+Found block-specific read-write constraint: None
+
+=== Original constraints ===
+Global read_only_constraint: 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile
+No global read_write_constraint found
+
+=== Filtered constraints for this block ===
+Filtered read_only_constraint: 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile
+Filtered read_write_constraint: None
+
+Evaluating 1050 combinations
+
+Global array analysis for cache strategy:
+  All arrays accessed: set()
+  Read-write arrays: set()
+  Read-only arrays: set()
+=== Cache Strategy Decision ===
+Strategy: Tiered Strategy
+Reason: Mixed array types detected globally
+
+=== Evaluating read-only constraints ===
+Sample evaluation for (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 1)): 8*d0_b0_tile*d1_b0_tile*d2_b0_tile*d3_b0_tile + 20*d0_b0_tile = 28
+
+Found block-specific objective function: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+
+Global objective function: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+
+Filtered objective function for block 0: d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks
+
+=== Sample objective function evaluations ===
+Combination (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 1)): d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks = 524288.00
+Combination (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 2)): d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks = 262144.00
+Combination (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 4)): d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks = 131072.00
+Combination (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 8)): d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks = 65536.00
+Combination (('d0_b0', 1), ('d1_b0', 1), ('d2_b0', 1), ('d3_b0', 16)): d0_b0_blocks * d1_b0_blocks * d2_b0_blocks * d3_b0_blocks = 32768.00
+
+Solving Block 0 ILP...
+Solve time: 17.52 seconds
+Block 0 Status: Optimal
+Block 0 Tiling Results:
+  d0_b0_tile = 64
+  d1_b0_tile = 4
+  d2_b0_tile = 32
+  d3_b0_tile = 16
+Block 0 objective value: 4.00
+
+==== Combined Results ====
+Total objective value: 4.00
+Block 0: 4 blocks
+Total number of blocks across all loops: 4
+
+Total ILP solving time: 17.689 seconds
+
+=== Final Tiling Solution ===
+d0_b0_tile = 64
+d1_b0_tile = 4
+d2_b0_tile = 32
+d3_b0_tile = 16
+Estimated execution time: 4.00 cycles
+
+To use these tile sizes in your code:
+#define D0_TILE 64
+#define D1_TILE 4
+#define D2_TILE 32
+#define D3_TILE 16

@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Operators: scalar → Pluto → TileMind → RVV → FPGA
 
 Οδηγός της ροής που χρησιμοποιούμε στις 18/11/2026. Αφορά **full MiniVGGNet, batch=32**, FP32: spatial BN training forward, BN5/FC1 training forward, full BN backward και max pooling. Τα BN1/BN2 έχουν C=32,S=1024, τα BN3/BN4 C=64,S=256 και το BN5 512 features, S=1. Δεν εξετάζουμε inference ή την alpha διαμόρφωση.

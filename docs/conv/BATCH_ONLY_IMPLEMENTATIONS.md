@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Batch-only dInput and dWeights implementations
 
 Scope: conv1_2/conv2_2, batch16/32/64, NCHW/Flat/NHWC. Direct kernels are FP32; im2col/GEMM has FP32 and pure-FP16 packed/accumulation variants. No compiler rebuild, changes under ~/ara, FPGA programming, or board runs.

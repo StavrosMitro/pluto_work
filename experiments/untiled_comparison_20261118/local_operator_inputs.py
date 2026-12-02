@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,hashlib,sys,os
-ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;SWEEP=ROOT/'experiments/operators/fpga_register_sweep_20261117'
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;SWEEP=ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117'
 jobs=json.loads((HERE/'jobs_operators.json').read_text());chosen={}
 for job in jobs:
  for name,h in job['input_hashes'].items():chosen.setdefault(h,SWEEP/'inputs'/job['image_key']/name)

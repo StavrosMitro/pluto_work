@@ -2,15 +2,15 @@
 from pathlib import Path
 import sys,json,re,hashlib,importlib.util,copy,math
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
-sys.path[:0]=[str(ROOT/'conv/minivggnet/_shared/tilemind_suite'),str(ROOT/'fc/minivggnet/_shared'),str(ROOT/'tools/tilemind')]
+sys.path[:0]=[str(ROOT/'conv/tilemind_flow/minivggnet/_shared/tilemind_suite'),str(ROOT/'fc/tilemind_flow/minivggnet/_shared'),str(ROOT/'tools/tilemind')]
 import unroll_rvv as convgen
 from pycparser import c_ast as ca,c_generator
 import ir
 
 def load(name,path):
  sp=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(sp);sp.loader.exec_module(m);return m
-fcgen=load('matched_fc_unroll',ROOT/'fc/minivggnet/_shared/unroll.py')
-drivergen=load('matched_conv_driver',ROOT/'conv/minivggnet/_shared/measurement_suite/driver.py')
+fcgen=load('matched_fc_unroll',ROOT/'fc/tilemind_flow/minivggnet/_shared/unroll.py')
+drivergen=load('matched_conv_driver',ROOT/'conv/tilemind_flow/minivggnet/_shared/measurement_suite/driver.py')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def put(d,name,s):p=d/name;p.write_text(s);return p
 
@@ -51,7 +51,7 @@ def full_conv(x,d):
  return source,count,info
 
 def full_fc(x,d):
- row=x['row'];layer=row['layer'];op=row['operation'];base=ROOT/'fc/minivggnet'/layer/op
+ row=x['row'];layer=row['layer'];op=row['operation'];base=ROOT/'fc/tilemind_flow/minivggnet/history'/layer/op
  scalar=next((base/'flow/scalar').glob('tiles_*/out.c'))
  tree,decl,init,arrays=fcgen.read_tiled(scalar)
  probe=fcgen.FlowGen(tree,init,row['lmul'],1,1,row['vlen'])

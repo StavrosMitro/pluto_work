@@ -5,7 +5,7 @@ import dense
 ROOT=dense.ROOT;HERE=dense.HERE;gen=dense.fcgen
 
 def fused_code(x,tiled):
- row=x['row'];scalar=next((ROOT/'fc/minivggnet/fc1/dweights/flow/scalar').glob('tiles_*/out.c'));tree,decl,init,arrays=gen.read_tiled(scalar)
+ row=x['row'];scalar=next((ROOT/'fc/tilemind_flow/minivggnet/history/fc1/dweights/flow/scalar').glob('tiles_*/out.c'));tree,decl,init,arrays=gen.read_tiled(scalar)
  probe=gen.FlowGen(tree,init,row['lmul'],1,1,row['vlen']);chain,vec=gen.chain_of(tree);P,L=probe.P[1],probe.L[1];v=chain[-1][4][0]
  point=('for',P,'256*t1' if tiled else '0','256*t1+255' if tiled else '4095',[('for',L,'0','31',[('vec',v[1],'0','511',v[4])])])
  tree=[('for','t1','0','15',[point])] if tiled else [point]
@@ -24,18 +24,18 @@ def fused_code(x,tiled):
 def main():
  selected=json.loads((HERE/'SELECTION.json').read_text());plans=[];nextid=1000
  # Forward old update profiles have no register-unroll; use best useful measured LMUL.
- results=json.loads((ROOT/'fc/minivggnet/fpga_single_sweep/board_runs/RESULTS.json').read_text());best={}
+ results=json.loads((ROOT/'fc/tilemind_flow/minivggnet/fpga_single_sweep/board_runs/RESULTS.json').read_text());best={}
  for r in results:
   row=r['row'];tag=row['bitstream']
   if row['operation']!='update' or r['result'] not in ('PASS','NUMERICAL_FAIL') or tag=='L4_V512':continue
   cycles=int(r['attempts'][-1]['records'][0][2])
   if tag not in best or cycles<best[tag][0]:best[tag]=(cycles,row)
- common=(ROOT/'fc/minivggnet/fc1/update/rvv/common.h').read_text()
+ common=(ROOT/'fc/tilemind_flow/minivggnet/history/fc1/update/rvv/common.h').read_text()
  for tag,(cycles,row) in list(best.items()):
   m=row['lmul']
   for tiled in (True,False):
    label='fc1_update_'+('tiled' if tiled else 'untiled');d=HERE/'dense_sources'/str(nextid);d.mkdir(parents=True,exist_ok=True)
-   old=ROOT/'fc/minivggnet/fc1/update/rvv'/row['source'];original=old.read_text()
+   old=ROOT/'fc/tilemind_flow/minivggnet/history/fc1/update/rvv'/row['source'];original=old.read_text()
    if tiled:kernel=original.replace('#include "../common.h"','#include "common.h"')
    else:kernel='''#include "common.h"
 void fc1_update_kernel(void){size_t vl;for(size_t q=0;q<4096UL*512;q+=vl){asm volatile("vsetvli %0,%1," FC_UPDATE_VTYPE : "=r"(vl):"r"(4096UL*512-q));update_strip(&weights[q/512][q%512],&velocity[q/512][q%512],&d_weights[q/512][q%512],learning_rate);}}

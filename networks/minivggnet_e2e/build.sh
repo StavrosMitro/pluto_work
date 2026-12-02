@@ -3,7 +3,7 @@
 #   ./build.sh base                 vggnet RVV for every op (skeleton / reference of the plumbing)
 #   ./build.sh nchw_L2_V1024 ...    nets/<net>/ (made by make_nets.py)
 #   FLAVORS=spike|fpga|"spike fpga" (default spike); EXTRA_DEFS=-DE2E_STOP_FWD to stop after the forward.
-# Flags, runtime, linker as networks/minivggnet/build.sh (= dse/build_spike.sh, tools/fpga/build_fpga.sh).
+# Flags, runtime, linker as networks/pluto_unroll_flow/minivggnet/build.sh (= dse/build_spike.sh, tools/fpga/build_fpga.sh).
 # At most 2 compiles at once, 2 GB each. Everything lands in networks/minivggnet_e2e/build (not /tmp).
 set -eu
 WORKSPACE="$(dirname "$(readlink -f "$0")")"
@@ -38,7 +38,7 @@ RUNTIME_spike="$RT/crt.S.o.spike $RT/syscalls.c.o.spike $A/common/util.c.o.spike
 $A/common/printf.c.o.spike $A/common/serial.c.o.spike"
 LDFLAGS_spike="-static -nostartfiles -lm -nostdlib -T$RT/test.ld -Wl,--gc-sections"
 
-# Kernel flags of the FPGA flavor: those of the measured builds (conv/flat_correction/build.py, tools/fpga, the operators and fc
+# Kernel flags of the FPGA flavor: those of the measured builds (conv/flat_compaction_exploration/build.py, tools/fpga, the operators and fc
 # suites): -O3 -fno-fast-math -ffp-contract=off, no -ffast-math; per-family extras (-fno-unroll-loops, -fno-math-errno) come
 # from the slot manifest. The network sources (main, timing) use FLAGS_fpga above (build_fpga.sh, -ffast-math).
 KFLAGS_fpga="-march=rv64imafc_zve64f -mabi=lp64 -mno-relax --sysroot=$SYSROOT -resource-dir=$ARA/install/riscv-llvm-fp16only-rt/resource-dir \

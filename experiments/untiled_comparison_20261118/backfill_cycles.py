@@ -2,12 +2,12 @@
 from pathlib import Path
 import ast,csv,hashlib,json
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
-worker=ROOT/'experiments/operators/fpga_register_sweep_20261117/worker.py'
+worker=ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/worker.py'
 node=next(n for n in ast.parse(worker.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='measured_cycles')
 ns={};exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(worker),'exec'),ns);cycles_for=ns['measured_cycles']
 folders=[HERE/n for n in ['operators_board','dense_board','update_board','legacy_board']]
-folders += [ROOT/'experiments/operators'/name/'board_runs' for name in ['bn_seed_alignment_20261118','batchnorm_training_20261118','batchnorm_full_20261118']]
-folders += [ROOT/'fc/minivggnet/fpga_single_sweep/board_runs']
+folders += [ROOT/'experiments/tilemind_flow/operators'/name/'board_runs' for name in ['bn_seed_alignment_20261118','batchnorm_training_20261118','batchnorm_full_20261118']]
+folders += [ROOT/'fc/tilemind_flow/minivggnet/fpga_single_sweep/board_runs']
 results=[]
 for folder in folders:
  table=folder/'measurements.csv'

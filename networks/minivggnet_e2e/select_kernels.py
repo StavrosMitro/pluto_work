@@ -87,8 +87,8 @@ for c in cmp_:
             'untiled(same unroll)', c['source'], 'untiled_comparison', tiled=False)
 
 # 2. conv1_2 / conv2_2 dInput and dW exhaustive (totals incl. pad/compaction); numerical FAIL eligible
-for kind, f in (('dIn', 'results/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
-                ('dW', 'results/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
+for kind, f in (('dIn', 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
+                ('dW', 'results/patched_pluto_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
     for r in csv.DictReader(open(W / f)):
         if r.get('implementation', 'direct') not in ('', 'direct'):
             continue  # im2col excluded
@@ -131,31 +131,31 @@ for c in cmp_:  # dInput / dW twins (tiled cache loop removed): genuinely untile
 
 # 4. conv1_2 / conv2_2 forward: per-image totals inside vggnet_fwd network x 32
 #    (only where no measured N=32 twin of the same kernel exists)
-for r in csv.DictReader(open(W / 'results/conv/vggnet_fwd/results/network_fwd.csv')):
+for r in csv.DictReader(open(W / 'results/pluto_unroll_flow/conv/vggnet_fwd/results/network_fwd.csv')):
     lay = {'flat': 'FLAT', 'nchw': 'NCHW', 'nhwc': 'NHWC'}[r['layout']]
     if (r['layer'], lay, r['bitstream'], r['kernel']) in fwd_twins:
         continue
     status = 'PASS' if r['verify'] == 'PASS' else 'NUMERICAL_FAIL'
     add(f"{r['layer']}.fwd", lay, r['bitstream'], 32 * int(r['network_total_median']), status,
-        r['kernel'] + ' (N=1 x32)', 'results/conv/vggnet_fwd/results/network_fwd.csv', 'vggnet_fwd per-image x32')
+        r['kernel'] + ' (N=1 x32)', 'results/pluto_unroll_flow/conv/vggnet_fwd/results/network_fwd.csv', 'vggnet_fwd per-image x32')
 
 # 5. FC1 dInput (+ReLU5 backward), non-transposed only
-for r in csv.DictReader(open(W / 'results/fc/fc1_dinput_relu_fpga/measurements.csv')):
+for r in csv.DictReader(open(W / 'results/tilemind_flow/fc/fc1_dinput_relu_fpga/measurements.csv')):
     if r['layout'] == 'nontransposed':
         add('fc1.dIn', 'NC', r['bitstream'], r['cycles'], r['result'], r['kernel'],
-            'fc/minivggnet/fc1/dinput_relu/nontransposed', 'fc1_dinput_relu_fpga')
+            'fc/tilemind_flow/minivggnet/history/fc1/dinput_relu/nontransposed', 'fc1_dinput_relu_fpga')
 
 # 6. BN NHWC: only the 2026-11-17 register sweep (simple); backward timed out
-for r in csv.DictReader(open(W / 'experiments/operators/fpga_register_sweep_20261117/board_simple/measurements.csv')):
+for r in csv.DictReader(open(W / 'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/board_simple/measurements.csv')):
     m = {'bn1_NHWC_training': 'bn1,bn2.fwd', 'bn3_NHWC_training': 'bn3,bn4.fwd',
          'bn1_NHWC_backward_full': 'bn1,bn2.bwd', 'bn3_NHWC_backward_full': 'bn3,bn4.bwd'}.get(r['layer'])
     if m:
         add(m, 'NHWC', r['bitstream'], r['cycles'], r['result'], 'simple(v%s_m1)' % r['bitstream'][-4:],
-            'operators/minivggnet/register_sweep_20261117/' + r['layer'], 'register_sweep simple')
+            'operators/tilemind_flow/minivggnet/history/register_sweep_20261117/' + r['layer'], 'register_sweep simple')
 
 # 7. softmax + CE (handwritten simple.c), FPGA_RESULTS of softmax_manual_20261117
 for arch, cyc in (('L2_V1024', 694820), ('L4_V2048', 650932)):
-    add('softmax_ce', 'NC', arch, cyc, 'PASS', 'simple.c', 'operators/minivggnet/softmax/simple.c', 'softmax_manual')
+    add('softmax_ce', 'NC', arch, cyc, 'PASS', 'simple.c', 'operators/handwritten/minivggnet/softmax/fwd/NC/rvv/manual.c', 'softmax_manual')
 
 
 
@@ -174,7 +174,7 @@ def sha(p):
 
 def images(suite):
     if suite not in _images:
-        d = json.loads((W / f'experiments/fpga/{suite}/images.json').read_text())
+        d = json.loads(next(p for p in (W / f'experiments/{flow}/fpga/{suite}/images.json' for flow in ('patched_pluto_flow', 'pluto_unroll_flow')) if p.is_file()).read_text())
         _images[suite] = {(x['group'], x['name']): x for x in (d if isinstance(d, list) else d.get('images', d))}
     return _images[suite]
 
@@ -193,11 +193,12 @@ def rebuild_matches(img, src, ref_obj):
 
 def conv_candidates(layer, op, layout, name):
     op_dir = {'dIn': 'dInput', 'dW': 'dWeights', 'fwd': 'fwd'}[op]
-    base = W / 'conv/minivggnet' / layer / op_dir / layout
     out = []
-    for f in ('rvv.c', 'kernel.c'):
-        out += [Path(p) for p in glob.glob(f'{base}/**/{name}/{f}', recursive=True)]
-        out += [Path(p) for p in glob.glob(f'{base}/**/{name}.c', recursive=True)]
+    for flow in ('tilemind_flow', 'patched_pluto_flow', 'pluto_unroll_flow'):
+        base = W / 'conv' / flow / 'minivggnet' / layer / op_dir / layout
+        for f in ('rvv.c', 'kernel.c'):
+            out += [Path(p) for p in glob.glob(f'{base}/**/{name}/{f}', recursive=True)]
+            out += [Path(p) for p in glob.glob(f'{base}/**/{name}.c', recursive=True)]
     return sorted(set(out))
 
 
@@ -284,7 +285,7 @@ def standin(slot, arch, version):
     vl = arch.split('_V')[1]
     if slot in ('bn1,bn2.bwd', 'bn3,bn4.bwd') and (version == 'NHWC' or (version == 'MIX' and slot == 'bn3,bn4.bwd')):
         layer = 'bn1' if slot.startswith('bn1') else 'bn3'
-        q = W / f'operators/minivggnet/register_sweep_20261117/{layer}_NHWC_backward_full/v{vl}_m1/simple/simple.c'
+        q = W / f'operators/tilemind_flow/minivggnet/history/register_sweep_20261117/{layer}_NHWC_backward_full/v{vl}_m1/simple/simple.c'
         if q.is_file():
             return dict(layout='NHWC', kernel=f'simple(v{vl}_m1)', file=str(q.relative_to(W)), sha256=sha(q),
                         reason='no BN NHWC backward completed on the board (TIMEOUT); Spike-only stand-in (G1)')

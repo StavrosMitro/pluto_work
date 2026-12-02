@@ -31,7 +31,7 @@ set -u
 HERE="$WORKSPACE/tools/fpga"
 VIVADO=/tools/Xilinx/Vivado_Lab/2021.1/bin/vivado_lab
 SESSION=board
-LOG="$WORKSPACE/results/conv/fpga/logs/screen.log"
+LOG="$WORKSPACE/results/pluto_unroll_flow/conv/fpga/logs/screen.log"
 mkdir -p "$WORKSPACE/experiments/fpga/logs"
 NAMES="nchwc_conv1_2_B8 nchwc_conv1_2_B16 nchwc_conv1_2_B32 nchwc_conv2_2_B8 nchwc_conv2_2_B16 nchwc_conv2_2_B32 nchwc_conv2_2_B64 flat_conv1_2_200 nchw_conv1_2_200"
 TAGS="L2_V256 L2_V1024 L2_V4096 L4_V512 L4_V2048 L4_V8192"
@@ -79,7 +79,7 @@ program() { # $1 = tag
   local bit
   bit=$(ls "$WORKSPACE/experiments/fpga/bitstreams/cheshire_top_xilinx_""$1"_LLC2M_FPUS_*.bit | tail -1)
   [ -f "$bit" ] || { echo "no bitstream for $1"; return 1; }
-  cat > "$WORKSPACE/results/conv/fpga/logs/prog.tcl" <<EOF
+  cat > "$WORKSPACE/results/pluto_unroll_flow/conv/fpga/logs/prog.tcl" <<EOF
 open_hw_manager
 connect_hw_server
 set t [lindex [get_hw_targets] 0]
@@ -94,7 +94,7 @@ close_hw_target
 disconnect_hw_server
 exit
 EOF
-  ( cd "$WORKSPACE/experiments/fpga/logs" && "$VIVADO" -mode batch -source "$WORKSPACE/results/conv/fpga/logs/prog.tcl" -nojournal -nolog > "$(ws_path "$WORKSPACE/experiments/fpga/logs/program_$1.log")" 2>&1 )
+  ( cd "$WORKSPACE/experiments/fpga/logs" && "$VIVADO" -mode batch -source "$WORKSPACE/results/pluto_unroll_flow/conv/fpga/logs/prog.tcl" -nojournal -nolog > "$(ws_path "$WORKSPACE/experiments/fpga/logs/program_$1.log")" 2>&1 )
   grep -q "End of startup status: HIGH" "$(ws_path "$WORKSPACE/experiments/fpga/logs/program_$1.log")" || { echo "programming $1 FAILED (logs/program_$1.log)"; return 1; }
   echo "FPGA programmed with $1 ($(basename "$bit"))"
 }

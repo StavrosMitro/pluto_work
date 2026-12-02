@@ -1,0 +1,60 @@
+{
+  "name": "conv2_1_nchw_dweights",
+  "layer": "conv2_1",
+  "layout": "nchw",
+  "operation": "dweights",
+  "shape": {
+    "N": 32,
+    "C": 32,
+    "K": 64,
+    "H": 16
+  },
+  "arrays": {
+    "I": [
+      32,
+      32,
+      18,
+      18
+    ],
+    "W": [
+      32,
+      64,
+      16,
+      16
+    ],
+    "O": [
+      64,
+      32,
+      3,
+      3
+    ]
+  },
+  "ranges": {
+    "n": 32,
+    "c": 32,
+    "k": 64,
+    "h": 16,
+    "w": 16,
+    "r": 3,
+    "s": 3,
+    "t": 288
+  },
+  "order": [
+    "k",
+    "c",
+    "r",
+    "s",
+    "n",
+    "h",
+    "w"
+  ],
+  "reduction_axes": [
+    "n",
+    "h",
+    "w"
+  ],
+  "vector_axis": "w",
+  "vector_kind": "reduction",
+  "unroll_axis": "s",
+  "statement": "O[k][c][r][s] += I[n][c][h+r][w+s] * W[n][k][h][w];"
+}

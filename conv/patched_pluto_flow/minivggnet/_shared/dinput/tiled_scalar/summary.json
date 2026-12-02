@@ -1,0 +1,2150 @@
+{
+  "complete": true,
+  "results": [
+    {
+      "key": "eb83813046693311175303cbc1cccf07e69abeec29d8e5d429f24666cb98674a",
+      "kind": "di",
+      "name": "noskew_nchw_conv1_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 16,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, c/32, zT10, h/32, zT12, w/32, zT14, k/32, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "PASS",
+        "log": "SAMPLE 0 checksum -1392561\nSAMPLE 1 checksum -1348164\nSAMPLE 2 checksum -1303767\nSAMPLE 3 checksum -1259370\nSAMPLE 4 checksum -1214973\nSAMPLE 5 checksum -1170576\nSAMPLE 6 checksum -1126179\nSAMPLE 7 checksum -1081782\nSAMPLE 8 checksum -1037385\nSAMPLE 9 checksum -992988\nSAMPLE 10 checksum -948591\nSAMPLE 11 checksum -904194\nSAMPLE 12 checksum -859797\nSAMPLE 13 checksum -815400\nSAMPLE 14 checksum -771003\nSAMPLE 15 checksum -726606\nRESULT PASS checked=524288 mismatches=0 checksum=-16953336 valid_contributions=144769024 dense_macs=150994944 datasets=1"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv1_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "e89cc824c6c5556e0ba82a2b955c8682886ca66d10b51b731e30084e9ab61df5",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv1_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "282f48ffd1a2e0a4cada31084825f92a9d8b598c82e03d3758b4654481ec8ae7",
+        "out.c": "a2362720ee6ce131ef54f5e3ebd1bcf61d73df0440bb5dac6dd7796b0c5a7411",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv1_2_n16/input.c"
+    },
+    {
+      "key": "31cb805ad7d26bdada8a0f495f7ce132a14009bc66d2ccc1e761900b4b9e1d70",
+      "kind": "di",
+      "name": "noskew_nchw_conv1_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 32,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, c/32, zT10, h/32, zT12, w/32, zT14, k/32, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv1_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "2ec0ce467824d23aa3d56169933b56eb2379d4c48735c6d9e0a0403c1e8daadc",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv1_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "c149d11112df94f366e7f5c9c19435b7600e00a8e59236bf67d6b4a20edce1fd",
+        "out.c": "f926169e5a49c895580871e712722f11ded1d5e032291d546d9e8ad00d797308",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv1_2_n32/input.c"
+    },
+    {
+      "key": "39e3c821f178854f1efb7b5e3750b0dd53195d0e8b1fa482b9002807b3d3fa65",
+      "kind": "di",
+      "name": "noskew_nchw_conv1_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 64,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, c/32, zT10, h/32, zT12, w/32, zT14, k/32, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv1_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "e7785db0ec999327891e4c455b5f62e8cedb2904c41172e5b14ed1f29539ae55",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv1_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "7bd61ede7e43f7ea1a57cb7e939d1ac63836be6d7b4e6e4baff6c5f420cd50e7",
+        "out.c": "356f56e941d02a03b637059930479c96c20bf4ed813d52cff67d2ab064a04d83",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv1_2_n64/input.c"
+    },
+    {
+      "key": "db81a7b440a39236be68f21e02ce26d9ebc847e96ec6e461808cb40048319895",
+      "kind": "di",
+      "name": "noskew_nchw_conv2_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 16,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, c/64, zT10, h/16, zT12, w/16, zT14, k/64, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv2_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "d731fb5dc47d7ba71b824f839e0f9cf8d73ed0347b949554e89db530dcef54bf",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv2_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "51b2c4e7ecdeefff8758902db833e07ddb448cf2a741b28fb66d4bd71d4e3b4e",
+        "out.c": "9f94fd58f80b48423d2d17eef1004c7646ddce5e3177d852978497ccaaf6ef6a",
+        "tile.sizes": "7d1f64ae820aac5529b41d890567153c4231ffd8ace94c2b9c9a3b0b7131e837"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv2_2_n16/input.c"
+    },
+    {
+      "key": "2702b199f5a3b9dfeea1d4336b719df54a5f0caa809a128806787ca9d20b925c",
+      "kind": "di",
+      "name": "noskew_nchw_conv2_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 32,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, c/64, zT10, h/16, zT12, w/16, zT14, k/64, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "PASS",
+        "log": "SAMPLE 0 checksum 134463\nSAMPLE 1 checksum 129366\nSAMPLE 2 checksum 124269\nSAMPLE 3 checksum 119172\nSAMPLE 4 checksum 114075\nSAMPLE 5 checksum 108978\nSAMPLE 6 checksum 103881\nSAMPLE 7 checksum 98784\nSAMPLE 8 checksum 93687\nSAMPLE 9 checksum 88590\nSAMPLE 10 checksum 83493\nSAMPLE 11 checksum 78396\nSAMPLE 12 checksum 73299\nSAMPLE 13 checksum 68202\nSAMPLE 14 checksum 63105\nSAMPLE 15 checksum 58008\nSAMPLE 16 checksum 52911\nSAMPLE 17 checksum 47814\nSAMPLE 18 checksum 42717\nSAMPLE 19 checksum 37620\nSAMPLE 20 checksum 32523\nSAMPLE 21 checksum 27426\nSAMPLE 22 checksum 22329\nSAMPLE 23 checksum 17232\nSAMPLE 24 checksum 12135\nSAMPLE 25 checksum 7038\nSAMPLE 26 checksum 1941\nSAMPLE 27 checksum -3156\nSAMPLE 28 checksum -8253\nSAMPLE 29 checksum -13350\nSAMPLE 30 checksum -18447\nSAMPLE 31 checksum -23544\nRESULT PASS checked=524288 mismatches=0 checksum=1774704 valid_contributions=277348352 dense_macs=301989888 datasets=1"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv2_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "1b27ca76f171bf5391692daa173af711ec4321ca94f80325b6fabfed2f017d00",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv2_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "2b2cff80d62e5402db7a487ee5ab0c26a685277ac0cc704df5829e956ee5c707",
+        "out.c": "a2d8fd6976314c77018eb77d1b7d4a7c62e52f87dbe9893232fcad62639f12e8",
+        "tile.sizes": "7d1f64ae820aac5529b41d890567153c4231ffd8ace94c2b9c9a3b0b7131e837"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv2_2_n32/input.c"
+    },
+    {
+      "key": "b9e39abdcaa467ad10700bbe27e36357cb0b6af79c1036ca2094c2bc7636982d",
+      "kind": "di",
+      "name": "noskew_nchw_conv2_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nchw",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 64,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, c/64, zT10, h/16, zT12, w/16, zT14, k/64, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nchw_conv2_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "555b15010dfc8fe46ea63d88a13988eae7ffc083c9ab81affae451178a1e868c",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nchw_conv2_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "debf41917a71a3314dfa4b8f7cae873b5df82e9e97e62716765a155cc99c273a",
+        "out.c": "913e6abcb8b6ad0494e277b7d04df4c14769dab0c51dd1d05e5f82cde4f3a2d8",
+        "tile.sizes": "7d1f64ae820aac5529b41d890567153c4231ffd8ace94c2b9c9a3b0b7131e837"
+      },
+      "scalar_input": "dinput/scalar/nchw_conv2_2_n64/input.c"
+    },
+    {
+      "key": "0a7b64272f85f704b55d457fff9bbc4232d8049266e8900e5501a339534acbfd",
+      "kind": "di",
+      "name": "noskew_flat_conv1_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 16,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1037568,
+        "W": 36864,
+        "O": 974848,
+        "total": 2049280
+      },
+      "next_batch_footprint": {
+        "I": 1185792,
+        "W": 36864,
+        "O": 1114112,
+        "total": 2336768
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 1088,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT7, c/32, zT9, t/1088, zT11, k/32, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv1_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "0545e479b297b96deb6f6d22e6abbc1017f7afcefcdfa81971c31734a6045147",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv1_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "40604c4dd5a30fe24679f089e4bcfe9b99e5c971dba93490e09e3fc4af0a48d5",
+        "out.c": "3681ac9957d092ca84741d6385f821950607e2c411cf37bab804d881a5fafe54",
+        "tile.sizes": "51191d8be3ee4785e16cb466040ddcbfb5ea0683890b9cb67a3aaa86c4404066"
+      },
+      "scalar_input": "dinput/scalar/flat_conv1_2_n16/input.c"
+    },
+    {
+      "key": "bd1e1da5a379355336b8854368555b9582c44b47cc95343e92fdf32c93faf247",
+      "kind": "di",
+      "name": "noskew_flat_conv1_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 32,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1037568,
+        "W": 36864,
+        "O": 974848,
+        "total": 2049280
+      },
+      "next_batch_footprint": {
+        "I": 1185792,
+        "W": 36864,
+        "O": 1114112,
+        "total": 2336768
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 1088,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT7, c/32, zT9, t/1088, zT11, k/32, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv1_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "e99cb81f26a49ef2c8ec36e45a898e96abd702c8236b9bcc9853e74febb3a73f",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv1_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "443534b8ea903df9f8785a6eea6a0642cc91ef7a20f17db1e3498347813466a2",
+        "out.c": "6e86be0b729d6a495571dc64175ce628cdf89bd6dfbbc489ec28816b9f7be0f1",
+        "tile.sizes": "51191d8be3ee4785e16cb466040ddcbfb5ea0683890b9cb67a3aaa86c4404066"
+      },
+      "scalar_input": "dinput/scalar/flat_conv1_2_n32/input.c"
+    },
+    {
+      "key": "334d694ba283166a6457287af4bca300f474ba4ffc26a4da1a5a8b8bc4872291",
+      "kind": "di",
+      "name": "noskew_flat_conv1_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 64,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1037568,
+        "W": 36864,
+        "O": 974848,
+        "total": 2049280
+      },
+      "next_batch_footprint": {
+        "I": 1185792,
+        "W": 36864,
+        "O": 1114112,
+        "total": 2336768
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 1088,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT7, c/32, zT9, t/1088, zT11, k/32, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "PASS",
+        "log": "STREAM stream_macs=641728512 garbage_outputs_written=131072 extra_input_guards=2\nSAMPLE 0 checksum -1392561\nSAMPLE 1 checksum -1348164\nSAMPLE 2 checksum -1303767\nSAMPLE 3 checksum -1259370\nSAMPLE 4 checksum -1214973\nSAMPLE 5 checksum -1170576\nSAMPLE 6 checksum -1126179\nSAMPLE 7 checksum -1081782\nSAMPLE 8 checksum -1037385\nSAMPLE 9 checksum -992988\nSAMPLE 10 checksum -948591\nSAMPLE 11 checksum -904194\nSAMPLE 12 checksum -859797\nSAMPLE 13 checksum -815400\nSAMPLE 14 checksum -771003\nSAMPLE 15 checksum -726606\nSAMPLE 16 checksum -682209\nSAMPLE 17 checksum -637812\nSAMPLE 18 checksum -593415\nSAMPLE 19 checksum -549018\nSAMPLE 20 checksum -504621\nSAMPLE 21 checksum -460224\nSAMPLE 22 checksum -415827\nSAMPLE 23 checksum -371430\nSAMPLE 24 checksum -327033\nSAMPLE 25 checksum -282636\nSAMPLE 26 checksum -238239\nSAMPLE 27 checksum -193842\nSAMPLE 28 checksum -149445\nSAMPLE 29 checksum -105048\nSAMPLE 30 checksum -60651\nSAMPLE 31 checksum -16254\nSAMPLE 32 checksum 28143\nSAMPLE 33 checksum 72540\nSAMPLE 34 checksum 116937\nSAMPLE 35 checksum 161334\nSAMPLE 36 checksum 205731\nSAMPLE 37 checksum 250128\nSAMPLE 38 checksum 294525\nSAMPLE 39 checksum 338922\nSAMPLE 40 checksum 383319\nSAMPLE 41 checksum 427716\nSAMPLE 42 checksum 472113\nSAMPLE 43 checksum 516510\nSAMPLE 44 checksum 560907\nSAMPLE 45 checksum 605304\nSAMPLE 46 checksum 649701\nSAMPLE 47 checksum 694098\nSAMPLE 48 checksum 738495\nSAMPLE 49 checksum 782892\nSAMPLE 50 checksum 827289\nSAMPLE 51 checksum 871686\nSAMPLE 52 checksum 916083\nSAMPLE 53 checksum 960480\nSAMPLE 54 checksum 1004877\nSAMPLE 55 checksum 1049274\nSAMPLE 56 checksum 1093671\nSAMPLE 57 checksum 1138068\nSAMPLE 58 checksum 1182465\nSAMPLE 59 checksum 1226862\nSAMPLE 60 checksum 1271259\nSAMPLE 61 checksum 1315656\nSAMPLE 62 checksum 1360053\nSAMPLE 63 checksum 1404450\nRESULT PASS checked=2097152 mismatches=0 checksum=380448 valid_contributions=579076096 dense_macs=603979776 datasets=1"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv1_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "65215a0991abb3828def8cb992f3845602361abc8bbc6c8611b5fc35f5c4afca",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv1_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "e356b179bdbb286d154179e44d8adf795cc62013609eb289debbd83e19bd8444",
+        "out.c": "b2a47305fca5865d01d75c69fea4ecb41ec6d799dff6da6b3f9573ce9ab42b4a",
+        "tile.sizes": "51191d8be3ee4785e16cb466040ddcbfb5ea0683890b9cb67a3aaa86c4404066"
+      },
+      "scalar_input": "dinput/scalar/flat_conv1_2_n64/input.c"
+    },
+    {
+      "key": "28b14c4e65dc1c9baedcd342560de98be846f294afd7e111120f71e8faa78d71",
+      "kind": "di",
+      "name": "noskew_flat_conv2_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 16,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 12,
+      "footprint": {
+        "I": 1001472,
+        "W": 147456,
+        "O": 884736,
+        "total": 2033664
+      },
+      "next_batch_footprint": {
+        "I": 1084928,
+        "W": 147456,
+        "O": 958464,
+        "total": 2190848
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 12,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 288,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/12, zT7, c/64, zT9, t/288, zT11, k/64, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv2_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "2a966fc86e6859af57d8ba336e9ae6f34ad2889435f4593cff96b54e086b8232",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv2_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "8a54743e0d2673c9e453c97f50605d49e58243b706deca80228ac63765c92b3e",
+        "out.c": "afea0d4e9503ec591fedb065c6a0c8303d58af0db76f51e16e299f8643c2f1ed",
+        "tile.sizes": "ba31b6e574fd76c78f693dbeb7e4fddcd981d4129c4b68264eb354c07bf00a3a"
+      },
+      "scalar_input": "dinput/scalar/flat_conv2_2_n16/input.c"
+    },
+    {
+      "key": "711cc5e034583972840fe2f5e99c13baa6efc8e50fe37745251194cf22212fc5",
+      "kind": "di",
+      "name": "noskew_flat_conv2_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 32,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 12,
+      "footprint": {
+        "I": 1001472,
+        "W": 147456,
+        "O": 884736,
+        "total": 2033664
+      },
+      "next_batch_footprint": {
+        "I": 1084928,
+        "W": 147456,
+        "O": 958464,
+        "total": 2190848
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 12,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 288,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/12, zT7, c/64, zT9, t/288, zT11, k/64, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv2_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "74b059c922c66d5f4d7439abdfd585e069236f1543deb851efa9e2c1b9f7e828",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv2_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "397f870bac9673de787a84c7618a33d55dcf39dfb18722ff914111957de92018",
+        "out.c": "7193be2ed373115fac97cf72f197382720e2447ee7e325f099ddfdbec6bf055d",
+        "tile.sizes": "ba31b6e574fd76c78f693dbeb7e4fddcd981d4129c4b68264eb354c07bf00a3a"
+      },
+      "scalar_input": "dinput/scalar/flat_conv2_2_n32/input.c"
+    },
+    {
+      "key": "3b42f999541e4f1bceaced7a2630270dc0d8bb26ca4073e5ad32de47b32437ae",
+      "kind": "di",
+      "name": "noskew_flat_conv2_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "flat",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 64,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 12,
+      "footprint": {
+        "I": 1001472,
+        "W": 147456,
+        "O": 884736,
+        "total": 2033664
+      },
+      "next_batch_footprint": {
+        "I": 1084928,
+        "W": 147456,
+        "O": 958464,
+        "total": 2190848
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 12,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 288,
+              "schedule_coordinate": "t"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, c, 1, t, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/12, zT7, c/64, zT9, t/288, zT11, k/64, n, 1, c, 1, 1, k, 1, r, 1, s, t, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/flat_conv2_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "6b1f9e023a1daaee7f5cbaed82fc287da453cd025efb9891481d71f6dddb6012",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/flat_conv2_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "61eb8f3c48012def2fff1eff1b57f5ddf340ad34642f958f8a99924e701e4502",
+        "out.c": "6d40a4d969867b58aa04c65cf1ed55b2e951416140e406769b4f9ce74e23e5cb",
+        "tile.sizes": "ba31b6e574fd76c78f693dbeb7e4fddcd981d4129c4b68264eb354c07bf00a3a"
+      },
+      "scalar_input": "dinput/scalar/flat_conv2_2_n64/input.c"
+    },
+    {
+      "key": "88869a303b40ebdded29469fd5d01c09b3d9593af5f2469761f5ac816d02a960",
+      "kind": "di",
+      "name": "noskew_nhwc_conv1_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 16,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, h/32, zT10, w/32, zT12, c/32, zT14, k/32, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "11d5e42a4666dbe1514c7955e4329228d972008d19c93ae8c629e240e6dfb728",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv1_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "39ef7b50dc2e3756d9e2a7799bb2c92b0e202a9d9d1eac186d038f43e2bf71bf",
+        "out.c": "ed2c70f87c79070e249e9abe41b82338074b62f007cf4047dc9ae734cc9f20e8",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv1_2_n16/input.c"
+    },
+    {
+      "key": "dac0ee7e5f3ddff89c47c6d9883a06f94b7c82ee14ade6757626fc8062e0085e",
+      "kind": "di",
+      "name": "noskew_nhwc_conv1_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 32,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, h/32, zT10, w/32, zT12, c/32, zT14, k/32, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "4d297d1c1bf211fcc77c32a9a65f22c9504b9677b23b5efeccb7a4159f603216",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv1_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "bc08e4a973f576af27a4543c3f9562f0243f662d3bd5bbcdfe2e6dabfda544b6",
+        "out.c": "26a627f3b25833abf567f8d51859f2f22c81c136b75856a94600155145467ff0",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv1_2_n32/input.c"
+    },
+    {
+      "key": "671f22d297c04a7c79cb45f25dbbf50ef24ef1c2e7938f30f9718d85a1cab75c",
+      "kind": "di",
+      "name": "noskew_nhwc_conv1_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv1_2",
+      "shape": {
+        "N": 64,
+        "C": 32,
+        "K": 32,
+        "P": 32,
+        "Q": 32
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 7,
+      "footprint": {
+        "I": 1035776,
+        "W": 36864,
+        "O": 917504,
+        "total": 1990144
+      },
+      "next_batch_footprint": {
+        "I": 1183744,
+        "W": 36864,
+        "O": 1048576,
+        "total": 2269184
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 7,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 32,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 32,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 32,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 32,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/7, zT8, h/32, zT10, w/32, zT12, c/32, zT14, k/32, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv1_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "2b1b7d6614df47b6bbe44050ca9767ad4149542d577c83425900fc3904243f0f",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv1_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "9d90635aec89f1d648e8c984f233f15b3458c7604626d52b44673bfc11242b07",
+        "out.c": "b1dcab2055fe8bec195f2e885ee35edfdf33c66e3d68c9acd9d503b7d96480bc",
+        "tile.sizes": "d908e555ba69ed869ee3f016d65616d7d44cd5e95ede7f0bf5c3d6d85d40edc1"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv1_2_n64/input.c"
+    },
+    {
+      "key": "223673cdf97242820b2dcf8c3254c9675685437206106ea6e1bb70489fa6f063",
+      "kind": "di",
+      "name": "noskew_nhwc_conv2_2_n16",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 16,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, h/16, zT10, w/16, zT12, c/64, zT14, k/64, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n16/metadata.json",
+      "provenance": {
+        "input_sha256": "f91d69bb6d6426fcdaa74dea130b9da5d36f8a765b140318029100839c2b7525",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv2_2_n16/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "79f161e37801903eb4adea59d609e5a9bdd13d0fbe5523de41e2d0ca052754d0",
+        "out.c": "4bde358c3b8b2d8d7d4917de744cbe98478a0b06457ec1afb6676f019a2ce097",
+        "tile.sizes": "bfd814d635929ab5d83ae0338a26ac8ab6fa5728812d3890bc8f23259ae97305"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv2_2_n16/input.c"
+    },
+    {
+      "key": "93c6ee1489ce4a1f240b7b2b53c73cc441bad0a09413827d90b2199db7125e2d",
+      "kind": "di",
+      "name": "noskew_nhwc_conv2_2_n32",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 32,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, h/16, zT10, w/16, zT12, c/64, zT14, k/64, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "not_sampled"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n32/metadata.json",
+      "provenance": {
+        "input_sha256": "408aba0d01d3ef6c9a170ff07e05ef30cabea3c0f1ce8aa6718cb3a446f459bf",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv2_2_n32/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "4a2394b80304a7ef25cb893082c681aaeebf2942bb3a824a29d8276188799957",
+        "out.c": "af65cb193de9ad6e818d062636154348a956187af1cd14961cf84a96a631b75f",
+        "tile.sizes": "bfd814d635929ab5d83ae0338a26ac8ab6fa5728812d3890bc8f23259ae97305"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv2_2_n32/input.c"
+    },
+    {
+      "key": "af5eb4cf8efa3403e7dd09de78bc5fb9743b759dfce48c41c21a24b5d85ecdcc",
+      "kind": "di",
+      "name": "noskew_nhwc_conv2_2_n64",
+      "mode": "noskew",
+      "policy": "noskew",
+      "layout": "nhwc",
+      "layer": "conv2_2",
+      "shape": {
+        "N": 64,
+        "C": 64,
+        "K": 64,
+        "P": 16,
+        "Q": 16
+      },
+      "complete": true,
+      "cache_bytes": 2097152,
+      "element_bytes": 4,
+      "batch_tile": 13,
+      "footprint": {
+        "I": 1078272,
+        "W": 147456,
+        "O": 851968,
+        "total": 2077696
+      },
+      "next_batch_footprint": {
+        "I": 1161216,
+        "W": 147456,
+        "O": 917504,
+        "total": 2226176
+      },
+      "tiling_policy": "batch_only",
+      "size_selection": "Python closed-form bound; manual tile.sizes applied by Pluto",
+      "tile_bands": [
+        {
+          "band": "(t2, t3, t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }",
+          "tiles": [
+            {
+              "dimension": 0,
+              "size": 13,
+              "schedule_coordinate": "n"
+            },
+            {
+              "dimension": 1,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 2,
+              "size": 16,
+              "schedule_coordinate": "h"
+            },
+            {
+              "dimension": 3,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 4,
+              "size": 16,
+              "schedule_coordinate": "w"
+            },
+            {
+              "dimension": 5,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 6,
+              "size": 64,
+              "schedule_coordinate": "c"
+            },
+            {
+              "dimension": 7,
+              "size": 42,
+              "schedule_coordinate": "1"
+            },
+            {
+              "dimension": 8,
+              "size": 64,
+              "schedule_coordinate": "k"
+            }
+          ]
+        }
+      ],
+      "pre_tile_schedule": "(1, n, 1, h, 1, w, 1, c, 1, k, 1, r, 1, s, 0)",
+      "final_schedule": "(1, n/13, zT8, h/16, zT10, w/16, zT12, c/64, zT14, k/64, n, 1, h, 1, w, 1, 1, k, 1, r, 1, s, c, 0)",
+      "pluto_command": [
+        "/home/stavros/pluto_work/conv/dinput/toolchain/polycc",
+        "input.c",
+        "--pet",
+        "--noparallel",
+        "--intratileopt",
+        "--identity",
+        "--nodiamond-tile",
+        "--tile",
+        "--cache-size=2097152",
+        "--data-element-size=4",
+        "--ufactor=1",
+        "--nounrolljam",
+        "--debug",
+        "-o",
+        "out.c"
+      ],
+      "check": {
+        "result": "PASS",
+        "log": "SAMPLE 0 checksum 134463\nSAMPLE 1 checksum 129366\nSAMPLE 2 checksum 124269\nSAMPLE 3 checksum 119172\nSAMPLE 4 checksum 114075\nSAMPLE 5 checksum 108978\nSAMPLE 6 checksum 103881\nSAMPLE 7 checksum 98784\nSAMPLE 8 checksum 93687\nSAMPLE 9 checksum 88590\nSAMPLE 10 checksum 83493\nSAMPLE 11 checksum 78396\nSAMPLE 12 checksum 73299\nSAMPLE 13 checksum 68202\nSAMPLE 14 checksum 63105\nSAMPLE 15 checksum 58008\nSAMPLE 16 checksum 52911\nSAMPLE 17 checksum 47814\nSAMPLE 18 checksum 42717\nSAMPLE 19 checksum 37620\nSAMPLE 20 checksum 32523\nSAMPLE 21 checksum 27426\nSAMPLE 22 checksum 22329\nSAMPLE 23 checksum 17232\nSAMPLE 24 checksum 12135\nSAMPLE 25 checksum 7038\nSAMPLE 26 checksum 1941\nSAMPLE 27 checksum -3156\nSAMPLE 28 checksum -8253\nSAMPLE 29 checksum -13350\nSAMPLE 30 checksum -18447\nSAMPLE 31 checksum -23544\nSAMPLE 32 checksum -28641\nSAMPLE 33 checksum -33738\nSAMPLE 34 checksum -38835\nSAMPLE 35 checksum -43932\nSAMPLE 36 checksum -49029\nSAMPLE 37 checksum -54126\nSAMPLE 38 checksum -59223\nSAMPLE 39 checksum -64320\nSAMPLE 40 checksum -69417\nSAMPLE 41 checksum -74514\nSAMPLE 42 checksum -79611\nSAMPLE 43 checksum -84708\nSAMPLE 44 checksum -89805\nSAMPLE 45 checksum -94902\nSAMPLE 46 checksum -99999\nSAMPLE 47 checksum -105096\nSAMPLE 48 checksum -110193\nSAMPLE 49 checksum -115290\nSAMPLE 50 checksum -120387\nSAMPLE 51 checksum -125484\nSAMPLE 52 checksum -130581\nSAMPLE 53 checksum -135678\nSAMPLE 54 checksum -140775\nSAMPLE 55 checksum -145872\nSAMPLE 56 checksum -150969\nSAMPLE 57 checksum -156066\nSAMPLE 58 checksum -161163\nSAMPLE 59 checksum -166260\nSAMPLE 60 checksum -171357\nSAMPLE 61 checksum -176454\nSAMPLE 62 checksum -181551\nSAMPLE 63 checksum -186648\nRESULT PASS checked=1048576 mismatches=0 checksum=-1669920 valid_contributions=554696704 dense_macs=603979776 datasets=1"
+      },
+      "baseline_metadata": "dinput/tiled_scalar/nhwc_conv2_2_n64/metadata.json",
+      "provenance": {
+        "input_sha256": "d54de14fa6d732a62b3d98c04a1625996fbe95896ab11179527f1ade026fbea9",
+        "generator_sha256": "18d4acc6263f7a63afe0eb2d24ce270c1bb2c4f5ff3a6332637f0acfc73095a3",
+        "compiler_sha256": "45855178df829c8cd579de954aa277584c1dbaae696b2275d5969969aad99249"
+      },
+      "output": "dinput/tiled_scalar/nhwc_conv2_2_n64/out.c",
+      "fpga_run": false,
+      "artifacts": {
+        "pluto.log": "0159f46f7411108c54b6a73c1bd66160e659e96e5dde92eea1fa5bb1946d3e16",
+        "out.c": "ed28f39a0ff88fdd4f3d92c49d1019a194288280776a0692a08e244cb7e4197b",
+        "tile.sizes": "bfd814d635929ab5d83ae0338a26ac8ab6fa5728812d3890bc8f23259ae97305"
+      },
+      "scalar_input": "dinput/scalar/nhwc_conv2_2_n64/input.c"
+    }
+  ],
+  "scalar_sources": 18,
+  "sampled_native_checks": 4,
+  "cache_bytes": 2097152,
+  "policy": "batch_only",
+  "compiler_modified": false
+}

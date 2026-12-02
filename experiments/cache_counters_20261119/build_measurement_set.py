@@ -68,7 +68,7 @@ def slotlay(case):
 
 # ------------------------------------------------------------------ operator harness provenance (read-only)
 op_jobs = {}
-for p in (ROOT / 'experiments/operators/fpga_register_sweep_20261117/inputs').glob('jobs*.json'):
+for p in (ROOT / 'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/inputs').glob('jobs*.json'):
     for job in json.loads(p.read_text()):
         for a in job['aliases']:
             op_jobs[a['source']] = dict(job=p.name, image_key=job['image_key'])
@@ -115,7 +115,7 @@ for r in cmp_:
         continue
     # untiled-side harness
     if fam == 'existing_matched_gather':
-        uh = dict(kind='gather_comparison', dir='conv/minivggnet/_shared/dweights/gather_comparison',
+        uh = dict(kind='gather_comparison', dir='conv/tilemind_flow/minivggnet/_shared/dweights/gather_comparison',
                   raw_result=r['raw_result'])
         th = uh
         tiled_src = r['source'].replace('/direct_gather_untiled/n32_fp32/kernels/', '/direct_gather/n32_fp32/unrolls/') \
@@ -190,7 +190,7 @@ def candidate_source(c):
     if o.endswith('_n32_exhaustive'):
         e = c['extra']
         op_dir = {'dIn': 'dInput', 'dW': 'dWeights'}[e['op']]
-        base = ROOT / 'conv/minivggnet' / e['layer'] / op_dir / e['layout']
+        base = ROOT / 'conv/patched_pluto_flow/minivggnet' / e['layer'] / op_dir / e['layout']
         cs = sorted({p for p in base.glob(f'**/{k}/rvv.c')} | {p for p in base.glob(f'**/{k}/kernel.c')})
         if len({sha(p) for p in cs}) > 1:                # batch variants n16/n32/n64 exist: the suite is the N=32 one
             cs = [p for p in cs if '/n32_' in str(p)]

@@ -74,7 +74,7 @@ def numeric_check(directory, name, source):
 class ProbeTests(unittest.TestCase):
     def test_declared_parallel_axis_with_reduction_epilogue_full_flow(self):
         root = Path(__file__).resolve().parents[2]
-        source = (root/'fc/minivggnet/fc1/dweights_update/input.c').read_text()
+        source = (root/'fc/tilemind_flow/minivggnet/history/fc1/dweights_update/input.c').read_text()
         source = source.replace('4096', '4').replace('512', '8').replace('32', '2')
         source += '''
 int main(void) {

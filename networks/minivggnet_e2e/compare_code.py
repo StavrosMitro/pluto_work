@@ -5,7 +5,7 @@
 
 For each slot: the kernel function of the network ELF (symbol <slot_id>__<name>, renamed by build_slots.py) is
 disassembled and normalized (addresses -> offsets, branch targets -> offsets/callee, auipc/%lo pairs -> symbol+offset,
-slot prefix removed) exactly as networks/minivggnet/compare_code.py does, and compared with the same function in the ELF of
+slot prefix removed) exactly as networks/pluto_unroll_flow/minivggnet/compare_code.py does, and compared with the same function in the ELF of
 the measurement. Where the measured ELF lives:
   - conv1_2/conv2_2 dInput/dW (n32_exhaustive): artifacts/conv/fpga/<suite>/build/<group>/<name>/study.elf (local);
   - the other suites: the image of the measurement is found through its `image_key` (BUILT*.json of the suite), and the
@@ -147,11 +147,11 @@ FC_BIN = None
 
 
 def fc_images(sel, tag, coroni):
-    """fc kernels: fc/minivggnet/fpga_single_sweep/binaries.csv lists the ELF of every measured task"""
+    """fc kernels: fc/tilemind_flow/minivggnet/fpga_single_sweep/binaries.csv lists the ELF of every measured task"""
     global FC_BIN
     import csv
     if FC_BIN is None:
-        FC_BIN = list(csv.DictReader((W / 'fc/minivggnet/fpga_single_sweep/binaries.csv').open()))
+        FC_BIN = list(csv.DictReader((W / 'fc/tilemind_flow/minivggnet/fpga_single_sweep/binaries.csv').open()))
     kname = re.search(r'^void\s+(\w+)\s*\(void\)', (W / sel['source']).read_text(), re.M)
     out = []
     for r in FC_BIN:

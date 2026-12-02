@@ -1,0 +1,173 @@
+{
+  "layer": "conv2_2",
+  "layout": "FLAT",
+  "variant": "H1",
+  "groups": [
+    "CRBP"
+  ],
+  "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1",
+  "batch": 32,
+  "channels": 64,
+  "outputs": 64,
+  "height": 16,
+  "width": 16,
+  "bn_channels": 64,
+  "stage": "03_bn_direct",
+  "function": "forward_relu_bn_pool",
+  "numerical_validation": "PASS",
+  "tiling": "generated",
+  "status": "generated",
+  "source_sha256": "249aa099a07c6f57a817472e647cde76ebaf578c0c7e37ae770e80aa70be1c6b",
+  "stock_pluto_sha256": "a0b9b50164769a249df0ecd96c13c93c47a2f51791e41b45c7b293e0f114470b",
+  "manual_mac_interchange": true,
+  "tiling_groups": [
+    {
+      "layout": "FLAT",
+      "group": "CRBP",
+      "source_sha256": "8a5d025116bce7b208b1d3a63c9d4c2d552739736c934a8d9d6372a7273c52da",
+      "adapter_sha256": "0f3878ddcf115d831d18679d7f3f68f5d7702940c758bccf7eabbccdce48a41f",
+      "directory": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/groups/CRBP/tiling/attempt_07",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tools/tilemind/flow.py",
+        "--fusion-spec",
+        "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/groups/CRBP/fusion_spec.json",
+        "--out-dir",
+        "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/groups/CRBP/tiling/attempt_07",
+        "--cache-bytes",
+        "2097152",
+        "--timeout",
+        "180",
+        "--max-combinations",
+        "1000000"
+      ],
+      "status": "PASS",
+      "exit_code": 0,
+      "result": {
+        "tiles": [
+          32,
+          2
+        ],
+        "band": [
+          "b0",
+          "b1"
+        ],
+        "footprint_bytes": 1741312,
+        "budget_bytes": 2097152,
+        "tile_count": 94,
+        "upstream_solver_sha256": "9368b9d83cf2644c5aa935183b8998b82fd9c9445b226653629247bfdde8549c",
+        "params_sha256": "833800f782a6aeaa7432815b3a5d9b4a3ec119e6c4cf3081e33cb01403bbdb7a",
+        "model_sha256": "1c34cfe06d27a1ecc7fbdc2bec1d93df243119132a49890b9a2bfc3ef26cebee",
+        "solve_sha256": "fa5cc06471f518eedb3f73d3e92c36f81d75eee3200a3aa5dbf80eab1b50343f",
+        "validation": "PASS",
+        "tiled_c_generated": true,
+        "rvv_validated": false,
+        "board_run": false,
+        "source_sha256": "8a5d025116bce7b208b1d3a63c9d4c2d552739736c934a8d9d6372a7273c52da",
+        "tiled_source": "/home/stavros/pluto_work/conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/groups/CRBP/tiling/attempt_07/pluto/out.c",
+        "output_sha256": "36d650ac845db437ed3a449308d6e9d69f65fe9879a02a38a71d8ddba6c037ba",
+        "retained_point_schedule_verified": true,
+        "layout": "FLAT",
+        "group": "CRBP",
+        "vector_axis_policy": "No new vector-axis selection; preserve actual scalar point order",
+        "numerical_validation": "PASS_in_complete_block_cases",
+        "solver_band": [
+          "b0",
+          "b1"
+        ],
+        "solver_tiles": [
+          32,
+          2
+        ],
+        "fixed_band_tiles": {}
+      },
+      "numerical_validation": "PASS_in_complete_block_cases",
+      "validated_variants": [
+        "H1"
+      ]
+    }
+  ],
+  "numeric_report": "results/fusion/four_variants_20261116/scalar/CHECKS.json",
+  "tiled_sha256": "445730f0ba077dabcec63f21394decfe149cfca669be2dd7ea8523fd4d09b837",
+  "tiled_numerical_validation": "PASS",
+  "scalar_report": "results/fusion/four_variants_20261116/scalar/CHECKS.json",
+  "tiled_report": "results/fusion/four_variants_20261116/tiled/CHECKS.json",
+  "mac_output_axis_audits": {
+    "scalar.c": {
+      "source_sha256": "249aa099a07c6f57a817472e647cde76ebaf578c0c7e37ae770e80aa70be1c6b",
+      "mac_sites": [
+        {
+          "loop_order": [
+            "t1",
+            "t2",
+            "t5",
+            "t6",
+            "t7",
+            "t4"
+          ],
+          "innermost": "t4",
+          "output": "O[t2][t1][t4]",
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "contiguous_output": true
+        }
+      ],
+      "all_mac_sites_contiguous_output": true,
+      "rvv_generated": false
+    },
+    "tiled.c": {
+      "source_sha256": "445730f0ba077dabcec63f21394decfe149cfca669be2dd7ea8523fd4d09b837",
+      "mac_sites": [
+        {
+          "loop_order": [
+            "t2",
+            "t4",
+            "t5",
+            "t7",
+            "t9",
+            "t11",
+            "t13",
+            "t15"
+          ],
+          "innermost": "t15",
+          "output": "O[t7][t5][t15]",
+          "coefficients": [
+            0,
+            0,
+            1
+          ],
+          "contiguous_output": true
+        }
+      ],
+      "all_mac_sites_contiguous_output": true,
+      "rvv_generated": false
+    }
+  },
+  "rvv_generated": true,
+  "fpga_executed": false,
+  "rvv_source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv_asm/simple.c",
+  "rvv_sha256": "13bd5aaf5314087d8daac23955bf8e23cfc2f86f492cfe95545242fd9ff8790c",
+  "rvv_numerical_validation": "PASS",
+  "rvv_report": "results/fusion/four_variants_20261116/simple_placement/CHECKS.json",
+  "active_rvv_backend": "inline_assembly",
+  "assembly_maximal_configurations": 126,
+  "assembly_historical_controls": 0,
+  "assembly_index": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv_asm/INDEX.md",
+  "legacy_intrinsic_unrolled": [
+    {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv/u2.c",
+      "factor": 2,
+      "status": "PASS"
+    },
+    {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv/u4.c",
+      "factor": 4,
+      "status": "PASS"
+    }
+  ],
+  "simple_placement_report": "docs/FUSION_SIMPLE_PLACEMENT_REVIEW_20261116.md"
+}

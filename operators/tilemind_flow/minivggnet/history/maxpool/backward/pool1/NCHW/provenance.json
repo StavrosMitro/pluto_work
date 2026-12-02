@@ -1,0 +1,70 @@
+{
+  "layer": "pool1",
+  "layout": "NCHW",
+  "channels": 32,
+  "height": 32,
+  "batch": 32,
+  "function": "mp_pool1_nchw_backward_batch32",
+  "input_elements": 262144,
+  "indices_elements": 262144,
+  "output_elements": 1048576,
+  "whole_batch_bytes": 6291456,
+  "source": "operators/minivggnet/maxpool/backward/pool1/NCHW/pluto_input.c",
+  "source_sha256": "d8765b1657181b0be2b53b51c931f1756b752baa784a33664a42a8ca0f7b6cee",
+  "scalar_reference": "operators/minivggnet/maxpool/backward/pool1/NCHW/scalar.c",
+  "reference_sha256": "10ac71eb126100aeefd531aa924d2f98446506f05d367d134748095e67722ccb",
+  "flow": "experiments/operators/maxpool_backward_20261118/pool1/NCHW/flow",
+  "zero_pass_removed_by_coverage_proof": true,
+  "pluto_zero_route_fusion_claimed": false,
+  "tiling": {
+    "band": [
+      "t5",
+      "t6",
+      "t7",
+      "t8"
+    ],
+    "tiles": [
+      8,
+      32,
+      16,
+      16
+    ],
+    "vector_axis": "t8",
+    "applied_tile_coordinates": [
+      "t5/8",
+      "t6/32",
+      "t7/16",
+      "t8/16"
+    ],
+    "input_sha256": "0c31b1834b9da2f43fe377dfc075ceaf5fb168e41606daf2a328cfffb77b7d9c",
+    "output_sha256": "f422a973e298f361d63fc57677f1d5ac5632f439456d5cbf03e3add287f56627",
+    "flags": [
+      "--pet",
+      "--tile",
+      "--identity",
+      "--nointratileopt",
+      "--prevector",
+      "--noparallel",
+      "--nodiamond-tile",
+      "--nounrolljam",
+      "--debug"
+    ],
+    "validation": "PASS",
+    "tiled_c_generated": true,
+    "rvv_validated": false,
+    "board_run": false,
+    "band_original_axes": [
+      "n",
+      "c",
+      "out_y",
+      "out_x"
+    ],
+    "untiled_extents": {},
+    "footprint_bytes": 1572864,
+    "budget_bytes": 2097152,
+    "flow_sha256": "c612e36e5e58cd4193b8c64786e40816fde50247d71516bba647abe7f5eb5235",
+    "probe": "/home/stavros/pluto_work/experiments/operators/maxpool_backward_20261118/pool1/NCHW/flow/probe"
+  },
+  "zero_removed": "Complete disjoint 2x2 coverage proof; not assumed Pluto fusion",
+  "fpga_executed": false
+}

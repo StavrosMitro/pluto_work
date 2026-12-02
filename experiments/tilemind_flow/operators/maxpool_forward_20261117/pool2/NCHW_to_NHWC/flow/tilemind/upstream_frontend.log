@@ -1,0 +1,208 @@
+Extracting computation code from source...
+Found code section between #pragma scop and #pragma endscop
+Found top-level for at line 0: for (int t9 = 0; t9 <= 31; t9++)
+Extracted block 1 from lines 0 to 32
+Successfully extracted 1 top-level loop blocks
+
+Processing block 0 directly
+Found 4 loops in block 0
+Loop variable: t9 (unique: t9_b0), range: 0 <= 31, increment: t9++
+Calculated size for t9_b0: 32
+Loop variable: t11 (unique: t11_b0), range: 0 <= 7, increment: t11++
+Calculated size for t11_b0: 8
+Loop t11_b0 is nested inside t9_b0
+Loop variable: t13 (unique: t13_b0), range: 0 <= 7, increment: t13++
+Calculated size for t13_b0: 8
+Loop t13_b0 is nested inside t9_b0
+Loop t13_b0 is nested inside t11_b0
+Loop variable: t15 (unique: t15_b0), range: 0 <= 63, increment: t15++
+Calculated size for t15_b0: 64
+Loop t15_b0 is nested inside t9_b0
+Loop t15_b0 is nested inside t11_b0
+Loop t15_b0 is nested inside t13_b0
+Found 8 raw statements in block 0
+  Raw statement 0: output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = input[(((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)]
+  Raw statement 1: indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = 0
+  Raw statement 2: indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (1) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Raw statement 3: output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Raw statement 4: indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (2) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Raw statement 5: output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Raw statement 6: indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (3) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Raw statement 7: output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])
+  Checking 'output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = input[(((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)]': Has array access
+  Checking 'indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = 0': Has array access
+  Checking 'indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (1) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+  Checking 'output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 1]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+  Checking 'indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (2) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+  Checking 'output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 16]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+  Checking 'indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (3) : (indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+  Checking 'output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15] = (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17] > output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]) ? (input[((((16384 * t9) + (32 * t11)) + (2 * t13)) + (256 * t15)) + 17]) : (output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15])': Has array access
+Filtered statements with array access: 8
+Block 0 has nested loops (max level: 3)
+
+=== Loop Structure Analysis Summary ===
+Total loops found: 4
+Unique loop variables (with block identifiers): ['t9_b0', 't11_b0', 't13_b0', 't15_b0']
+Original loop variables: ['t9', 't11', 't13', 't15']
+
+Block information:
+Block 0: 4 loops with nested loops, 8 statements
+  Loop variables: ['t9_b0', 't11_b0', 't13_b0', 't15_b0']
+Using 8 statements from loop_info
+Block 0 has 8 statements from loop_info
+
+Pre-scan phase analysis:
+  All arrays accessed: {'indices', 'output', 'input'}
+  Read-write arrays (will use L2 cache): {'indices', 'output'}
+  Read-only arrays (will use L1 cache): {'input'}
+Multiple arrays detected (3 arrays). Using differentiated cache allocation:
+  - Read-only arrays (1): L1 cache
+  - Read-write arrays (2): L2 cache
+
+==== Analyzing Array Access for Block 0 ====
+Using 8 statements directly from loop_info for block 0
+  Array output write in output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 1 access(es)
+
+Analyzing math functions in statement 0 in block 0:
+  Processing cache access for stmt 0 in block 0
+  Array input read(1) in stmt 0 of block 0: 1*L1 access (read-only array)
+  Array output write-only(1) in stmt 0 of block 0: 1*L2 access (read-write array)
+  Stmt 0 in block 0 calculated cost: 2.00 ns with 1 L1, 1 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array indices write in indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+
+Analyzing math functions in statement 1 in block 0:
+  Processing cache access for stmt 1 in block 0
+  Array indices write-only(1) in stmt 1 of block 0: 1*L2 access (read-write array)
+  Stmt 1 in block 0 calculated cost: 1.00 ns with 0 L1, 1 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array indices write in indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 1 access(es)
+  Array output read in RHS: 1 access(es)
+  Array indices read in RHS: 1 access(es)
+
+Analyzing math functions in statement 2 in block 0:
+  Processing cache access for stmt 2 in block 0
+  Array input read(1) in stmt 2 of block 0: 1*L1 access (read-only array)
+  Array output read(1) in stmt 2 of block 0: 1*L2 access (read-write array)
+  Array indices read(1) in stmt 2 of block 0: 1*L2 access (read-write array)
+  Stmt 2 in block 0 calculated cost: 3.00 ns with 1 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array output write in output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 2 access(es)
+  Array output read in RHS: 2 access(es)
+
+Analyzing math functions in statement 3 in block 0:
+  Processing cache access for stmt 3 in block 0
+  Array input read(2) in stmt 3 of block 0: 2*L1 access (read-only array)
+  Array output read(2) in stmt 3 of block 0: 2*L2 access (read-write array)
+  Stmt 3 in block 0 calculated cost: 4.00 ns with 2 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array indices write in indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 1 access(es)
+  Array output read in RHS: 1 access(es)
+  Array indices read in RHS: 1 access(es)
+
+Analyzing math functions in statement 4 in block 0:
+  Processing cache access for stmt 4 in block 0
+  Array input read(1) in stmt 4 of block 0: 1*L1 access (read-only array)
+  Array output read(1) in stmt 4 of block 0: 1*L2 access (read-write array)
+  Array indices read(1) in stmt 4 of block 0: 1*L2 access (read-write array)
+  Stmt 4 in block 0 calculated cost: 3.00 ns with 1 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array output write in output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 2 access(es)
+  Array output read in RHS: 2 access(es)
+
+Analyzing math functions in statement 5 in block 0:
+  Processing cache access for stmt 5 in block 0
+  Array input read(2) in stmt 5 of block 0: 2*L1 access (read-only array)
+  Array output read(2) in stmt 5 of block 0: 2*L2 access (read-write array)
+  Stmt 5 in block 0 calculated cost: 4.00 ns with 2 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array indices write in indices[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 1 access(es)
+  Array output read in RHS: 1 access(es)
+  Array indices read in RHS: 1 access(es)
+
+Analyzing math functions in statement 6 in block 0:
+  Processing cache access for stmt 6 in block 0
+  Array input read(1) in stmt 6 of block 0: 1*L1 access (read-only array)
+  Array output read(1) in stmt 6 of block 0: 1*L2 access (read-write array)
+  Array indices read(1) in stmt 6 of block 0: 1*L2 access (read-write array)
+  Stmt 6 in block 0 calculated cost: 3.00 ns with 1 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+  Array output write in output[(((4096 * t9) + (512 * t11)) + (64 * t13)) + t15]: 1 access
+  Array input read in RHS: 2 access(es)
+  Array output read in RHS: 2 access(es)
+
+Analyzing math functions in statement 7 in block 0:
+  Processing cache access for stmt 7 in block 0
+  Array input read(2) in stmt 7 of block 0: 2*L1 access (read-only array)
+  Array output read(2) in stmt 7 of block 0: 2*L2 access (read-write array)
+  Stmt 7 in block 0 calculated cost: 4.00 ns with 2 L1, 2 L2
+  Operations: 0 adds, 0 subs, 0 muls, 0 divs
+Found 8 computation statements in block 0
+Array output in block 0: 9 reads, 4 writes, cache type: L2 (read-write array)
+Array input in block 0: 10 reads, 0 writes, cache type: L1 (read-only array)
+Array indices in block 0: 3 reads, 4 writes, cache type: L2 (read-write array)
+Operations in block 0:
+
+=== Determining Loop Variables for Each Statement ===
+  Found loop variable t9 (mapped to t9_b0) in statement 0 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 0 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 0 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 0 in block 0
+Statement 0 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 0 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 1 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 1 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 1 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 1 in block 0
+Statement 1 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 1 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 2 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 2 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 2 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 2 in block 0
+Statement 2 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 2 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 3 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 3 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 3 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 3 in block 0
+Statement 3 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 3 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 4 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 4 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 4 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 4 in block 0
+Statement 4 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 4 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 5 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 5 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 5 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 5 in block 0
+Statement 5 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 5 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 6 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 6 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 6 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 6 in block 0
+Statement 6 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 6 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+  Found loop variable t9 (mapped to t9_b0) in statement 7 in block 0
+  Found loop variable t11 (mapped to t11_b0) in statement 7 in block 0
+  Found loop variable t13 (mapped to t13_b0) in statement 7 in block 0
+  Found loop variable t15 (mapped to t15_b0) in statement 7 in block 0
+Statement 7 in block 0: Block contains nested loops - Consider for tiling
+  Loop variables for statement 7 in block 0: t9_b0, t11_b0, t13_b0, t15_b0
+
+=== Categorizing Arrays for Tiling ===
+Array output is used in multi-loop statements - will generate constraints
+Array input is used in multi-loop statements - will generate constraints
+Array indices is used in multi-loop statements - will generate constraints
+
+Arrays used ONLY in single/no loop contexts (will skip constraints): set()
+Arrays used in multi-loop statements (will generate constraints): {'indices', 'output', 'input'}

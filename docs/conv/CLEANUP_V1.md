@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Removal of defective private Pluto v1 — 2026-10-27
 
 Completed at the user's request. Deleted 21,881 files, 1,418,050,711 apparent bytes (about 1.42 GB); allocated file blocks totalled 1,332,793,344 bytes before deletion. This is an inventory, not a filesystem free-space measurement. Exact deletion list: [cleanup_v1.json](../../results/conv/cleanup_v1.json).

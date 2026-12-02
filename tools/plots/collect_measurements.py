@@ -57,7 +57,7 @@ def read(rel):
 
 
 # 1. conv1_2 / conv2_2 forward, per image (N=1): 200/100-kernel unroll suites, NCHW / FLAT / NCHWc
-rel = 'results/conv/fpga/results/latest_kernel_measurements.csv'
+rel = 'results/pluto_unroll_flow/conv/fpga/results/latest_kernel_measurements.csv'
 for r in read(rel):
     if r['result'] == 'SKIP':
         continue
@@ -77,14 +77,14 @@ for r in read(rel):
     add(r['layer'], 'fwd', r['bitstream'], layout, 'direct', r['kernel'], status_of(r['result']),
         vals[0] if vals else '', 'fwd_unroll_suite', rel, schedule=r['kernel'].rsplit('_', 1)[1], factors=fac,
         batch=1)
-rel = 'results/conv/fpga/results/kernel_timeouts.csv'
+rel = 'results/pluto_unroll_flow/conv/fpga/results/kernel_timeouts.csv'
 for r in read(rel):
     fam, layer = r['binary'].split('_')[0], '_'.join(r['binary'].split('_')[1:3])
     add(layer, 'fwd', r['bitstream'], LAY[fam], 'direct', r['kernel'], 'TIMEOUT', '', 'fwd_unroll_suite', rel,
         schedule=r['kernel'].rsplit('_', 1)[1], batch=1)
 
 # 2. conv1_2 / conv2_2 dInput N=32 exhaustive (totals include pad / compaction)
-rel = 'results/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'
+rel = 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'
 for r in read(rel):
     add(r['layer'], 'dIn', r['tag'], LAY[r['layout']], r.get('implementation') or 'direct', r['name'],
         status_of(r['status']), r['cycles'], 'dinput_n32_exhaustive', r['metadata'],
@@ -92,7 +92,7 @@ for r in read(rel):
         factors={k: int(r[k]) for k in ('Un', 'Uc', 'Uh', 'Uw') if r[k]}, registers=r['registers'])
 
 # 3. conv1_2 / conv2_2 dWeights N=32 exhaustive (direct sl / sl_pipe / ld, im2col+GEMM)
-rel = 'results/conv/fpga/dweights_n32_exhaustive/measurements_total.csv'
+rel = 'results/patched_pluto_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv'
 for r in read(rel):
     add(r['layer'], 'dW', r['tag'], LAY[r['layout']], r['implementation'], r['name'], status_of(r['status']),
         r['cycles'], 'dweights_n32_exhaustive', r['metadata'], schedule=r['schedule'], lmul=int(r['lmul']),
@@ -100,7 +100,7 @@ for r in read(rel):
 
 # 4. conv1_1 / conv2_1 (TileMind tile sizes + register unrolls), N=32, all layouts and passes.
 #    Board runs: group_sweep (4 kernels/image) -> single_sweep -> next_stages; the latest run wins.
-FC = W / 'conv/flat_correction'
+FC = W / 'conv/flat_compaction_exploration'
 latest = {}
 def tm_runs():
     for f in sorted(FC.glob('group_sweep/*/board_run/status.json')):
@@ -134,7 +134,7 @@ for (case, arch, variant), (prio, row, st, cyc, ev) in latest.items():
         registers=row.get('registers_reserved', ''))
 
 # 5. NCHW dWeights implementations for all four conv layers (median of repeats)
-DW = 'conv/minivggnet/_shared/dweights'
+DW = 'conv/tilemind_flow/minivggnet/_shared/dweights'
 def med_runs(rel, key, *, impl_of, variant_of):
     groups = defaultdict(list)
     for r in read(rel):
@@ -164,8 +164,8 @@ for sub, impl in (('gather_comparison', None), ('packed_tiled', 'packed_tiled'),
              variant_of=lambda r: f"{r['implementation']}_m{r['lmul']}_rows{r['rows']}")
 
 # 6. FC1 / FC2: forward, dWeights, update (vector_aware / cache_first policies), dInput (+ReLU5) of FC1
-rel = 'fc/minivggnet/fpga_single_sweep/board_runs/measurements.csv'
-binm = {b['task_id']: b for b in read('fc/minivggnet/fpga_single_sweep/binaries.csv')}
+rel = 'fc/tilemind_flow/minivggnet/fpga_single_sweep/board_runs/measurements.csv'
+binm = {b['task_id']: b for b in read('fc/tilemind_flow/minivggnet/fpga_single_sweep/binaries.csv')}
 for r in read(rel):
     b = binm[r['task_id']]
     op = {'fwd': 'fwd', 'dweights': 'dW', 'update': 'update'}[r['operation']]
@@ -175,7 +175,7 @@ for r in read(rel):
     add(r['layer'], op, r['bitstream'], 'NC', r['policy'] or 'pluto_tiled', var, status_of(r['result']), r['cycles'],
         'fc_single_sweep', rel, schedule='' if op == 'update' else var.rsplit('_', 1)[1], lmul=int(b['lmul']),
         factors={k: int(n) for k, n in re.findall(r'_(u[a-z]+)(\d+)', '_' + var)})
-rel = 'results/fc/fc1_dinput_relu_fpga/measurements.csv'
+rel = 'results/tilemind_flow/fc/fc1_dinput_relu_fpga/measurements.csv'
 for r in read(rel):
     add('fc1', 'dIn', r['bitstream'], {'nontransposed': 'W non-transposed', 'transposed': 'W transposed'}[r['layout']],
         'simple' if r['kernel'] == 'simple' else 'pluto_tiled', r['kernel'], status_of(r['result']), r['cycles'],
@@ -184,9 +184,9 @@ for r in read(rel):
 
 # 7. MaxPool forward / backward (simple + unrolled), incl. fused layout conversion
 POOL_LAY = {'NCHW': 'NCHW', 'NHWC': 'NHWC', 'NCHW_to_NHWC': 'NCHW→NHWC', 'NHWC_to_NCHW': 'NHWC→NCHW'}
-for rel, op in (('experiments/operators/maxpool_forward_20261117/board_grouped/measurements.csv', 'fwd'),
-                ('experiments/operators/maxpool_forward_20261117/board_simple/measurements.csv', 'fwd'),
-                ('experiments/operators/maxpool_backward_20261118/board_runs/measurements.csv', 'bwd')):
+for rel, op in (('experiments/tilemind_flow/operators/maxpool_forward_20261117/board_grouped/measurements.csv', 'fwd'),
+                ('experiments/tilemind_flow/operators/maxpool_forward_20261117/board_simple/measurements.csv', 'fwd'),
+                ('experiments/tilemind_flow/operators/maxpool_backward_20261118/board_runs/measurements.csv', 'bwd')):
     for r in read(rel):
         m = re.match(r'(pool\d)_(NCHW_to_NHWC|NHWC_to_NCHW|NCHW|NHWC)(_backward)?$', r['layer'])
         fac = json.loads(r['factors'] or '{}')
@@ -195,7 +195,7 @@ for rel, op in (('experiments/operators/maxpool_forward_20261117/board_grouped/m
             'maxpool_' + op, rel, lmul=int(r['lmul']), factors=fac)
 
 # 8. BatchNorm NCHW / NC (seed-aligned operators, simple + unrolled; bit-exact check -> NUMERICAL_FAIL = rounding)
-rel = 'experiments/operators/bn_seed_alignment_20261118/board_runs/measurements.csv'
+rel = 'experiments/tilemind_flow/operators/bn_seed_alignment_20261118/board_runs/measurements.csv'
 for r in read(rel):
     m = re.match(r'(bn1_bn2|bn3_bn4|bn5)_(NCHW|NC)_(training_forward|forward|backward_full)', r['layer'])
     fac = json.loads(r['factors'] or '{}')
@@ -203,7 +203,7 @@ for r in read(rel):
     add(m.group(1), 'bwd' if 'backward' in m.group(3) else 'fwd', r['bitstream'], m.group(2), r['kind'], var,
         status_of(r['result']), r['cycles'], 'bn_seed_alignment', rel, lmul=int(r['lmul']), factors=fac)
 #    Older register sweep (2026-11-17): the only NHWC BatchNorm, softmax+CE; simple kernels only
-rel = 'experiments/operators/fpga_register_sweep_20261117/board_simple/measurements.csv'
+rel = 'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/board_simple/measurements.csv'
 for r in read(rel):
     m = re.match(r'(bn1|bn3|bn5)_(NCHW|NHWC|NC)_(training|backward_full)$', r['layer'])
     if m:
@@ -216,7 +216,7 @@ for r in read(rel):
             status_of(r['result']), r['cycles'], 'register_sweep_20261117', rel, lmul=1)
 
 #    Hand-written softmax + cross-entropy loss (2026-11-17), the kernel used by the end-to-end network
-rel = 'experiments/operators/softmax_manual_20261117/board_measurement_b4550c07/measurements.csv'
+rel = 'experiments/tilemind_flow/operators/softmax_manual_20261117/board_measurement_b4550c07/measurements.csv'
 for r in read(rel):
     add('softmax', 'fwd', r['bitstream'], 'NC', 'manual (softmax+CE)', 'manual', status_of(r['result']), r['cycles'],
         'softmax_manual_20261117', rel, lmul=1)

@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor,as_completed
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 def load(name,p):
  spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);sys.modules[name]=m;spec.loader.exec_module(m);return m
-b=load('untiled_dense_builder',ROOT/'experiments/operators/fpga_register_sweep_20261117/prepare.py')
+b=load('untiled_dense_builder',ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/prepare.py')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def main():
@@ -39,7 +39,7 @@ def main():
   job['vlen']=min(a['vlen'] for a in job['aliases'])
  save(HERE/('jobs_'+Path(args.plan).stem.lower()+'.json'),jobs)
  a=argparse.Namespace(ara_root=Path('/home/smitropoulos/ara_alnet'))
- a.llvm=a.ara_root/'install/riscv-llvm/bin';a.cc=a.llvm/'clang';a.fpga_runtime=ROOT/'conv/tilemind_prepared_20261113/runtime';a.spike_runtime=Path('/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime');a.out_dir=ROOT/'artifacts/operators/fpga_register_sweep_20261117';a.out_dir.mkdir(parents=True,exist_ok=True)
+ a.llvm=a.ara_root/'install/riscv-llvm/bin';a.cc=a.llvm/'clang';a.fpga_runtime=ROOT/'tools/fpga/runtime';a.spike_runtime=Path('/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime');a.out_dir=ROOT/'artifacts/operators/fpga_register_sweep_20261117';a.out_dir.mkdir(parents=True,exist_ok=True)
  a.runtime_hashes={str(p):sha(p) for folder in (a.fpga_runtime,a.spike_runtime) for p in folder.rglob('*') if p.is_file()}
  os.environ['PATH']=str(a.ara_root/'install/riscv-isa-sim/bin')+os.pathsep+os.environ.get('PATH','')
  a.lp64_objects,a.lp64_manifest=b.lp64.build(a,a.out_dir)

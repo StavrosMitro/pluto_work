@@ -12,7 +12,7 @@ import sympy as sp
 from fusion import inventory, scop_source, model_for, run as fusion_flow
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('four_fusion_run', ROOT/'experiments/fusion/four_variants_20261116/run.py')
+spec = importlib.util.spec_from_file_location('four_fusion_run', ROOT/'experiments/tilemind_flow/fusion/four_variants_20261116/run.py')
 four = importlib.util.module_from_spec(spec); spec.loader.exec_module(four)
 
 SOURCE = '''float A[2][8], O[2][8]; int P[2][8];

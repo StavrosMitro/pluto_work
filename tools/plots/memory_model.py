@@ -11,7 +11,7 @@ depends on (layer, op, layout, algorithm). Sizes follow the harness declarations
   * conv: padded input (H+2)(W+2); FLAT input (H+2)(W+2)+2 per channel, FLAT output stream H(W+2) per channel
     followed by compaction into the dense tensor; weights K*C*3*3
   * dW direct_gather: uint32 byte-offset LUT 4*H*W*C*9; packed_tiled: A/B/partial scratch
-    (conv/minivggnet/_shared/dweights/packed_tiled/memory_accounting.json, pure algorithm, without the unused LUT
+    (conv/tilemind_flow/minivggnet/_shared/dweights/packed_tiled/memory_accounting.json, pure algorithm, without the unused LUT
     that the shared benchmark driver keeps); packed_full_batch: A+B+partial over the whole batch (README there);
     im2col_gemm: workspace from the im2col metadata.json (source slab, packed dY, im2col panel, partial)
   * pool: int32 argmax index per output element; BN: x_norm kept for backward, per-channel statistics
@@ -34,14 +34,14 @@ ROLES = ['input', 'padded / expanded copy', 'weights', 'output', 'output stream 
          'algorithm workspace', 'indices / statistics']
 
 _acc = {r['layer']: r for r in json.loads(
-    (W / 'conv/minivggnet/_shared/dweights/packed_tiled/memory_accounting.json').read_text())['rows']}
+    (W / 'conv/tilemind_flow/minivggnet/_shared/dweights/packed_tiled/memory_accounting.json').read_text())['rows']}
 _FULL_BATCH = {'conv1_2': 41_981_056, 'conv2_2': 21_121_280}  # packed_full_batch/README.md (A+B+partial)
 
 
 def _im2col(layer, layout):
-    p = W / f'conv/minivggnet/{layer}/dWeights/{layout}/implementations/im2col_gemm/n32_fp32/e32/metadata.json'
+    p = W / f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/{layout}/history/im2col_gemm/n32_fp32/e32/metadata.json'
     if not p.exists():
-        p = W / f'conv/minivggnet/{layer}/dWeights/NCHW/implementations/im2col_gemm/n32_fp32/e32/metadata.json'
+        p = W / f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/NCHW/history/im2col_gemm/n32_fp32/e32/metadata.json'
     ws = json.loads(p.read_text())['workspace']
     return [('algorithm workspace', 'im2col source slab', ws['source_slab']),
             ('algorithm workspace', 'packed dY panel', ws['packed_gradient']),

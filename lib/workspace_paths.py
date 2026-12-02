@@ -62,7 +62,10 @@ def resource(value):
             relative = remainder
     # The historical keys are data identifiers, not directories kept on disk.
     if relative.startswith(('tss/',)) or relative.split('/')[0] in catalog['old_root_files'] or (
-        relative.startswith(('conv/', 'fc/')) and not relative.startswith(('conv/minivggnet/', 'conv/resnet18/', 'fc/minivggnet/'))
+        relative.startswith(('conv/', 'fc/')) and not relative.startswith(('conv/minivggnet/', 'conv/resnet18/', 'fc/minivggnet/',
+                                                                           # 2026-12-02: current per-flow layout (not historical names)
+                                                                           'conv/tilemind_flow/', 'conv/pluto_unroll_flow/',
+                                                                           'conv/patched_pluto_flow/', 'fc/tilemind_flow/'))
     ):
         relative = _prefix(relative, catalog['historical'])
     seen = set()

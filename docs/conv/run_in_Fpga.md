@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # FPGA run cheatsheet — Cheshire + CVA6 + Ara on ZCU102
 
 > Historical low-level instructions from2026-09-02, including an older bitstream.

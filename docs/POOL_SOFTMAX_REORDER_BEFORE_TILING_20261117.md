@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Pooling και Softmax: loop reordering → axis discovery → tiling
 
 > Ιστορικό report προηγούμενης revision. Για τη σημερινή διαδικασία, τα χειρόγραφα simple και τις εντολές validation/FPGA, βλ. [τον τρέχοντα οδηγό](OPERATORS_PLUTO_TILEMIND_RVV_FPGA_FLOW.md). Τα παρακάτω αποτελέσματα αφορούν εκείνη τη revision.

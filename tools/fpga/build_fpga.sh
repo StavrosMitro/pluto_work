@@ -38,7 +38,7 @@ export -f ws_path ws_group 2>/dev/null || true
 set -eu
 
 HERE="$WORKSPACE/tools/fpga"
-CONV="$WORKSPACE/conv/minivggnet/_shared"
+CONV="$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared"
 ARA="${ARA:-$HOME/ara}"
 A="$ARA/apps"
 export CC="$ARA/install/riscv-llvm/bin/clang"
@@ -46,7 +46,7 @@ OBJCOPY="$ARA/install/riscv-llvm/bin/llvm-objcopy"
 SEW="${SEW:-32}"
 REQUESTED=("$@")
 AVAILABLE="flat_conv1_2 flat_conv1_2_200 nchw_conv1_2 nchw_conv1_2_200 flat_conv2_2_100 nchw_conv2_2_100 nchwc_diag"
-for kdir in "$WORKSPACE/conv/minivggnet/"conv*/fwd/NCHWc/implementations/register_blocked/B*/; do
+for kdir in "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/"conv*/fwd/NCHWc/history/register_blocked/B*/; do
   AVAILABLE="$AVAILABLE nchwc_$(ws_group "$kdir")"
 done
 if [ "${1:-}" = --list-targets ]; then
@@ -55,7 +55,7 @@ if [ "${1:-}" = --list-targets ]; then
 fi
 if [ "${1:-}" = --check-paths ]; then
   for layout in FLAT NCHW NCHWc; do
-    test -f "$WORKSPACE/conv/minivggnet/_shared/fwd/$layout/main.c"
+    test -f "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/$layout/main.c"
   done
   python3 "$HERE/select_measurements.py" --check
   printf 'Canonical FPGA source paths and frozen selections: PASS\n'
@@ -110,10 +110,10 @@ build() { # $1 = name, $2 = extra -D flags, $3.. = source files and folders
   echo "built bin/$name.fpga.bin ($(stat -c %s "$(ws_path "$WORKSPACE/experiments/fpga/bin/$name.fpga.bin")") bytes, $(ls "$obj"/*.o | wc -l) objects)"
 }
 
-D="$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT"
-build flat_conv1_2 "" "$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT/main.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT/kernels.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT/kernels_pluto.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT/kernels" "$WORKSPACE/conv/minivggnet/_shared/fwd/FLAT/kernels_pluto"
-N="$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW"
-build nchw_conv1_2 "" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW/main.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW/kernels.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW/kernels_pluto.c" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW/kernels" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHW/kernels_pluto"
+D="$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT"
+build flat_conv1_2 "" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT/main.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT/kernels.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT/kernels_pluto.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT/kernels" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/FLAT/kernels_pluto"
+N="$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW"
+build nchw_conv1_2 "" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW/main.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW/kernels.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW/kernels_pluto.c" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW/kernels" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHW/kernels_pluto"
 if [ "${#REQUESTED[@]}" -eq 0 ] || [[ " ${REQUESTED[*]} " == *"_200 "* ]]; then
   python3 "$WORKSPACE/tools/fpga/select_measurements.py" --check
   for family in flat nchw; do
@@ -128,10 +128,10 @@ if [ "${#REQUESTED[@]}" -eq 0 ] || [[ " ${REQUESTED[*]} " == *"_200 "* ]]; then
   done
 fi
 for family in flat nchw; do
-  layer_dir="$(ws_path "$WORKSPACE/experiments/fpga/layers/conv2_2/$family")"
+  layer_dir="$(ws_path "$WORKSPACE/experiments/pluto_unroll_flow/fpga/layers/conv2_2/$family")"
   if [ -f "$layer_dir/manifest.json" ]; then
     if [ "${#REQUESTED[@]}" -eq 0 ] || [[ " ${REQUESTED[*]} " == *" ${family}_conv2_2_100 "* ]]; then
-      python3 - "$WORKSPACE/experiments/fpga/layers/conv2_2" "$family" <<'VALIDATE_HOST'
+      python3 - "$WORKSPACE/experiments/pluto_unroll_flow/fpga/layers/conv2_2" "$family" <<'VALIDATE_HOST'
 import hashlib,json,pathlib,sys
 root=pathlib.Path(sys.argv[1]);family=sys.argv[2]
 manifest=root/family/'manifest.json'
@@ -143,17 +143,17 @@ VALIDATE_HOST
       "$layer_dir/kernels.c" "$layer_dir/kernels_pluto.c" "$layer_dir/kernels"
   fi
 done
-C="$WORKSPACE/conv/minivggnet/_shared/fwd/NCHWc"
-for kdir in "$WORKSPACE/conv/minivggnet/"conv*/fwd/NCHWc/implementations/register_blocked/B*/; do
+C="$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHWc"
+for kdir in "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/"conv*/fwd/NCHWc/history/register_blocked/B*/; do
   group="$(ws_group "$kdir")"; layer="${group%_B*}"; blk="${group##*_B}"
   case "$layer" in
     conv1_2) shape="-DLC=32 -DLK=32 -DLP=32 -DLQ=32 -DREF_CHECKSUM=-6895" ;;
     conv2_2) shape="-DLC=64 -DLK=64 -DLP=16 -DLQ=16 -DREF_CHECKSUM=-1477" ;;
   esac
-  build "nchwc_$group" "$shape -DBLK=$blk" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHWc/main.c" "$kdir"
+  build "nchwc_$group" "$shape -DBLK=$blk" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHWc/main.c" "$kdir"
 done
 # NCHWc diagnosis (nchwc/diag/diag.c): single vector operations, every LMUL and vl.
-build nchwc_diag "" "$WORKSPACE/conv/minivggnet/_shared/fwd/NCHWc/diag/diag.c"
+build nchwc_diag "" "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/fwd/NCHWc/diag/diag.c"
 # No double-precision instruction may be in a binary (the hardware has no D).
 for e in "$WORKSPACE/experiments/fpga/bin/"*.elf; do
   n=$("$ARA/install/riscv-llvm/bin/llvm-objdump" --mattr=+v,+d -d "$e" |

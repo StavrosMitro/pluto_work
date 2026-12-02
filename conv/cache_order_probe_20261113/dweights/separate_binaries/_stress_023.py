@@ -1,6 +1,6 @@
 import sys,json,subprocess,hashlib,re,tarfile,fcntl
 from pathlib import Path
-ROOT=Path('/home/stavros/pluto_work');BASE=Path('/home/stavros/pluto_work/conv/flat_correction');HERE=Path(__file__).resolve().parent;OUT=HERE/'stress_100/run_023';OUT.mkdir(exist_ok=True)
+ROOT=Path('/home/stavros/pluto_work');BASE=Path('/home/stavros/pluto_work/conv/flat_compaction_exploration');HERE=Path(__file__).resolve().parent;OUT=HERE/'stress_100/run_023';OUT.mkdir(exist_ok=True)
 sys.path.insert(0,str(BASE));import retry_split_incomplete as io
 io.mark=lambda t:'echo; echo "'+t[:len(t)//2]+'""'+t[len(t)//2:]+'"'
 def step(c,t=30):return io.step('echo; '+c,t)

@@ -13,12 +13,14 @@ import workspace_paths as paths
 class WorkspacePathsTests(unittest.TestCase):
     def test_real_source_location(self):
         p = ROOT / 'conv/minivggnet/_shared/dinput/prepare.py'
-        self.assertEqual(paths.resource(p), p)
+        real = ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py'
+        self.assertEqual(paths.resource(p), real)
+        self.assertTrue(real.is_file())
         self.assertIs(type(paths.resource(p)), type(Path()))
 
     def test_retained_manifest_reference(self):
         self.assertEqual(paths.resource(ROOT / 'conv/dinput/prepare.py'),
-                         ROOT / 'conv/minivggnet/_shared/dinput/prepare.py')
+                         ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py')
 
     def test_shared_helper_is_resolved_without_a_link(self):
         self.assertEqual(paths.resource(ROOT / 'conv/minivggnet/_shared/input_stationary/ir.py'),
@@ -27,11 +29,11 @@ class WorkspacePathsTests(unittest.TestCase):
     def test_archived_coroni_checkout_prefix(self):
         archived = Path('/home/remote/build/project/conv/dinput/prepare.py')
         self.assertEqual(paths.resource(archived),
-                         ROOT / 'conv/minivggnet/_shared/dinput/prepare.py')
+                         ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py')
 
     def test_collection_case(self):
         requested = ROOT / 'conv/minivggnet/_shared/dinput/scalar/nchw_conv1_2_n32/input.c'
-        expected = ROOT / 'conv/minivggnet/conv1_2/dInput/NCHW/implementations/scalar/n32_fp32/input.c'
+        expected = ROOT / 'conv/patched_pluto_flow/minivggnet/conv1_2/dInput/NCHW/scalar/input.c'
         self.assertEqual(paths.resource(requested), expected)
         self.assertTrue(expected.is_file())
 
@@ -53,10 +55,10 @@ class WorkspacePathsTests(unittest.TestCase):
         self.assertEqual(out, 'ok\n')
 
     def test_collections_can_be_enumerated(self):
-        base = ROOT / 'conv/minivggnet/_shared/fwd/NCHWc/kernels'
-        groups = [p for p in paths.glob_paths(base, '*_B*') if p.is_dir()]
+        base = ROOT / 'conv/pluto_unroll_flow/minivggnet'
+        groups = [p for p in base.glob('conv*/fwd/NCHWc/history/register_blocked/B*') if p.is_dir()]
         self.assertEqual(len(groups), 7)
-        self.assertTrue(all('implementations/register_blocked/B' in str(p) for p in groups))
+        self.assertTrue(all('history/register_blocked/B' in str(p) for p in groups))
 
     def test_old_directories_are_absent(self):
         for name in ['.compat','conv/dinput','conv/dweights','conv/fpga','tss','measurements']:

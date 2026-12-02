@@ -1,14 +1,14 @@
 # docs
 
-[Workspace](../README.md) · [Πάνω](../)
+[Workspace](../README.md)
 
-- [conv/](conv/)
-- [Fusion handoff για νέο agent: πλήρης κατάσταση, artifacts, evidence audit και επόμενα βήματα](FUSION_HANDOFF_20261116.md)
-- [Forward fusion: ReLU, spatial BN, vectorization, tiling και register blocking](FORWARD_FUSION.md)
-- [Δίκαιες FPGA μετρήσεις: total, singles, cache/reset και επαναμετρήσεις](conv/FAIR_MEASUREMENTS.md)
-- [FLAT split: NP2 slide bug, διάγνωση και tests](conv/FLAT_SPLIT_NP2_BUG.md)
-- [PLUTO_CHEATSHEET.md](PLUTO_CHEATSHEET.md)
-- [Pluto χωρίς `--identity`: skew, band και `--determine-tile-size` (2026-11-28)](PLUTO_NO_IDENTITY_20261128.md)
-- [RESTRUCTURE.md](RESTRUCTURE.md)
+Τρέχοντα:
+- [Εκτέλεση στο ZCU102 από τον coroni](FPGA_ON_CORONI.md) (2026-12-01)
+- [Pluto χωρίς `--identity`: skew, band, `--coeff-bound`, `--determine-tile-size`](PLUTO_NO_IDENTITY_20261128.md)
+- [Δίκαιες FPGA μετρήσεις: πρωτόκολλο](conv/FAIR_MEASUREMENTS.md)
 
-- [Τρέχουσα ροή operators: scalar → Pluto → TileMind → RVV → FPGA](OPERATORS_PLUTO_TILEMIND_RVV_FPGA_FLOW.md)
+Παλιά (πριν την αναδιοργάνωση της 2026-12-02· έχουν σημείωση στην αρχή):
+- [conv/](conv/): σχέδια, αποτελέσματα, εντολές Pluto, FLAT NP2 bug, layouts, tiles/unroll
+- Fusion: [handoff](FUSION_HANDOFF_20261116.md), [plan](FUSION_EXPERIMENT_PLAN_20261116.md), [forward fusion](FORWARD_FUSION.md), [reviews](FUSION_TILING_AND_RVV_REVIEW_20261116.md)
+- Operators: [flow με TileMind](OPERATORS_PLUTO_TILEMIND_RVV_FPGA_FLOW.md), [pooling/softmax](POOL_SOFTMAX_REORDER_BEFORE_TILING_20261117.md), [vggnet operators](VGGNET_OPERATORS_TILING_RVV_20261116.md)
+- [PLUTO_CHEATSHEET.md](PLUTO_CHEATSHEET.md), [RESTRUCTURE.md](RESTRUCTURE.md) (η αναδιοργάνωση της 11/11)

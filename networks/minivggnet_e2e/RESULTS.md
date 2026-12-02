@@ -1,3 +1,5 @@
+> **Σημείωση 2026-12-02:** το περιεχόμενο ισχύει, αλλά οι διαδρομές άλλαξαν με την αναδιοργάνωση (δες [README](../../README.md) και `.restructure/moves_20261202.tsv`).
+
 # End-to-end MiniVGGNet, batch 32: Spike results
 
 FPGA flavor, code comparison and timeout estimate: [FPGA_BUILD.md](FPGA_BUILD.md).

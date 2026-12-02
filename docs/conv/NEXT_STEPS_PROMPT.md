@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 ## LATEST — stride-2 NHWC Pluto tile.sizes pipeline READY (2026-11-05)
 
 Read nhwc_s2/README.md, nhwc_s2/BOARD_RUNS.md and ../todo/nhwc_s2_prompt.md first.

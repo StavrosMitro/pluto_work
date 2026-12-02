@@ -1,0 +1,27 @@
+{
+  "identity": "softmax_NC_cross_entropy_backward",
+  "stage": "host",
+  "source": "operators/minivggnet/standalone_20261116/softmax/NC/cross_entropy_backward/host_model.c",
+  "source_sha256": "4cfefeabf5490ab06755452540b20618a00049cf1a116767c0e22ff545171dbb",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "58cf6d0dd1eb4abc699f7a9ef579f6638cf04443579614e4ce63936c7698c992"
+}

@@ -1,3 +1,5 @@
+> **Σημείωση 2026-12-02:** το περιεχόμενο ισχύει, αλλά οι διαδρομές άλλαξαν με την αναδιοργάνωση (δες [README](../../README.md) και `.restructure/moves_20261202.tsv`).
+
 # minivggnet_e2e: ολόκληρο το MiniVGGNet (batch 32, ένα forward + ένα backward) με τα μετρημένα kernels
 
 Σχέδιο και αποφάσεις: [todo/e2e_minivggnet.md](../../todo/e2e_minivggnet.md). Αποτελέσματα: [RESULTS.md](RESULTS.md), `results.csv`.

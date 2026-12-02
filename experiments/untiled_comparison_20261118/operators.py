@@ -2,7 +2,7 @@
 from pathlib import Path
 import re,json,hashlib,importlib.util
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
-SWEEP=ROOT/'experiments/operators/fpga_register_sweep_20261117'
+SWEEP=ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load(name,path):
  spec=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
@@ -73,11 +73,11 @@ def main():
  for p in (SWEEP/'inputs').glob('jobs*pool*.json'):
   if p.name not in ['jobs_maxpool_forward.json','jobs_maxpool_backward.json']:alljobs+=json.loads(p.read_text())
  bysource={a['source']:job for job in alljobs for a in job['aliases']}
- forward=load('untiled_pool_forward',ROOT/'experiments/operators/maxpool_forward_20261117/unroll.py')
- backward=load('untiled_pool_backward',ROOT/'experiments/operators/maxpool_backward_20261118/unroll.py')
+ forward=load('untiled_pool_forward',ROOT/'experiments/tilemind_flow/operators/maxpool_forward_20261117/unroll.py')
+ backward=load('untiled_pool_backward',ROOT/'experiments/tilemind_flow/operators/maxpool_backward_20261118/unroll.py')
  catalogues={}
  for family,suite in [('pool_forward','maxpool_forward_20261117'),('pool_backward','maxpool_backward_20261118')]:
-  catalogues[family]={r['source']:r for r in json.loads((ROOT/'experiments/operators'/suite/'UNROLL_CATALOGUE.json').read_text())}
+  catalogues[family]={r['source']:r for r in json.loads((ROOT/'experiments/tilemind_flow/operators'/suite/'UNROLL_CATALOGUE.json').read_text())}
  plans=[];jobs=[];seen={}
  for x in selected:
   if x['family'] not in ('pool_forward','pool_backward','bn'):continue

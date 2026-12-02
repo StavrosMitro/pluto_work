@@ -1,0 +1,85 @@
+{
+  "layer": "pool1",
+  "layout": "NHWC",
+  "channels": 32,
+  "height": 32,
+  "batch": 32,
+  "function": "mp_pool1_nhwc_batch32",
+  "extents": {
+    "n": 32,
+    "c": 32,
+    "out_y": 16,
+    "out_x": 16
+  },
+  "input_elements": 1048576,
+  "output_elements": 262144,
+  "indices_elements": 262144,
+  "whole_batch_bytes": 6291456,
+  "scalar_reference": "operators/minivggnet/maxpool/forward/NHWC/scalar.c",
+  "reference_sha256": "a04e71a16d95e5d07e2609db546c737941ac6153f8cf48f865e7d51418d5dd9e",
+  "source": "operators/minivggnet/maxpool/forward/pool1/NHWC/pluto_input.c",
+  "source_sha256": "4177acf82edb553de770300228b62117d11e98571d9d5f155ae2831aa288e9bb",
+  "flow": "experiments/operators/maxpool_forward_20261117/pool1/NHWC/flow",
+  "rvv_generated": true,
+  "fpga_executed": false,
+  "cache_budget_bytes": 2097152,
+  "cache_levels": 1,
+  "scalar_l1_tiling": false,
+  "band_original_axes": [
+    "n",
+    "out_y",
+    "out_x",
+    "c"
+  ],
+  "tiles": [
+    8,
+    16,
+    16,
+    32
+  ],
+  "tile_footprint_bytes": 1572864,
+  "vector_axis": "c",
+  "vector_axis_origin": "Pluto pragma",
+  "outputs": "Maximum value and local 2x2 int32 argmax",
+  "selection_order": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "strict_comparison": true,
+  "validation": "PASS: 8 datasets, bitwise values and exact indices",
+  "formatter": "/home/stavros/ara/install/riscv-llvm/bin/clang-format",
+  "exports": {
+    "reordered.c": {
+      "source": "experiments/operators/maxpool_forward_20261117/pool1/NHWC/flow/probe/scheduled.c",
+      "source_sha256": "43a882a4556e952058ebab311ea027ea446966e45571aadd76df82fef1f48dba",
+      "formatted_sha256": "069812e6dfe7292481d80548c7de834dd97e66bc63bded5d5c20d9b935c8935f"
+    },
+    "tiled.c": {
+      "source": "experiments/operators/maxpool_forward_20261117/pool1/NHWC/flow/pluto/out.c",
+      "source_sha256": "ad0527f0dabf833fab41ae5a10f23e4aafc15597663cc11801315f8c68779c01",
+      "formatted_sha256": "83c4fbfc61e60a9a6a30d0d258aabc4243726dbea9adbe813c826f21edad3037"
+    }
+  },
+  "rvv_source": "simple.c",
+  "simple_sha256": "cd71c97a18575d3a688f384e22a7a89101ef724ea4b74649e098e2580f3acf8d",
+  "rvv_validation": {
+    "status": "PASS",
+    "datasets": 8,
+    "vlens": [
+      128,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "abis": [
+      "lp64d",
+      "lp64"
+    ],
+    "bitwise_values": true,
+    "exact_indices": true,
+    "guards": true
+  }
+}

@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,shutil,hashlib
-ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;SWEEP=ROOT/'experiments/operators/fpga_register_sweep_20261117'
+ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent;SWEEP=ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 jobs=json.loads((HERE/'jobs_operators.json').read_text())
 for row in jobs:

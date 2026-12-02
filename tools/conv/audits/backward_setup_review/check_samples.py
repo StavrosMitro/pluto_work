@@ -195,7 +195,7 @@ def main():
         binary = _ws.resource(folder/'sample.elf')
         assert sha(binary) == sample['artifacts']['sample.elf']
         samples.append((source, 'dweights', row['layout'], binary, True))
-    extra = _ws.resource(_workspace_root / 'conv/minivggnet/conv2_2/dWeights/NCHW/implementations/rvv_unrolled/n16_fp32/k1c2r1s3_n2_m2_sl/rvv.c')
+    extra = _ws.resource(_workspace_root / 'conv/minivggnet/conv2_2/dWeights/NCHW/history/rvv_unrolled/n16_fp32/k1c2r1s3_n2_m2_sl/rvv.c')
     samples.append((extra, 'dweights', 'nchw', None, False))
     specimens = json.loads((_ws.resource(_workspace_root / 'results/conv/dinput/validation/specimens.json')).read_text())
     for sample in specimens:

@@ -1,20 +1,26 @@
 # Pluto / Ara workspace
 
-Kernels are organized by model, layer, operation and tensor layout.
+Kernels για το MiniVGGNet στον Ara (RVV), οργανωμένα **ένας φάκελος ανά layer, pass και layout**
+(αναδιοργάνωση 2026-12-02):
 
-- [Convolution kernels](conv) — `minivggnet/<layer>/{fwd,dInput,dWeights}/<layout>/` and ResNet-18.
-- [Fully connected kernels](fc/minivggnet) — FC1 forward, dWeights and fused update.
-- [BN and MaxPooling](operators/minivggnet/standalone_20261116/README.md) — per-shape Pluto fusion, tiling and simple RVV, forward/backward.
-- [Pooling normal layer flow](operators/minivggnet/pool_softmax_reordered_20261117/README.md) — loop reordering and SIMD-axis discovery before cache tiling.
-- [Softmax + cross entropy](operators/minivggnet/softmax/README.md) — original scalar and handwritten simple RVV; no loop fusion.
-- [TileMind adapter](tools/tilemind/README.md) and [Pluto TSS](tools/pluto_tss/README.md).
-- [Shared generators](conv/minivggnet/_shared) and [common helpers](lib/conv).
-- [FPGA tools](tools/fpga), [experiment definitions](experiments), [network integration](networks).
-- [Results](results) and [compiled artifacts](artifacts) are separate local data roots.
-- [Documentation](docs) and [TODO](todo/README.md).
+```
+conv/minivggnet/<conv1_1|conv1_2|conv2_1|conv2_2>/<fwd|dInput|dWeights>/<FLAT|NCHW|NHWC|NCHWc>/
+operators/minivggnet/<pool1|pool2|bn1_bn2|bn3_bn4|bn5|softmax>/<fwd|bwd>/<layout>/
+    README.md         τι είναι και ο καλύτερος kernel ανά bitstream
+    measurements.csv  οι μετρήσεις board του κελιού
+    rvv/              μόνο οι RVV kernels που μετρήθηκαν (SOURCES.csv: προέλευση + sha256)
+    scalar/  pluto/   ο αρχικός scalar κώδικας και ο κώδικας μετά το Pluto
+    harness/          ο driver της μέτρησης (όπου υπάρχει)
+    history/          παλιότερες εκδοχές και παλιά README (δεν είναι στο git)
+```
 
-Start with the [convolution index](conv/INDEX.md), [FC index](fc/minivggnet/fc1/INDEX.md)
-or [tools index](tools/INDEX.md). Each index links to its parent and immediate contents.
+- [conv](conv/INDEX.md): convolutions, και τα fused passes `fwd_fused_conv_*` (conv → ReLU → BN → pool).
+- [operators](operators/INDEX.md): max pooling, batch norm, softmax.
+- [fc](fc/minivggnet/README.md): fully connected (fc1, fc2).
+- [networks](networks/INDEX.md): ολόκληρο το δίκτυο (E2E) και το παλιότερο forward-only.
+- [experiments](experiments), [results](results), [tools](tools/INDEX.md), [docs](docs/INDEX.md), [todo](todo/README.md).
+- `artifacts/`: μόνο τα bitstreams της FPGA. `tools/fpga/runtime/`: το runtime για το link των binaries.
 
-See [the workspace guide](docs/RESTRUCTURE.md) for resource locations, checks,
-the verified backup and recovery. The old directory aliases have been removed.
+Όλες οι μετρήσεις μαζί: `results/plots/layer_comparison/measurements.csv`
+(`tools/plots/collect_measurements.py` → `tools/plots/plot_layers.py`).
+Χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.

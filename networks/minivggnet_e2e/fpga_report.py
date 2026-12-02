@@ -44,7 +44,7 @@ md = ['# FPGA flavor of the end-to-end MiniVGGNet: build, code comparison, timeo
 for net, (size, end, md5) in imgs.items():
     margin = (0x4E000000 - int(end, 16)) / 2**20
     md.append(f'| {net} | {size/2**20:.2f} MiB | {end} | {margin:.1f} MiB | {md5} |')
-md += ['', 'The `.bin` embeds 9 MB of host reference (`ref.bin`) next to the 1.2 MB of images: deploy in 16 MB chunks as `networks/minivggnet/board.py` does.', '',
+md += ['', 'The `.bin` embeds 9 MB of host reference (`ref.bin`) next to the 1.2 MB of images: deploy in 16 MB chunks as `networks/pluto_unroll_flow/minivggnet/board.py` does.', '',
        '## Code comparison with the measured ELF (normalized, `compare_code.py`)', '',
        'IDENTICAL = same instruction sequence after normalizing addresses, branch targets and auipc/%lo pairs. DIFFERENT (n) = n instructions differ; '
        'no measured ELF = the image of the measurement is not on this machine or on coroni (searched `~/pluto_work_runs`).', '',

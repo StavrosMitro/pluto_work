@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Regenerated unskewed dInput / dWeights scalar tiling
 
 2026-10-27.36/36 scalar sources generated with private Pluto v2: 18 dInput +18 dWeights. Both layers, three layouts, N16/32/64, FP32/cache2 MiB.

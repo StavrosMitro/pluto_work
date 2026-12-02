@@ -1,5 +1,0 @@
-# conv/minivggnet/conv1_2/dInput/FLAT/implementations/skewed_scalar
-
-[Workspace](../../../../../../../README.md) · [Πάνω](../)
-
-- [n32_fp32/](n32_fp32/)

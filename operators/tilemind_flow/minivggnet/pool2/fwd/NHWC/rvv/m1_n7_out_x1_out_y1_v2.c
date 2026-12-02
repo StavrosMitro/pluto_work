@@ -1,0 +1,710 @@
+#include <stddef.h>
+#include <stdint.h>
+
+/* Generated unroll of the handwritten four-pixel mask/merge algorithm.
+ * LLC tiling is unchanged. No host model; exact spatial/batch remainders.
+ * Aligned LMUL groups hold max/index pairs and one shared candidate.
+ * All scalar address/offset calculations are C; asm is RVV only.
+ */
+void mp_pool2_nhwc_batch32(const float input[restrict 524288],
+    float output[restrict 131072], int indices[restrict 131072]) {
+    size_t vl;
+    asm volatile("vsetvli %0, %1, e32, m1, ta, ma"
+        : "=r"(vl) : "r"((size_t)(32)) : "memory");
+    /* Power-of-two pooling spans have only full strips at the selected profiles. */
+    for (int tile_n = 0; tile_n < 2; tile_n++) {
+        for (int n_base = 0; n_base < 14; n_base += 7) {
+            for (int out_y_base = 0; out_y_base < 8; out_y_base += 1) {
+                for (int out_x_base = 0; out_x_base < 8; out_x_base += 1) {
+                    size_t c = 0;
+                    for (; c + 2 * vl <= 64; c += 2 * vl) {
+                        const float *in_base = input + (tile_n * 16 + n_base) * 16384 + out_y_base * 2048 + out_x_base * 128 + c;
+                        float *out_base = output + (tile_n * 16 + n_base) * 4096 + out_y_base * 512 + out_x_base * 64 + c;
+                        int *idx_base = indices + (tile_n * 16 + n_base) * 4096 + out_y_base * 512 + out_x_base * 64 + c;
+                        /* 14 live max/index pairs, LMUL 1; 30 reserved registers. */
+                        const float *pixel_0_0 = in_base + 0;
+                        asm volatile(
+                            "vle32.v v1, (%[pixel])\n\t"
+                            "vmv.v.i v15, 0\n\t"
+                            : : [pixel] "r"(pixel_0_0)
+                            : "v1", "v15", "memory");
+                        const float *pixel_0_1 = in_base + 0 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v2, (%[pixel])\n\t"
+                            "vmv.v.i v16, 0\n\t"
+                            : : [pixel] "r"(pixel_0_1)
+                            : "v2", "v16", "memory");
+                        const float *pixel_0_2 = in_base + 16384;
+                        asm volatile(
+                            "vle32.v v3, (%[pixel])\n\t"
+                            "vmv.v.i v17, 0\n\t"
+                            : : [pixel] "r"(pixel_0_2)
+                            : "v3", "v17", "memory");
+                        const float *pixel_0_3 = in_base + 16384 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v4, (%[pixel])\n\t"
+                            "vmv.v.i v18, 0\n\t"
+                            : : [pixel] "r"(pixel_0_3)
+                            : "v4", "v18", "memory");
+                        const float *pixel_0_4 = in_base + 32768;
+                        asm volatile(
+                            "vle32.v v5, (%[pixel])\n\t"
+                            "vmv.v.i v19, 0\n\t"
+                            : : [pixel] "r"(pixel_0_4)
+                            : "v5", "v19", "memory");
+                        const float *pixel_0_5 = in_base + 32768 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v6, (%[pixel])\n\t"
+                            "vmv.v.i v20, 0\n\t"
+                            : : [pixel] "r"(pixel_0_5)
+                            : "v6", "v20", "memory");
+                        const float *pixel_0_6 = in_base + 49152;
+                        asm volatile(
+                            "vle32.v v7, (%[pixel])\n\t"
+                            "vmv.v.i v21, 0\n\t"
+                            : : [pixel] "r"(pixel_0_6)
+                            : "v7", "v21", "memory");
+                        const float *pixel_0_7 = in_base + 49152 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v8, (%[pixel])\n\t"
+                            "vmv.v.i v22, 0\n\t"
+                            : : [pixel] "r"(pixel_0_7)
+                            : "v8", "v22", "memory");
+                        const float *pixel_0_8 = in_base + 65536;
+                        asm volatile(
+                            "vle32.v v9, (%[pixel])\n\t"
+                            "vmv.v.i v23, 0\n\t"
+                            : : [pixel] "r"(pixel_0_8)
+                            : "v9", "v23", "memory");
+                        const float *pixel_0_9 = in_base + 65536 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v10, (%[pixel])\n\t"
+                            "vmv.v.i v24, 0\n\t"
+                            : : [pixel] "r"(pixel_0_9)
+                            : "v10", "v24", "memory");
+                        const float *pixel_0_10 = in_base + 81920;
+                        asm volatile(
+                            "vle32.v v11, (%[pixel])\n\t"
+                            "vmv.v.i v25, 0\n\t"
+                            : : [pixel] "r"(pixel_0_10)
+                            : "v11", "v25", "memory");
+                        const float *pixel_0_11 = in_base + 81920 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v12, (%[pixel])\n\t"
+                            "vmv.v.i v26, 0\n\t"
+                            : : [pixel] "r"(pixel_0_11)
+                            : "v12", "v26", "memory");
+                        const float *pixel_0_12 = in_base + 98304;
+                        asm volatile(
+                            "vle32.v v13, (%[pixel])\n\t"
+                            "vmv.v.i v27, 0\n\t"
+                            : : [pixel] "r"(pixel_0_12)
+                            : "v13", "v27", "memory");
+                        const float *pixel_0_13 = in_base + 98304 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v14, (%[pixel])\n\t"
+                            "vmv.v.i v28, 0\n\t"
+                            : : [pixel] "r"(pixel_0_13)
+                            : "v14", "v28", "memory");
+                        const float *pixel_1_0 = in_base + 64;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v15, v15, 1, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_0)
+                            : "v0", "v31", "v15", "v1", "memory");
+                        const float *pixel_1_1 = in_base + 64 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v16, v16, 1, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_1)
+                            : "v0", "v31", "v16", "v2", "memory");
+                        const float *pixel_1_2 = in_base + 16448;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v17, v17, 1, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_2)
+                            : "v0", "v31", "v17", "v3", "memory");
+                        const float *pixel_1_3 = in_base + 16448 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v18, v18, 1, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_3)
+                            : "v0", "v31", "v18", "v4", "memory");
+                        const float *pixel_1_4 = in_base + 32832;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v5, v31\n\t"
+                            "vmerge.vim v19, v19, 1, v0\n\t"
+                            "vmerge.vvm v5, v5, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_4)
+                            : "v0", "v31", "v19", "v5", "memory");
+                        const float *pixel_1_5 = in_base + 32832 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v6, v31\n\t"
+                            "vmerge.vim v20, v20, 1, v0\n\t"
+                            "vmerge.vvm v6, v6, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_5)
+                            : "v0", "v31", "v20", "v6", "memory");
+                        const float *pixel_1_6 = in_base + 49216;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v7, v31\n\t"
+                            "vmerge.vim v21, v21, 1, v0\n\t"
+                            "vmerge.vvm v7, v7, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_6)
+                            : "v0", "v31", "v21", "v7", "memory");
+                        const float *pixel_1_7 = in_base + 49216 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v8, v31\n\t"
+                            "vmerge.vim v22, v22, 1, v0\n\t"
+                            "vmerge.vvm v8, v8, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_7)
+                            : "v0", "v31", "v22", "v8", "memory");
+                        const float *pixel_1_8 = in_base + 65600;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v9, v31\n\t"
+                            "vmerge.vim v23, v23, 1, v0\n\t"
+                            "vmerge.vvm v9, v9, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_8)
+                            : "v0", "v31", "v23", "v9", "memory");
+                        const float *pixel_1_9 = in_base + 65600 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v10, v31\n\t"
+                            "vmerge.vim v24, v24, 1, v0\n\t"
+                            "vmerge.vvm v10, v10, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_9)
+                            : "v0", "v31", "v24", "v10", "memory");
+                        const float *pixel_1_10 = in_base + 81984;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v11, v31\n\t"
+                            "vmerge.vim v25, v25, 1, v0\n\t"
+                            "vmerge.vvm v11, v11, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_10)
+                            : "v0", "v31", "v25", "v11", "memory");
+                        const float *pixel_1_11 = in_base + 81984 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v12, v31\n\t"
+                            "vmerge.vim v26, v26, 1, v0\n\t"
+                            "vmerge.vvm v12, v12, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_11)
+                            : "v0", "v31", "v26", "v12", "memory");
+                        const float *pixel_1_12 = in_base + 98368;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v13, v31\n\t"
+                            "vmerge.vim v27, v27, 1, v0\n\t"
+                            "vmerge.vvm v13, v13, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_12)
+                            : "v0", "v31", "v27", "v13", "memory");
+                        const float *pixel_1_13 = in_base + 98368 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v14, v31\n\t"
+                            "vmerge.vim v28, v28, 1, v0\n\t"
+                            "vmerge.vvm v14, v14, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_13)
+                            : "v0", "v31", "v28", "v14", "memory");
+                        const float *pixel_2_0 = in_base + 1024;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v15, v15, 2, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_0)
+                            : "v0", "v31", "v15", "v1", "memory");
+                        const float *pixel_2_1 = in_base + 1024 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v16, v16, 2, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_1)
+                            : "v0", "v31", "v16", "v2", "memory");
+                        const float *pixel_2_2 = in_base + 17408;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v17, v17, 2, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_2)
+                            : "v0", "v31", "v17", "v3", "memory");
+                        const float *pixel_2_3 = in_base + 17408 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v18, v18, 2, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_3)
+                            : "v0", "v31", "v18", "v4", "memory");
+                        const float *pixel_2_4 = in_base + 33792;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v5, v31\n\t"
+                            "vmerge.vim v19, v19, 2, v0\n\t"
+                            "vmerge.vvm v5, v5, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_4)
+                            : "v0", "v31", "v19", "v5", "memory");
+                        const float *pixel_2_5 = in_base + 33792 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v6, v31\n\t"
+                            "vmerge.vim v20, v20, 2, v0\n\t"
+                            "vmerge.vvm v6, v6, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_5)
+                            : "v0", "v31", "v20", "v6", "memory");
+                        const float *pixel_2_6 = in_base + 50176;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v7, v31\n\t"
+                            "vmerge.vim v21, v21, 2, v0\n\t"
+                            "vmerge.vvm v7, v7, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_6)
+                            : "v0", "v31", "v21", "v7", "memory");
+                        const float *pixel_2_7 = in_base + 50176 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v8, v31\n\t"
+                            "vmerge.vim v22, v22, 2, v0\n\t"
+                            "vmerge.vvm v8, v8, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_7)
+                            : "v0", "v31", "v22", "v8", "memory");
+                        const float *pixel_2_8 = in_base + 66560;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v9, v31\n\t"
+                            "vmerge.vim v23, v23, 2, v0\n\t"
+                            "vmerge.vvm v9, v9, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_8)
+                            : "v0", "v31", "v23", "v9", "memory");
+                        const float *pixel_2_9 = in_base + 66560 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v10, v31\n\t"
+                            "vmerge.vim v24, v24, 2, v0\n\t"
+                            "vmerge.vvm v10, v10, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_9)
+                            : "v0", "v31", "v24", "v10", "memory");
+                        const float *pixel_2_10 = in_base + 82944;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v11, v31\n\t"
+                            "vmerge.vim v25, v25, 2, v0\n\t"
+                            "vmerge.vvm v11, v11, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_10)
+                            : "v0", "v31", "v25", "v11", "memory");
+                        const float *pixel_2_11 = in_base + 82944 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v12, v31\n\t"
+                            "vmerge.vim v26, v26, 2, v0\n\t"
+                            "vmerge.vvm v12, v12, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_11)
+                            : "v0", "v31", "v26", "v12", "memory");
+                        const float *pixel_2_12 = in_base + 99328;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v13, v31\n\t"
+                            "vmerge.vim v27, v27, 2, v0\n\t"
+                            "vmerge.vvm v13, v13, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_12)
+                            : "v0", "v31", "v27", "v13", "memory");
+                        const float *pixel_2_13 = in_base + 99328 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v14, v31\n\t"
+                            "vmerge.vim v28, v28, 2, v0\n\t"
+                            "vmerge.vvm v14, v14, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_13)
+                            : "v0", "v31", "v28", "v14", "memory");
+                        const float *pixel_3_0 = in_base + 1088;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v15, v15, 3, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_0)
+                            : "v0", "v31", "v15", "v1", "memory");
+                        const float *pixel_3_1 = in_base + 1088 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v16, v16, 3, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_1)
+                            : "v0", "v31", "v16", "v2", "memory");
+                        const float *pixel_3_2 = in_base + 17472;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v17, v17, 3, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_2)
+                            : "v0", "v31", "v17", "v3", "memory");
+                        const float *pixel_3_3 = in_base + 17472 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v18, v18, 3, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_3)
+                            : "v0", "v31", "v18", "v4", "memory");
+                        const float *pixel_3_4 = in_base + 33856;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v5, v31\n\t"
+                            "vmerge.vim v19, v19, 3, v0\n\t"
+                            "vmerge.vvm v5, v5, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_4)
+                            : "v0", "v31", "v19", "v5", "memory");
+                        const float *pixel_3_5 = in_base + 33856 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v6, v31\n\t"
+                            "vmerge.vim v20, v20, 3, v0\n\t"
+                            "vmerge.vvm v6, v6, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_5)
+                            : "v0", "v31", "v20", "v6", "memory");
+                        const float *pixel_3_6 = in_base + 50240;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v7, v31\n\t"
+                            "vmerge.vim v21, v21, 3, v0\n\t"
+                            "vmerge.vvm v7, v7, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_6)
+                            : "v0", "v31", "v21", "v7", "memory");
+                        const float *pixel_3_7 = in_base + 50240 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v8, v31\n\t"
+                            "vmerge.vim v22, v22, 3, v0\n\t"
+                            "vmerge.vvm v8, v8, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_7)
+                            : "v0", "v31", "v22", "v8", "memory");
+                        const float *pixel_3_8 = in_base + 66624;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v9, v31\n\t"
+                            "vmerge.vim v23, v23, 3, v0\n\t"
+                            "vmerge.vvm v9, v9, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_8)
+                            : "v0", "v31", "v23", "v9", "memory");
+                        const float *pixel_3_9 = in_base + 66624 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v10, v31\n\t"
+                            "vmerge.vim v24, v24, 3, v0\n\t"
+                            "vmerge.vvm v10, v10, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_9)
+                            : "v0", "v31", "v24", "v10", "memory");
+                        const float *pixel_3_10 = in_base + 83008;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v11, v31\n\t"
+                            "vmerge.vim v25, v25, 3, v0\n\t"
+                            "vmerge.vvm v11, v11, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_10)
+                            : "v0", "v31", "v25", "v11", "memory");
+                        const float *pixel_3_11 = in_base + 83008 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v12, v31\n\t"
+                            "vmerge.vim v26, v26, 3, v0\n\t"
+                            "vmerge.vvm v12, v12, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_11)
+                            : "v0", "v31", "v26", "v12", "memory");
+                        const float *pixel_3_12 = in_base + 99392;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v13, v31\n\t"
+                            "vmerge.vim v27, v27, 3, v0\n\t"
+                            "vmerge.vvm v13, v13, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_12)
+                            : "v0", "v31", "v27", "v13", "memory");
+                        const float *pixel_3_13 = in_base + 99392 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v14, v31\n\t"
+                            "vmerge.vim v28, v28, 3, v0\n\t"
+                            "vmerge.vvm v14, v14, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_13)
+                            : "v0", "v31", "v28", "v14", "memory");
+                        float *out_0 = out_base + 0;
+                        int *idx_0 = idx_base + 0;
+                        asm volatile(
+                            "vse32.v v1, (%[out])\n\t"
+                            "vse32.v v15, (%[idx])\n\t"
+                            : : [out] "r"(out_0), [idx] "r"(idx_0)
+                            : "memory");
+                        float *out_1 = out_base + 0 + 1 * vl * 1;
+                        int *idx_1 = idx_base + 0 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v2, (%[out])\n\t"
+                            "vse32.v v16, (%[idx])\n\t"
+                            : : [out] "r"(out_1), [idx] "r"(idx_1)
+                            : "memory");
+                        float *out_2 = out_base + 4096;
+                        int *idx_2 = idx_base + 4096;
+                        asm volatile(
+                            "vse32.v v3, (%[out])\n\t"
+                            "vse32.v v17, (%[idx])\n\t"
+                            : : [out] "r"(out_2), [idx] "r"(idx_2)
+                            : "memory");
+                        float *out_3 = out_base + 4096 + 1 * vl * 1;
+                        int *idx_3 = idx_base + 4096 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v4, (%[out])\n\t"
+                            "vse32.v v18, (%[idx])\n\t"
+                            : : [out] "r"(out_3), [idx] "r"(idx_3)
+                            : "memory");
+                        float *out_4 = out_base + 8192;
+                        int *idx_4 = idx_base + 8192;
+                        asm volatile(
+                            "vse32.v v5, (%[out])\n\t"
+                            "vse32.v v19, (%[idx])\n\t"
+                            : : [out] "r"(out_4), [idx] "r"(idx_4)
+                            : "memory");
+                        float *out_5 = out_base + 8192 + 1 * vl * 1;
+                        int *idx_5 = idx_base + 8192 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v6, (%[out])\n\t"
+                            "vse32.v v20, (%[idx])\n\t"
+                            : : [out] "r"(out_5), [idx] "r"(idx_5)
+                            : "memory");
+                        float *out_6 = out_base + 12288;
+                        int *idx_6 = idx_base + 12288;
+                        asm volatile(
+                            "vse32.v v7, (%[out])\n\t"
+                            "vse32.v v21, (%[idx])\n\t"
+                            : : [out] "r"(out_6), [idx] "r"(idx_6)
+                            : "memory");
+                        float *out_7 = out_base + 12288 + 1 * vl * 1;
+                        int *idx_7 = idx_base + 12288 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v8, (%[out])\n\t"
+                            "vse32.v v22, (%[idx])\n\t"
+                            : : [out] "r"(out_7), [idx] "r"(idx_7)
+                            : "memory");
+                        float *out_8 = out_base + 16384;
+                        int *idx_8 = idx_base + 16384;
+                        asm volatile(
+                            "vse32.v v9, (%[out])\n\t"
+                            "vse32.v v23, (%[idx])\n\t"
+                            : : [out] "r"(out_8), [idx] "r"(idx_8)
+                            : "memory");
+                        float *out_9 = out_base + 16384 + 1 * vl * 1;
+                        int *idx_9 = idx_base + 16384 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v10, (%[out])\n\t"
+                            "vse32.v v24, (%[idx])\n\t"
+                            : : [out] "r"(out_9), [idx] "r"(idx_9)
+                            : "memory");
+                        float *out_10 = out_base + 20480;
+                        int *idx_10 = idx_base + 20480;
+                        asm volatile(
+                            "vse32.v v11, (%[out])\n\t"
+                            "vse32.v v25, (%[idx])\n\t"
+                            : : [out] "r"(out_10), [idx] "r"(idx_10)
+                            : "memory");
+                        float *out_11 = out_base + 20480 + 1 * vl * 1;
+                        int *idx_11 = idx_base + 20480 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v12, (%[out])\n\t"
+                            "vse32.v v26, (%[idx])\n\t"
+                            : : [out] "r"(out_11), [idx] "r"(idx_11)
+                            : "memory");
+                        float *out_12 = out_base + 24576;
+                        int *idx_12 = idx_base + 24576;
+                        asm volatile(
+                            "vse32.v v13, (%[out])\n\t"
+                            "vse32.v v27, (%[idx])\n\t"
+                            : : [out] "r"(out_12), [idx] "r"(idx_12)
+                            : "memory");
+                        float *out_13 = out_base + 24576 + 1 * vl * 1;
+                        int *idx_13 = idx_base + 24576 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v14, (%[out])\n\t"
+                            "vse32.v v28, (%[idx])\n\t"
+                            : : [out] "r"(out_13), [idx] "r"(idx_13)
+                            : "memory");
+                    }
+                }
+            }
+        }
+        {
+            const int n_base = 14; /* Exact remainder, no padded work. */
+            for (int out_y_base = 0; out_y_base < 8; out_y_base += 1) {
+                for (int out_x_base = 0; out_x_base < 8; out_x_base += 1) {
+                    size_t c = 0;
+                    for (; c + 2 * vl <= 64; c += 2 * vl) {
+                        const float *in_base = input + (tile_n * 16 + n_base) * 16384 + out_y_base * 2048 + out_x_base * 128 + c;
+                        float *out_base = output + (tile_n * 16 + n_base) * 4096 + out_y_base * 512 + out_x_base * 64 + c;
+                        int *idx_base = indices + (tile_n * 16 + n_base) * 4096 + out_y_base * 512 + out_x_base * 64 + c;
+                        /* 4 live max/index pairs, LMUL 1; 10 reserved registers. */
+                        const float *pixel_0_0 = in_base + 0;
+                        asm volatile(
+                            "vle32.v v1, (%[pixel])\n\t"
+                            "vmv.v.i v5, 0\n\t"
+                            : : [pixel] "r"(pixel_0_0)
+                            : "v1", "v5", "memory");
+                        const float *pixel_0_1 = in_base + 0 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v2, (%[pixel])\n\t"
+                            "vmv.v.i v6, 0\n\t"
+                            : : [pixel] "r"(pixel_0_1)
+                            : "v2", "v6", "memory");
+                        const float *pixel_0_2 = in_base + 16384;
+                        asm volatile(
+                            "vle32.v v3, (%[pixel])\n\t"
+                            "vmv.v.i v7, 0\n\t"
+                            : : [pixel] "r"(pixel_0_2)
+                            : "v3", "v7", "memory");
+                        const float *pixel_0_3 = in_base + 16384 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v4, (%[pixel])\n\t"
+                            "vmv.v.i v8, 0\n\t"
+                            : : [pixel] "r"(pixel_0_3)
+                            : "v4", "v8", "memory");
+                        const float *pixel_1_0 = in_base + 64;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v5, v5, 1, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_0)
+                            : "v0", "v31", "v5", "v1", "memory");
+                        const float *pixel_1_1 = in_base + 64 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v6, v6, 1, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_1)
+                            : "v0", "v31", "v6", "v2", "memory");
+                        const float *pixel_1_2 = in_base + 16448;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v7, v7, 1, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_2)
+                            : "v0", "v31", "v7", "v3", "memory");
+                        const float *pixel_1_3 = in_base + 16448 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v8, v8, 1, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_1_3)
+                            : "v0", "v31", "v8", "v4", "memory");
+                        const float *pixel_2_0 = in_base + 1024;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v5, v5, 2, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_0)
+                            : "v0", "v31", "v5", "v1", "memory");
+                        const float *pixel_2_1 = in_base + 1024 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v6, v6, 2, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_1)
+                            : "v0", "v31", "v6", "v2", "memory");
+                        const float *pixel_2_2 = in_base + 17408;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v7, v7, 2, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_2)
+                            : "v0", "v31", "v7", "v3", "memory");
+                        const float *pixel_2_3 = in_base + 17408 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v8, v8, 2, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_2_3)
+                            : "v0", "v31", "v8", "v4", "memory");
+                        const float *pixel_3_0 = in_base + 1088;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v1, v31\n\t"
+                            "vmerge.vim v5, v5, 3, v0\n\t"
+                            "vmerge.vvm v1, v1, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_0)
+                            : "v0", "v31", "v5", "v1", "memory");
+                        const float *pixel_3_1 = in_base + 1088 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v2, v31\n\t"
+                            "vmerge.vim v6, v6, 3, v0\n\t"
+                            "vmerge.vvm v2, v2, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_1)
+                            : "v0", "v31", "v6", "v2", "memory");
+                        const float *pixel_3_2 = in_base + 17472;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v3, v31\n\t"
+                            "vmerge.vim v7, v7, 3, v0\n\t"
+                            "vmerge.vvm v3, v3, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_2)
+                            : "v0", "v31", "v7", "v3", "memory");
+                        const float *pixel_3_3 = in_base + 17472 + 1 * vl * 1;
+                        asm volatile(
+                            "vle32.v v31, (%[pixel])\n\t"
+                            "vmflt.vv v0, v4, v31\n\t"
+                            "vmerge.vim v8, v8, 3, v0\n\t"
+                            "vmerge.vvm v4, v4, v31, v0\n\t"
+                            : : [pixel] "r"(pixel_3_3)
+                            : "v0", "v31", "v8", "v4", "memory");
+                        float *out_0 = out_base + 0;
+                        int *idx_0 = idx_base + 0;
+                        asm volatile(
+                            "vse32.v v1, (%[out])\n\t"
+                            "vse32.v v5, (%[idx])\n\t"
+                            : : [out] "r"(out_0), [idx] "r"(idx_0)
+                            : "memory");
+                        float *out_1 = out_base + 0 + 1 * vl * 1;
+                        int *idx_1 = idx_base + 0 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v2, (%[out])\n\t"
+                            "vse32.v v6, (%[idx])\n\t"
+                            : : [out] "r"(out_1), [idx] "r"(idx_1)
+                            : "memory");
+                        float *out_2 = out_base + 4096;
+                        int *idx_2 = idx_base + 4096;
+                        asm volatile(
+                            "vse32.v v3, (%[out])\n\t"
+                            "vse32.v v7, (%[idx])\n\t"
+                            : : [out] "r"(out_2), [idx] "r"(idx_2)
+                            : "memory");
+                        float *out_3 = out_base + 4096 + 1 * vl * 1;
+                        int *idx_3 = idx_base + 4096 + 1 * vl * 1;
+                        asm volatile(
+                            "vse32.v v4, (%[out])\n\t"
+                            "vse32.v v8, (%[idx])\n\t"
+                            : : [out] "r"(out_3), [idx] "r"(idx_3)
+                            : "memory");
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,111 @@
+/* Generated from verified Pluto cache loops; FC1-style gather blocking. */
+#include <stddef.h>
+#include <stdint.h>
+void conv1_2_dweights_v512_m2_uk1_uvd9_upq2_db_gather(const float *xp,const float *dy,const uint32_t *offsets,float *out) {
+  int t1,t2,t3,t4;
+  size_t s,q,vl;
+  asm volatile("vsetvli %0, %1, e32, m2, ta, ma" : "=r"(vl) : "r"((size_t)32) : "memory");
+  size_t full_width=288/vl*vl, element_tail=288-full_width;
+  for(t1=0;t1<=(1);t1++) {
+    for(t2=0;t2<=(7);t2++) {
+      for(t3=16 * t1;t3+0<=((16 * t1) + 15);t3+=1) {
+        for(s=0;s+288<=full_width;s+=288) {
+          if((4 * t2)==0) {
+            asm volatile("vmv.v.i v0, 0" ::: "v0", "v1");
+            asm volatile("vmv.v.i v2, 0" ::: "v2", "v3");
+            asm volatile("vmv.v.i v4, 0" ::: "v4", "v5");
+            asm volatile("vmv.v.i v6, 0" ::: "v6", "v7");
+            asm volatile("vmv.v.i v8, 0" ::: "v8", "v9");
+            asm volatile("vmv.v.i v10, 0" ::: "v10", "v11");
+            asm volatile("vmv.v.i v12, 0" ::: "v12", "v13");
+            asm volatile("vmv.v.i v14, 0" ::: "v14", "v15");
+            asm volatile("vmv.v.i v16, 0" ::: "v16", "v17");
+          } else {
+            asm volatile("vle32.v v0, (%0)" :: "r"(out+((t3)+0)*288+(s)) : "v0", "v1", "memory");
+            asm volatile("vle32.v v2, (%0)" :: "r"(out+((t3)+0)*288+((s+32))) : "v2", "v3", "memory");
+            asm volatile("vle32.v v4, (%0)" :: "r"(out+((t3)+0)*288+((s+64))) : "v4", "v5", "memory");
+            asm volatile("vle32.v v6, (%0)" :: "r"(out+((t3)+0)*288+((s+96))) : "v6", "v7", "memory");
+            asm volatile("vle32.v v8, (%0)" :: "r"(out+((t3)+0)*288+((s+128))) : "v8", "v9", "memory");
+            asm volatile("vle32.v v10, (%0)" :: "r"(out+((t3)+0)*288+((s+160))) : "v10", "v11", "memory");
+            asm volatile("vle32.v v12, (%0)" :: "r"(out+((t3)+0)*288+((s+192))) : "v12", "v13", "memory");
+            asm volatile("vle32.v v14, (%0)" :: "r"(out+((t3)+0)*288+((s+224))) : "v14", "v15", "memory");
+            asm volatile("vle32.v v16, (%0)" :: "r"(out+((t3)+0)*288+((s+256))) : "v16", "v17", "memory");
+          }
+          for(t4=4 * t2;t4<=((4 * t2) + 3);t4++) {
+            for(q=0;q+1<1024;q+=2) {
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+(s)), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v0, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v0", "v1");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+(s)), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v0, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v0", "v1");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+32))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v2, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v2", "v3");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+32))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v2, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v2", "v3");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+64))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v4, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v4", "v5");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+64))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v4, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v4", "v5");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+96))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v6, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v6", "v7");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+96))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v6, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v6", "v7");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+128))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v8, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v8", "v9");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+128))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v8, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v8", "v9");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+160))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v10, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v10", "v11");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+160))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v10, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v10", "v11");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+192))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v12, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v12", "v13");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+192))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v12, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v12", "v13");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+224))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v14, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v14", "v15");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+224))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v14, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v14", "v15");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v18, (%1), v22" :: "r"(offsets+(q+0)*288+((s+256))), "r"(xp+(t4)*36992) : "v22", "v23", "v18", "v19", "memory");
+              asm volatile("vfmacc.vf v16, %0, v18" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v16", "v17");
+              asm volatile("vle32.v v22, (%0)\n\tvluxei32.v v20, (%1), v22" :: "r"(offsets+(q+1)*288+((s+256))), "r"(xp+(t4)*36992) : "v22", "v23", "v20", "v21", "memory");
+              asm volatile("vfmacc.vf v16, %0, v20" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v16", "v17");
+            }
+          }
+          asm volatile("vse32.v v0, (%0)" :: "r"(out+((t3)+0)*288+(s)) : "memory");
+          asm volatile("vse32.v v2, (%0)" :: "r"(out+((t3)+0)*288+((s+32))) : "memory");
+          asm volatile("vse32.v v4, (%0)" :: "r"(out+((t3)+0)*288+((s+64))) : "memory");
+          asm volatile("vse32.v v6, (%0)" :: "r"(out+((t3)+0)*288+((s+96))) : "memory");
+          asm volatile("vse32.v v8, (%0)" :: "r"(out+((t3)+0)*288+((s+128))) : "memory");
+          asm volatile("vse32.v v10, (%0)" :: "r"(out+((t3)+0)*288+((s+160))) : "memory");
+          asm volatile("vse32.v v12, (%0)" :: "r"(out+((t3)+0)*288+((s+192))) : "memory");
+          asm volatile("vse32.v v14, (%0)" :: "r"(out+((t3)+0)*288+((s+224))) : "memory");
+          asm volatile("vse32.v v16, (%0)" :: "r"(out+((t3)+0)*288+((s+256))) : "memory");
+        }
+      }
+    }
+  }
+  if(element_tail) {
+    asm volatile("vsetvli %0, %1, e32, m2, ta, ma" : "=r"(vl) : "r"(element_tail) : "memory");
+  for(t1=0;t1<=(1);t1++) {
+    for(t2=0;t2<=(7);t2++) {
+      for(t3=16 * t1;t3+0<=((16 * t1) + 15);t3+=1) {
+        s=full_width;
+        if((4 * t2)==0) {
+          asm volatile("vmv.v.i v0, 0" ::: "v0", "v1");
+        } else {
+          asm volatile("vle32.v v0, (%0)" :: "r"(out+((t3)+0)*288+(s)) : "v0", "v1", "memory");
+        }
+        for(t4=4 * t2;t4<=((4 * t2) + 3);t4++) {
+          for(q=0;q+1<1024;q+=2) {
+            asm volatile("vle32.v v6, (%0)\n\tvluxei32.v v2, (%1), v6" :: "r"(offsets+(q+0)*288+(s)), "r"(xp+(t4)*36992) : "v6", "v7", "v2", "v3", "memory");
+            asm volatile("vfmacc.vf v0, %0, v2" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+0]) : "v0", "v1");
+            asm volatile("vle32.v v6, (%0)\n\tvluxei32.v v4, (%1), v6" :: "r"(offsets+(q+1)*288+(s)), "r"(xp+(t4)*36992) : "v6", "v7", "v4", "v5", "memory");
+            asm volatile("vfmacc.vf v0, %0, v4" :: "f"(dy[(((t4)*32+(t3)+0)*1024)+q+1]) : "v0", "v1");
+          }
+        }
+        asm volatile("vse32.v v0, (%0)" :: "r"(out+((t3)+0)*288+(s)) : "memory");
+      }
+    }
+  }
+  }
+}

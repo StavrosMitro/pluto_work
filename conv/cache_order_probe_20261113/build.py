@@ -14,7 +14,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = next(p for p in HERE.parents if (p / '.workspace-root').exists())
-sys.path.insert(0, str(ROOT / 'conv/minivggnet/_shared/measurement_suite'))
+sys.path.insert(0, str(ROOT / 'conv/tilemind_flow/minivggnet/_shared/measurement_suite'))
 from prepare import call, flags, runtime, save, sha, table
 
 
@@ -100,7 +100,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--probe-dir', type=Path, default=HERE)
     ap.add_argument('--ara-root', type=Path, required=True)
-    ap.add_argument('--fpga-runtime', type=Path, default=ROOT / 'conv/tilemind_prepared_20261113/runtime')
+    ap.add_argument('--fpga-runtime', type=Path, default=ROOT / 'tools/fpga/runtime')
     ap.add_argument('--spike-runtime', type=Path, required=True)
     args = ap.parse_args()
     for key in ('ara_root', 'fpga_runtime', 'spike_runtime', 'probe_dir'):

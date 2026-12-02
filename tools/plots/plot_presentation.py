@@ -958,7 +958,7 @@ def fig_nchw_dw():
 
 
 # --------------------------------------------------------------------------------------------- P47-P49 packed vs gather
-CMP_MD = W / 'conv/minivggnet/_shared/dweights/gather_comparison/fpga_single_sweep/board_runs/COMPARISON.md'
+CMP_MD = W / 'conv/tilemind_flow/minivggnet/_shared/dweights/gather_comparison/fpga_single_sweep/board_runs/COMPARISON.md'
 CMP_ARCHS = ['L4_V512', 'L2_V1024', 'L4_V2048', 'L2_V4096', 'L4_V4096']
 CMP_METHODS = ['Packed TN1/TN2', 'Packed full TN32', 'Flow packed', 'Direct gather untiled', 'Direct gather tiled']
 CMP_LABEL = {'Packed TN1/TN2': 'packed · TN1/TN2 batch blocking', 'Packed full TN32': 'packed · full batch TN32',

@@ -1,0 +1,27 @@
+{
+  "identity": "bn5_NC_inference",
+  "stage": "host",
+  "source": "operators/minivggnet/standalone_20261116/bn5/NC/inference/host_model.c",
+  "source_sha256": "7d07f2a488105de72117046edf6e0fbecc91dfefc5126e5a007f1ba1c4249455",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "-DFUSION_HOST=1",
+    "-DFUSION_HOST_VLMAX=16",
+    "-DAPPROX_EXP=1",
+    "-I/home/stavros/pluto_work/experiments/fusion/four_variants_20261116",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "54f061cd37898452cd6a6d89535ba27baa6f88f96b73c8d9700f4223d46935b1"
+}

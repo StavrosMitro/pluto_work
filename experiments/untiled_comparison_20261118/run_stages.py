@@ -20,7 +20,7 @@ try:
    if (HERE/'STOP').exists():state['phase']='stopped';save();sys.exit(0)
    time.sleep(10);save()
   state.update(phase='executing',stage=name);save()
-  with (HERE/(folder+'.log')).open('a') as f:subprocess.run([sys.executable,'-u','-B',str(ROOT/'experiments/operators/fpga_register_sweep_20261117/worker.py'),'--ready',str(ready),'--out-dir',str(HERE/folder),'--execute'],stdout=f,stderr=subprocess.STDOUT,check=True)
+  with (HERE/(folder+'.log')).open('a') as f:subprocess.run([sys.executable,'-u','-B',str(ROOT/'experiments/tilemind_flow/operators/fpga_register_sweep_20261117/worker.py'),'--ready',str(ready),'--out-dir',str(HERE/folder),'--execute'],stdout=f,stderr=subprocess.STDOUT,check=True)
   s=json.loads((HERE/folder/'status.json').read_text());assert s['phase']=='finished',s
  state['phase']='finished';save()
 except BaseException as e:state.update(phase='error',error=repr(e));save();raise

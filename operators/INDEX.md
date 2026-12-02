@@ -1,9 +1,10 @@
-# Standalone operators
+# operators
 
 [Workspace](../README.md)
 
-- [Max pooling forward: batch32, NCHW/NCHW→NHWC/NHWC, LLC-only tiling με indices](minivggnet/maxpool/forward/README.md)
-- [Pooling: reordering → vector-axis discovery → tiling → simple RVV](minivggnet/pool_softmax_reordered_20261117/README.md)
-- [MiniVGGNet BN1–BN5, Pool1–Pool2 : scalar/fused/tiled/simple RVV](minivggnet/standalone_20261116/README.md)
+Ένας φάκελος ανά ροή (αναδιοργάνωση 2026-12-02). Η νέα ροή μόνο με Pluto (`--coeff-bound`) θα μπει δίπλα.
 
-- [Softmax + cross entropy: scalar βάση για χειροκίνητο RVV](minivggnet/softmax/README.md)
+- [`handwritten/`](handwritten/): Χειρόγραφοι kernels χωρίς Pluto (softmax + cross entropy).
+- [`tilemind_flow/`](tilemind_flow/): Pluto + TileMind: tiles από TileMind, register blocking/RVV από τα δικά μας scripts (conv1_1/conv2_1, dW direct_gather/packed, fc, operators, fused).
+
+Κάθε κελί `<layer>/<pass>/<layout>/`: `README.md`, `measurements.csv`, `rvv/` (μόνο μετρημένοι kernels), `scalar/`, `pluto/`, `harness/`, `history/`.

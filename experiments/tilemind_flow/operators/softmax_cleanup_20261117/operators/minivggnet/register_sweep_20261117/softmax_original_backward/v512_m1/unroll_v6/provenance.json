@@ -1,0 +1,61 @@
+{
+  "case": "softmax_original_backward",
+  "source": "operators/minivggnet/register_sweep_20261117/softmax_original_backward/v512_m1/unroll_v6/kernel.c",
+  "source_sha256": "9bbbee19515a2b1d0f9dcaf2e66133bd9d1ac669d3b51f2e83a2219739704884",
+  "host": "operators/minivggnet/register_sweep_20261117/softmax_original_backward/v512_m1/unroll_v6/host_model.c",
+  "host_sha256": "2c48efb987ec1957fcd730900cde668af76552569d9918e16d6e6ce154f26158",
+  "vlen": 512,
+  "lmul": 1,
+  "factors": {
+    "v": 6
+  },
+  "kind": "unroll",
+  "suite": "softmax_original_20261117",
+  "family": "softmax_original_backward",
+  "mode": "backward",
+  "overcomputation": false,
+  "peak_registers": 13,
+  "config_motion": {
+    "constant_configurations_normalized": 0,
+    "redundant_config_sites_removed": 2,
+    "uniform_loop_configurations_hoisted": 2
+  },
+  "retained_reductions": [],
+  "blocking_loops": [],
+  "packets": [
+    {
+      "axis": "t4",
+      "stores": 6,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 13
+    },
+    {
+      "axis": "t4",
+      "stores": 1,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": false,
+      "peak": 8
+    },
+    {
+      "axis": "t2",
+      "stores": 6,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": true,
+      "peak": 9
+    },
+    {
+      "axis": "t2",
+      "stores": 1,
+      "reductions": 0,
+      "retained_seeds": 0,
+      "deferred_stores": false,
+      "peak": 4
+    }
+  ],
+  "original_tiled": "operators/minivggnet/softmax_original_20261117/backward/tiled.c",
+  "tiled_sha256": "efb3a135f8b236a07cb2e646460ef6e3ed871a172c5da6e5e074d9fe05f0b6e7"
+}

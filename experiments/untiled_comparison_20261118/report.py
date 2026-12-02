@@ -35,7 +35,7 @@ def refresh():
    qualified=bool(a and a['result']=='PASS' and baseline_status=='PASS')
    records.append(dict(family=x['family'],case=x.get('logical_case',x['case']),architecture=x['architecture'],lmul=x['row']['lmul'],factors=x['row'].get('factors',{}),tiled_cycles=baseline,untiled_cycles=cycles,tiling_speedup=ratio,tiled_result=baseline_status,untiled_result=a['result'] if a else 'PENDING',validated_pair=qualified,already_untiled=x.get('already_untiled',False),source=x['untiled_source'],raw_result=a.get('final') if a else None,comparison_id=x['comparison_id']))
  # Existing matched gather pairs: use per-variant medians of three real repetitions.
- base=ROOT/'conv/minivggnet/_shared/dweights/gather_comparison';proof=read(base/'shared_microkernel_proof.json',[]);measurements=read(base/'fpga_single_sweep/board_runs/RESULTS.json',[])
+ base=ROOT/'conv/tilemind_flow/minivggnet/_shared/dweights/gather_comparison';proof=read(base/'shared_microkernel_proof.json',[]);measurements=read(base/'fpga_single_sweep/board_runs/RESULTS.json',[])
  for pr in proof:
   tag=pr['bitstream']
   if tag=='L4_V512':continue

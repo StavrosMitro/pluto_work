@@ -1,3 +1,5 @@
+> **Παλιό κείμενο** (πριν την αναδιοργάνωση της 2026-12-02). Η ροή και οι διαδρομές που περιγράφει μπορεί να μην ισχύουν πια. Νέα δομή: [README](../README.md) · χάρτης παλιών → νέων διαδρομών: `.restructure/moves_20261202.tsv`.
+
 # Handoff: Pluto fusion, ReLU, training BN, pooling και RVV στον Ara
 
 Ημερομηνία παράδοσης: **2026-11-16**. Workspace: **`/home/stavros/pluto_work`**.

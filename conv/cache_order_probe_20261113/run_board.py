@@ -1,13 +1,13 @@
 import sys,json,subprocess,hashlib,re,tarfile,fcntl
 from pathlib import Path
-ROOT=Path('/home/stavros/pluto_work');BASE=Path('/home/stavros/pluto_work/conv/flat_correction');HERE=Path(__file__).resolve().parent;OUT=HERE/'board_run';OUT.mkdir(exist_ok=True)
+ROOT=Path('/home/stavros/pluto_work');BASE=Path('/home/stavros/pluto_work/conv/flat_compaction_exploration');HERE=Path(__file__).resolve().parent;OUT=HERE/'board_run';OUT.mkdir(exist_ok=True)
 sys.path.insert(0,str(BASE));import retry_split_incomplete as io
 io.mark=lambda t:'echo; echo "'+t[:len(t)//2]+'""'+t[len(t)//2:]+'"'
 def step(c,t=30):return io.step('echo; '+c,t)
 def call(args,name,timeout=120):
  with (OUT/name).open('w') as f:subprocess.run(list(map(str,args)),stdout=f,stderr=subprocess.STDOUT,check=True,timeout=timeout)
 def md5(p):return hashlib.md5(p.read_bytes()).hexdigest()
-lock=(ROOT/'results/conv/fpga/logs/FPGA_CONTROLLER.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+lock=(ROOT/'results/pluto_unroll_flow/conv/fpga/logs/FPGA_CONTROLLER.lock').open('a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 rows=json.loads((HERE/'source_rows.json').read_text());row=rows[0];binary=HERE/'build/fpga/study.bin'
 report={'phase':'deploying','source_rows':rows,'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),'dataset_count':1,'kernel_count':4,'bitstream':'L4_V2048','old_driver':str(BASE/'driver.c'),'driver_change':'Supplied repeat4 probe binary; identical function and buffers, no rebuild','new_kernel_generation':False}
 def save():

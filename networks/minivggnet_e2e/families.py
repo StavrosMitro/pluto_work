@@ -168,17 +168,23 @@ def ptrify(text, names):
     return DECL.sub(rep, text)
 
 
-TM = W / 'conv/tilemind_prepared_20261113/cases'
+TM_OP = {'fwd': 'fwd', 'dinput': 'dInput', 'dweights': 'dWeights'}
+
+
+def tm_harness(case):
+    """conv1_1_flat_dinput -> conv/tilemind_flow/minivggnet/conv1_1/dInput/FLAT/harness"""
+    l1, l2, lay, op = case.split('_')
+    return W / 'conv/tilemind_flow/minivggnet' / f'{l1}_{l2}' / TM_OP[op] / lay.upper() / 'harness'
 
 
 def tm_slot(slot, e, out, kind):
-    """conv1_1 / conv2_1 kernels of experiments/tilemind/minivgg_double_buffer: the measurement driver of
-    conv/tilemind_prepared_20261113/cases/<case>/driver.c is the glue (timed there: prepare() + run_case() + dense_output()).
+    """conv1_1 / conv2_1 kernels of experiments/tilemind_flow/tilemind/minivgg_double_buffer: the measurement driver of
+    conv/minivggnet/<layer>/<pass>/<layout>/harness/driver.c is the glue (timed there: prepare() + run_case() + dense_output()).
     kind: tm_fwd | tm_dinput | tm_dw. Stream layouts (driver has B) write the stream array (= kernel O) and a dense D;
     otherwise the dense D is the kernel's own output array O (alias)."""
     src = W / e['source']
     case = src.parents[2].name
-    driver = (TM / case / 'driver.c').read_text()
+    driver = (tm_harness(case) / 'driver.c').read_text()
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, out / 'kernel.c')
     ktext = src.read_text()
@@ -226,7 +232,7 @@ void {kname}(void);
 void run_case(void) {{ {kname}(); }}
 {api}'''
     (out / 'glue.c').write_text(glue)
-    return dict(family=kind, flags=[], kernel_files=['kernel.c'], protos=protos, macros=macros, driver=str(TM / case / 'driver.c'))
+    return dict(family=kind, flags=[], kernel_files=['kernel.c'], protos=protos, macros=macros, driver=str(tm_harness(case) / 'driver.c'))
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -259,7 +265,7 @@ __attribute__((noinline)) void memcpy_vectorized_f32(float *dst, const float *sr
 '''
 LAYER = {'conv1_1': dict(C=3, K=32, P=32, Q=32), 'conv1_2': dict(C=32, K=32, P=32, Q=32),
          'conv2_1': dict(C=32, K=64, P=16, Q=16), 'conv2_2': dict(C=64, K=64, P=16, Q=16)}
-SH = W / 'conv/minivggnet/_shared'
+SH = W / 'conv/patched_pluto_flow/minivggnet/_shared'
 
 DIN = {
     'nchw': dict(dense='static float (*dO_dense)[K][P][Q];',
@@ -402,7 +408,7 @@ __attribute__((noinline)) static void pad_input(void) {{
     return dict(family='exh_' + op, flags=[], kernel_files=['kernel.c'], protos=protos, macros=macros)
 
 
-GATHER = W / 'conv/minivggnet/_shared/dweights/direct_gather'
+GATHER = W / 'conv/tilemind_flow/minivggnet/_shared/dweights/direct_gather'
 
 
 def gather_slot(slot, e, out):

@@ -39,15 +39,15 @@ PLUTO="$PLUTO_DIR/polycc"
 # χωρίς OpenMP (#include <omp.h>, #pragma omp), που δεν χρειάζεται για το Ara.
 FLAGS="--pet --identity --tile --noparallel --noprevector --nounrolljam --nointratileopt --debug"
 
-SRC="$WORKSPACE/conv/minivggnet/_shared"
-INPUT="$(ws_path "$WORKSPACE/conv/minivggnet/_shared/pluto_conv_${FAMILY}_input.c")"
+SRC="$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/reference"
+INPUT="$(ws_path "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/reference/pluto_conv_${FAMILY}_input.c")"
 [ -f "$INPUT" ] || { echo "Δεν βρέθηκε το $INPUT"; exit 1; }
 [ -x "$PLUTO" ] || { echo "Δεν βρέθηκε εκτελέσιμο polycc στο $PLUTO"; exit 1; }
 
 # Βήμα 2: ποια εγκατάσταση του Pluto χρησιμοποιείται
-"$PLUTO_DIR/tool/pluto" -h > "$WORKSPACE/results/conv/polycc_help.txt" 2>&1
+"$PLUTO_DIR/tool/pluto" -h > "$WORKSPACE/results/pluto_unroll_flow/conv/polycc_help.txt" 2>&1
 { git -C "$PLUTO_DIR" rev-parse HEAD; git -C "$PLUTO_DIR" submodule status; } \
-    > "$WORKSPACE/results/conv/pluto_commit.txt" 2>&1
+    > "$WORKSPACE/results/pluto_unroll_flow/conv/pluto_commit.txt" 2>&1
 
 checksum() { # $1 = αρχείο .c  ->  τυπώνει το checksum ή το σφάλμα
   if gcc -O1 -w "$1" -lm -o "${1%.c}.bin" 2> "${1%.c}.gcc.log"; then
@@ -58,7 +58,7 @@ checksum() { # $1 = αρχείο .c  ->  τυπώνει το checksum ή το σ
 }
 
 for F in $FLOWS; do
-  D="$(ws_path "$WORKSPACE/conv/minivggnet/_shared/work_${FAMILY}${TAG}_flow$F")"
+  D="$(ws_path "$WORKSPACE/conv/pluto_unroll_flow/minivggnet/_shared/reference/work_${FAMILY}${TAG}_flow$F")"
   mkdir -p "$D"
   # Βήμα 3: preprocessing
   gcc -E -P $SHAPE $EXTRA -DFLOW=$F "$INPUT" -o "$D/input.c" || exit 1

@@ -1,0 +1,23 @@
+{
+  "identity": "bn5_NC_inference",
+  "stage": "fused",
+  "source": "operators/minivggnet/standalone_20261116/bn5/NC/inference/fused.c",
+  "source_sha256": "3754b8430119e62e2f1c362e1c9f5d322fa0ca4b4bb022313ae2c075d72b9cfb",
+  "status": "PASS",
+  "output": "CHECK data=0 bad=0 max_abs_ppb=0\nCHECK data=1 bad=0 max_abs_ppb=0\nCHECK data=2 bad=0 max_abs_ppb=0\nOPERATORS PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-std=gnu99",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "expected_sha256": "54f061cd37898452cd6a6d89535ba27baa6f88f96b73c8d9700f4223d46935b1"
+}
