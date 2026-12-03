@@ -83,8 +83,8 @@ for c in cmp_:
             'untiled(same unroll)', c['source'], 'untiled_comparison', tiled=False)
 
 # 2. conv1_2 / conv2_2 dInput and dW exhaustive (totals incl. pad/compaction); numerical FAIL eligible
-for kind, f in (('dIn', 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
-                ('dW', 'results/patched_pluto_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
+for kind, f in (('dIn', 'results/batch_tiling_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
+                ('dW', 'results/batch_tiling_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
     for r in csv.DictReader(open(W / f)):
         if r.get('implementation', 'direct') not in ('', 'direct'):
             continue  # im2col excluded

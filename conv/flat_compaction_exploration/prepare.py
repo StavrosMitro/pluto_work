@@ -21,7 +21,7 @@ def dump(path, data):
 def select():
     choices = []
     tables = [('fwd', 'results/pluto_unroll_flow/conv/fpga/results/plots/best_kernel_by_architecture.csv'),
-              ('dinput', 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/plots/winners.csv')]
+              ('dinput', 'results/batch_tiling_flow/conv/fpga/dinput_n32_exhaustive/plots/winners.csv')]
     for operation, table in tables:
         for row in csv.DictReader((ROOT / table).open()):
             if row.get('layout', row.get('category', '')).lower() != 'flat':
@@ -34,7 +34,7 @@ def select():
                           else 'experiments/pluto_unroll_flow/fpga/layers/conv2_2/flat')
                 source = ROOT / folder / 'kernels' / (name + '.c')
             else:
-                source = ROOT / 'conv/patched_pluto_flow/minivggnet' / layer / 'dInput/FLAT/history/n32_exhaustive/n32_fp32' / name / 'rvv.c'
+                source = ROOT / 'conv/batch_tiling_flow/minivggnet' / layer / 'dInput/FLAT/history/n32_exhaustive/n32_fp32' / name / 'rvv.c'
             assert source.is_file(), source
             choices.append(dict(operation=operation, layer=layer, kernel=name,
                 bitstream=row.get('bitstream', row.get('tag')), lmul=int(row.get('lmul', row.get('LMUL'))),

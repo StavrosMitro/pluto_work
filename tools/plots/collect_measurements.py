@@ -84,7 +84,7 @@ for r in read(rel):
         schedule=r['kernel'].rsplit('_', 1)[1], batch=1)
 
 # 2. conv1_2 / conv2_2 dInput N=32 exhaustive (totals include pad / compaction)
-rel = 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'
+rel = 'results/batch_tiling_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'
 for r in read(rel):
     add(r['layer'], 'dIn', r['tag'], LAY[r['layout']], r.get('implementation') or 'direct', r['name'],
         status_of(r['status']), r['cycles'], 'dinput_n32_exhaustive', r['metadata'],
@@ -92,7 +92,7 @@ for r in read(rel):
         factors={k: int(r[k]) for k in ('Un', 'Uc', 'Uh', 'Uw') if r[k]}, registers=r['registers'])
 
 # 3. conv1_2 / conv2_2 dWeights N=32 exhaustive (direct sl / sl_pipe / ld, im2col+GEMM)
-rel = 'results/patched_pluto_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv'
+rel = 'results/batch_tiling_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv'
 for r in read(rel):
     add(r['layer'], 'dW', r['tag'], LAY[r['layout']], r['implementation'], r['name'], status_of(r['status']),
         r['cycles'], 'dweights_n32_exhaustive', r['metadata'], schedule=r['schedule'], lmul=int(r['lmul']),

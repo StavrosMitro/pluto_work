@@ -265,7 +265,7 @@ __attribute__((noinline)) void memcpy_vectorized_f32(float *dst, const float *sr
 '''
 LAYER = {'conv1_1': dict(C=3, K=32, P=32, Q=32), 'conv1_2': dict(C=32, K=32, P=32, Q=32),
          'conv2_1': dict(C=32, K=64, P=16, Q=16), 'conv2_2': dict(C=64, K=64, P=16, Q=16)}
-SH = W / 'conv/patched_pluto_flow/minivggnet/_shared'
+SH = W / 'conv/batch_tiling_flow/minivggnet/_shared'
 
 DIN = {
     'nchw': dict(dense='static float (*dO_dense)[K][P][Q];',

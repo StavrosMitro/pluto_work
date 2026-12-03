@@ -39,9 +39,9 @@ _FULL_BATCH = {'conv1_2': 41_981_056, 'conv2_2': 21_121_280}  # packed_full_batc
 
 
 def _im2col(layer, layout):
-    p = W / f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/{layout}/history/im2col_gemm/n32_fp32/e32/metadata.json'
+    p = W / f'conv/batch_tiling_flow/minivggnet/{layer}/dWeights/{layout}/history/im2col_gemm/n32_fp32/e32/metadata.json'
     if not p.exists():
-        p = W / f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/NCHW/history/im2col_gemm/n32_fp32/e32/metadata.json'
+        p = W / f'conv/batch_tiling_flow/minivggnet/{layer}/dWeights/NCHW/history/im2col_gemm/n32_fp32/e32/metadata.json'
     ws = json.loads(p.read_text())['workspace']
     return [('algorithm workspace', 'im2col source slab', ws['source_slab']),
             ('algorithm workspace', 'packed dY panel', ws['packed_gradient']),

@@ -15,7 +15,7 @@ def main():
   assert t['inputs']['driver']==sha(HERE/'measurement_driver.c')
   assert t['spike_measurement_pass'] and t['elf_audit']['runtime_contract_pass'] and t['elf_audit']['packed_capacity_model_pass']
   assert sha(HERE/'metadata/tasks'/t['image_key']/'spike_result.log')==t['spike_result_sha256']
-  base=ROOT/f'conv/patched_pluto_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/packed_tiled/n32_fp32'
+  base=ROOT/f'conv/batch_tiling_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/packed_tiled/n32_fp32'
   assert sha(base/'flow/result.json')==r['flow_sha256']
   validation=json.loads((base/'native_validation.json').read_text());assert validation['scalar_pluto_and_panel_lowering']=='PASS'
   deps.extend([base/'flow/result.json',base/'flow/pluto/out.c',base/'native_validation.json'])

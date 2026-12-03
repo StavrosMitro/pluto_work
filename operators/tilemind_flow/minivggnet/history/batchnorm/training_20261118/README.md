@@ -1,5 +1,10 @@
 # Spatial batch normalization: fresh training-forward experiment
 
+The bitwise results below describe these historical runs. The current
+batchnorm acceptance criterion is numerical agreement within documented
+tolerances, with FMA and unordered reductions allowed. See the
+[Pluto batchnorm flow](../../../../../pluto_flow/minivggnet/BATCHNORM.md).
+
 NCHW, batch 32, FP32 accumulation. `bn1_bn2` uses C=32, S=1024;
 `bn3_bn4` uses C=64, S=256. Each pair shares the same geometry.
 

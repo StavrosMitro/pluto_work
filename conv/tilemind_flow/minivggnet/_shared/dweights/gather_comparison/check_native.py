@@ -38,5 +38,5 @@ def main():
    results.append(dict(vlen=row['vlen'],lmul=row['lmul'],rows=row['rows'],strips=row['strips'],untiled_source_sha256=row['rvv_sha256'],tiled_source_sha256=row['reference_tiled_sha256'],two_datasets_full_N32_both_schedules='PASS',canaries_and_inputs_unchanged=True))
    print(a.layer,row['vlen'],'paired native PASS',flush=True)
  report=dict(layer=a.layer,result='PASS',cases=results,oracle='independent FP64 direct-convolution einsum, two random integer datasets',shared_factors=True)
- target=ROOT/f'conv/patched_pluto_flow/minivggnet/{a.layer}/dWeights/NCHW/history/direct_gather_untiled/n32_fp32/native_validation.json';target.write_text(json.dumps(report,indent=2)+'\n')
+ target=ROOT/f'conv/batch_tiling_flow/minivggnet/{a.layer}/dWeights/NCHW/history/direct_gather_untiled/n32_fp32/native_validation.json';target.write_text(json.dumps(report,indent=2)+'\n')
 if __name__=='__main__':main()

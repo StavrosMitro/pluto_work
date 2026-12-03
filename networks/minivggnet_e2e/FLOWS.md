@@ -14,16 +14,16 @@
 | bn5.fwd | tilemind_flow | κελί | 6 |
 | conv1_1.dW | tilemind_flow | κελί | 6 |
 | conv1_1.fwd | tilemind_flow | untiled εκδοχή (experiments/untiled_comparison_20261118) | 6 |
-| conv1_2.dIn | patched_pluto_flow | κελί | 6 |
-| conv1_2.dW | patched_pluto_flow | κελί | 6 |
+| conv1_2.dIn | batch_tiling_flow | κελί | 6 |
+| conv1_2.dW | batch_tiling_flow | κελί | 6 |
 | conv1_2.fwd | pluto_unroll_flow | untiled εκδοχή (experiments/untiled_comparison_20261118) | 6 |
 | conv2_1.dIn | tilemind_flow | κελί | 6 |
 | conv2_1.dW | tilemind_flow | untiled εκδοχή (experiments/untiled_comparison_20261118) | 2 |
 | conv2_1.dW | tilemind_flow | κελί | 4 |
 | conv2_1.fwd | tilemind_flow | untiled εκδοχή (experiments/untiled_comparison_20261118) | 1 |
 | conv2_1.fwd | tilemind_flow | κελί | 5 |
-| conv2_2.dIn | patched_pluto_flow | κελί | 6 |
-| conv2_2.dW | patched_pluto_flow | κελί | 5 |
+| conv2_2.dIn | batch_tiling_flow | κελί | 6 |
+| conv2_2.dW | batch_tiling_flow | κελί | 5 |
 | conv2_2.dW | tilemind_flow | κελί | 1 |
 | conv2_2.fwd | pluto_unroll_flow | untiled εκδοχή (experiments/untiled_comparison_20261118) | 6 |
 | fc1.dIn | tilemind_flow | κελί | 6 |

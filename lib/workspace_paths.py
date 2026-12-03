@@ -65,7 +65,7 @@ def resource(value):
         relative.startswith(('conv/', 'fc/')) and not relative.startswith(('conv/minivggnet/', 'conv/resnet18/', 'fc/minivggnet/',
                                                                            # 2026-12-02: current per-flow layout (not historical names)
                                                                            'conv/tilemind_flow/', 'conv/pluto_unroll_flow/',
-                                                                           'conv/patched_pluto_flow/', 'fc/tilemind_flow/'))
+                                                                           'conv/batch_tiling_flow/', 'fc/tilemind_flow/'))
     ):
         relative = _prefix(relative, catalog['historical'])
     seen = set()

@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[5]/'patched_pluto_flow/minivggnet'
+ROOT=Path(__file__).resolve().parents[5]/'batch_tiling_flow/minivggnet'
 SHAPES={'conv1_1':(3,32,32),'conv1_2':(32,32,32),
         'conv2_1':(32,64,16),'conv2_2':(64,64,16)}
 

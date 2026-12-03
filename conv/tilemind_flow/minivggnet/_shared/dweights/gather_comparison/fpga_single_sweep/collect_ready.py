@@ -18,7 +18,7 @@ def main():
   assert t['spike_measurement_pass'] and t['elf_audit']['runtime_contract_pass'] and t['elf_audit']['no_packed_workspace']
   assert sha(HERE/'metadata/tasks'/t['image_key']/'spike_result.log')==t['spike_result_sha256']
   assert sha(ROOT/r['reference_tiled_source'])==r['reference_tiled_sha256']
-  base=ROOT/f'conv/patched_pluto_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/direct_gather_untiled/n32_fp32'
+  base=ROOT/f'conv/batch_tiling_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/direct_gather_untiled/n32_fp32'
   assert sha(base/'flow/result.json')==r['full_extent_flow_sha256']
   validation=json.loads((base/'native_validation.json').read_text());assert validation['result']=='PASS' and validation['shared_factors']
   case=next(c for c in validation['cases'] if c['vlen']==r['vlen'])

@@ -87,8 +87,8 @@ for c in cmp_:
             'untiled(same unroll)', c['source'], 'untiled_comparison', tiled=False)
 
 # 2. conv1_2 / conv2_2 dInput and dW exhaustive (totals incl. pad/compaction); numerical FAIL eligible
-for kind, f in (('dIn', 'results/patched_pluto_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
-                ('dW', 'results/patched_pluto_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
+for kind, f in (('dIn', 'results/batch_tiling_flow/conv/fpga/dinput_n32_exhaustive/measurements_total.csv'),
+                ('dW', 'results/batch_tiling_flow/conv/fpga/dweights_n32_exhaustive/measurements_total.csv')):
     for r in csv.DictReader(open(W / f)):
         if r.get('implementation', 'direct') not in ('', 'direct'):
             continue  # im2col excluded
@@ -174,7 +174,7 @@ def sha(p):
 
 def images(suite):
     if suite not in _images:
-        d = json.loads(next(p for p in (W / f'experiments/{flow}/fpga/{suite}/images.json' for flow in ('patched_pluto_flow', 'pluto_unroll_flow')) if p.is_file()).read_text())
+        d = json.loads(next(p for p in (W / f'experiments/{flow}/fpga/{suite}/images.json' for flow in ('batch_tiling_flow', 'pluto_unroll_flow')) if p.is_file()).read_text())
         _images[suite] = {(x['group'], x['name']): x for x in (d if isinstance(d, list) else d.get('images', d))}
     return _images[suite]
 
@@ -194,7 +194,7 @@ def rebuild_matches(img, src, ref_obj):
 def conv_candidates(layer, op, layout, name):
     op_dir = {'dIn': 'dInput', 'dW': 'dWeights', 'fwd': 'fwd'}[op]
     out = []
-    for flow in ('tilemind_flow', 'patched_pluto_flow', 'pluto_unroll_flow'):
+    for flow in ('tilemind_flow', 'batch_tiling_flow', 'pluto_unroll_flow'):
         base = W / 'conv' / flow / 'minivggnet' / layer / op_dir / layout
         for f in ('rvv.c', 'kernel.c'):
             out += [Path(p) for p in glob.glob(f'{base}/**/{name}/{f}', recursive=True)]

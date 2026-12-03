@@ -1,0 +1,87 @@
+/* Handwritten RVV lowering of tiled.c, output stationary within each reduction tile. */
+#include <stddef.h>
+
+#define ceild(n, d)  (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
+#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : (n) / (d))
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float I[32][34][34][3];
+float W[3][3][3][32];
+float bias[32];
+float O[32][32][32][32];
+float R[32][32][32][32];
+
+void forward_relu(void)
+{
+    for (int h_tile = 0; h_tile <= 3; ++h_tile) {
+        for (int w_tile = 0; w_tile <= 3; ++w_tile) {
+            for (int t7 = 0; t7 <= 2; ++t7) {
+                /* The first tile starts from bias. The same skewed bounds cover
+                 * the peeled cases emitted by Pluto for this tile.
+                 */
+                const int t11_lo = max(0, ceild(4 * t7 - 3, 3));
+                const int t11_hi = min(2, floord(4 * t7 + 3, 3));
+                for (int n = 0; n <= 31; ++n)
+                    for (int h = 8 * h_tile; h <= 8 * h_tile + 7; ++h)
+                        for (int w = 8 * w_tile; w <= 8 * w_tile + 7; ++w) {
+                            size_t avl = 32;
+                            while (avl > 0) {
+                                const size_t k = 32 - avl;
+                                float *output = &O[n][h][w][k];
+                                const float *seed = t7 == 0 ? &bias[k] : output;
+
+                                size_t vl;
+                                asm volatile(
+                                    "vsetvli %[vl], %[avl], e32, m4, ta, ma\n\t"
+                                    "vle32.v v0, (%[seed])"
+                                    : [vl] "=&r"(vl)
+                                    : [avl] "r"(avl), [seed] "r"(seed)
+                                    : "v0", "v1", "v2", "v3", "memory");
+
+                                for (int t11 = t11_lo; t11 <= t11_hi; ++t11)
+                                    for (int t12 = max(2 * t11, 4 * t7 - t11 - 1);
+                                         t12 <= min(2 * t11 + 2, 4 * t7 - t11 + 3); ++t12)
+                                        for (int t13 = max(8 * t7, 2 * t11 + 2 * t12);
+                                             t13 <= min(8 * t7 + 7, 2 * t11 + 2 * t12 + 2); ++t13) {
+                                            const int r = t11;
+                                            const int s = t12 - 2 * t11;
+                                            const int c = t13 - 2 * t11 - 2 * t12;
+                                            const float input = I[n][h + r][w + s][c];
+                                            asm volatile(
+                                                "vle32.v v4, (%[weight])\n\t"
+                                                "vfmacc.vf v0, %[input], v4"
+                                                :: [weight] "r"(&W[r][s][c][k]), [input] "f"(input)
+                                                : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "memory");
+                                        }
+
+                                asm volatile("vse32.v v0, (%0)" :: "r"(output) : "memory");
+                                avl -= vl;
+                            }
+                        }
+            }
+
+            /* Each tile row consists of eight contiguous pixels of 32 channels. */
+            for (int n = 0; n <= 31; ++n)
+                for (int h = 8 * h_tile; h <= 8 * h_tile + 7; ++h) {
+                    size_t avl = 8 * 32;
+                    while (avl > 0) {
+                        const size_t offset = 8 * 32 - avl;
+                        const size_t w = 8 * w_tile + offset / 32;
+                        const size_t k = offset % 32;
+                        size_t vl;
+                        asm volatile(
+                            "vsetvli %[vl], %[avl], e32, m4, ta, ma\n\t"
+                            "vle32.v v0, (%[input])\n\t"
+                            "vfmax.vf v0, v0, %[zero]\n\t"
+                            "vse32.v v0, (%[output])"
+                            : [vl] "=&r"(vl)
+                            : [avl] "r"(avl), [input] "r"(&O[n][h][w][k]),
+                              [zero] "f"(0.0f), [output] "r"(&R[n][h][w][k])
+                            : "v0", "v1", "v2", "v3", "memory");
+                        avl -= vl;
+                    }
+                }
+        }
+    }
+}

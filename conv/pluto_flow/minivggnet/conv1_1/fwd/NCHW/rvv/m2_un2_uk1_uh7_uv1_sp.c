@@ -1,0 +1,429 @@
+/* Generated from simple.c by generate_scheduled_unrolls.py.
+ * Schedule=sp, LMUL=2, factors=(2, 1, 7, 1).
+ * Peak physical vector registers=32.
+ */
+/* Handwritten RVV lowering of tiled.c, output stationary across all 27 products. */
+#include <stddef.h>
+
+#define ceild(n, d)  (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
+#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : (n) / (d))
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float I[32][3][34][34];
+float W[32][3][3][3];
+float bias[32];
+float O[32][32][32][32];
+
+void fwd_NCHW(void)
+{
+    size_t full_vl;
+    asm volatile("vsetvli %0, %1, e32, m2, ta, ma" : "=r"(full_vl) : "r"((size_t)32));
+
+    for (int k_tile = 0; k_tile < 4; ++k_tile)
+        for (int n = 0; n < 32; ++n)
+            for (int k = 8 * k_tile; k < 8 * k_tile + 8; ++k)
+                for (int h = 0; h < 32; ++h) {
+                    size_t avl = 32;
+                    while (avl > 0) {
+                        const size_t w = 32 - avl;
+                        const size_t vl = full_vl;
+                        asm volatile(
+                            "vfmv.v.f v0, %[bias]\n\t"
+                            "vse32.v v0, (%[output])"
+                            :
+                            : [bias] "f"(bias[k]), [output] "r"(&O[n][k][h][w])
+                            : "v0", "v1", "memory");
+                        avl -= vl;
+                    }
+                }
+
+    for (int k_tile = 0; k_tile < 2; ++k_tile)
+        for (int h_tile = 0; h_tile < 2; ++h_tile) {
+            for (int n = 0; n < 32; n += 2) {
+                for (int k = 16 * k_tile; k < 16 * k_tile + 16; k += 1) {
+                    for (int h = 16 * h_tile; h < 16 * h_tile + 14; h += 7) {
+                        size_t avl = 32;
+                        const size_t vl = full_vl;
+                        while (avl >= 1 * vl) {
+                            const size_t w = 32 - avl;
+                            asm volatile("vle32.v v0, (%0)"
+                                         :: "r"(&O[n][k][h][w]) : "v0", "v1", "memory");
+                            asm volatile("vle32.v v2, (%0)"
+                                         :: "r"(&O[n][k][h + 1][w]) : "v2", "v3", "memory");
+                            asm volatile("vle32.v v4, (%0)"
+                                         :: "r"(&O[n][k][h + 2][w]) : "v4", "v5", "memory");
+                            asm volatile("vle32.v v6, (%0)"
+                                         :: "r"(&O[n][k][h + 3][w]) : "v6", "v7", "memory");
+                            asm volatile("vle32.v v8, (%0)"
+                                         :: "r"(&O[n][k][h + 4][w]) : "v8", "v9", "memory");
+                            asm volatile("vle32.v v10, (%0)"
+                                         :: "r"(&O[n][k][h + 5][w]) : "v10", "v11", "memory");
+                            asm volatile("vle32.v v12, (%0)"
+                                         :: "r"(&O[n][k][h + 6][w]) : "v12", "v13", "memory");
+                            asm volatile("vle32.v v14, (%0)"
+                                         :: "r"(&O[n + 1][k][h][w]) : "v14", "v15", "memory");
+                            asm volatile("vle32.v v16, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 1][w]) : "v16", "v17", "memory");
+                            asm volatile("vle32.v v18, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 2][w]) : "v18", "v19", "memory");
+                            asm volatile("vle32.v v20, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 3][w]) : "v20", "v21", "memory");
+                            asm volatile("vle32.v v22, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 4][w]) : "v22", "v23", "memory");
+                            asm volatile("vle32.v v24, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 5][w]) : "v24", "v25", "memory");
+                            asm volatile("vle32.v v26, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 6][w]) : "v26", "v27", "memory");
+                            for (int c = 0; c < 3; ++c)
+                                for (int t13 = 2 * c; t13 <= 2 * c + 2; ++t13) {
+                                    const int r = t13 - 2 * c;
+                                    const int s_lo = 2 * c + 2 * t13 - 2 * c - 2 * t13;
+                                    const int s_hi = 2 * c + 2 * t13 + 2 - 2 * c - 2 * t13;
+                                    if (s_lo <= s_hi) {
+                                        const float scalar_0 = W[k][c][r][s_lo];
+                                        const float scalar_1 = s_lo < s_hi ? W[k][c][r][s_lo + 1] : 0.0f;
+                                        const float scalar_2 = s_lo + 1 < s_hi ? W[k][c][r][s_lo + 2] : 0.0f;
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n][c][h + r][w + s_lo]) : "v28", "v29", "memory");
+                                        asm volatile("vfmacc.vf v0, %0, v28"
+                                                     :: "f"(scalar_0) : "v0", "v1");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n][c][h + 1 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n][c][h + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v0, %0, v28"
+                                                         :: "f"(scalar_1) : "v0", "v1");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n][c][h + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v0, %0, v28"
+                                                         :: "f"(scalar_2) : "v0", "v1");
+                                        }
+                                        asm volatile("vfmacc.vf v2, %0, v30"
+                                                     :: "f"(scalar_0) : "v2", "v3");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n][c][h + 2 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n][c][h + 1 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v2, %0, v30"
+                                                         :: "f"(scalar_1) : "v2", "v3");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n][c][h + 1 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v2, %0, v30"
+                                                         :: "f"(scalar_2) : "v2", "v3");
+                                        }
+                                        asm volatile("vfmacc.vf v4, %0, v28"
+                                                     :: "f"(scalar_0) : "v4", "v5");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n][c][h + 3 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n][c][h + 2 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v4, %0, v28"
+                                                         :: "f"(scalar_1) : "v4", "v5");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n][c][h + 2 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v4, %0, v28"
+                                                         :: "f"(scalar_2) : "v4", "v5");
+                                        }
+                                        asm volatile("vfmacc.vf v6, %0, v30"
+                                                     :: "f"(scalar_0) : "v6", "v7");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n][c][h + 4 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n][c][h + 3 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v6, %0, v30"
+                                                         :: "f"(scalar_1) : "v6", "v7");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n][c][h + 3 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v6, %0, v30"
+                                                         :: "f"(scalar_2) : "v6", "v7");
+                                        }
+                                        asm volatile("vfmacc.vf v8, %0, v28"
+                                                     :: "f"(scalar_0) : "v8", "v9");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n][c][h + 5 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n][c][h + 4 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v8, %0, v28"
+                                                         :: "f"(scalar_1) : "v8", "v9");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n][c][h + 4 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v8, %0, v28"
+                                                         :: "f"(scalar_2) : "v8", "v9");
+                                        }
+                                        asm volatile("vfmacc.vf v10, %0, v30"
+                                                     :: "f"(scalar_0) : "v10", "v11");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n][c][h + 6 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n][c][h + 5 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v10, %0, v30"
+                                                         :: "f"(scalar_1) : "v10", "v11");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n][c][h + 5 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v10, %0, v30"
+                                                         :: "f"(scalar_2) : "v10", "v11");
+                                        }
+                                        asm volatile("vfmacc.vf v12, %0, v28"
+                                                     :: "f"(scalar_0) : "v12", "v13");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n][c][h + 6 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v12, %0, v28"
+                                                         :: "f"(scalar_1) : "v12", "v13");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n][c][h + 6 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v12, %0, v28"
+                                                         :: "f"(scalar_2) : "v12", "v13");
+                                        }
+                                        asm volatile("vfmacc.vf v14, %0, v30"
+                                                     :: "f"(scalar_0) : "v14", "v15");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 1 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n + 1][c][h + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v14, %0, v30"
+                                                         :: "f"(scalar_1) : "v14", "v15");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v14, %0, v30"
+                                                         :: "f"(scalar_2) : "v14", "v15");
+                                        }
+                                        asm volatile("vfmacc.vf v16, %0, v28"
+                                                     :: "f"(scalar_0) : "v16", "v17");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 2 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n + 1][c][h + 1 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v16, %0, v28"
+                                                         :: "f"(scalar_1) : "v16", "v17");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 1 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v16, %0, v28"
+                                                         :: "f"(scalar_2) : "v16", "v17");
+                                        }
+                                        asm volatile("vfmacc.vf v18, %0, v30"
+                                                     :: "f"(scalar_0) : "v18", "v19");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 3 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n + 1][c][h + 2 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v18, %0, v30"
+                                                         :: "f"(scalar_1) : "v18", "v19");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 2 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v18, %0, v30"
+                                                         :: "f"(scalar_2) : "v18", "v19");
+                                        }
+                                        asm volatile("vfmacc.vf v20, %0, v28"
+                                                     :: "f"(scalar_0) : "v20", "v21");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 4 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n + 1][c][h + 3 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v20, %0, v28"
+                                                         :: "f"(scalar_1) : "v20", "v21");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 3 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v20, %0, v28"
+                                                         :: "f"(scalar_2) : "v20", "v21");
+                                        }
+                                        asm volatile("vfmacc.vf v22, %0, v30"
+                                                     :: "f"(scalar_0) : "v22", "v23");
+                                        asm volatile("vle32.v v28, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 5 + r][w + s_lo]) : "v28", "v29", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n + 1][c][h + 4 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v22, %0, v30"
+                                                         :: "f"(scalar_1) : "v22", "v23");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 4 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v22, %0, v30"
+                                                         :: "f"(scalar_2) : "v22", "v23");
+                                        }
+                                        asm volatile("vfmacc.vf v24, %0, v28"
+                                                     :: "f"(scalar_0) : "v24", "v25");
+                                        asm volatile("vle32.v v30, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 6 + r][w + s_lo]) : "v30", "v31", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v28, v28, %0"
+                                                         :: "f"(I[n + 1][c][h + 5 + r][w + s_lo + 1 + vl - 1]) : "v28", "v29");
+                                            asm volatile("vfmacc.vf v24, %0, v28"
+                                                         :: "f"(scalar_1) : "v24", "v25");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v28, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 5 + r][w + s_lo + 2]) : "v28", "v29", "memory");
+                                            asm volatile("vfmacc.vf v24, %0, v28"
+                                                         :: "f"(scalar_2) : "v24", "v25");
+                                        }
+                                        asm volatile("vfmacc.vf v26, %0, v30"
+                                                     :: "f"(scalar_0) : "v26", "v27");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v30, v30, %0"
+                                                         :: "f"(I[n + 1][c][h + 6 + r][w + s_lo + 1 + vl - 1]) : "v30", "v31");
+                                            asm volatile("vfmacc.vf v26, %0, v30"
+                                                         :: "f"(scalar_1) : "v26", "v27");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v30, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 6 + r][w + s_lo + 2]) : "v30", "v31", "memory");
+                                            asm volatile("vfmacc.vf v26, %0, v30"
+                                                         :: "f"(scalar_2) : "v26", "v27");
+                                        }
+                                    }
+                                }
+                            asm volatile("vse32.v v0, (%0)" :: "r"(&O[n][k][h][w]) : "memory");
+                            asm volatile("vse32.v v2, (%0)" :: "r"(&O[n][k][h + 1][w]) : "memory");
+                            asm volatile("vse32.v v4, (%0)" :: "r"(&O[n][k][h + 2][w]) : "memory");
+                            asm volatile("vse32.v v6, (%0)" :: "r"(&O[n][k][h + 3][w]) : "memory");
+                            asm volatile("vse32.v v8, (%0)" :: "r"(&O[n][k][h + 4][w]) : "memory");
+                            asm volatile("vse32.v v10, (%0)" :: "r"(&O[n][k][h + 5][w]) : "memory");
+                            asm volatile("vse32.v v12, (%0)" :: "r"(&O[n][k][h + 6][w]) : "memory");
+                            asm volatile("vse32.v v14, (%0)" :: "r"(&O[n + 1][k][h][w]) : "memory");
+                            asm volatile("vse32.v v16, (%0)" :: "r"(&O[n + 1][k][h + 1][w]) : "memory");
+                            asm volatile("vse32.v v18, (%0)" :: "r"(&O[n + 1][k][h + 2][w]) : "memory");
+                            asm volatile("vse32.v v20, (%0)" :: "r"(&O[n + 1][k][h + 3][w]) : "memory");
+                            asm volatile("vse32.v v22, (%0)" :: "r"(&O[n + 1][k][h + 4][w]) : "memory");
+                            asm volatile("vse32.v v24, (%0)" :: "r"(&O[n + 1][k][h + 5][w]) : "memory");
+                            asm volatile("vse32.v v26, (%0)" :: "r"(&O[n + 1][k][h + 6][w]) : "memory");
+                            avl -= 1 * vl;
+                        }
+                    }
+                    {
+                        const int h = 16 * h_tile + 14;
+                        size_t avl = 32;
+                        const size_t vl = full_vl;
+                        while (avl >= 1 * vl) {
+                            const size_t w = 32 - avl;
+                            asm volatile("vle32.v v0, (%0)"
+                                         :: "r"(&O[n][k][h][w]) : "v0", "v1", "memory");
+                            asm volatile("vle32.v v2, (%0)"
+                                         :: "r"(&O[n][k][h + 1][w]) : "v2", "v3", "memory");
+                            asm volatile("vle32.v v4, (%0)"
+                                         :: "r"(&O[n + 1][k][h][w]) : "v4", "v5", "memory");
+                            asm volatile("vle32.v v6, (%0)"
+                                         :: "r"(&O[n + 1][k][h + 1][w]) : "v6", "v7", "memory");
+                            for (int c = 0; c < 3; ++c)
+                                for (int t13 = 2 * c; t13 <= 2 * c + 2; ++t13) {
+                                    const int r = t13 - 2 * c;
+                                    const int s_lo = 2 * c + 2 * t13 - 2 * c - 2 * t13;
+                                    const int s_hi = 2 * c + 2 * t13 + 2 - 2 * c - 2 * t13;
+                                    if (s_lo <= s_hi) {
+                                        const float scalar_0 = W[k][c][r][s_lo];
+                                        const float scalar_1 = s_lo < s_hi ? W[k][c][r][s_lo + 1] : 0.0f;
+                                        const float scalar_2 = s_lo + 1 < s_hi ? W[k][c][r][s_lo + 2] : 0.0f;
+                                        asm volatile("vle32.v v8, (%0)"
+                                                     :: "r"(&I[n][c][h + r][w + s_lo]) : "v8", "v9", "memory");
+                                        asm volatile("vfmacc.vf v0, %0, v8"
+                                                     :: "f"(scalar_0) : "v0", "v1");
+                                        asm volatile("vle32.v v10, (%0)"
+                                                     :: "r"(&I[n][c][h + 1 + r][w + s_lo]) : "v10", "v11", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v8, v8, %0"
+                                                         :: "f"(I[n][c][h + r][w + s_lo + 1 + vl - 1]) : "v8", "v9");
+                                            asm volatile("vfmacc.vf v0, %0, v8"
+                                                         :: "f"(scalar_1) : "v0", "v1");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v8, (%0)"
+                                                         :: "r"(&I[n][c][h + r][w + s_lo + 2]) : "v8", "v9", "memory");
+                                            asm volatile("vfmacc.vf v0, %0, v8"
+                                                         :: "f"(scalar_2) : "v0", "v1");
+                                        }
+                                        asm volatile("vfmacc.vf v2, %0, v10"
+                                                     :: "f"(scalar_0) : "v2", "v3");
+                                        asm volatile("vle32.v v8, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + r][w + s_lo]) : "v8", "v9", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v10, v10, %0"
+                                                         :: "f"(I[n][c][h + 1 + r][w + s_lo + 1 + vl - 1]) : "v10", "v11");
+                                            asm volatile("vfmacc.vf v2, %0, v10"
+                                                         :: "f"(scalar_1) : "v2", "v3");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v10, (%0)"
+                                                         :: "r"(&I[n][c][h + 1 + r][w + s_lo + 2]) : "v10", "v11", "memory");
+                                            asm volatile("vfmacc.vf v2, %0, v10"
+                                                         :: "f"(scalar_2) : "v2", "v3");
+                                        }
+                                        asm volatile("vfmacc.vf v4, %0, v8"
+                                                     :: "f"(scalar_0) : "v4", "v5");
+                                        asm volatile("vle32.v v10, (%0)"
+                                                     :: "r"(&I[n + 1][c][h + 1 + r][w + s_lo]) : "v10", "v11", "memory");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v8, v8, %0"
+                                                         :: "f"(I[n + 1][c][h + r][w + s_lo + 1 + vl - 1]) : "v8", "v9");
+                                            asm volatile("vfmacc.vf v4, %0, v8"
+                                                         :: "f"(scalar_1) : "v4", "v5");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v8, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + r][w + s_lo + 2]) : "v8", "v9", "memory");
+                                            asm volatile("vfmacc.vf v4, %0, v8"
+                                                         :: "f"(scalar_2) : "v4", "v5");
+                                        }
+                                        asm volatile("vfmacc.vf v6, %0, v10"
+                                                     :: "f"(scalar_0) : "v6", "v7");
+                                        if (s_lo < s_hi) {
+                                            asm volatile("vfslide1down.vf v10, v10, %0"
+                                                         :: "f"(I[n + 1][c][h + 1 + r][w + s_lo + 1 + vl - 1]) : "v10", "v11");
+                                            asm volatile("vfmacc.vf v6, %0, v10"
+                                                         :: "f"(scalar_1) : "v6", "v7");
+                                        }
+                                        if (s_lo + 1 < s_hi) {
+                                            asm volatile("vle32.v v10, (%0)"
+                                                         :: "r"(&I[n + 1][c][h + 1 + r][w + s_lo + 2]) : "v10", "v11", "memory");
+                                            asm volatile("vfmacc.vf v6, %0, v10"
+                                                         :: "f"(scalar_2) : "v6", "v7");
+                                        }
+                                    }
+                                }
+                            asm volatile("vse32.v v0, (%0)" :: "r"(&O[n][k][h][w]) : "memory");
+                            asm volatile("vse32.v v2, (%0)" :: "r"(&O[n][k][h + 1][w]) : "memory");
+                            asm volatile("vse32.v v4, (%0)" :: "r"(&O[n + 1][k][h][w]) : "memory");
+                            asm volatile("vse32.v v6, (%0)" :: "r"(&O[n + 1][k][h + 1][w]) : "memory");
+                            avl -= 1 * vl;
+                        }
+                    }
+                }
+            }
+        }
+}

@@ -1,0 +1,151 @@
+/* Generated from simple.c by generate_backward_unrolls.py.
+ * LMUL=8, factors=(1, 3, 1), peak vector registers=32.
+ */
+/* Handwritten RVV lowering of tiled.c, output stationary within each reduction tile. */
+#include <stddef.h>
+#include "../../../memcpy_vec.h"
+#include "../../../memset_vec.h"
+
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float dO_raw[32][32][32][32];
+float dO[32][32][1158];
+float W[32][32][3][3];
+static float W_KRSC[32][3][3][32];
+float dI[32][32][1088];
+
+void pad_dO_data(void)
+{
+    memset_vectorized_zero_f32((float *)dO, sizeof dO / sizeof(float));
+    for (int n = 0; n < 32; ++n)
+        for (int k = 0; k < 32; ++k)
+            for (int h = 0; h < 32; ++h)
+                memcpy_vectorized_f32(&dO[n][k][34 * (h + 1) + 1], dO_raw[n][k][h], 32);
+}
+
+void prepare_dinput_weights(void)
+{
+    /* Pack by input channel and rotate the kernel taps during preparation. */
+    for (int k = 0; k < 32; ++k)
+        for (int r = 0; r < 3; ++r)
+            for (int s = 0; s < 3; ++s)
+                for (int c = 0; c < 32; ++c)
+                    W_KRSC[k][r][s][c] = W[k][c][2 - r][2 - s];
+}
+
+void pad_dO_FLAT(void)
+{
+    pad_dO_data();
+    prepare_dinput_weights();
+}
+
+void dInput_FLAT(void)
+{
+    for (int t_tile = 0; t_tile < 3; ++t_tile)
+        for (int n = 0; n < 32; ++n)
+            for (int c = 0; c < 32; ++c) {
+                size_t avl = min(512, 1088 - 512 * t_tile);
+                while (avl > 0) {
+                    const size_t t = (size_t)min(1088, 512 * t_tile + 512) - avl;
+                    size_t vl;
+                    asm volatile(
+                        "vsetvli %[vl], %[avl], e32, m8, ta, ma\n\t"
+                        "vmv.v.i v0, 0\n\t"
+                        "vse32.v v0, (%[output])"
+                        : [vl] "=&r"(vl)
+                        : [avl] "r"(avl), [output] "r"(&dI[n][c][t])
+                        : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "memory");
+                    avl -= vl;
+                }
+            }
+
+    for (int c_tile = 0; c_tile < 2; ++c_tile)
+        for (int t_tile = 0; t_tile < 3; ++t_tile)
+            for (int t5 = 0; t5 <= 1; ++t5)
+                for (int t6 = 2 * t5; t6 <= 2; ++t6)
+                    for (int t7 = max(6 * t5, 3 * t6 - 1); t7 <= min(6 * t5 + 6, 3 * t6 + 2); ++t7) {
+                        const int k_lo = max(max(24 * t5, 12 * t6 - 1), 4 * t7 - 1);
+                        const int k_hi = min(min(31, 24 * t5 + 23), 4 * t7 + 3);
+                        const size_t tile_span = min(512, 1088 - 512 * t_tile);
+                        for (int n = 0; n < 32; n += 1) {
+                            for (int c = 16 * c_tile; c < 16 * c_tile + 15; c += 3) {
+                                size_t avl = tile_span;
+                                while (avl > 0) {
+                                    const size_t t = 512 * (size_t)t_tile + tile_span - avl;
+                                    size_t vl;
+                                    asm volatile("vsetvli %0, %1, e32, m8, ta, ma" : "=r"(vl) : "r"(avl));
+                                    asm volatile("vle32.v v0, (%0)"
+                                                 :: "r"(&dI[n][c][t]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "memory");
+                                    asm volatile("vle32.v v8, (%0)"
+                                                 :: "r"(&dI[n][c + 1][t]) : "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "memory");
+                                    asm volatile("vle32.v v16, (%0)"
+                                                 :: "r"(&dI[n][c + 2][t]) : "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23", "memory");
+                                    for (int k = k_lo; k <= k_hi; ++k)
+                                        for (int t11 = max(max(2 * k, 24 * t6), 12 * t7 - k - 1);
+                                             t11 <= min(2 * k + 2, 24 * t6 + 23); ++t11) {
+                                            const int r = t11 - 2 * k;
+                                            const int s_lo = max(24 * t7, 2 * k + 2 * t11) - 2 * k - 2 * t11;
+                                            const int s_hi = min(24 * t7 + 23, 2 * k + 2 * t11 + 2) - 2 * k - 2 * t11;
+                                            for (int s = s_lo; s <= s_hi; s += 2) {
+                                                asm volatile("vle32.v v24, (%0)"
+                                                             :: "r"(&dO[n][k][t + 34 * r + s]) : "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31", "memory");
+                                                asm volatile("vfmacc.vf v0, %0, v24"
+                                                             :: "f"(W_KRSC[k][r][s][c]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7");
+                                                asm volatile("vfmacc.vf v8, %0, v24"
+                                                             :: "f"(W_KRSC[k][r][s][c + 1]) : "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15");
+                                                asm volatile("vfmacc.vf v16, %0, v24"
+                                                             :: "f"(W_KRSC[k][r][s][c + 2]) : "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23");
+                                                if (s < s_hi) {
+                                                    asm volatile("vfslide1down.vf v24, v24, %0"
+                                                                 :: "f"(dO[n][k][t + 34 * r + s + vl]) : "v24", "v25", "v26", "v27", "v28", "v29", "v30", "v31");
+                                                    asm volatile("vfmacc.vf v0, %0, v24"
+                                                                 :: "f"(W_KRSC[k][r][s + 1][c]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7");
+                                                    asm volatile("vfmacc.vf v8, %0, v24"
+                                                                 :: "f"(W_KRSC[k][r][s + 1][c + 1]) : "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15");
+                                                    asm volatile("vfmacc.vf v16, %0, v24"
+                                                                 :: "f"(W_KRSC[k][r][s + 1][c + 2]) : "v16", "v17", "v18", "v19", "v20", "v21", "v22", "v23");
+                                                }
+                                            }
+                                        }
+                                    asm volatile("vse32.v v0, (%0)" :: "r"(&dI[n][c][t]) : "memory");
+                                    asm volatile("vse32.v v8, (%0)" :: "r"(&dI[n][c + 1][t]) : "memory");
+                                    asm volatile("vse32.v v16, (%0)" :: "r"(&dI[n][c + 2][t]) : "memory");
+                                    avl -= vl;
+                                }
+                            }
+                            {
+                                const int c = 16 * c_tile + 15;
+                                size_t avl = tile_span;
+                                while (avl > 0) {
+                                    const size_t t = 512 * (size_t)t_tile + tile_span - avl;
+                                    size_t vl;
+                                    asm volatile("vsetvli %0, %1, e32, m8, ta, ma" : "=r"(vl) : "r"(avl));
+                                    asm volatile("vle32.v v0, (%0)"
+                                                 :: "r"(&dI[n][c][t]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7", "memory");
+                                    for (int k = k_lo; k <= k_hi; ++k)
+                                        for (int t11 = max(max(2 * k, 24 * t6), 12 * t7 - k - 1);
+                                             t11 <= min(2 * k + 2, 24 * t6 + 23); ++t11) {
+                                            const int r = t11 - 2 * k;
+                                            const int s_lo = max(24 * t7, 2 * k + 2 * t11) - 2 * k - 2 * t11;
+                                            const int s_hi = min(24 * t7 + 23, 2 * k + 2 * t11 + 2) - 2 * k - 2 * t11;
+                                            for (int s = s_lo; s <= s_hi; s += 2) {
+                                                asm volatile("vle32.v v8, (%0)"
+                                                             :: "r"(&dO[n][k][t + 34 * r + s]) : "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15", "memory");
+                                                asm volatile("vfmacc.vf v0, %0, v8"
+                                                             :: "f"(W_KRSC[k][r][s][c]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7");
+                                                if (s < s_hi) {
+                                                    asm volatile("vfslide1down.vf v8, v8, %0"
+                                                                 :: "f"(dO[n][k][t + 34 * r + s + vl]) : "v8", "v9", "v10", "v11", "v12", "v13", "v14", "v15");
+                                                    asm volatile("vfmacc.vf v0, %0, v8"
+                                                                 :: "f"(W_KRSC[k][r][s + 1][c]) : "v0", "v1", "v2", "v3", "v4", "v5", "v6", "v7");
+                                                }
+                                            }
+                                        }
+                                    asm volatile("vse32.v v0, (%0)" :: "r"(&dI[n][c][t]) : "memory");
+                                    avl -= vl;
+                                }
+                            }
+                        }
+                    }
+}

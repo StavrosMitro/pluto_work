@@ -17,7 +17,7 @@ def main():
  matched=json.loads((ORIGINAL/'matched/task_plan.json').read_text())['runs']
  rows=[];proof=[]
  for layer in ['conv1_1','conv1_2','conv2_1','conv2_2']:
-  base=ROOT/f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/NCHW/history';old=base/'direct_gather/n32_fp32';new=base/'direct_gather_untiled/n32_fp32';new.mkdir(parents=True,exist_ok=True)
+  base=ROOT/f'conv/batch_tiling_flow/minivggnet/{layer}/dWeights/NCHW/history';old=base/'direct_gather/n32_fp32';new=base/'direct_gather_untiled/n32_fp32';new.mkdir(parents=True,exist_ok=True)
   shutil.copytree(old/'reference',new/'reference',dirs_exist_ok=True)
   target=new/'flow';target.mkdir(exist_ok=True)
   model=json.loads((old/'lut_flow/tilemind/model.json').read_text())

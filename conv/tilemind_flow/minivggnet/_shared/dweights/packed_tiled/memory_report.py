@@ -8,7 +8,7 @@ def main():
  packed_ready=HERE/'fpga_single_sweep/READY.json';gather_ready=HERE.parent/'direct_gather/fpga_single_sweep/READY.json'
  packed=json.loads(packed_ready.read_text());gather=json.loads(gather_ready.read_text());rows=[]
  for layer in ['conv1_1','conv1_2','conv2_1','conv2_2']:
-  base=ROOT/f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/NCHW/history'
+  base=ROOT/f'conv/batch_tiling_flow/minivggnet/{layer}/dWeights/NCHW/history'
   flow=json.loads((base/'packed_tiled/n32_fp32/flow/result.json').read_text())
   gflow=json.loads((base/'direct_gather/n32_fp32/lut_flow/result.json').read_text())
   meta=json.loads((base/'packed_tiled/n32_fp32/kernels/v1024/metadata.json').read_text())

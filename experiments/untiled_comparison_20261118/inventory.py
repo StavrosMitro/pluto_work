@@ -41,7 +41,7 @@ for base in ['single_sweep','group_sweep','single_v2048','four_v2048']:
    if idx>=len(ss) or int(rec[4])!=0:continue
    r=ss[idx];add(r,rec[2],'PASS',p,'conv',('experiments/tilemind_flow/tilemind/minivgg_double_buffer_20261112/' if r['case'].startswith(('conv1_1_','conv2_1_')) else 'conv/tilemind_prepared_20261113_baseline_sources/')+r['source'])
 # Current dW implementation variants; keep implementations separate for a fair pair.
-for p in (ROOT/'conv/patched_pluto_flow/minivggnet/_shared/dweights').glob('*/fpga_single_sweep/board_runs/g*/FINAL.json'):
+for p in (ROOT/'conv/batch_tiling_flow/minivggnet/_shared/dweights').glob('*/fpga_single_sweep/board_runs/g*/FINAL.json'):
  x=json.loads(p.read_text());r=x['row'];recs=x['attempts'][-1].get('records',[])
  if x['result']=='PASS' and recs:
   r=dict(r,case=r['layer']+'_nchw_dweights_'+r.get('implementation','direct'))

@@ -4,7 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[5]
 def main():
  p=argparse.ArgumentParser();p.add_argument('--layer',choices=['conv1_2','conv2_2'],required=True);a=p.parse_args()
- base=ROOT/f'conv/patched_pluto_flow/minivggnet/{a.layer}/dWeights/NCHW/history/packed_full_batch/n32_fp32'
+ base=ROOT/f'conv/batch_tiling_flow/minivggnet/{a.layer}/dWeights/NCHW/history/packed_full_batch/n32_fp32'
  row=json.loads((base/'kernels/v1024/metadata.json').read_text())
  with tempfile.TemporaryDirectory(prefix='full_batch_native_') as d:
   exe=Path(d)/'test';flags=['-DDW_HOST=1','-DNO_PLUTO=1','-DENTRY='+row['entry']]+[f'-D{x}={row[x]}' for x in ['C','K','H','W']]

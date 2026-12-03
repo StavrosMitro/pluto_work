@@ -190,7 +190,7 @@ def candidate_source(c):
     if o.endswith('_n32_exhaustive'):
         e = c['extra']
         op_dir = {'dIn': 'dInput', 'dW': 'dWeights'}[e['op']]
-        base = ROOT / 'conv/patched_pluto_flow/minivggnet' / e['layer'] / op_dir / e['layout']
+        base = ROOT / 'conv/batch_tiling_flow/minivggnet' / e['layer'] / op_dir / e['layout']
         cs = sorted({p for p in base.glob(f'**/{k}/rvv.c')} | {p for p in base.glob(f'**/{k}/kernel.c')})
         if len({sha(p) for p in cs}) > 1:                # batch variants n16/n32/n64 exist: the suite is the N=32 one
             cs = [p for p in cs if '/n32_' in str(p)]

@@ -30,7 +30,7 @@ void dw_gemm_32(float *o,const float *a,const float *b,unsigned long m,unsigned 
    # Check the hardware source is the same baseline with exactly two edits.
    assert updated.replace('#define DW_TN 32',f'#define DW_TN {old_tn}').replace(entry,old['entry'])==text
    code=host+gtext+'\n#endif\n'+updated[len(gtext):]
-   folder=ROOT/f'conv/patched_pluto_flow/minivggnet/{layer}/dWeights/NCHW/history/packed_full_batch/n32_fp32/kernels/v{vlen}';folder.mkdir(parents=True,exist_ok=True)
+   folder=ROOT/f'conv/batch_tiling_flow/minivggnet/{layer}/dWeights/NCHW/history/packed_full_batch/n32_fp32/kernels/v{vlen}';folder.mkdir(parents=True,exist_ok=True)
    out=folder/'rvv.c';out.write_text(code)
    c,k,h,w=(old[x] for x in ['C','K','H','W']);ll=32*h*w;dd=c*9
    row=dict(layer=layer,vlen=vlen,entry=entry,name=f'v{vlen}_historical_packed_full_batch',source=str(out.relative_to(ROOT)),rvv_sha256=sha(out),operation='dweights',implementation='packed_full_batch',lmul=1,rows=16,strips=1,

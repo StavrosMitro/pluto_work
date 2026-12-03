@@ -4,7 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[5]
 def main():
  p=argparse.ArgumentParser();p.add_argument('--layer',required=True);a=p.parse_args()
- base=ROOT/'conv/patched_pluto_flow/minivggnet'/a.layer/'dWeights/NCHW/history/packed_tiled/n32_fp32'
+ base=ROOT/'conv/batch_tiling_flow/minivggnet'/a.layer/'dWeights/NCHW/history/packed_tiled/n32_fp32'
  row=json.loads((base/'kernels/v1024/metadata.json').read_text())
  with tempfile.TemporaryDirectory(prefix='packed_native_') as tmp:
   exe=Path(tmp)/'check';cmd=['gcc','-O3','-fno-fast-math','-ffp-contract=off','-DDW_HOST=1']+[f'-D{x}={row[x]}' for x in ['C','K','H','W']]+['-DENTRY='+row['entry'],str(ROOT/row['source']),str(base/'flow/pluto/out.c'),str(HERE/'check_native.c'),'-o',str(exe)]

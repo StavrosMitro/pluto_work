@@ -17,7 +17,7 @@ def main():
   assert t['elf_audit']['runtime_contract_pass'] and t['elf_audit']['full_batch_memory_audit_pass']
   assert sha(HERE/'metadata/tasks'/t['image_key']/'spike_result.log')==t['spike_result_sha256']
   assert sha(ROOT/r['original_source'])==r['original_source_sha256']
-  base=ROOT/f'conv/patched_pluto_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/packed_full_batch/n32_fp32'
+  base=ROOT/f'conv/batch_tiling_flow/minivggnet/{r["layer"]}/dWeights/NCHW/history/packed_full_batch/n32_fp32'
   validation=json.loads((base/'native_validation.json').read_text());assert validation['result']=='PASS' and validation['batch_tile']==32
   if r['vlen']==1024:assert validation['source_sha256']==r['rvv_sha256']
   deps.extend([base/'native_validation.json',ROOT/r['original_source']])

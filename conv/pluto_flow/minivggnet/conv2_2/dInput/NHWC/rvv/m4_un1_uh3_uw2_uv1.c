@@ -1,0 +1,153 @@
+/* Generated from simple.c by generate_backward_unrolls.py.
+ * LMUL=4, factors=(1, 3, 2, 1), peak vector registers=28.
+ */
+/* Handwritten lowering of tiled.c. Pluto marks the zero pass for RVV. */
+#include "../../../memset_vec.h"
+#include "../../../memcpy_vec.h"
+#include <stddef.h>
+
+#define ceild(n, d)  (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float dO_raw[32][16][16][64];
+float dO[32][18][18][64];
+float W[3][3][64][64];
+static float W_RSKC[3][3][64][64];
+float dI[32][16][16][64];
+
+void pad_dO_data(void)
+{
+    memset_vectorized_zero_f32((float *)dO, sizeof dO / sizeof(float));
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 16; ++h)
+            memcpy_vectorized_f32(&dO[n][h + 1][1][0], &dO_raw[n][h][0][0], 16 * 64);
+}
+
+void prepare_dinput_weights(void)
+{
+    /* Pack by input channel and rotate the kernel taps during preparation. */
+    for (int r = 0; r < 3; ++r)
+        for (int s = 0; s < 3; ++s)
+            for (int k = 0; k < 64; ++k)
+                for (int c = 0; c < 64; ++c)
+                    W_RSKC[r][s][k][c] = W[2 - r][2 - s][c][k];
+}
+
+void pad_dO_NHWC(void)
+{
+    pad_dO_data();
+    prepare_dinput_weights();
+}
+
+void dInput_NHWC(void)
+{
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 16; ++h)
+            for (int w = 0; w < 16; ++w) {
+                size_t avl = 64;
+                while (avl > 0) {
+                    const size_t c = 64 - avl;
+                    size_t vl;
+                    asm volatile(
+                        "vsetvli %[vl], %[avl], e32, m4, ta, ma\n\t"
+                        "vmv.v.i v0, 0\n\t"
+                        "vse32.v v0, (%[output])"
+                        : [vl] "=&r"(vl)
+                        : [avl] "r"(avl), [output] "r"(&dI[n][h][w][c])
+                        : "v0", "v1", "v2", "v3", "memory");
+                    avl -= vl;
+                }
+            }
+
+    /* Pluto leaves k innermost and emits the reduction without a vector pragma. */
+
+    for (int t8 = 0; t8 <= 1; ++t8) {
+        const int r_lo = max(0, ceild(512 * t8 - 189, 189));
+        for (int n = 0; n < 32; n += 1) {
+            for (int h = 0; h < 15; h += 3) {
+                for (int w = 0; w < 16; w += 2) {
+                    size_t avl = 64;
+                    while (avl > 0) {
+                        const size_t c = 64 - avl;
+                        size_t vl;
+                        asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(avl));
+                        asm volatile("vle32.v v0, (%0)"
+                                     :: "r"(&dI[n][h][w][c]) : "v0", "v1", "v2", "v3", "memory");
+                        asm volatile("vle32.v v4, (%0)"
+                                     :: "r"(&dI[n][h][w + 1][c]) : "v4", "v5", "v6", "v7", "memory");
+                        asm volatile("vle32.v v8, (%0)"
+                                     :: "r"(&dI[n][h + 1][w][c]) : "v8", "v9", "v10", "v11", "memory");
+                        asm volatile("vle32.v v12, (%0)"
+                                     :: "r"(&dI[n][h + 1][w + 1][c]) : "v12", "v13", "v14", "v15", "memory");
+                        asm volatile("vle32.v v16, (%0)"
+                                     :: "r"(&dI[n][h + 2][w][c]) : "v16", "v17", "v18", "v19", "memory");
+                        asm volatile("vle32.v v20, (%0)"
+                                     :: "r"(&dI[n][h + 2][w + 1][c]) : "v20", "v21", "v22", "v23", "memory");
+                        for (int r = r_lo; r <= 2; ++r)
+                            for (int t14 = max(ceild(512 * t8 - 63 * r - 63, 63), 2 * r);
+                                 t14 <= 2 * r + 2; ++t14)
+                                for (int t15 = max(512 * t8, 63 * r + 63 * t14);
+                                     t15 <= min(512 * t8 + 511, 63 * r + 63 * t14 + 63); ++t15) {
+                                    const int s = t14 - 2 * r;
+                                    const int k = t15 - 63 * r - 63 * t14;
+                                    asm volatile("vle32.v v24, (%0)"
+                                                 :: "r"(&W_RSKC[r][s][k][c]) : "v24", "v25", "v26", "v27", "memory");
+                                    asm volatile("vfmacc.vf v0, %0, v24"
+                                                 :: "f"(dO[n][h + r][w + s][k]) : "v0", "v1", "v2", "v3");
+                                    asm volatile("vfmacc.vf v4, %0, v24"
+                                                 :: "f"(dO[n][h + r][w + 1 + s][k]) : "v4", "v5", "v6", "v7");
+                                    asm volatile("vfmacc.vf v8, %0, v24"
+                                                 :: "f"(dO[n][h + 1 + r][w + s][k]) : "v8", "v9", "v10", "v11");
+                                    asm volatile("vfmacc.vf v12, %0, v24"
+                                                 :: "f"(dO[n][h + 1 + r][w + 1 + s][k]) : "v12", "v13", "v14", "v15");
+                                    asm volatile("vfmacc.vf v16, %0, v24"
+                                                 :: "f"(dO[n][h + 2 + r][w + s][k]) : "v16", "v17", "v18", "v19");
+                                    asm volatile("vfmacc.vf v20, %0, v24"
+                                                 :: "f"(dO[n][h + 2 + r][w + 1 + s][k]) : "v20", "v21", "v22", "v23");
+                                }
+                        asm volatile("vse32.v v0, (%0)" :: "r"(&dI[n][h][w][c]) : "memory");
+                        asm volatile("vse32.v v4, (%0)" :: "r"(&dI[n][h][w + 1][c]) : "memory");
+                        asm volatile("vse32.v v8, (%0)" :: "r"(&dI[n][h + 1][w][c]) : "memory");
+                        asm volatile("vse32.v v12, (%0)" :: "r"(&dI[n][h + 1][w + 1][c]) : "memory");
+                        asm volatile("vse32.v v16, (%0)" :: "r"(&dI[n][h + 2][w][c]) : "memory");
+                        asm volatile("vse32.v v20, (%0)" :: "r"(&dI[n][h + 2][w + 1][c]) : "memory");
+                        avl -= vl;
+                    }
+                }
+            }
+            {
+                const int h = 15;
+                for (int w = 0; w < 16; w += 2) {
+                    size_t avl = 64;
+                    while (avl > 0) {
+                        const size_t c = 64 - avl;
+                        size_t vl;
+                        asm volatile("vsetvli %0, %1, e32, m4, ta, ma" : "=r"(vl) : "r"(avl));
+                        asm volatile("vle32.v v0, (%0)"
+                                     :: "r"(&dI[n][h][w][c]) : "v0", "v1", "v2", "v3", "memory");
+                        asm volatile("vle32.v v4, (%0)"
+                                     :: "r"(&dI[n][h][w + 1][c]) : "v4", "v5", "v6", "v7", "memory");
+                        for (int r = r_lo; r <= 2; ++r)
+                            for (int t14 = max(ceild(512 * t8 - 63 * r - 63, 63), 2 * r);
+                                 t14 <= 2 * r + 2; ++t14)
+                                for (int t15 = max(512 * t8, 63 * r + 63 * t14);
+                                     t15 <= min(512 * t8 + 511, 63 * r + 63 * t14 + 63); ++t15) {
+                                    const int s = t14 - 2 * r;
+                                    const int k = t15 - 63 * r - 63 * t14;
+                                    asm volatile("vle32.v v8, (%0)"
+                                                 :: "r"(&W_RSKC[r][s][k][c]) : "v8", "v9", "v10", "v11", "memory");
+                                    asm volatile("vfmacc.vf v0, %0, v8"
+                                                 :: "f"(dO[n][h + r][w + s][k]) : "v0", "v1", "v2", "v3");
+                                    asm volatile("vfmacc.vf v4, %0, v8"
+                                                 :: "f"(dO[n][h + r][w + 1 + s][k]) : "v4", "v5", "v6", "v7");
+                                }
+                        asm volatile("vse32.v v0, (%0)" :: "r"(&dI[n][h][w][c]) : "memory");
+                        asm volatile("vse32.v v4, (%0)" :: "r"(&dI[n][h][w + 1][c]) : "memory");
+                        avl -= vl;
+                    }
+                }
+            }
+        }
+    }
+}

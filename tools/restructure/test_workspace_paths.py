@@ -13,14 +13,14 @@ import workspace_paths as paths
 class WorkspacePathsTests(unittest.TestCase):
     def test_real_source_location(self):
         p = ROOT / 'conv/minivggnet/_shared/dinput/prepare.py'
-        real = ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py'
+        real = ROOT / 'conv/batch_tiling_flow/minivggnet/_shared/dinput/prepare.py'
         self.assertEqual(paths.resource(p), real)
         self.assertTrue(real.is_file())
         self.assertIs(type(paths.resource(p)), type(Path()))
 
     def test_retained_manifest_reference(self):
         self.assertEqual(paths.resource(ROOT / 'conv/dinput/prepare.py'),
-                         ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py')
+                         ROOT / 'conv/batch_tiling_flow/minivggnet/_shared/dinput/prepare.py')
 
     def test_shared_helper_is_resolved_without_a_link(self):
         self.assertEqual(paths.resource(ROOT / 'conv/minivggnet/_shared/input_stationary/ir.py'),
@@ -29,11 +29,11 @@ class WorkspacePathsTests(unittest.TestCase):
     def test_archived_coroni_checkout_prefix(self):
         archived = Path('/home/remote/build/project/conv/dinput/prepare.py')
         self.assertEqual(paths.resource(archived),
-                         ROOT / 'conv/patched_pluto_flow/minivggnet/_shared/dinput/prepare.py')
+                         ROOT / 'conv/batch_tiling_flow/minivggnet/_shared/dinput/prepare.py')
 
     def test_collection_case(self):
         requested = ROOT / 'conv/minivggnet/_shared/dinput/scalar/nchw_conv1_2_n32/input.c'
-        expected = ROOT / 'conv/patched_pluto_flow/minivggnet/conv1_2/dInput/NCHW/scalar/input.c'
+        expected = ROOT / 'conv/batch_tiling_flow/minivggnet/conv1_2/dInput/NCHW/scalar/input.c'
         self.assertEqual(paths.resource(requested), expected)
         self.assertTrue(expected.is_file())
 

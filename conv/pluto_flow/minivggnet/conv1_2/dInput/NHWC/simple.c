@@ -1,0 +1,59 @@
+/* Handwritten lowering of tiled.c. Pluto marks the zero pass for RVV. */
+#include <stddef.h>
+#include "../../memcpy_vec.h"
+#include "../../memset_vec.h"
+
+#define ceild(n, d)  (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float dO_raw[32][32][32][32];
+float dO[32][34][34][32];
+float W[3][3][32][32];
+float dI[32][32][32][32];
+
+void pad_dO_NHWC(void)
+{
+    memset_vectorized_zero_f32((float *)dO, sizeof dO / sizeof(float));
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 32; ++h)
+            memcpy_vectorized_f32(&dO[n][h + 1][1][0], &dO_raw[n][h][0][0], 32 * 32);
+}
+
+void dInput_NHWC(void)
+{
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 32; ++h)
+            for (int w = 0; w < 32; ++w) {
+                size_t avl = 32;
+                while (avl > 0) {
+                    const size_t c = 32 - avl;
+                    size_t vl;
+                    asm volatile(
+                        "vsetvli %[vl], %[avl], e32, m4, ta, ma\n\t"
+                        "vmv.v.i v0, 0\n\t"
+                        "vse32.v v0, (%[output])"
+                        : [vl] "=&r"(vl)
+                        : [avl] "r"(avl), [output] "r"(&dI[n][h][w][c])
+                        : "v0", "v1", "v2", "v3", "memory");
+                    avl -= vl;
+                }
+            }
+
+    /* MAC pass. Pluto leaves the skewed k reduction innermost. */
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 32; ++h)
+            for (int w = 0; w < 32; ++w)
+                for (int c = 0; c < 32; ++c) {
+                    float acc = dI[n][h][w][c];
+                    for (int r = 0; r <= 2; ++r)
+                        for (int t14 = 2 * r; t14 <= 2 * r + 2; ++t14)
+                            for (int t15 = 31 * r + 31 * t14;
+                                 t15 <= 31 * r + 31 * t14 + 31; ++t15) {
+                                const int s = t14 - 2 * r;
+                                const int k = t15 - 31 * r - 31 * t14;
+                                acc += dO[n][h + r][w + s][k] * W[2 - r][2 - s][c][k];
+                            }
+                    dI[n][h][w][c] = acc;
+                }
+}

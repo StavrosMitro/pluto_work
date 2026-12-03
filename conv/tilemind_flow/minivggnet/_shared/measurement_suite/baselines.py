@@ -68,7 +68,7 @@ def main():
                            measured_cycles=int(r['cycles_data0']),measurement=str(ROOT/'results/pluto_unroll_flow/conv/fpga/results/plots/best_kernel_by_architecture.csv')))
     for op in ['dinput','dweights']:
         primary=readcsv(ROOT/('results/conv/fpga/'+op+'_n32_exhaustive/measurements_total.csv'))
-        fallback=readcsv(ROOT/'results/patched_pluto_flow/conv/fpga/dinput_n32_single/measurements.csv') if op=='dinput' else []
+        fallback=readcsv(ROOT/'results/batch_tiling_flow/conv/fpga/dinput_n32_single/measurements.csv') if op=='dinput' else []
         for layer in ['conv1_2','conv2_2']:
             for layout in LAYOUTS:
                 for tag in TAGS:

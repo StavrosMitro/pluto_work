@@ -1,5 +1,10 @@
 # Full MiniVGGNet: BN5 training forward and full backward BN1–BN5
 
+The bitwise results below describe these historical runs. The current
+batchnorm acceptance criterion is numerical agreement within documented
+tolerances, with FMA and unordered reductions allowed. See the
+[Pluto batchnorm flow](../../../../../pluto_flow/minivggnet/BATCHNORM.md).
+
 Batch 32, full widths only: BN1/BN2 C=32, S=1024; BN3/BN4 C=64,
 S=256; BN5 has 512 features and no spatial extent (NC, S=1).
 The alpha configuration (12/24/192) is excluded. Equal-shape layer pairs
