@@ -1,0 +1,3027 @@
+{
+ "conv2_2": {
+  "dInput/FLAT": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/tiled.c",
+   "tiled_sha256": "98b9f561149dac03c72f6516ae1a314d69baf099117605867e991ec285d27666",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "k",
+      "2k+r",
+      "6k+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dInput/NCHW": {
+   "source": "minivggnet/conv2_2/dInput/NCHW/pluto.log",
+   "tiled_c": "investigation/trials/convolution_output/runs/p_nc/conv/pluto_flow/minivggnet/conv2_2/dInput/NCHW/tiled.c",
+   "tiled_sha256": "a0616ae6f71fdfdc5f0021387fa3efc7475071e8428a4ed01c7d10cf9b44cc46",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "dInput/NHWC": {
+   "source": "investigation/trials/dinput_nhwc_rvv_packing/active/dInput/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/dinput_nhwc_rvv_packing/active/dInput/NHWC/tiled.c",
+   "tiled_sha256": "fe36d8b4db46507bbd4b90bb7cb55233d5c29767b7f0682ea3da4c72f7aac188",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "c",
+      "q",
+      "63q+k"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(63q+k)/1024",
+      "p",
+      "w",
+      "c",
+      "q",
+      "63q+k"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(63q+k)/1024",
+      "p",
+      "w",
+      "q",
+      "63q+k",
+      "c"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NCHW": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/tiled.c",
+   "tiled_sha256": "1be6ebf577c0faf8d185dbb94ae58d391b1bb93115182325d00030717d4f3311",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "n",
+      "15n+h",
+      "240n+15h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NHWC": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/rs_c_k__nh_w/dWeights_pluto_order/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/rs_c_k__nh_w/dWeights_pluto_order/NHWC/tiled.c",
+   "tiled_sha256": "0f91f45c22ddf46c1c006359120ab67eade276258bd611986622b009d37a2e5f",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "c",
+      "k",
+      "q",
+      "15q+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/3072",
+      "(15q+w)/3072",
+      "p",
+      "c",
+      "k",
+      "q",
+      "15q+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/3072",
+      "(15q+w)/3072",
+      "p",
+      "c",
+      "q",
+      "15q+w",
+      "k"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_NCHW": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/tiled.c",
+   "tiled_sha256": "7b0b6103d1e88e2db6cec1149321b42ecdc1f8e0ba93c8612a69c24f516a9d72",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "n",
+      "15n+h",
+      "240n+15h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_flat": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_t/dWeights_reduction_flat/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/kc_rs__n_t/dWeights_reduction_flat/tiled.c",
+   "tiled_sha256": "04ca9071e623bcb461300815c4bcc56736e810aa580d76e9d32e78da9d9f31db",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "x",
+      "n",
+      "287n+t"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(287n+t)/392832",
+      "p",
+      "x",
+      "n",
+      "287n+t"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(287n+t)/392832",
+      "p",
+      "n",
+      "287n+t",
+      "x"
+     ]
+    }
+   }
+  },
+  "fwd/FLAT": {
+   "source": "investigation/trials/conv2_2_kernel_coalescing/baseline/fwd/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_2_kernel_coalescing/baseline/fwd/FLAT/tiled.c",
+   "tiled_sha256": "6f170a55c6a5b89d57016552874ca5501a9dab98de636895bb10c3711a8a093d",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "c",
+      "2c+r",
+      "6c+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "fwd/NCHW": {
+   "source": "minivggnet/conv2_2/fwd/NCHW/pluto.log",
+   "tiled_c": "investigation/trials/convolution_output/runs/p_nk/conv/pluto_flow/minivggnet/conv2_2/fwd/NCHW/tiled.c",
+   "tiled_sha256": "7176b67b21cbb745c214f71ca4d6cf98f76cfc7fc6911b2c6bce8c71b2371566",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "fwd/NHWC": {
+   "source": "minivggnet/conv2_2/fwd/NHWC/pluto.log",
+   "tiled_c": "investigation/trials/flow_spatial/nh_with_reduction/conv/pluto_flow/minivggnet/conv2_2/fwd/NHWC/tiled.c",
+   "tiled_sha256": "e6e9606198d02110165f99d7fee8ea1802c2a52e826508f94aa2af8f35862af7",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "fwd_fused_conv_relu/NHWC": {
+   "source": "minivggnet/conv2_2/fwd_fused_conv_relu/NHWC/pluto.log",
+   "tiled_c": "investigation/trials/conv_relu/at_last_q/tiled.c",
+   "tiled_sha256": "5fad981c03df2ca18b4794865b832a9eb650e3ce75eaf7ce3098c2def01eb0e5",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "0",
+      "k",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "1"
+     ]
+    }
+   }
+  }
+ },
+ "conv2_1": {
+  "fwd/NHWC": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/tiled.c",
+   "tiled_sha256": "3f05ed66b9ab3de1df2475120e8349898e38b67bd453a7f1046cfd7cf9dc7784",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "fwd/NCHW": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nk_h_w__crs/fwd/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nk_h_w__crs/fwd/NCHW/tiled.c",
+   "tiled_sha256": "53bbef284bee87d3057035cba70974e35e79e9178549474c949a546eb813da7f",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "fwd/FLAT": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/baseline/fwd/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/baseline/fwd/FLAT/tiled.c",
+   "tiled_sha256": "c17f48827a0f75142d55b5c933517642ec454fb76b73149fe0d5318600e53248",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "c",
+      "2c+r",
+      "6c+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dInput/NHWC": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nh_w_c__rs_k/dInput/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nh_w_c__rs_k/dInput/NHWC/tiled.c",
+   "tiled_sha256": "0f1195be0175fb89a460a00433062bbbd9599033a8ade814beaf30a1b75d1728",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "c",
+      "q",
+      "63q+k"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(63q+k)/1024",
+      "p",
+      "w",
+      "c",
+      "q",
+      "63q+k"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(63q+k)/1024",
+      "p",
+      "w",
+      "q",
+      "63q+k",
+      "c"
+     ]
+    }
+   }
+  },
+  "dInput/NCHW": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nc_h_w__krs/dInput/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nc_h_w__krs/dInput/NCHW/tiled.c",
+   "tiled_sha256": "04da59bc93d1a396c3ac384b2a2ad1fb7f44f6c1d3dcb41043fd18672abf963c",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "dInput/FLAT": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/tiled.c",
+   "tiled_sha256": "4d742ed6eb4150e09f8c69f65d4ab7de927983cce1e4e79044c49c439629a471",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "k",
+      "2k+r",
+      "6k+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NHWC": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/tiled.c",
+   "tiled_sha256": "9a19188c5a4529d02843034ef936fd7acdebefb16735df92af22966c84513419",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "c",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NCHW": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/tiled.c",
+   "tiled_sha256": "191f3a90ee5419e4f411920e09de155dd0b01b889b6d0e25fd410121fffe77b2",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "n",
+      "15n+h",
+      "240n+15h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_NCHW": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/tiled.c",
+   "tiled_sha256": "1005873dcef6b68785f49ee8f93ecc667d6dfeefa4db7aad85444c2c35bf0fb9",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "15n+h",
+      "240n+15h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(15n+h)/392832",
+      "(240n+15h+w)/392832",
+      "p",
+      "n",
+      "15n+h",
+      "240n+15h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_flat": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_t/dWeights_reduction_flat/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/kc_rs__n_t/dWeights_reduction_flat/tiled.c",
+   "tiled_sha256": "bb2fc2cbdbbc808287b2fe62854e4cd7628f24e39ebc7b4d738fa23e53632d17",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "x",
+      "n",
+      "287n+t"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(287n+t)/392832",
+      "p",
+      "x",
+      "n",
+      "287n+t"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(287n+t)/392832",
+      "p",
+      "n",
+      "287n+t",
+      "x"
+     ]
+    }
+   }
+  },
+  "fwd_fused_conv_relu/NHWC": {
+   "source": "investigation/trials/conv2_1_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv2_1_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/tiled.c",
+   "tiled_sha256": "cf89a7cc4012b442a848713cfaae1c5aa1172641e527051797ce0e6d67af954f",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "0",
+      "k",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "1"
+     ]
+    }
+   }
+  }
+ },
+ "conv1_2": {
+  "fwd/NHWC": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/tiled.c",
+   "tiled_sha256": "56fe18ba6d13ed17d47d2f2d243d17beb7a9d32a78aab9d4969b5cb99ea03d4a",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "fwd/NCHW": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nk_h_w__crs/fwd/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nk_h_w__crs/fwd/NCHW/tiled.c",
+   "tiled_sha256": "83f2fe5e38fc76ec7f6fefa45f5bb10be803869fbead7f9597f83bd983d73070",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "fwd/FLAT": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/baseline/fwd/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/baseline/fwd/FLAT/tiled.c",
+   "tiled_sha256": "8efc3223e528b66db9caf914d6f32b90c470ac0087bce111c47754fd9fe5b9d5",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "c",
+      "2c+r",
+      "6c+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dInput/NHWC": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nh_w_c__rs_k/dInput/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nh_w_c__rs_k/dInput/NHWC/tiled.c",
+   "tiled_sha256": "08fa0d08386db0912f1885ec0de714df383f1d0d2b526078bd95081819620ee7",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "c",
+      "q",
+      "31q+k"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(31q+k)/1024",
+      "p",
+      "w",
+      "c",
+      "q",
+      "31q+k"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/32",
+      "c/512",
+      "p",
+      "w",
+      "c",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "c/512",
+      "q/1024",
+      "(31q+k)/1024",
+      "p",
+      "w",
+      "q",
+      "31q+k",
+      "c"
+     ]
+    }
+   }
+  },
+  "dInput/NCHW": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nc_h_w__krs/dInput/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nc_h_w__krs/dInput/NCHW/tiled.c",
+   "tiled_sha256": "ac268a321df1356dfe521369b5e2823bcfbee1579b0a89896de8a88e586ac312",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/32",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "dInput/FLAT": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nc_t__k_r_s/dInput/FLAT/tiled.c",
+   "tiled_sha256": "f42045ffa1d0ee12d01cdb8e46d3f17b928d3b90152dc7b067a09c9395be78b3",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "t",
+      "k",
+      "2k+r",
+      "6k+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "t/512",
+      "p",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "t/512",
+      "k/523776",
+      "(2k+r)/523776",
+      "(6k+2r+s)/523776",
+      "p",
+      "k",
+      "2k+r",
+      "6k+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NHWC": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/tiled.c",
+   "tiled_sha256": "a6755706beef7f9121138709a59978362bd979a1ec76671523583f5af55e8a2e",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "c",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NCHW": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_h_w/dWeights_pluto_order/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_h_w/dWeights_pluto_order/NCHW/tiled.c",
+   "tiled_sha256": "2665531e975fd52961ee27e3c9e97d156d6c4a31db3babd5c43840604e1318c3",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "s",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "s",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "s/512",
+      "p",
+      "s",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(31n+h)/261888",
+      "(992n+31h+w)/261888",
+      "p",
+      "s",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "s/512",
+      "p",
+      "s",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(31n+h)/261888",
+      "(992n+31h+w)/261888",
+      "p",
+      "n",
+      "31n+h",
+      "992n+31h+w",
+      "s"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_NCHW": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_h_w/dWeights_reduction_NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_h_w/dWeights_reduction_NCHW/tiled.c",
+   "tiled_sha256": "3f3c8962eb73ac5f6152208370f766817f3ec2cb2f4ec780ff7d850f6ceafdb6",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "s",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(31n+h)/261888",
+      "(992n+31h+w)/261888",
+      "p",
+      "s",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(31n+h)/261888",
+      "(992n+31h+w)/261888",
+      "p",
+      "n",
+      "31n+h",
+      "992n+31h+w",
+      "s"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_flat": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_t/dWeights_reduction_flat/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/kcr_s__n_t/dWeights_reduction_flat/tiled.c",
+   "tiled_sha256": "90582f79c1de31a54ec3ae9a959abd47752eef4f82f6e5fd9948c59c779c8869",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "s",
+      "n",
+      "1087n+t"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(1087n+t)/392832",
+      "p",
+      "s",
+      "n",
+      "1087n+t"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(1087n+t)/392832",
+      "p",
+      "n",
+      "1087n+t",
+      "s"
+     ]
+    }
+   }
+  },
+  "fwd_fused_conv_relu/NHWC": {
+   "source": "investigation/trials/conv1_2_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_2_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/tiled.c",
+   "tiled_sha256": "09075e9faeef7a77d9072139400168812503857f7c15af53b2eea53e635d7115",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "0",
+      "k",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "1"
+     ]
+    }
+   }
+  }
+ },
+ "conv1_1": {
+  "fwd/NHWC": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/nh_w_k__rsc/fwd/NHWC/tiled.c",
+   "tiled_sha256": "94ca9bfd12ec71f9fb0df56beb5c19875a873f66a94a2b989c2e936b8070ede5",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "w",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "w/1024",
+      "k/512",
+      "q/2048",
+      "p",
+      "w",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "fwd/NCHW": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/nk_h_w__crs/fwd/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/nk_h_w__crs/fwd/NCHW/tiled.c",
+   "tiled_sha256": "db44908b306fc3813ad263a6575763ea9d8a1a397f1708859f6810612aa56164",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "h",
+      "w",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "w",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "p",
+      "h",
+      "w",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "h/1024",
+      "w/512",
+      "q/2048",
+      "p",
+      "h",
+      "q",
+      "w"
+     ]
+    }
+   }
+  },
+  "fwd/FLAT": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/baseline/fwd/FLAT/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/baseline/fwd/FLAT/tiled.c",
+   "tiled_sha256": "16bf451c6375545482fd4c97abb9c0e89e40fd7808e2fb82c7415f853b32ac1b",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "t",
+      "c",
+      "2c+r",
+      "6c+2r+s"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "n/32",
+      "k/8",
+      "t/512",
+      "n",
+      "k",
+      "t",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "n/32",
+      "k/16",
+      "t/512",
+      "c/32",
+      "(2c+r)/32",
+      "(6c+2r+s)/32",
+      "n",
+      "k",
+      "c",
+      "2c+r",
+      "6c+2r+s",
+      "t"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NHWC": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/rs_c_k__nhw/dWeights_pluto_order/NHWC/tiled.c",
+   "tiled_sha256": "c0bb029819732677df1db71f377d06dc1a60ce35c251f416e69147340808358f",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "c",
+      "k",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "k",
+      "q"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "c/32",
+      "k/512",
+      "p",
+      "c",
+      "k",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "c/1024",
+      "k/512",
+      "q/4096",
+      "p",
+      "c",
+      "q",
+      "k"
+     ]
+    }
+   }
+  },
+  "dWeights_pluto_order/NCHW": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/kc_rs__n_h_w/dWeights_pluto_order/NCHW/tiled.c",
+   "tiled_sha256": "6150262fb0c2cf38a44a77c5e798520ce48c412b12fa6c9d651558576b5d6001",
+   "phases": {
+    "affine": {
+     "S1": [
+      "0",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p",
+      "x",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(31n+h)/392832",
+      "(992n+31h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "0",
+      "p/32",
+      "x/512",
+      "p",
+      "x",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+     ],
+     "S2": [
+      "1",
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(31n+h)/392832",
+      "(992n+31h+w)/392832",
+      "p",
+      "n",
+      "31n+h",
+      "992n+31h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_NCHW": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/kc_rs__n_h_w/dWeights_reduction_NCHW/tiled.c",
+   "tiled_sha256": "89a6a9980325eda7c8e1dce35b61988f0b21c11f3146782ca7d243b7d48a437a",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "x",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(31n+h)/392832",
+      "(992n+31h+w)/392832",
+      "p",
+      "x",
+      "n",
+      "31n+h",
+      "992n+31h+w"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "x/512",
+      "n/261888",
+      "(31n+h)/392832",
+      "(992n+31h+w)/392832",
+      "p",
+      "n",
+      "31n+h",
+      "992n+31h+w",
+      "x"
+     ]
+    }
+   }
+  },
+  "dWeights_reduction_flat": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/kcr_s__n_t/dWeights_reduction_flat/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/kcr_s__n_t/dWeights_reduction_flat/tiled.c",
+   "tiled_sha256": "86ff03539ae223cdec61868e82ec5ff66c367dfcbe21c3a1294b80f9f586bded",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "s",
+      "n",
+      "1087n+t"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(1087n+t)/392832",
+      "p",
+      "s",
+      "n",
+      "1087n+t"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "s/512",
+      "n/261888",
+      "(1087n+t)/392832",
+      "p",
+      "n",
+      "1087n+t",
+      "s"
+     ]
+    }
+   }
+  },
+  "fwd_fused_conv_relu/NHWC": {
+   "source": "investigation/trials/conv1_1_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/pluto.log.txt",
+   "tiled_c": "investigation/trials/conv1_1_kernel_coalescing/nh_w_k__rsc__last/fwd_fused_conv_relu/NHWC/tiled.c",
+   "tiled_sha256": "4311d4d3ff3dedec44b030ab6acbd1a384df03edb01d9660191e4bd3c3fb50a0",
+   "phases": {
+    "affine": {
+     "S1": [
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After tiling": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "k",
+      "0",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "k",
+      "q",
+      "1",
+      "1"
+     ]
+    },
+    "After intra-tile optimize": {
+     "S1": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "0",
+      "p",
+      "w",
+      "0",
+      "k",
+      "0",
+      "1"
+     ],
+     "S2": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "0"
+     ],
+     "S3": [
+      "p/32",
+      "w/512",
+      "k/512",
+      "q/1024",
+      "p",
+      "w",
+      "q",
+      "k",
+      "1",
+      "1"
+     ]
+    }
+   }
+  }
+ }
+}

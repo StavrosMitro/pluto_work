@@ -1,0 +1,49 @@
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 15
+[pluto] Number of deps: 15
+[pluto] Maximum domain dimensionality: 6
+[pluto] Number of parameters: 0
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, p, k, 0, 0, 0, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (n, p, k, r, 2r+s, 93r+31s+c, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n, p, k, r, s+4, c+248, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After tiling:
+T(S1): (n/32, p/8, k/512, 0, 0, 0, n, p, k, 0, 0, 0, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, scalar, loop, loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (n/32, p/8, k/512, r/8, (2r+s)/8, (93r+31s+c)/8, n, p, k, r, 2r+s, 93r+31s+c, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/8, k/512, r/8, zT10, zT11, n, p, k, r, s+4, c+248, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After intra-tile optimize
+T(S1): (n/32, p/8, k/512, 0, 0, 0, n, p, 0, 0, 0, k, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, scalar, loop, loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (n/32, p/8, k/512, r/8, (2r+s)/8, (93r+31s+c)/8, n, p, r, 2r+s, 93r+31s+c, k, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/8, k/512, r/8, zT10, zT11, n, p, r, s+4, c+248, k, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[pluto] using statement-wise -fs/-ls options: S1(7,14), S2(7,14), S3(7,14), 
+[Pluto] Output written to tiled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.101088s
+[pluto] Auto-transformation time: 6.939913s
+[pluto] Tile size selection time: 0.008678s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 4.634691s
+[pluto] Code generation time: 0.398014s
+[pluto] Other/Misc time: 1.656334s
+[pluto] Total time: 9.095349s
+[pluto] All times: 0.101088 6.939913 0.398014 1.656334

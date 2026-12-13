@@ -39,6 +39,25 @@ static float expected[OUT_SIZE];
 static int expected_indices[OUT_SIZE];
 #endif
 
+/* Board runs (2026-12-07, as the conv cells since 2026-12-03): HOST_EXPECTED takes the dataset-0 reference
+ * (expected, then expected_indices for forward) from a blob made once per cell on Spike (same ISA), instead of
+ * running the reference on the board. DUMP_EXPECTED prints that reference as hex and stops (used to make the
+ * blob). Nothing else changes. */
+#ifdef HOST_EXPECTED
+extern const unsigned char host_expected[];
+#endif
+#ifdef DUMP_EXPECTED
+static void dump_bytes(const unsigned char *p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 32) {
+        printf("X ");
+        for (size_t j = i; j < i + 32 && j < n; ++j)
+            printf("%02x", p[j]);
+        printf("\n");
+    }
+}
+#endif
+
 static size_t large_offset(int n, int c, int y, int x)
 {
 #ifdef LARGE_NHWC
@@ -157,7 +176,22 @@ int main(void)
     int failed = 0;
     for (unsigned dataset = 0; dataset < DATASETS; ++dataset) {
         initialize(dataset);
+#ifdef HOST_EXPECTED
+        memcpy_vectorized_bytes(expected, host_expected, sizeof expected);
+#ifndef BACKWARD
+        memcpy_vectorized_bytes(expected_indices, host_expected + sizeof expected, sizeof expected_indices);
+#endif
+#else
         reference();
+#endif
+#ifdef DUMP_EXPECTED
+        dump_bytes((const unsigned char *)expected, sizeof expected);
+#ifndef BACKWARD
+        dump_bytes((const unsigned char *)expected_indices, sizeof expected_indices);
+#endif
+        printf("DUMP DONE\n");
+        return 0;
+#endif
         const unsigned long start = counter();
 #ifdef BACKWARD
         POOL(pooled, indices, unpooled);

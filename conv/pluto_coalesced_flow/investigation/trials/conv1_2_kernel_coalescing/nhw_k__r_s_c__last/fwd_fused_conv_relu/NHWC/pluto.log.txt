@@ -1,0 +1,49 @@
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 12
+[pluto] Number of deps: 15
+[pluto] Maximum domain dimensionality: 5
+[pluto] Number of parameters: 0
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (p, k, 0, 0, 0, 0, 1)
+loop types (loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (p, k, r, 2r+s, 93r+31s+c, 1, 0)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (p, k, r, s+4, c+248, 1, 1)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After tiling:
+T(S1): (p/32, k/512, 0, 0, 0, p, k, 0, 0, 0, 0, 1)
+loop types (loop, loop, scalar, scalar, scalar, loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (p/32, k/512, r/8, (2r+s)/8, (93r+31s+c)/8, p, k, r, 2r+s, 93r+31s+c, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (p/32, k/512, r/8, zT8, zT9, p, k, r, s+4, c+248, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After intra-tile optimize
+T(S1): (p/32, k/512, 0, 0, 0, p, 0, 0, 0, k, 0, 1)
+loop types (loop, loop, scalar, scalar, scalar, loop, loop, scalar, scalar, scalar, scalar, scalar)
+
+T(S2): (p/32, k/512, r/8, (2r+s)/8, (93r+31s+c)/8, p, r, 2r+s, 93r+31s+c, k, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (p/32, k/512, r/8, zT8, zT9, p, r, s+4, c+248, k, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[pluto] using statement-wise -fs/-ls options: S1(6,12), S2(6,12), S3(6,12), 
+[Pluto] Output written to tiled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.066564s
+[pluto] Auto-transformation time: 4.602123s
+[pluto] Tile size selection time: 0.002412s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.465476s
+[pluto] Code generation time: 0.249409s
+[pluto] Other/Misc time: 1.087120s
+[pluto] Total time: 6.005216s
+[pluto] All times: 0.066564 4.602123 0.249409 1.087120

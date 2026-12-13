@@ -1,54 +1,164 @@
 layer,op,layout,batch,variant,lmul,source,fpga_status,arch,cycles,un,uk,uh,uw,uv,vector_axis,vector_registers,maximal_vlens,uc,ur,us,reduction,schedule,input_groups,gradient_groups
-conv1_2,fwd,NHWC,32,simple,4,simple.c,NOT_RUN,,,,,,,,,,,,,,,,,
+conv1_2,fwd,NHWC,32,simple,4,simple.c,PASS,L2_V1024,847541614,,,,,,,,,,,,,,,
+conv1_2,fwd,NHWC,32,simple,4,simple.c,PASS,L4_V2048,734753146,,,,,,,,,,,,,,,
+conv1_2,fwd,NHWC,32,simple,4,simple.c,PASS,L2_V4096,847238492,,,,,,,,,,,,,,,
+conv1_2,fwd,NHWC,32,simple,4,simple.c,PASS,L2_V2048,847381769,,,,,,,,,,,,,,,
+conv1_2,fwd,NHWC,32,simple,4,simple.c,PASS,L4_V4096,734569302,,,,,,,,,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh1_uw8_uv2,1,rvv/m1_un1_uh1_uw8_uv2.c,NOT_RUN,,,1,,1,8,2,k,17,512,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh2_uw7_uv2,1,rvv/m1_un1_uh2_uw7_uv2.c,NOT_RUN,,,1,,2,7,2,k,29,512,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh3_uw5_uv2,1,rvv/m1_un1_uh3_uw5_uv2.c,NOT_RUN,,,1,,3,5,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,NOT_RUN,,,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,NOT_RUN,,,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,PASS,L2_V1024,361413539,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,PASS,L4_V2048,295366935,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,PASS,L2_V4096,361109992,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,PASS,L2_V2048,361228720,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1,1,rvv/m1_un1_uh3_uw8_uv1.c,PASS,L4_V4096,295213062,1,,3,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,PASS,L2_V1024,367530754,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,PASS,L4_V2048,296787315,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,PASS,L2_V4096,367053664,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,PASS,L2_V2048,367203315,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1,1,rvv/m1_un1_uh4_uw7_uv1.c,PASS,L4_V4096,296742597,1,,4,7,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh5_uw3_uv2,1,rvv/m1_un1_uh5_uw3_uv2.c,NOT_RUN,,,1,,5,3,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,NOT_RUN,,,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,NOT_RUN,,,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,PASS,L2_V1024,366666677,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,PASS,L4_V2048,294463916,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,PASS,L2_V4096,366388589,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,PASS,L2_V2048,366475847,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1,1,rvv/m1_un1_uh5_uw6_uv1.c,PASS,L4_V4096,294376297,1,,5,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,PASS,L2_V1024,367699589,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,PASS,L4_V2048,295137756,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,PASS,L2_V4096,367395082,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,PASS,L2_V2048,367545681,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1,1,rvv/m1_un1_uh6_uw5_uv1.c,PASS,L4_V4096,294996218,1,,6,5,1,k,31,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh7_uw2_uv2,1,rvv/m1_un1_uh7_uw2_uv2.c,NOT_RUN,,,1,,7,2,2,k,29,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,NOT_RUN,,,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,PASS,L2_V1024,351162739,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,PASS,L4_V2048,286939901,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,PASS,L2_V4096,350770254,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,PASS,L2_V2048,350778439,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1,1,rvv/m1_un1_uh7_uw4_uv1.c,PASS,L4_V4096,286823688,1,,7,4,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un1_uh8_uw1_uv2,1,rvv/m1_un1_uh8_uw1_uv2.c,NOT_RUN,,,1,,8,1,2,k,17,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,NOT_RUN,,,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,PASS,L2_V1024,360536007,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,PASS,L4_V2048,290244351,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,PASS,L2_V4096,360176864,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,PASS,L2_V2048,360332183,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1,1,rvv/m1_un1_uh8_uw3_uv1.c,PASS,L4_V4096,290145740,1,,8,3,1,k,25,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un2_uh1_uw7_uv2,1,rvv/m1_un2_uh1_uw7_uv2.c,NOT_RUN,,,2,,1,7,2,k,29,512,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un2_uh2_uw3_uv2,1,rvv/m1_un2_uh2_uw3_uv2.c,NOT_RUN,,,2,,2,3,2,k,25,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,NOT_RUN,,,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,PASS,L2_V1024,356897710,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,PASS,L4_V2048,286879236,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,PASS,L2_V4096,356494585,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,PASS,L2_V2048,356636039,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1,1,rvv/m1_un2_uh2_uw7_uv1.c,PASS,L4_V4096,286752134,2,,2,7,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un2_uh3_uw2_uv2,1,rvv/m1_un2_uh3_uw2_uv2.c,NOT_RUN,,,2,,3,2,2,k,25,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,NOT_RUN,,,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,NOT_RUN,,,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,PASS,L2_V1024,356707339,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,PASS,L4_V2048,287767264,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,PASS,L2_V4096,356368253,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,PASS,L2_V2048,356440950,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1,1,rvv/m1_un2_uh3_uw5_uv1.c,PASS,L4_V4096,287686691,2,,3,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,PASS,L2_V1024,368303622,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,PASS,L4_V2048,298769830,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,PASS,L2_V4096,367878594,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,PASS,L2_V2048,367985493,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1,1,rvv/m1_un2_uh5_uw3_uv1.c,PASS,L4_V4096,298640127,2,,5,3,1,k,31,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un2_uh7_uw1_uv2,1,rvv/m1_un2_uh7_uw1_uv2.c,NOT_RUN,,,2,,7,1,2,k,29,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,NOT_RUN,,,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,PASS,L2_V1024,351132575,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,PASS,L4_V2048,278600745,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,PASS,L2_V4096,350730175,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,PASS,L2_V2048,350856790,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1,1,rvv/m1_un2_uh7_uw2_uv1.c,PASS,L4_V4096,278504916,2,,7,2,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un3_uh1_uw5_uv2,1,rvv/m1_un3_uh1_uw5_uv2.c,NOT_RUN,,,3,,1,5,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,NOT_RUN,,,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,PASS,L2_V1024,357370590,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,PASS,L4_V2048,285845182,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,PASS,L2_V4096,357051322,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,PASS,L2_V2048,357167376,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1,1,rvv/m1_un3_uh1_uw8_uv1.c,PASS,L4_V4096,285679243,3,,1,8,1,k,25,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un3_uh2_uw2_uv2,1,rvv/m1_un3_uh2_uw2_uv2.c,NOT_RUN,,,3,,2,2,2,k,25,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,NOT_RUN,,,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,NOT_RUN,,,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,PASS,L2_V1024,343443265,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,PASS,L4_V2048,272032542,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,PASS,L2_V4096,343042480,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,PASS,L2_V2048,343174914,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1,1,rvv/m1_un3_uh2_uw5_uv1.c,PASS,L4_V4096,271985082,3,,2,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,PASS,L2_V1024,373450538,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,PASS,L4_V2048,301929655,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,PASS,L2_V4096,373177737,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,PASS,L2_V2048,373260739,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1,1,rvv/m1_un3_uh3_uw3_uv1.c,PASS,L4_V4096,301848071,3,,3,3,1,k,28,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un3_uh5_uw1_uv2,1,rvv/m1_un3_uh5_uw1_uv2.c,NOT_RUN,,,3,,5,1,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,NOT_RUN,,,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1,1,rvv/m1_un3_uh8_uw1_uv1.c,NOT_RUN,,,3,,8,1,1,k,25,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,NOT_RUN,,,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1,1,rvv/m1_un4_uh7_uw1_uv1.c,NOT_RUN,,,4,,7,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,PASS,L2_V1024,350616481,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,PASS,L4_V2048,280162241,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,PASS,L2_V4096,350251906,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,PASS,L2_V2048,350377051,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1,1,rvv/m1_un3_uh5_uw2_uv1.c,PASS,L4_V4096,280054174,3,,5,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1,1,rvv/m1_un3_uh8_uw1_uv1.c,PASS,L2_V1024,387537408,3,,8,1,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1,1,rvv/m1_un3_uh8_uw1_uv1.c,PASS,L4_V2048,330481535,3,,8,1,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1,1,rvv/m1_un3_uh8_uw1_uv1.c,PASS,L2_V4096,387174132,3,,8,1,1,k,25,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,PASS,L2_V1024,357331103,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,PASS,L4_V2048,286167936,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,PASS,L2_V4096,356949087,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,PASS,L2_V2048,357123057,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1,1,rvv/m1_un4_uh1_uw7_uv1.c,PASS,L4_V4096,286086421,4,,1,7,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1,1,rvv/m1_un4_uh7_uw1_uv1.c,PASS,L2_V1024,385939336,4,,7,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1,1,rvv/m1_un4_uh7_uw1_uv1.c,PASS,L4_V2048,321766780,4,,7,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1,1,rvv/m1_un4_uh7_uw1_uv1.c,PASS,L2_V4096,385546749,4,,7,1,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un5_uh1_uw3_uv2,1,rvv/m1_un5_uh1_uw3_uv2.c,NOT_RUN,,,5,,1,3,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,NOT_RUN,,,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,NOT_RUN,,,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,PASS,L2_V1024,351861236,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,PASS,L4_V2048,282313408,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,PASS,L2_V4096,351490379,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,PASS,L2_V2048,351563304,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1,1,rvv/m1_un5_uh1_uw6_uv1.c,PASS,L4_V4096,282203778,5,,1,6,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,PASS,L2_V1024,354095611,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,PASS,L4_V2048,288528166,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,PASS,L2_V4096,353748896,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,PASS,L2_V2048,353845358,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1,1,rvv/m1_un5_uh2_uw3_uv1.c,PASS,L4_V4096,288378716,5,,2,3,1,k,31,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un5_uh3_uw1_uv2,1,rvv/m1_un5_uh3_uw1_uv2.c,NOT_RUN,,,5,,3,1,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,NOT_RUN,,,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1,1,rvv/m1_un5_uh6_uw1_uv1.c,NOT_RUN,,,5,,6,1,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,NOT_RUN,,,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1,1,rvv/m1_un6_uh5_uw1_uv1.c,NOT_RUN,,,6,,5,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,PASS,L2_V1024,345538703,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,PASS,L4_V2048,273327500,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,PASS,L2_V4096,345078799,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,PASS,L2_V2048,345262498,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1,1,rvv/m1_un5_uh3_uw2_uv1.c,PASS,L4_V4096,273263438,5,,3,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1,1,rvv/m1_un5_uh6_uw1_uv1.c,PASS,L2_V1024,393489181,5,,6,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1,1,rvv/m1_un5_uh6_uw1_uv1.c,PASS,L4_V2048,331162873,5,,6,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1,1,rvv/m1_un5_uh6_uw1_uv1.c,PASS,L2_V4096,393081218,5,,6,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,PASS,L2_V1024,354308024,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,PASS,L4_V2048,285751296,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,PASS,L2_V4096,353957160,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,PASS,L2_V2048,354079670,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1,1,rvv/m1_un6_uh1_uw5_uv1.c,PASS,L4_V4096,285644346,6,,1,5,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1,1,rvv/m1_un6_uh5_uw1_uv1.c,PASS,L2_V1024,393735231,6,,5,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1,1,rvv/m1_un6_uh5_uw1_uv1.c,PASS,L4_V2048,334632314,6,,5,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1,1,rvv/m1_un6_uh5_uw1_uv1.c,PASS,L2_V4096,393394394,6,,5,1,1,k,31,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un7_uh1_uw2_uv2,1,rvv/m1_un7_uh1_uw2_uv2.c,NOT_RUN,,,7,,1,2,2,k,29,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,NOT_RUN,,,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,PASS,L2_V1024,338492348,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,PASS,L4_V2048,282660127,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,PASS,L2_V4096,338114069,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,PASS,L2_V2048,338224460,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1,1,rvv/m1_un7_uh1_uw4_uv1.c,PASS,L4_V4096,282527646,7,,1,4,1,k,29,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un7_uh2_uw1_uv2,1,rvv/m1_un7_uh2_uw1_uv2.c,NOT_RUN,,,7,,2,1,2,k,29,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,NOT_RUN,,,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1,1,rvv/m1_un7_uh4_uw1_uv1.c,NOT_RUN,,,7,,4,1,1,k,29,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,NOT_RUN,,,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1,1,rvv/m1_un10_uh3_uw1_uv1.c,NOT_RUN,,,10,,3,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,PASS,L2_V1024,355563770,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,PASS,L4_V2048,281891783,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,PASS,L2_V4096,355216728,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,PASS,L2_V2048,355380994,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1,1,rvv/m1_un7_uh2_uw2_uv1.c,PASS,L4_V4096,281795664,7,,2,2,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1,1,rvv/m1_un7_uh4_uw1_uv1.c,PASS,L2_V1024,383099710,7,,4,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1,1,rvv/m1_un7_uh4_uw1_uv1.c,PASS,L4_V2048,321438671,7,,4,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1,1,rvv/m1_un7_uh4_uw1_uv1.c,PASS,L2_V4096,382679272,7,,4,1,1,k,29,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,PASS,L2_V1024,372339423,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,PASS,L4_V2048,304178863,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,PASS,L2_V4096,371982398,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,PASS,L2_V2048,372156016,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1,1,rvv/m1_un10_uh1_uw3_uv1.c,PASS,L4_V4096,303981110,10,,1,3,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1,1,rvv/m1_un10_uh3_uw1_uv1.c,PASS,L2_V1024,412870466,10,,3,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1,1,rvv/m1_un10_uh3_uw1_uv1.c,PASS,L4_V2048,353209146,10,,3,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1,1,rvv/m1_un10_uh3_uw1_uv1.c,PASS,L2_V4096,412445710,10,,3,1,1,k,31,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m1_un15_uh1_uw1_uv2,1,rvv/m1_un15_uh1_uw1_uv2.c,NOT_RUN,,,15,,1,1,2,k,31,512,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1,1,rvv/m1_un15_uh1_uw2_uv1.c,NOT_RUN,,,15,,1,2,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1,1,rvv/m1_un15_uh2_uw1_uv1.c,NOT_RUN,,,15,,2,1,1,k,31,512 1024 2048 4096,,,,,,,
-conv1_2,fwd,NHWC,32,m1_un31_uh1_uw1_uv1,1,rvv/m1_un31_uh1_uw1_uv1.c,NOT_RUN,,,31,,1,1,1,k,32,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1,1,rvv/m1_un15_uh1_uw2_uv1.c,PASS,L2_V1024,405884804,15,,1,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1,1,rvv/m1_un15_uh1_uw2_uv1.c,PASS,L4_V2048,345934272,15,,1,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1,1,rvv/m1_un15_uh1_uw2_uv1.c,PASS,L2_V4096,405575306,15,,1,2,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1,1,rvv/m1_un15_uh2_uw1_uv1.c,PASS,L2_V1024,402459616,15,,2,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1,1,rvv/m1_un15_uh2_uw1_uv1.c,PASS,L4_V2048,335185990,15,,2,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1,1,rvv/m1_un15_uh2_uw1_uv1.c,PASS,L2_V4096,402063773,15,,2,1,1,k,31,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un31_uh1_uw1_uv1,1,rvv/m1_un31_uh1_uw1_uv1.c,PASS,L2_V1024,474343196,31,,1,1,1,k,32,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un31_uh1_uw1_uv1,1,rvv/m1_un31_uh1_uw1_uv1.c,PASS,L4_V2048,402330806,31,,1,1,1,k,32,512 1024 2048 4096,,,,,,,
+conv1_2,fwd,NHWC,32,m1_un31_uh1_uw1_uv1,1,rvv/m1_un31_uh1_uw1_uv1.c,PASS,L2_V4096,473974341,31,,1,1,1,k,32,512 1024 2048 4096,,,,,,,
 conv1_2,fwd,NHWC,32,m2_un1_uh1_uw8_uv1,2,rvv/m2_un1_uh1_uw8_uv1.c,NOT_RUN,,,1,,1,8,1,k,18,512,,,,,,,
 conv1_2,fwd,NHWC,32,m2_un1_uh2_uw7_uv1,2,rvv/m2_un1_uh2_uw7_uv1.c,NOT_RUN,,,1,,2,7,1,k,30,512,,,,,,,
 conv1_2,fwd,NHWC,32,m2_un1_uh3_uw5_uv1,2,rvv/m2_un1_uh3_uw5_uv1.c,NOT_RUN,,,1,,3,5,1,k,32,512,,,,,,,
@@ -70,52 +180,154 @@ conv1_2,fwd,NHWC,32,m2_un15_uh1_uw1_uv1,2,rvv/m2_un15_uh1_uw1_uv1.c,NOT_RUN,,,15
 conv1_2,fwd,NHWC,32,m1_un1_uh1_uw8_uv2_db,1,rvv/m1_un1_uh1_uw8_uv2_db.c,NOT_RUN,,,1,,1,8,2,k,18,512,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un1_uh2_uw7_uv2_db,1,rvv/m1_un1_uh2_uw7_uv2_db.c,NOT_RUN,,,1,,2,7,2,k,30,512,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un1_uh3_uw5_uv2_db,1,rvv/m1_un1_uh3_uw5_uv2_db.c,NOT_RUN,,,1,,3,5,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,NOT_RUN,,,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,NOT_RUN,,,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,PASS,L2_V1024,375360972,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,PASS,L4_V2048,310039758,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,PASS,L2_V4096,375053497,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,PASS,L2_V2048,375032278,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh3_uw8_uv1_db,1,rvv/m1_un1_uh3_uw8_uv1_db.c,PASS,L4_V4096,309948127,1,,3,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,PASS,L2_V1024,380158400,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,PASS,L4_V2048,316780857,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,PASS,L2_V4096,379811698,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,PASS,L2_V2048,379862114,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh4_uw7_uv1_db,1,rvv/m1_un1_uh4_uw7_uv1_db.c,PASS,L4_V4096,316589803,1,,4,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un1_uh5_uw3_uv2_db,1,rvv/m1_un1_uh5_uw3_uv2_db.c,NOT_RUN,,,1,,5,3,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,NOT_RUN,,,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,NOT_RUN,,,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,PASS,L2_V1024,382013224,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,PASS,L4_V2048,320592338,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,PASS,L2_V4096,381654417,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,PASS,L2_V2048,381846563,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh5_uw6_uv1_db,1,rvv/m1_un1_uh5_uw6_uv1_db.c,PASS,L4_V4096,320378473,1,,5,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,PASS,L2_V1024,382098907,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,PASS,L4_V2048,314070045,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,PASS,L2_V4096,381613105,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,PASS,L2_V2048,381684557,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh6_uw5_uv1_db,1,rvv/m1_un1_uh6_uw5_uv1_db.c,PASS,L4_V4096,313922411,1,,6,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un1_uh7_uw2_uv2_db,1,rvv/m1_un1_uh7_uw2_uv2_db.c,NOT_RUN,,,1,,7,2,2,k,30,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,NOT_RUN,,,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,PASS,L2_V1024,353503203,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,PASS,L4_V2048,296491455,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,PASS,L2_V4096,353115758,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,PASS,L2_V2048,353305202,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh7_uw4_uv1_db,1,rvv/m1_un1_uh7_uw4_uv1_db.c,PASS,L4_V4096,296306968,1,,7,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un1_uh8_uw1_uv2_db,1,rvv/m1_un1_uh8_uw1_uv2_db.c,NOT_RUN,,,1,,8,1,2,k,18,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,NOT_RUN,,,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,PASS,L2_V1024,367247847,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,PASS,L4_V2048,298495249,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,PASS,L2_V4096,366894280,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,PASS,L2_V2048,367027027,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un1_uh8_uw3_uv1_db,1,rvv/m1_un1_uh8_uw3_uv1_db.c,PASS,L4_V4096,298312239,1,,8,3,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un2_uh1_uw7_uv2_db,1,rvv/m1_un2_uh1_uw7_uv2_db.c,NOT_RUN,,,2,,1,7,2,k,30,512,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un2_uh2_uw3_uv2_db,1,rvv/m1_un2_uh2_uw3_uv2_db.c,NOT_RUN,,,2,,2,3,2,k,26,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,NOT_RUN,,,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,PASS,L2_V1024,375514608,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,PASS,L4_V2048,308683939,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,PASS,L2_V4096,375190990,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,PASS,L2_V2048,375244344,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh2_uw7_uv1_db,1,rvv/m1_un2_uh2_uw7_uv1_db.c,PASS,L4_V4096,308584612,2,,2,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un2_uh3_uw2_uv2_db,1,rvv/m1_un2_uh3_uw2_uv2_db.c,NOT_RUN,,,2,,3,2,2,k,26,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,NOT_RUN,,,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1_db,1,rvv/m1_un2_uh5_uw3_uv1_db.c,NOT_RUN,,,2,,5,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,PASS,L2_V1024,381980740,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,PASS,L4_V2048,320878184,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,PASS,L2_V4096,381609441,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,PASS,L2_V2048,381774886,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh3_uw5_uv1_db,1,rvv/m1_un2_uh3_uw5_uv1_db.c,PASS,L4_V4096,320751451,2,,3,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1_db,1,rvv/m1_un2_uh5_uw3_uv1_db.c,PASS,L2_V1024,387417521,2,,5,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1_db,1,rvv/m1_un2_uh5_uw3_uv1_db.c,PASS,L4_V2048,319605135,2,,5,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh5_uw3_uv1_db,1,rvv/m1_un2_uh5_uw3_uv1_db.c,PASS,L2_V4096,387041962,2,,5,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un2_uh7_uw1_uv2_db,1,rvv/m1_un2_uh7_uw1_uv2_db.c,NOT_RUN,,,2,,7,1,2,k,30,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,NOT_RUN,,,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,PASS,L2_V1024,354019337,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,PASS,L4_V2048,287460474,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,PASS,L2_V4096,353730202,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,PASS,L2_V2048,353739384,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un2_uh7_uw2_uv1_db,1,rvv/m1_un2_uh7_uw2_uv1_db.c,PASS,L4_V4096,287356037,2,,7,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un3_uh1_uw5_uv2_db,1,rvv/m1_un3_uh1_uw5_uv2_db.c,NOT_RUN,,,3,,1,5,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,NOT_RUN,,,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,PASS,L2_V1024,385529917,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,PASS,L4_V2048,312354619,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,PASS,L2_V4096,385126811,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,PASS,L2_V2048,385273443,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh1_uw8_uv1_db,1,rvv/m1_un3_uh1_uw8_uv1_db.c,PASS,L4_V4096,312221805,3,,1,8,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un3_uh2_uw2_uv2_db,1,rvv/m1_un3_uh2_uw2_uv2_db.c,NOT_RUN,,,3,,2,2,2,k,26,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,NOT_RUN,,,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1_db,1,rvv/m1_un3_uh3_uw3_uv1_db.c,NOT_RUN,,,3,,3,3,1,k,29,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,PASS,L2_V1024,363749466,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,PASS,L4_V2048,293218386,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,PASS,L2_V4096,363450683,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,PASS,L2_V2048,363565377,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh2_uw5_uv1_db,1,rvv/m1_un3_uh2_uw5_uv1_db.c,PASS,L4_V4096,293167815,3,,2,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1_db,1,rvv/m1_un3_uh3_uw3_uv1_db.c,PASS,L2_V1024,389407965,3,,3,3,1,k,29,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1_db,1,rvv/m1_un3_uh3_uw3_uv1_db.c,PASS,L4_V2048,318225266,3,,3,3,1,k,29,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh3_uw3_uv1_db,1,rvv/m1_un3_uh3_uw3_uv1_db.c,PASS,L2_V4096,388976571,3,,3,3,1,k,29,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un3_uh5_uw1_uv2_db,1,rvv/m1_un3_uh5_uw1_uv2_db.c,NOT_RUN,,,3,,5,1,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,NOT_RUN,,,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,NOT_RUN,,,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,NOT_RUN,,,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1_db,1,rvv/m1_un4_uh7_uw1_uv1_db.c,NOT_RUN,,,4,,7,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,PASS,L2_V1024,358871569,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,PASS,L4_V2048,288966469,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,PASS,L2_V4096,358476875,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,PASS,L2_V2048,358612629,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh5_uw2_uv1_db,1,rvv/m1_un3_uh5_uw2_uv1_db.c,PASS,L4_V4096,288800358,3,,5,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,PASS,L2_V1024,382141826,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,PASS,L4_V2048,316925454,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,PASS,L2_V4096,381713109,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,PASS,L2_V2048,381881254,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un3_uh8_uw1_uv1_db,1,rvv/m1_un3_uh8_uw1_uv1_db.c,PASS,L4_V4096,316817553,3,,8,1,1,k,26,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,PASS,L2_V1024,374630944,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,PASS,L4_V2048,306361295,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,PASS,L2_V4096,374231438,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,PASS,L2_V2048,374361679,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh1_uw7_uv1_db,1,rvv/m1_un4_uh1_uw7_uv1_db.c,PASS,L4_V4096,306301896,4,,1,7,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1_db,1,rvv/m1_un4_uh7_uw1_uv1_db.c,PASS,L2_V1024,389177816,4,,7,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1_db,1,rvv/m1_un4_uh7_uw1_uv1_db.c,PASS,L4_V2048,330869694,4,,7,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un4_uh7_uw1_uv1_db,1,rvv/m1_un4_uh7_uw1_uv1_db.c,PASS,L2_V4096,388819481,4,,7,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un5_uh1_uw3_uv2_db,1,rvv/m1_un5_uh1_uw3_uv2_db.c,NOT_RUN,,,5,,1,3,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,NOT_RUN,,,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,NOT_RUN,,,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,PASS,L2_V1024,378356266,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,PASS,L4_V2048,308317396,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,PASS,L2_V4096,378011621,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,PASS,L2_V2048,378100444,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh1_uw6_uv1_db,1,rvv/m1_un5_uh1_uw6_uv1_db.c,PASS,L4_V4096,308184476,5,,1,6,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,PASS,L2_V1024,372295971,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,PASS,L4_V2048,305328167,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,PASS,L2_V4096,371937145,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,PASS,L2_V2048,372042091,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh2_uw3_uv1_db,1,rvv/m1_un5_uh2_uw3_uv1_db.c,PASS,L4_V4096,305180570,5,,2,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un5_uh3_uw1_uv2_db,1,rvv/m1_un5_uh3_uw1_uv2_db.c,NOT_RUN,,,5,,3,1,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,NOT_RUN,,,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1_db,1,rvv/m1_un5_uh6_uw1_uv1_db.c,NOT_RUN,,,5,,6,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,NOT_RUN,,,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1_db,1,rvv/m1_un6_uh5_uw1_uv1_db.c,NOT_RUN,,,6,,5,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,PASS,L2_V1024,367557635,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,PASS,L4_V2048,302079314,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,PASS,L2_V4096,367180192,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,PASS,L2_V2048,367278771,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh3_uw2_uv1_db,1,rvv/m1_un5_uh3_uw2_uv1_db.c,PASS,L4_V4096,301984159,5,,3,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1_db,1,rvv/m1_un5_uh6_uw1_uv1_db.c,PASS,L2_V1024,391601091,5,,6,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1_db,1,rvv/m1_un5_uh6_uw1_uv1_db.c,PASS,L4_V2048,328524631,5,,6,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un5_uh6_uw1_uv1_db,1,rvv/m1_un5_uh6_uw1_uv1_db.c,PASS,L2_V4096,391291816,5,,6,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,PASS,L2_V1024,379941009,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,PASS,L4_V2048,313353636,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,PASS,L2_V4096,379476389,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,PASS,L2_V2048,379668543,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh1_uw5_uv1_db,1,rvv/m1_un6_uh1_uw5_uv1_db.c,PASS,L4_V4096,313297191,6,,1,5,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1_db,1,rvv/m1_un6_uh5_uw1_uv1_db.c,PASS,L2_V1024,404389167,6,,5,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1_db,1,rvv/m1_un6_uh5_uw1_uv1_db.c,PASS,L4_V2048,336850630,6,,5,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un6_uh5_uw1_uv1_db,1,rvv/m1_un6_uh5_uw1_uv1_db.c,PASS,L2_V4096,404049198,6,,5,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un7_uh1_uw2_uv2_db,1,rvv/m1_un7_uh1_uw2_uv2_db.c,NOT_RUN,,,7,,1,2,2,k,30,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,NOT_RUN,,,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,PASS,L2_V1024,375059043,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,PASS,L4_V2048,302204557,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,PASS,L2_V4096,374714345,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,PASS,L2_V2048,374860492,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh1_uw4_uv1_db,1,rvv/m1_un7_uh1_uw4_uv1_db.c,PASS,L4_V4096,302076009,7,,1,4,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un7_uh2_uw1_uv2_db,1,rvv/m1_un7_uh2_uw1_uv2_db.c,NOT_RUN,,,7,,2,1,2,k,30,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,NOT_RUN,,,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1_db,1,rvv/m1_un7_uh4_uw1_uv1_db.c,NOT_RUN,,,7,,4,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1_db,1,rvv/m1_un10_uh1_uw3_uv1_db.c,NOT_RUN,,,10,,1,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1_db,1,rvv/m1_un10_uh3_uw1_uv1_db.c,NOT_RUN,,,10,,3,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,PASS,L2_V1024,368671538,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,PASS,L4_V2048,300990303,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,PASS,L2_V4096,368342569,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,PASS,L2_V2048,368453270,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh2_uw2_uv1_db,1,rvv/m1_un7_uh2_uw2_uv1_db.c,PASS,L4_V4096,300803060,7,,2,2,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1_db,1,rvv/m1_un7_uh4_uw1_uv1_db.c,PASS,L2_V1024,388664764,7,,4,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1_db,1,rvv/m1_un7_uh4_uw1_uv1_db.c,PASS,L4_V2048,321215178,7,,4,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un7_uh4_uw1_uv1_db,1,rvv/m1_un7_uh4_uw1_uv1_db.c,PASS,L2_V4096,388240166,7,,4,1,1,k,30,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1_db,1,rvv/m1_un10_uh1_uw3_uv1_db.c,PASS,L2_V1024,394281776,10,,1,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1_db,1,rvv/m1_un10_uh1_uw3_uv1_db.c,PASS,L4_V2048,327932237,10,,1,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh1_uw3_uv1_db,1,rvv/m1_un10_uh1_uw3_uv1_db.c,PASS,L2_V4096,393985639,10,,1,3,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1_db,1,rvv/m1_un10_uh3_uw1_uv1_db.c,PASS,L2_V1024,419467531,10,,3,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1_db,1,rvv/m1_un10_uh3_uw1_uv1_db.c,PASS,L4_V2048,351442453,10,,3,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un10_uh3_uw1_uv1_db,1,rvv/m1_un10_uh3_uw1_uv1_db.c,PASS,L2_V4096,419035366,10,,3,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m1_un15_uh1_uw1_uv2_db,1,rvv/m1_un15_uh1_uw1_uv2_db.c,NOT_RUN,,,15,,1,1,2,k,32,512,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1_db,1,rvv/m1_un15_uh1_uw2_uv1_db.c,NOT_RUN,,,15,,1,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1_db,1,rvv/m1_un15_uh2_uw1_uv1_db.c,NOT_RUN,,,15,,2,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
-conv1_2,fwd,NHWC,32,m1_un30_uh1_uw1_uv1_db,1,rvv/m1_un30_uh1_uw1_uv1_db.c,NOT_RUN,,,30,,1,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1_db,1,rvv/m1_un15_uh1_uw2_uv1_db.c,PASS,L2_V1024,409011292,15,,1,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1_db,1,rvv/m1_un15_uh1_uw2_uv1_db.c,PASS,L4_V2048,339612123,15,,1,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh1_uw2_uv1_db,1,rvv/m1_un15_uh1_uw2_uv1_db.c,PASS,L2_V4096,408659918,15,,1,2,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1_db,1,rvv/m1_un15_uh2_uw1_uv1_db.c,PASS,L2_V1024,413100607,15,,2,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1_db,1,rvv/m1_un15_uh2_uw1_uv1_db.c,PASS,L4_V2048,345970012,15,,2,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un15_uh2_uw1_uv1_db,1,rvv/m1_un15_uh2_uw1_uv1_db.c,PASS,L2_V4096,412684491,15,,2,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un30_uh1_uw1_uv1_db,1,rvv/m1_un30_uh1_uw1_uv1_db.c,PASS,L2_V1024,447009327,30,,1,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un30_uh1_uw1_uv1_db,1,rvv/m1_un30_uh1_uw1_uv1_db.c,PASS,L4_V2048,374452317,30,,1,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
+conv1_2,fwd,NHWC,32,m1_un30_uh1_uw1_uv1_db,1,rvv/m1_un30_uh1_uw1_uv1_db.c,PASS,L2_V4096,446618288,30,,1,1,1,k,32,512 1024 2048 4096,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m2_un1_uh1_uw8_uv1_db,2,rvv/m2_un1_uh1_uw8_uv1_db.c,NOT_RUN,,,1,,1,8,1,k,20,512,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m2_un1_uh2_uw7_uv1_db,2,rvv/m2_un1_uh2_uw7_uv1_db.c,NOT_RUN,,,1,,2,7,1,k,32,512,,,,output_stationary,db,2,0
 conv1_2,fwd,NHWC,32,m2_un1_uh3_uw4_uv1_db,2,rvv/m2_un1_uh3_uw4_uv1_db.c,NOT_RUN,,,1,,3,4,1,k,28,512,,,,output_stationary,db,2,0

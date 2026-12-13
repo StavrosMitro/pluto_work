@@ -1,0 +1,18 @@
+/* conv2_2, batch 32, pre-padded NCHW input and KCRS weights. */
+float I[32][64][18][18];
+float dW[4096][9];
+float dO[32][64][16][16];
+
+void dWeights_NCHW(void)
+{
+#pragma scop
+    for (int p = 0; p < 4096; ++p)
+        for (int x = 0; x < 9; ++x) {
+            dW[p][x] = 0;
+            for (int n = 0; n < 32; ++n)
+                for (int h = 0; h < 16; ++h)
+                    for (int w = 0; w < 16; ++w)
+                        dW[p][x] += I[(n)][(p % 64)][(h) + (x / 3)][(w) + (x % 3)] * dO[(n)][(p / 64)][(h)][(w)];
+        }
+#pragma endscop
+}

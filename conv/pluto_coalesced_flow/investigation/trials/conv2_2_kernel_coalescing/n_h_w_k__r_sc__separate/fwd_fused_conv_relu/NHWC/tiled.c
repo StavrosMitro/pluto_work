@@ -1,0 +1,73 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+/* conv2_2, batch 32, pre-padded NHWC input and RSCK weights. */
+float I[32][18][18][64];
+float W[3][3][64][64];
+float bias[64];
+float O[32][16][16][64];
+float R[32][16][16][64];
+
+void forward_relu(void)
+{
+  int t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13;
+ register int lbv, ubv;
+for (t6=0;t6<=14;t6++) {
+  if (t6 == 0) {
+    for (t7=0;t7<=31;t7++) {
+      for (t8=0;t8<=15;t8++) {
+        for (t9=0;t9<=15;t9++) {
+          lbv=0;
+          ubv=63;
+#pragma ivdep
+#pragma vector always
+          for (t12=lbv;t12<=ubv;t12++) {
+            O[t7][t8][t9][t12] = bias[t12];;
+            O[t7][t8][t9][t12] += (I[t7][t8 + 0][t9 + 0 / 64][0 % 64] * W[0][0 / 64][0 % 64][t12]);;
+          }
+          for (t11=1;t11<=39;t11++) {
+            lbv=0;
+            ubv=63;
+#pragma ivdep
+#pragma vector always
+            for (t12=lbv;t12<=ubv;t12++) {
+              O[t7][t8][t9][t12] += (I[t7][t8 + 0][t9 + t11 / 64][t11 % 64] * W[0][t11 / 64][t11 % 64][t12]);;
+            }
+          }
+        }
+      }
+    }
+  }
+  if (t6 >= 1) {
+    for (t7=0;t7<=31;t7++) {
+      for (t8=0;t8<=15;t8++) {
+        for (t9=0;t9<=15;t9++) {
+          for (t10=ceild(40*t6-191,191);t10<=min(2,floord(40*t6+39,191));t10++) {
+            for (t11=max(191*t10,40*t6);t11<=min(191*t10+191,40*t6+39);t11++) {
+              lbv=0;
+              ubv=63;
+#pragma ivdep
+#pragma vector always
+              for (t12=lbv;t12<=ubv;t12++) {
+                O[t7][t8][t9][t12] += (I[t7][t8 + t10][t9 + (-191*t10+t11) / 64][(-191*t10+t11) % 64] * W[t10][(-191*t10+t11) / 64][(-191*t10+t11) % 64][t12]);;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+for (t7=0;t7<=31;t7++) {
+  for (t8=0;t8<=15;t8++) {
+    for (t9=0;t9<=15;t9++) {
+      for (t10=0;t10<=63;t10++) {
+        R[t7][t8][t9][t10] = ((O[t7][t8][t9][t10] > 0.0f) ? O[t7][t8][t9][t10] : 0.0f);;
+      }
+    }
+  }
+}
+}

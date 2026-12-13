@@ -563,16 +563,21 @@ def fig_total(layer):
     return save(fig, f'{layer}/{layer}_0_total.png'), table
 
 
-def fig_conv_total():
-    archs = [a for a in ARCHS if all(a in LAYER_ARCHS.get(l, ()) for l in CONVS) and a in E2E_ARCHS]
+def fig_conv_total(layers=CONVS, title='All convolutions', filename='00_conv_total',
+                   note='conv1_2 / conv2_2 forward = per image × 32 · conv1_1 dInput left out (image gradient unused)'):
+    archs = [a for a in E2E_ARCHS if all(a in LAYER_ARCHS.get(l, ()) for l in layers)]
     fig, ax = plt.subplots(figsize=(1.35 * len(archs) + 2.8, 4.4))
     ymax = 0
+    scaled_forward = set()
     for i, a in enumerate(archs):
         segs_by_group = []
         for gname, lays in GROUPS:
             segs = []
-            for l in CONVS:
+            for l in layers:
                 pk = pick_ops(l, a, lays)
+                forward = pk['fwd']['row']
+                if forward and forward['batch'] == '1':
+                    scaled_forward.add(l)
                 missing = [op for op in ops3(l) if pk[op]['cycles'] is None]
                 c = sum(v['cycles'] for v in pk.values() if v['cycles'])
                 segs.append((l, None if missing else c, None, ('/'.join(missing) + ' TIMEOUT') if missing else ''))
@@ -589,14 +594,56 @@ def fig_conv_total():
     ax.set_ylim(0, ymax * 1.32)
     ax.set_ylabel('Mcycles, batch 32 (lower is better)')
     ax.grid(axis='x', visible=False)
-    ax.legend(handles=[Patch(color=LAYER_RAMP[l], label=f'{l} (' + ' + '.join(ops3(l)) + ')') for l in CONVS],
-              loc='upper left', bbox_to_anchor=(1.0, 1.0))
-    header(fig, 'All convolutions: forward + dInput + dWeights, NCHW vs NHWC',
-           'per op the fastest completed run; NCHW = faster of classic NCHW and FLAT per op\n'
-           'conv1_2 / conv2_2 forward = per image × 32 · conv1_1 dInput left out (image gradient unused)',
+    legend = []
+    for layer in layers:
+        ops = ['fwd × 32' if op == 'fwd' and layer in scaled_forward else op for op in ops3(layer)]
+        legend.append(Patch(color=LAYER_RAMP[layer], label=f'{layer} ({" + ".join(ops)})'))
+    ax.legend(handles=legend, loc='upper left', bbox_to_anchor=(1.0, 1.0))
+    header(fig, f'{title}: forward + dInput + dWeights, NCHW vs NHWC',
+           'per op the fastest completed run; NCHW = faster of classic NCHW and FLAT per op\n' + note,
            top_in=0.95)
     fig.subplots_adjust(bottom=0.17)
-    return save(fig, 'summary/00_conv_total.png')
+    return save(fig, f'summary/{filename}.png')
+
+
+def fig_conv_kernels():
+    slots = [(layer, op) for layer in CONVS for op in ops3(layer)]
+    separators = [i - 0.5 for i in range(1, len(slots)) if slots[i - 1][0] != slots[i][0]]
+    fig, axes = plt.subplots(1, len(E2E_ARCHS), figsize=(9.4, 5.5), sharex=True, sharey=True)
+    colors = [LAYOUT_COLOR[layouts[0]] for _, layouts in GROUPS]
+    xmax = 0
+    for ax, arch in zip(axes, E2E_ARCHS):
+        for group, (_, layouts) in enumerate(GROUPS):
+            picks = {layer: pick_ops(layer, arch, layouts) for layer in CONVS}
+            for i, (layer, op) in enumerate(slots):
+                result = picks[layer][op]
+                y = i + (group - 0.5) * 0.34
+                if result['cycles'] is None:
+                    ax.annotate(result['why'], (0, y), xytext=(3, 0), textcoords='offset points',
+                                va='center', fontsize=6.8, color=CRITICAL)
+                    continue
+                mcycles = result['cycles'] / 1e6
+                ax.barh(y, mcycles, height=0.29, color=colors[group], zorder=3)
+                ax.annotate(fmt_m(result['cycles']), (mcycles, y), xytext=(3, 0), textcoords='offset points',
+                            va='center', fontsize=6.8)
+                xmax = max(xmax, mcycles)
+        for y in separators:
+            ax.axhline(y, color=GRID, linewidth=0.8)
+        ax.set_title(arch_label(arch), loc='left')
+        ax.grid(axis='y', visible=False)
+        ax.tick_params(axis='y', length=0)
+    axes[0].set_yticks(range(len(slots)), [f'{layer} · {OP_LABEL[op]}' for layer, op in slots])
+    axes[0].set_ylim(len(slots) - 0.5, -0.5)
+    axes[0].set_xlim(0, xmax * 1.18 or 1)
+    fig.supxlabel('Mcycles, batch 32 (lower is better)', y=0.035, fontsize=8.5, color=INK2)
+    fig.legend(handles=[Patch(color=color, label=label) for color, (label, _) in zip(colors, GROUPS)],
+               loc='upper right', bbox_to_anchor=(0.98, 0.98), ncol=2)
+    header(fig, 'Block 1 and Block 2 convolution kernels',
+           'Fastest completed run per operation and layout group. NCHW / FLAT uses the faster layout.\n'
+           'conv1_2 / conv2_2 forward = per image × 32 · conv1_1 dInput omitted (image gradient unused)',
+           top_in=0.95)
+    fig.subplots_adjust(left=0.17, right=0.98, bottom=0.11, wspace=0.14)
+    return save(fig, 'summary/00_conv_kernels.png')
 
 
 # --------------------------------------------------------------------------------------------- tiled vs untiled
@@ -850,7 +897,15 @@ def step_share(arch, layer, op):
 
 
 def summaries():
-    out = [fig_conv_total(), fig_scaling_summary()]
+    out = [
+        fig_conv_total(),
+        fig_conv_total(('conv1_1', 'conv1_2'), 'Block 1 convolutions', '00_conv_block1_total',
+                       'conv1_2 forward = per image × 32 · conv1_1 dInput left out (image gradient unused)'),
+        fig_conv_total(('conv2_1', 'conv2_2'), 'Block 2 convolutions', '00_conv_block2_total',
+                       'conv2_2 forward = per image × 32'),
+        fig_conv_kernels(),
+        fig_scaling_summary(),
+    ]
     keys = [(l, o) for l in LAYERS for o in OPS if (l, o) in by_lo]
     lab = lambda k: f'{LAYER_LABEL.get(k[0], k[0])} {OP_LABEL[k[1]]}'
     # S1 best layout: the winner against its competitor (NHWC vs the NCHW side = NCHW / FLAT / NCHWc;

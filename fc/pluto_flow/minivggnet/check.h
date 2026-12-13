@@ -115,6 +115,24 @@ int main(void)
     return fwrite(expected, 1, sizeof expected, stdout) != sizeof expected;
 }
 #else
+/* Board runs (2026-12-07, as the conv and operator cells): HOST_EXPECTED takes the dataset-0 reference from a blob
+ * made once per cell on Spike (same ISA), instead of running the reference on the board. DUMP_EXPECTED prints that
+ * reference as hex and stops (used to make the blob). Nothing else changes. */
+#ifdef HOST_EXPECTED
+extern const unsigned char host_expected[];
+#endif
+#ifdef DUMP_EXPECTED
+static void dump_bytes(const unsigned char *p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 32) {
+        printf("X ");
+        for (size_t j = i; j < i + 32 && j < n; ++j)
+            printf("%02x", p[j]);
+        printf("\n");
+    }
+}
+#endif
+
 static inline unsigned long counter(void)
 {
 #if defined(FPGA) || defined(SPIKE)
@@ -146,8 +164,15 @@ int main(void)
     int failed = 0;
     for (unsigned dataset = FIRST_DATASET; dataset < FIRST_DATASET + DATASETS; ++dataset) {
         initialize(dataset);
-#ifndef OFFLINE_REFERENCE
+#if defined(HOST_EXPECTED)
+        memcpy_vectorized_bytes(expected, host_expected, sizeof expected);
+#elif !defined(OFFLINE_REFERENCE)
         reference();
+#endif
+#ifdef DUMP_EXPECTED
+        dump_bytes((const unsigned char *)expected, sizeof expected);
+        printf("DUMP DONE\n");
+        return 0;
 #endif
         memset_vectorized_bytes(RESULT, 0xff, sizeof RESULT);
 #ifdef FUSED_RELU

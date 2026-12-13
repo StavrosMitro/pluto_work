@@ -1,0 +1,49 @@
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 13
+[pluto] Number of deps: 11
+[pluto] Maximum domain dimensionality: 5
+[pluto] Number of parameters: 0
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, p, k, 0, 0, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, scalar, scalar)
+
+T(S2): (n, p, k, r, 8r+q, 1, 0)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n, p, k, r, q+16, 1, 1)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After tiling:
+T(S1): (n/32, p/512, k/512, 0, 0, n, p, k, 0, 0, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, loop, loop, loop, scalar, scalar, scalar, scalar)
+
+T(S2): (n/32, p/512, k/512, r/856, (8r+q)/1024, n, p, k, r, 8r+q, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/512, k/512, r/856, zT9, n, p, k, r, q+16, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After intra-tile optimize
+T(S1): (n/32, p/512, k/512, 0, 0, n, p, 0, 0, k, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, loop, loop, loop, scalar, scalar, scalar, scalar)
+
+T(S2): (n/32, p/512, k/512, r/856, (8r+q)/1024, n, p, r, 8r+q, k, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/512, k/512, r/856, zT9, n, p, r, q+16, k, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[pluto] using statement-wise -fs/-ls options: S1(6,12), S2(6,12), S3(6,12), 
+[Pluto] Output written to tiled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.072015s
+[pluto] Auto-transformation time: 1.323065s
+[pluto] Tile size selection time: 0.002846s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.577383s
+[pluto] Code generation time: 0.153431s
+[pluto] Other/Misc time: 0.663444s
+[pluto] Total time: 2.211955s
+[pluto] All times: 0.072015 1.323065 0.153431 0.663444

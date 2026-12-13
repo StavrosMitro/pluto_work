@@ -1,56 +1,145 @@
 layer,op,layout,batch,variant,lmul,source,fpga_status,arch,cycles,packing_cycles,total_cycles,ur,uv,schedule,vector_axis,vector_registers,maximal_vlens
-fc1,dInput,W_packed,32,simple,4,simple.c,NOT_RUN,,,,,,,,c,,
-fc1,dInput,W_packed,32,m1_ur1_uv16_reuse,1,rvv/m1_ur1_uv16_reuse.c,NOT_RUN,,,,,1,16,reuse,c,17,1024
+fc1,dInput,W_packed,32,simple,4,simple.c,PASS,L2_V1024,65751509,62974172,128725681,,,,c,,
+fc1,dInput,W_packed,32,simple,4,simple.c,PASS,L4_V2048,34040425,59157520,93197945,,,,c,,
+fc1,dInput,W_packed,32,simple,4,simple.c,PASS,L2_V4096,44350231,62959934,107310165,,,,c,,
+fc1,dInput,W_packed,32,simple,4,simple.c,PASS,L2_V2048,51532591,62956239,114488830,,,,c,,
+fc1,dInput,W_packed,32,simple,4,simple.c,PASS,L4_V4096,26473866,59161017,85634883,,,,c,,
+fc1,dInput,W_packed,32,m1_ur1_uv16_reuse,1,rvv/m1_ur1_uv16_reuse.c,PASS,L2_V1024,158171890,62964909,221136799,1,16,reuse,c,17,1024
 fc1,dInput,W_packed,32,m1_ur1_uv31_reuse,1,rvv/m1_ur1_uv31_reuse.c,NOT_RUN,,,,,1,31,reuse,c,32,512
-fc1,dInput,W_packed,32,m1_ur2_uv15_reuse,1,rvv/m1_ur2_uv15_reuse.c,NOT_RUN,,,,,2,15,reuse,c,31,512 1024
-fc1,dInput,W_packed,32,m1_ur3_uv8_reuse,1,rvv/m1_ur3_uv8_reuse.c,NOT_RUN,,,,,3,8,reuse,c,25,2048
-fc1,dInput,W_packed,32,m1_ur3_uv10_reuse,1,rvv/m1_ur3_uv10_reuse.c,NOT_RUN,,,,,3,10,reuse,c,31,512 1024
-fc1,dInput,W_packed,32,m1_ur4_uv7_reuse,1,rvv/m1_ur4_uv7_reuse.c,NOT_RUN,,,,,4,7,reuse,c,29,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur5_uv6_reuse,1,rvv/m1_ur5_uv6_reuse.c,NOT_RUN,,,,,5,6,reuse,c,31,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur6_uv5_reuse,1,rvv/m1_ur6_uv5_reuse.c,NOT_RUN,,,,,6,5,reuse,c,31,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,NOT_RUN,,,,,7,4,reuse,c,29,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,NOT_RUN,,,,,10,3,reuse,c,31,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,NOT_RUN,,,,,15,2,reuse,c,31,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,NOT_RUN,,,,,31,1,reuse,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m2_ur1_uv8_reuse,2,rvv/m2_ur1_uv8_reuse.c,NOT_RUN,,,,,1,8,reuse,c,18,1024
+fc1,dInput,W_packed,32,m1_ur2_uv15_reuse,1,rvv/m1_ur2_uv15_reuse.c,PASS,L2_V1024,90045080,62956964,153002044,2,15,reuse,c,31,512 1024
+fc1,dInput,W_packed,32,m1_ur3_uv8_reuse,1,rvv/m1_ur3_uv8_reuse.c,PASS,L4_V2048,32951525,59174066,92125591,3,8,reuse,c,25,2048
+fc1,dInput,W_packed,32,m1_ur3_uv8_reuse,1,rvv/m1_ur3_uv8_reuse.c,PASS,L2_V2048,45244342,62942271,108186613,3,8,reuse,c,25,2048
+fc1,dInput,W_packed,32,m1_ur3_uv10_reuse,1,rvv/m1_ur3_uv10_reuse.c,PASS,L2_V1024,68821473,62951312,131772785,3,10,reuse,c,31,512 1024
+fc1,dInput,W_packed,32,m1_ur4_uv7_reuse,1,rvv/m1_ur4_uv7_reuse.c,PASS,L2_V1024,54041242,62961379,117002621,4,7,reuse,c,29,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur4_uv7_reuse,1,rvv/m1_ur4_uv7_reuse.c,PASS,L4_V2048,26329053,59154216,85483269,4,7,reuse,c,29,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur4_uv7_reuse,1,rvv/m1_ur4_uv7_reuse.c,PASS,L2_V2048,37724714,62957641,100682355,4,7,reuse,c,29,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_reuse,1,rvv/m1_ur5_uv6_reuse.c,PASS,L2_V1024,51457289,62956802,114414091,5,6,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_reuse,1,rvv/m1_ur5_uv6_reuse.c,PASS,L4_V2048,25313280,59159123,84472403,5,6,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_reuse,1,rvv/m1_ur5_uv6_reuse.c,PASS,L2_V2048,35675488,62953117,98628605,5,6,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_reuse,1,rvv/m1_ur6_uv5_reuse.c,PASS,L2_V1024,49214493,62959105,112173598,6,5,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_reuse,1,rvv/m1_ur6_uv5_reuse.c,PASS,L4_V2048,25664530,59160756,84825286,6,5,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_reuse,1,rvv/m1_ur6_uv5_reuse.c,PASS,L2_V2048,34035166,62951906,96987072,6,5,reuse,c,31,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,PASS,L2_V1024,45880126,62959800,108839926,7,4,reuse,c,29,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,PASS,L4_V2048,22277789,59171295,81449084,7,4,reuse,c,29,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,PASS,L2_V4096,25267134,62957447,88224581,7,4,reuse,c,29,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,PASS,L2_V2048,31657403,62958805,94616208,7,4,reuse,c,29,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_reuse,1,rvv/m1_ur7_uv4_reuse.c,PASS,L4_V4096,15482531,59167279,74649810,7,4,reuse,c,29,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,PASS,L2_V1024,47918402,62960185,110878587,10,3,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,PASS,L4_V2048,25021737,59158465,84180202,10,3,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,PASS,L2_V4096,24736843,62947202,87684045,10,3,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,PASS,L2_V2048,33777109,62957951,96735060,10,3,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_reuse,1,rvv/m1_ur10_uv3_reuse.c,PASS,L4_V4096,16418221,59147885,75566106,10,3,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,PASS,L2_V1024,49508829,62952414,112461243,15,2,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,PASS,L4_V2048,23763255,59155124,82918379,15,2,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,PASS,L2_V4096,24727108,62963922,87691030,15,2,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,PASS,L2_V2048,32905311,62949829,95855140,15,2,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_reuse,1,rvv/m1_ur15_uv2_reuse.c,PASS,L4_V4096,15963348,59160105,75123453,15,2,reuse,c,31,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,PASS,L2_V1024,65742588,62967816,128710404,31,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,PASS,L4_V2048,30658817,59163601,89822418,31,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,PASS,L2_V4096,27833799,62939704,90773503,31,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,PASS,L2_V2048,40015090,62953462,102968552,31,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur31_uv1_reuse,1,rvv/m1_ur31_uv1_reuse.c,PASS,L4_V4096,18999753,59172312,78172065,31,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur1_uv8_reuse,2,rvv/m2_ur1_uv8_reuse.c,PASS,L2_V1024,96318574,62945341,159263915,1,8,reuse,c,18,1024
 fc1,dInput,W_packed,32,m2_ur1_uv15_reuse,2,rvv/m2_ur1_uv15_reuse.c,NOT_RUN,,,,,1,15,reuse,c,32,512
-fc1,dInput,W_packed,32,m2_ur2_uv7_reuse,2,rvv/m2_ur2_uv7_reuse.c,NOT_RUN,,,,,2,7,reuse,c,30,512 1024
-fc1,dInput,W_packed,32,m2_ur3_uv4_reuse,2,rvv/m2_ur3_uv4_reuse.c,NOT_RUN,,,,,3,4,reuse,c,26,2048
-fc1,dInput,W_packed,32,m2_ur3_uv5_reuse,2,rvv/m2_ur3_uv5_reuse.c,NOT_RUN,,,,,3,5,reuse,c,32,512 1024
-fc1,dInput,W_packed,32,m2_ur5_uv3_reuse,2,rvv/m2_ur5_uv3_reuse.c,NOT_RUN,,,,,5,3,reuse,c,32,512 1024 2048
-fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,NOT_RUN,,,,,7,2,reuse,c,30,512 1024 2048 4096
-fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,NOT_RUN,,,,,15,1,reuse,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m4_ur1_uv4_reuse,4,rvv/m4_ur1_uv4_reuse.c,NOT_RUN,,,,,1,4,reuse,c,20,1024
+fc1,dInput,W_packed,32,m2_ur2_uv7_reuse,2,rvv/m2_ur2_uv7_reuse.c,PASS,L2_V1024,58046127,62963035,121009162,2,7,reuse,c,30,512 1024
+fc1,dInput,W_packed,32,m2_ur3_uv4_reuse,2,rvv/m2_ur3_uv4_reuse.c,PASS,L4_V2048,22188083,59157024,81345107,3,4,reuse,c,26,2048
+fc1,dInput,W_packed,32,m2_ur3_uv4_reuse,2,rvv/m2_ur3_uv4_reuse.c,PASS,L2_V2048,34411684,62952739,97364423,3,4,reuse,c,26,2048
+fc1,dInput,W_packed,32,m2_ur3_uv5_reuse,2,rvv/m2_ur3_uv5_reuse.c,PASS,L2_V1024,45338608,62955074,108293682,3,5,reuse,c,32,512 1024
+fc1,dInput,W_packed,32,m2_ur5_uv3_reuse,2,rvv/m2_ur5_uv3_reuse.c,PASS,L2_V1024,35706062,62956284,98662346,5,3,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur5_uv3_reuse,2,rvv/m2_ur5_uv3_reuse.c,PASS,L4_V2048,17853182,59157960,77011142,5,3,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur5_uv3_reuse,2,rvv/m2_ur5_uv3_reuse.c,PASS,L2_V2048,28234893,62953810,91188703,5,3,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,PASS,L2_V1024,32977207,62941297,95918504,7,2,reuse,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,PASS,L4_V2048,16144360,59138603,75282963,7,2,reuse,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,PASS,L2_V4096,22706618,62957422,85664040,7,2,reuse,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,PASS,L2_V2048,25336893,62955362,88292255,7,2,reuse,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_reuse,2,rvv/m2_ur7_uv2_reuse.c,PASS,L4_V4096,12557805,59150824,71708629,7,2,reuse,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,PASS,L2_V1024,40860668,62968156,103828824,15,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,PASS,L4_V2048,19616491,59158484,78774975,15,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,PASS,L2_V4096,20617423,62952461,83569884,15,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,PASS,L2_V2048,27313245,62949862,90263107,15,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur15_uv1_reuse,2,rvv/m2_ur15_uv1_reuse.c,PASS,L4_V4096,13239820,59164573,72404393,15,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur1_uv4_reuse,4,rvv/m4_ur1_uv4_reuse.c,PASS,L2_V1024,66879688,62971058,129850746,1,4,reuse,c,20,1024
 fc1,dInput,W_packed,32,m4_ur1_uv7_reuse,4,rvv/m4_ur1_uv7_reuse.c,NOT_RUN,,,,,1,7,reuse,c,32,512
-fc1,dInput,W_packed,32,m4_ur2_uv3_reuse,4,rvv/m4_ur2_uv3_reuse.c,NOT_RUN,,,,,2,3,reuse,c,28,512 1024
-fc1,dInput,W_packed,32,m4_ur3_uv2_reuse,4,rvv/m4_ur3_uv2_reuse.c,NOT_RUN,,,,,3,2,reuse,c,28,512 1024 2048
-fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,NOT_RUN,,,,,7,1,reuse,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m8_ur1_uv2_reuse,8,rvv/m8_ur1_uv2_reuse.c,NOT_RUN,,,,,1,2,reuse,c,24,1024
+fc1,dInput,W_packed,32,m4_ur2_uv3_reuse,4,rvv/m4_ur2_uv3_reuse.c,PASS,L2_V1024,42330271,62960813,105291084,2,3,reuse,c,28,512 1024
+fc1,dInput,W_packed,32,m4_ur3_uv2_reuse,4,rvv/m4_ur3_uv2_reuse.c,PASS,L2_V1024,34892165,62957070,97849235,3,2,reuse,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur3_uv2_reuse,4,rvv/m4_ur3_uv2_reuse.c,PASS,L4_V2048,17254446,59149568,76404014,3,2,reuse,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur3_uv2_reuse,4,rvv/m4_ur3_uv2_reuse.c,PASS,L2_V2048,29484123,62962536,92446659,3,2,reuse,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,PASS,L2_V1024,25144705,62957652,88102357,7,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,PASS,L4_V2048,12673134,59140024,71813158,7,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,PASS,L2_V4096,21350018,62985286,84335304,7,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,PASS,L2_V2048,22603747,62967492,85571239,7,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur7_uv1_reuse,4,rvv/m4_ur7_uv1_reuse.c,PASS,L4_V4096,11410952,59159637,70570589,7,1,reuse,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m8_ur1_uv2_reuse,8,rvv/m8_ur1_uv2_reuse.c,PASS,L2_V1024,51953544,62967180,114920724,1,2,reuse,c,24,1024
 fc1,dInput,W_packed,32,m8_ur1_uv3_reuse,8,rvv/m8_ur1_uv3_reuse.c,NOT_RUN,,,,,1,3,reuse,c,32,512
-fc1,dInput,W_packed,32,m8_ur3_uv1_reuse,8,rvv/m8_ur3_uv1_reuse.c,NOT_RUN,,,,,3,1,reuse,c,32,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur1_uv16_db,1,rvv/m1_ur1_uv16_db.c,NOT_RUN,,,,,1,16,db,c,18,1024
+fc1,dInput,W_packed,32,m8_ur3_uv1_reuse,8,rvv/m8_ur3_uv1_reuse.c,PASS,L2_V1024,29168209,62963657,92131866,3,1,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m8_ur3_uv1_reuse,8,rvv/m8_ur3_uv1_reuse.c,PASS,L4_V2048,14727412,59174863,73902275,3,1,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m8_ur3_uv1_reuse,8,rvv/m8_ur3_uv1_reuse.c,PASS,L2_V2048,26502189,62972537,89474726,3,1,reuse,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur1_uv16_db,1,rvv/m1_ur1_uv16_db.c,PASS,L2_V1024,103846660,62954278,166800938,1,16,db,c,18,1024
 fc1,dInput,W_packed,32,m1_ur1_uv30_db,1,rvv/m1_ur1_uv30_db.c,NOT_RUN,,,,,1,30,db,c,32,512
-fc1,dInput,W_packed,32,m1_ur2_uv15_db,1,rvv/m1_ur2_uv15_db.c,NOT_RUN,,,,,2,15,db,c,32,512 1024
-fc1,dInput,W_packed,32,m1_ur3_uv8_db,1,rvv/m1_ur3_uv8_db.c,NOT_RUN,,,,,3,8,db,c,26,2048
-fc1,dInput,W_packed,32,m1_ur3_uv10_db,1,rvv/m1_ur3_uv10_db.c,NOT_RUN,,,,,3,10,db,c,32,512 1024
-fc1,dInput,W_packed,32,m1_ur4_uv7_db,1,rvv/m1_ur4_uv7_db.c,NOT_RUN,,,,,4,7,db,c,30,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur5_uv6_db,1,rvv/m1_ur5_uv6_db.c,NOT_RUN,,,,,5,6,db,c,32,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur6_uv5_db,1,rvv/m1_ur6_uv5_db.c,NOT_RUN,,,,,6,5,db,c,32,512 1024 2048
-fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,NOT_RUN,,,,,7,4,db,c,30,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,NOT_RUN,,,,,10,3,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,NOT_RUN,,,,,15,2,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,NOT_RUN,,,,,30,1,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m2_ur1_uv8_db,2,rvv/m2_ur1_uv8_db.c,NOT_RUN,,,,,1,8,db,c,20,1024
+fc1,dInput,W_packed,32,m1_ur2_uv15_db,1,rvv/m1_ur2_uv15_db.c,PASS,L2_V1024,56435139,62949331,119384470,2,15,db,c,32,512 1024
+fc1,dInput,W_packed,32,m1_ur3_uv8_db,1,rvv/m1_ur3_uv8_db.c,PASS,L4_V2048,17179726,59160289,76340015,3,8,db,c,26,2048
+fc1,dInput,W_packed,32,m1_ur3_uv8_db,1,rvv/m1_ur3_uv8_db.c,PASS,L2_V2048,23724356,62949538,86673894,3,8,db,c,26,2048
+fc1,dInput,W_packed,32,m1_ur3_uv10_db,1,rvv/m1_ur3_uv10_db.c,PASS,L2_V1024,35422245,62939859,98362104,3,10,db,c,32,512 1024
+fc1,dInput,W_packed,32,m1_ur4_uv7_db,1,rvv/m1_ur4_uv7_db.c,PASS,L2_V1024,29693632,62951794,92645426,4,7,db,c,30,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur4_uv7_db,1,rvv/m1_ur4_uv7_db.c,PASS,L4_V2048,14929311,59146168,74075479,4,7,db,c,30,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur4_uv7_db,1,rvv/m1_ur4_uv7_db.c,PASS,L2_V2048,21607784,62945248,84553032,4,7,db,c,30,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_db,1,rvv/m1_ur5_uv6_db.c,PASS,L2_V1024,31485334,62944982,94430316,5,6,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_db,1,rvv/m1_ur5_uv6_db.c,PASS,L4_V2048,15511682,59164134,74675816,5,6,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur5_uv6_db,1,rvv/m1_ur5_uv6_db.c,PASS,L2_V2048,22314831,62947493,85262324,5,6,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_db,1,rvv/m1_ur6_uv5_db.c,PASS,L2_V1024,29826138,62951325,92777463,6,5,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_db,1,rvv/m1_ur6_uv5_db.c,PASS,L4_V2048,16522635,59157877,75680512,6,5,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur6_uv5_db,1,rvv/m1_ur6_uv5_db.c,PASS,L2_V2048,23613311,62965625,86578936,6,5,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,PASS,L2_V1024,28273975,62943670,91217645,7,4,db,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,PASS,L4_V2048,13835075,59162056,72997131,7,4,db,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,PASS,L2_V4096,18393136,62934799,81327935,7,4,db,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,PASS,L2_V2048,21299744,62951419,84251163,7,4,db,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur7_uv4_db,1,rvv/m1_ur7_uv4_db.c,PASS,L4_V4096,10482989,59172558,69655547,7,4,db,c,30,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,PASS,L2_V1024,32532600,62950656,95483256,10,3,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,PASS,L4_V2048,17242795,59143752,76386547,10,3,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,PASS,L2_V4096,20222315,62960211,83182526,10,3,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,PASS,L2_V2048,25102499,62944794,88047293,10,3,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur10_uv3_db,1,rvv/m1_ur10_uv3_db.c,PASS,L4_V4096,12297114,59157538,71454652,10,3,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,PASS,L2_V1024,32452126,62936752,95388878,15,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,PASS,L4_V2048,15651627,59162513,74814140,15,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,PASS,L2_V4096,19879736,62938492,82818228,15,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,PASS,L2_V2048,23798680,62952645,86751325,15,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur15_uv2_db,1,rvv/m1_ur15_uv2_db.c,PASS,L4_V4096,11616654,59163333,70779987,15,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,PASS,L2_V1024,49285920,62965561,112251481,30,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,PASS,L4_V2048,23659606,59139901,82799507,30,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,PASS,L2_V4096,24393753,62961161,87354914,30,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,PASS,L2_V2048,32601266,62948882,95550148,30,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m1_ur30_uv1_db,1,rvv/m1_ur30_uv1_db.c,PASS,L4_V4096,15835723,59156102,74991825,30,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur1_uv8_db,2,rvv/m2_ur1_uv8_db.c,PASS,L2_V1024,49100372,62968436,112068808,1,8,db,c,20,1024
 fc1,dInput,W_packed,32,m2_ur1_uv14_db,2,rvv/m2_ur1_uv14_db.c,NOT_RUN,,,,,1,14,db,c,32,512
-fc1,dInput,W_packed,32,m2_ur2_uv7_db,2,rvv/m2_ur2_uv7_db.c,NOT_RUN,,,,,2,7,db,c,32,512 1024
-fc1,dInput,W_packed,32,m2_ur3_uv4_db,2,rvv/m2_ur3_uv4_db.c,NOT_RUN,,,,,3,4,db,c,28,512 1024 2048
-fc1,dInput,W_packed,32,m2_ur4_uv3_db,2,rvv/m2_ur4_uv3_db.c,NOT_RUN,,,,,4,3,db,c,28,512 1024 2048
-fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,NOT_RUN,,,,,7,2,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,NOT_RUN,,,,,14,1,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m4_ur1_uv4_db,4,rvv/m4_ur1_uv4_db.c,NOT_RUN,,,,,1,4,db,c,24,1024
+fc1,dInput,W_packed,32,m2_ur2_uv7_db,2,rvv/m2_ur2_uv7_db.c,PASS,L2_V1024,29976875,62959035,92935910,2,7,db,c,32,512 1024
+fc1,dInput,W_packed,32,m2_ur3_uv4_db,2,rvv/m2_ur3_uv4_db.c,PASS,L2_V1024,23859490,62960080,86819570,3,4,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur3_uv4_db,2,rvv/m2_ur3_uv4_db.c,PASS,L4_V2048,11796196,59177346,70973542,3,4,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur3_uv4_db,2,rvv/m2_ur3_uv4_db.c,PASS,L2_V2048,19662227,62950572,82612799,3,4,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur4_uv3_db,2,rvv/m2_ur4_uv3_db.c,PASS,L2_V1024,21730161,62955676,84685837,4,3,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur4_uv3_db,2,rvv/m2_ur4_uv3_db.c,PASS,L4_V2048,10811206,59178435,69989641,4,3,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur4_uv3_db,2,rvv/m2_ur4_uv3_db.c,PASS,L2_V2048,18266445,62962887,81229332,4,3,db,c,28,512 1024 2048
+fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,PASS,L2_V1024,23141300,62951315,86092615,7,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,PASS,L4_V2048,11454680,59137335,70592015,7,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,PASS,L2_V4096,17175775,62948884,80124659,7,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,PASS,L2_V2048,18864686,62968017,81832703,7,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur7_uv2_db,2,rvv/m2_ur7_uv2_db.c,PASS,L4_V4096,9357733,59155940,68513673,7,2,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,PASS,L2_V1024,29948985,62965213,92914198,14,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,PASS,L4_V2048,14546749,59155909,73702658,14,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,PASS,L2_V4096,18624976,62957565,81582541,14,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,PASS,L2_V2048,22367293,62973824,85341117,14,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m2_ur14_uv1_db,2,rvv/m2_ur14_uv1_db.c,PASS,L4_V4096,10959264,59150558,70109822,14,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur1_uv4_db,4,rvv/m4_ur1_uv4_db.c,PASS,L2_V1024,36351702,62963397,99315099,1,4,db,c,24,1024
 fc1,dInput,W_packed,32,m4_ur1_uv6_db,4,rvv/m4_ur1_uv6_db.c,NOT_RUN,,,,,1,6,db,c,32,512
-fc1,dInput,W_packed,32,m4_ur2_uv3_db,4,rvv/m4_ur2_uv3_db.c,NOT_RUN,,,,,2,3,db,c,32,512 1024
-fc1,dInput,W_packed,32,m4_ur3_uv2_db,4,rvv/m4_ur3_uv2_db.c,NOT_RUN,,,,,3,2,db,c,32,512 1024 2048
-fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,NOT_RUN,,,,,6,1,db,c,32,512 1024 2048 4096
-fc1,dInput,W_packed,32,m8_ur1_uv2_db,8,rvv/m8_ur1_uv2_db.c,NOT_RUN,,,,,1,2,db,c,32,512 1024
-fc1,dInput,W_packed,32,m8_ur2_uv1_db,8,rvv/m8_ur2_uv1_db.c,NOT_RUN,,,,,2,1,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur2_uv3_db,4,rvv/m4_ur2_uv3_db.c,PASS,L2_V1024,23527648,62953654,86481302,2,3,db,c,32,512 1024
+fc1,dInput,W_packed,32,m4_ur3_uv2_db,4,rvv/m4_ur3_uv2_db.c,PASS,L2_V1024,19657586,62957781,82615367,3,2,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur3_uv2_db,4,rvv/m4_ur3_uv2_db.c,PASS,L4_V2048,9790754,59169073,68959827,3,2,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur3_uv2_db,4,rvv/m4_ur3_uv2_db.c,PASS,L2_V2048,17667414,62950196,80617610,3,2,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,PASS,L2_V1024,19730901,62966139,82697040,6,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,PASS,L4_V2048,9824666,59139474,68964140,6,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,PASS,L2_V4096,17460130,62963218,80423348,6,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,PASS,L2_V2048,17405518,62975607,80381125,6,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m4_ur6_uv1_db,4,rvv/m4_ur6_uv1_db.c,PASS,L4_V4096,8740852,59161578,67902430,6,1,db,c,32,512 1024 2048 4096
+fc1,dInput,W_packed,32,m8_ur1_uv2_db,8,rvv/m8_ur1_uv2_db.c,PASS,L2_V1024,36205795,62951593,99157388,1,2,db,c,32,512 1024
+fc1,dInput,W_packed,32,m8_ur2_uv1_db,8,rvv/m8_ur2_uv1_db.c,PASS,L2_V1024,20776033,62964193,83740226,2,1,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m8_ur2_uv1_db,8,rvv/m8_ur2_uv1_db.c,PASS,L4_V2048,10783978,59161750,69945728,2,1,db,c,32,512 1024 2048
+fc1,dInput,W_packed,32,m8_ur2_uv1_db,8,rvv/m8_ur2_uv1_db.c,PASS,L2_V2048,19438790,62954681,82393471,2,1,db,c,32,512 1024 2048

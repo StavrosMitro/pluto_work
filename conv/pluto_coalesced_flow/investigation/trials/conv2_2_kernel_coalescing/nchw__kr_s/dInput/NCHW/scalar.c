@@ -1,0 +1,29 @@
+#include "../../memset_vec.h"
+#include "../../memcpy_vec.h"
+
+/* conv2_2 dInput, batch 32, NCHW layout, KCRS weights. */
+float dO_raw[32][64][16][16];
+float dO[32][64][18][18];
+float W[64][64][3][3];
+float dI[524288];
+
+void pad_dO_NCHW(void)
+{
+    memset_vectorized_zero_f32((float *)dO, sizeof dO / sizeof(float));
+    for (int n = 0; n < 32; ++n)
+        for (int k = 0; k < 64; ++k)
+            for (int h = 0; h < 16; ++h)
+                memcpy_vectorized_f32(&dO[n][k][h + 1][1], dO_raw[n][k][h], 16);
+}
+
+void dInput_NCHW(void)
+{
+#pragma scop
+    for (int p = 0; p < 524288; ++p) {
+        dI[p] = 0;
+        for (int q = 0; q < 192; ++q)
+            for (int s = 0; s < 3; ++s)
+                dI[p] += dO[(p / 16384)][(q / 3)][(p / 16 % 16) + (q % 3)][(p % 16) + (s)] * W[(q / 3)][(p / 256 % 64)][2 - (q % 3)][2 - (s)];
+    }
+#pragma endscop
+}

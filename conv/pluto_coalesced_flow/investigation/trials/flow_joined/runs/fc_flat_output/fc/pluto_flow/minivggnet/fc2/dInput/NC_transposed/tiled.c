@@ -1,0 +1,33 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+float dI_T[16384], dO_T[100][32], W[512][100];
+
+void kernel(void)
+{
+  int t1, t2, t3, t4, t5;
+ register int lbv, ubv;
+for (t2=0;t2<=511;t2++) {
+  lbv=32*t2;
+  ubv=32*t2+31;
+#pragma ivdep
+#pragma vector always
+  for (t3=lbv;t3<=ubv;t3++) {
+    dI_T[t3] = 0.0f;;
+  }
+}
+for (t2=0;t2<=511;t2++) {
+  for (t4=0;t4<=99;t4++) {
+    lbv=32*t2;
+    ubv=32*t2+31;
+#pragma ivdep
+#pragma vector always
+    for (t5=lbv;t5<=ubv;t5++) {
+      dI_T[t5] += (W[t5 / 32][t4] * dO_T[t4][t5 % 32]);;
+    }
+  }
+}
+}

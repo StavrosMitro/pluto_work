@@ -62,6 +62,25 @@ struct Reference {
 static struct Reference ref;
 #endif
 
+/* Board runs (2026-12-07, as the conv cells since 2026-12-03): HOST_EXPECTED takes the dataset-0 reference
+ * (struct Reference) from a blob made once per cell on Spike (same ISA), instead of running the reference on
+ * the board. DUMP_EXPECTED prints that reference as hex and stops (used to make the blob). Nothing else
+ * changes, apart from the VLEN= line that the conv and pooling harnesses also print first. */
+#ifdef HOST_EXPECTED
+extern const unsigned char host_expected[];
+#endif
+#ifdef DUMP_EXPECTED
+static void dump_bytes(const unsigned char *p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 32) {
+        printf("X ");
+        for (size_t j = i; j < i + 32 && j < n; ++j)
+            printf("%02x", p[j]);
+        printf("\n");
+    }
+}
+#endif
+
 static float sample(uint32_t *state)
 {
     *state = 1664525u * *state + 1013904223u;
@@ -250,11 +269,23 @@ int main(void)
     for (volatile char *p = __bss_start; p < bss_end; ++p)
         *p = 0;
 #endif
+#if defined(FPGA) || defined(SPIKE)
+    unsigned long vlenb;
+    asm volatile("csrr %0, vlenb" : "=r"(vlenb));
+    printf("VLEN=%lu\n", vlenb * 8);
+#endif
     int failed = 0;
     for (unsigned dataset = 0; dataset < DATASETS; ++dataset) {
         initialize(dataset);
-#ifndef OFFLINE_REFERENCE
+#if defined(HOST_EXPECTED)
+        memcpy_vectorized_bytes(&ref, host_expected, sizeof ref);
+#elif !defined(OFFLINE_REFERENCE)
         reference();
+#endif
+#ifdef DUMP_EXPECTED
+        dump_bytes((const unsigned char *)&ref, sizeof ref);
+        printf("DUMP DONE\n");
+        return 0;
 #endif
         const unsigned long start = counter();
 #ifdef BACKWARD

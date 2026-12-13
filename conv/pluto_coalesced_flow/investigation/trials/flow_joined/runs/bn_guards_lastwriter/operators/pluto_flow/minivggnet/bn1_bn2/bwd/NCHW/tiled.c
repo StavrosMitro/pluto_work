@@ -1,0 +1,107 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+#include <math.h>
+
+#define N 32
+#define C 32
+#define S 1024
+#define M (N * S)
+
+void kernel(const float d_output[restrict N][C][S], const float x_norm[restrict N][C][S],
+            const float gamma[restrict C], const float variance[restrict C],
+            float dxnorm[restrict N][C][S], float d_gamma[restrict C], float d_beta[restrict C],
+            float S1[restrict C], float S2[restrict C], float d_input[restrict N][C][S],
+            float inv[restrict C])
+{
+  int t1, t2, t3, t4, t5, t6, t7, t8;
+ register int lbv, ubv;
+lbv=0;
+ubv=31;
+#pragma ivdep
+#pragma vector always
+for (t5=lbv;t5<=ubv;t5++) {
+  inv[t5] = (1.0f / sqrtf(variance[t5] + 1.0e-5f));;
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    lbv=512*t4;
+    ubv=512*t4+511;
+#pragma ivdep
+#pragma vector always
+    for (t8=lbv;t8<=ubv;t8++) {
+      dxnorm[t8 / 1024][t5][t8 % 1024] = (d_output[t8 / 1024][t5][t8 % 1024] * gamma[t5]);;
+    }
+  }
+}
+lbv=0;
+ubv=31;
+#pragma ivdep
+#pragma vector always
+for (t5=lbv;t5<=ubv;t5++) {
+  S2[t5] = 0.0f;;
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    for (t8=512*t4;t8<=512*t4+511;t8++) {
+      S2[t5] += (dxnorm[t8 / 1024][t5][t8 % 1024] * x_norm[t8 / 1024][t5][t8 % 1024]);;
+    }
+  }
+}
+lbv=0;
+ubv=31;
+#pragma ivdep
+#pragma vector always
+for (t5=lbv;t5<=ubv;t5++) {
+  S1[t5] = 0.0f;;
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    for (t8=512*t4;t8<=512*t4+511;t8++) {
+      S1[t5] += dxnorm[t8 / 1024][t5][t8 % 1024];;
+    }
+  }
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    lbv=512*t4;
+    ubv=512*t4+511;
+#pragma ivdep
+#pragma vector always
+    for (t8=lbv;t8<=ubv;t8++) {
+      d_input[t8 / 1024][t5][t8 % 1024] = (inv[t5] * (dxnorm[t8 / 1024][t5][t8 % 1024] - ((S1[t5] + (x_norm[t8 / 1024][t5][t8 % 1024] * S2[t5])) * (1.0f / (32 * 1024)))));;
+    }
+  }
+}
+lbv=0;
+ubv=31;
+#pragma ivdep
+#pragma vector always
+for (t5=lbv;t5<=ubv;t5++) {
+  d_beta[t5] = 0.0f;;
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    for (t8=512*t4;t8<=512*t4+511;t8++) {
+      d_beta[t5] += d_output[t8 / 1024][t5][t8 % 1024];;
+    }
+  }
+}
+lbv=0;
+ubv=31;
+#pragma ivdep
+#pragma vector always
+for (t5=lbv;t5<=ubv;t5++) {
+  d_gamma[t5] = 0.0f;;
+}
+for (t4=0;t4<=63;t4++) {
+  for (t5=0;t5<=31;t5++) {
+    for (t8=512*t4;t8<=512*t4+511;t8++) {
+      d_gamma[t5] += (x_norm[t8 / 1024][t5][t8 % 1024] * d_output[t8 / 1024][t5][t8 % 1024]);;
+    }
+  }
+}
+}

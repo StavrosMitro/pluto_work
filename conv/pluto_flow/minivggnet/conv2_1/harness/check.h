@@ -35,6 +35,24 @@ static float CHECK_ERROR_SCALE(size_t index);
 
 static float expected[sizeof CHECK_OUTPUT / sizeof(float)];
 
+/* Board runs (2026-12-03): HOST_EXPECTED takes the dataset-0 reference from a blob made once per
+ * cell on Spike (same ISA), instead of running the scalar reference on the board. DUMP_EXPECTED
+ * prints that reference as hex and stops (used to make the blob). Nothing else changes. */
+#ifdef HOST_EXPECTED
+extern const unsigned char host_expected[];
+#endif
+#ifdef DUMP_EXPECTED
+static void dump_bytes(const unsigned char *p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 32) {
+        printf("X ");
+        for (size_t j = i; j < i + 32 && j < n; ++j)
+            printf("%02x", p[j]);
+        printf("\n");
+    }
+}
+#endif
+
 static float sample(uint32_t *state)
 {
     *state = 1664525u * *state + 1013904223u;
@@ -72,8 +90,17 @@ int main(void)
     int failed = 0;
     for (int dataset = 0; dataset < DATASETS; ++dataset) {
         initialize(dataset);
+#ifdef HOST_EXPECTED
+        memcpy_vectorized_bytes(expected, host_expected, sizeof expected);
+#else
         reference();
         memcpy_vectorized_bytes(expected, &CHECK_OUTPUT, sizeof expected);
+#endif
+#ifdef DUMP_EXPECTED
+        dump_bytes((const unsigned char *)expected, sizeof expected);
+        printf("DUMP DONE\n");
+        return 0;
+#endif
         memset_vectorized_bytes(&CHECK_OUTPUT, 0xff, sizeof CHECK_OUTPUT);
         memset_vectorized_bytes(&CHECK_PADDED, 0xff, sizeof CHECK_PADDED);
 
@@ -108,6 +135,13 @@ int main(void)
         unsigned long compaction = end - computed;
         unsigned long total = end - start;
 
+#ifdef NO_CHECK
+        /* 2026-12-03 board runs: in the reduction cells only simple.c is compared on the board; the other variants
+         * are compared on Spike (same source). The error bound took ~100 s per run on the CVA6. Timed code unchanged. */
+        printf("RESULT variant=%s data=%d counter=%lu padding=%lu kernel=%lu compaction=%lu total=%lu packing=%lu total_with_packing=%lu\n",
+               VARIANT, dataset, elapsed, padding, kernel, compaction, total, packing, total + packing);
+        continue;
+#endif
         const float *output = (const float *)&CHECK_OUTPUT;
         unsigned long bad = 0;
         for (size_t i = 0; i < sizeof expected / sizeof(float); ++i) {
@@ -127,6 +161,10 @@ int main(void)
         printf("RESULT variant=%s data=%d counter=%lu bad=%lu padding=%lu kernel=%lu compaction=%lu total=%lu packing=%lu total_with_packing=%lu\n",
                VARIANT, dataset, elapsed, bad, padding, kernel, compaction, total, packing, total + packing);
     }
+#ifdef NO_CHECK
+    printf("CHECK SKIPPED\n");
+    return 0;
+#endif
     printf("CHECK %s\n", failed ? "FAIL" : "PASS");
     return failed;
 }

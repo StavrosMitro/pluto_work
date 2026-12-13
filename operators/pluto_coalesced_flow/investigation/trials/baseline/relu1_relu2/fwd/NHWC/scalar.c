@@ -1,0 +1,9 @@
+void kernel(const float x[restrict 1048576], float y[restrict 1048576])
+{
+#pragma scop
+    for (int n = 0; n < 32; ++n)
+        for (int s = 0; s < 1024; ++s)
+            for (int c = 0; c < 32; ++c)
+                y[(n * 1024 + s) * 32 + c] = x[(n * 1024 + s) * 32 + c] > 0.0f ? x[(n * 1024 + s) * 32 + c] : 0.0f;
+#pragma endscop
+}

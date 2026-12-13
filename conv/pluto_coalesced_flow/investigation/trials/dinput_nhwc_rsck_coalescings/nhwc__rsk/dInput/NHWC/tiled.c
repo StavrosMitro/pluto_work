@@ -1,0 +1,67 @@
+#include <math.h>
+#define ceild(n,d)  (((n)<0) ? -((-(n))/(d)) : ((n)+(d)-1)/(d))
+#define floord(n,d) (((n)<0) ? -((-(n)+(d)-1)/(d)) : (n)/(d))
+#define max(x,y)    ((x) > (y)? (x) : (y))
+#define min(x,y)    ((x) < (y)? (x) : (y))
+
+#include "../../memset_vec.h"
+#include "../../memcpy_vec.h"
+
+/* conv2_2 dInput, batch 32, NHWC layout, RSCK weights. */
+float dO_raw[32][16][16][64];
+float dO[32][18][18][64];
+float W[3][3][64][64];
+static float W_rot[3][3][64][64];
+float dI[524288];
+
+void pad_dO_data(void)
+{
+    memset_vectorized_zero_f32((float *)dO, sizeof dO / sizeof(float));
+    for (int n = 0; n < 32; ++n)
+        for (int h = 0; h < 16; ++h)
+            memcpy_vectorized_f32(&dO[n][h + 1][1][0], &dO_raw[n][h][0][0], 16 * 64);
+}
+
+void prepare_dinput_weights(void)
+{
+    /* Rotate the spatial taps by 180 degrees in RSCK layout. */
+    for (int r = 0; r < 3; ++r)
+        for (int s = 0; s < 3; ++s)
+            for (int c = 0; c < 64; ++c)
+                for (int k = 0; k < 64; ++k)
+                    W_rot[r][s][c][k] = W[2 - r][2 - s][c][k];
+}
+
+void pad_dO_NHWC(void)
+{
+    pad_dO_data();
+    prepare_dinput_weights();
+}
+
+void dInput_NHWC(void)
+{
+  int t1, t2, t3, t4, t5;
+ register int lbv, ubv;
+for (t2=0;t2<=16383;t2++) {
+  lbv=32*t2;
+  ubv=32*t2+31;
+#pragma ivdep
+#pragma vector always
+  for (t3=lbv;t3<=ubv;t3++) {
+    dI[t3] = 0;;
+  }
+}
+for (t2=0;t2<=16383;t2++) {
+  for (t3=0;t3<=71;t3++) {
+    for (t4=8*t3;t4<=8*t3+7;t4++) {
+      lbv=32*t2;
+      ubv=32*t2+31;
+#pragma ivdep
+#pragma vector always
+      for (t5=lbv;t5<=ubv;t5++) {
+        dI[t5] += (dO[t5 / 16384][t5 / 1024 - 16 * (t5 / 16384) + t4 / 192][t5 / 64 - 16 * (t5 / 1024) + t4 / 64 - 3 * (t4 / 192)][t4 % 64] * W_rot[t4 / 192][t4 / 64 - 3 * (t4 / 192)][t5 % 64][t4 % 64]);;
+      }
+    }
+  }
+}
+}

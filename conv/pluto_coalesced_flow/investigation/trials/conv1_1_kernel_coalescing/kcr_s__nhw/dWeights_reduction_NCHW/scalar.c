@@ -1,0 +1,18 @@
+#include "../memset_vec.h"
+
+/* conv1_1 dWeights, batch 32, pre-padded NCHW input and KCRS dW. */
+float I[32][3][34][34];
+float dO[32][32][32][32];
+float dW[288][3];
+
+void dWeights_NCHW(void)
+{
+    memset_vectorized_zero_f32((float *)dW, sizeof(dW) / sizeof(float));
+
+#pragma scop
+    for (int p = 0; p < 288; ++p)
+        for (int s = 0; s < 3; ++s)
+            for (int q = 0; q < 32768; ++q)
+                dW[p][s] += I[(q / 1024)][(p / 3 % 3)][(q / 32 % 32) + (p % 3)][(q % 32) + (s)] * dO[(q / 1024)][(p / 9)][(q / 32 % 32)][(q % 32)];
+#pragma endscop
+}

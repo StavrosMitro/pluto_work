@@ -22,6 +22,20 @@ void forward_relu(void);
 
 static float input[32][32][32][3];
 static float expected_o[32][32][32][32], expected_r[32][32][32][32];
+#ifdef HOST_EXPECTED
+extern const unsigned char host_expected[];   /* O then R, dataset 0, made once on Spike */
+#endif
+#ifdef DUMP_EXPECTED
+static void dump_bytes(const unsigned char *p, size_t n)
+{
+    for (size_t i = 0; i < n; i += 32) {
+        printf("X ");
+        for (size_t j = i; j < i + 32 && j < n; ++j)
+            printf("%02x", p[j]);
+        printf("\n");
+    }
+}
+#endif
 
 static uint32_t bits(float value)
 {
@@ -91,7 +105,22 @@ int main(void)
     int failed = 0;
     for (int dataset = 0; dataset < DATASETS; ++dataset) {
         initialize(dataset);
+#ifdef HOST_EXPECTED
+        memcpy_vectorized_bytes(expected_o, host_expected, sizeof expected_o);
+        memcpy_vectorized_bytes(expected_r, host_expected + sizeof expected_o, sizeof expected_r);
+        for (int n = 0; n < 32; ++n)
+            for (int h = 0; h < 32; ++h)
+                for (int w = 0; w < 32; ++w)
+                    for (int k = 0; k < 32; ++k)
+                        O[n][h][w][k] = R[n][h][w][k] = 1234567.0f;
+#else
         reference();
+#ifdef DUMP_EXPECTED
+        dump_bytes((const unsigned char *)O, sizeof O);
+        dump_bytes((const unsigned char *)R, sizeof R);
+        printf("DUMP DONE\n");
+        return 0;
+#endif
         for (int n = 0; n < 32; ++n)
             for (int h = 0; h < 32; ++h)
                 for (int w = 0; w < 32; ++w)
@@ -100,6 +129,7 @@ int main(void)
                         expected_r[n][h][w][k] = R[n][h][w][k];
                         O[n][h][w][k] = R[n][h][w][k] = 1234567.0f;
                     }
+#endif
         memset_vectorized_bytes(I, 0xff, sizeof I);
         unsigned long start = counter();
         pad_input_nhwc(input, I);

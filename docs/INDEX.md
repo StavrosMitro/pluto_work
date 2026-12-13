@@ -3,6 +3,7 @@
 [Workspace](../README.md)
 
 Τρέχοντα:
+- [Loop transformations και Pluto στη διπλωματική: θεωρία και δουλειά](THESIS_LOOP_TRANSFORMATIONS_PLUTO.md) (2026-12-12)
 - [Εκτέλεση στο ZCU102 από τον coroni](FPGA_ON_CORONI.md) (2026-12-01)
 - [Pluto χωρίς `--identity`: skew, band, `--coeff-bound`, `--determine-tile-size`](PLUTO_NO_IDENTITY_20261128.md)
 - [Δίκαιες FPGA μετρήσεις: πρωτόκολλο](conv/FAIR_MEASUREMENTS.md)

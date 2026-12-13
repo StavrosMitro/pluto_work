@@ -1,0 +1,49 @@
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 14
+[pluto] Number of deps: 7
+[pluto] Maximum domain dimensionality: 5
+[pluto] Number of parameters: 0
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, h, w, k, 0, 0, 1)
+loop types (loop, loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n, h, w, k, q, 1, 0)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n, h, w, k, q, 1, 1)
+loop types (loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After tiling:
+T(S1): (n/32, h/24, w/24, k/512, 0, n, h, w, k, 0, 0, 1)
+loop types (loop, loop, loop, loop, scalar, loop, loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n/32, h/24, w/24, k/512, q/40, n, h, w, k, q, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, h/24, w/24, k/512, q/40, n, h, w, k, q, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After intra-tile optimize
+T(S1): (n/32, h/24, w/24, k/512, 0, n, h, w, 0, k, 0, 1)
+loop types (loop, loop, loop, loop, scalar, loop, loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n/32, h/24, w/24, k/512, q/40, n, h, w, q, k, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, h/24, w/24, k/512, q/40, n, h, w, q, k, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[pluto] using statement-wise -fs/-ls options: S1(6,12), S2(6,12), S3(6,12), 
+[Pluto] Output written to tiled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.067727s
+[pluto] Auto-transformation time: 0.977270s
+[pluto] Tile size selection time: 0.002733s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.728341s
+[pluto] Code generation time: 0.140659s
+[pluto] Other/Misc time: 0.334037s
+[pluto] Total time: 1.519693s
+[pluto] All times: 0.067727 0.977270 0.140659 0.334037

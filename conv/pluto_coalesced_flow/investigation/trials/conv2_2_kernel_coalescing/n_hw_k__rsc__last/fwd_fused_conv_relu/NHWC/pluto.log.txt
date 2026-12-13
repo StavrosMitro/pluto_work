@@ -1,0 +1,49 @@
+[pluto] compute_deps (isl)
+[pluto] Number of statements: 3
+[pluto] Total number of loops: 11
+[pluto] Number of deps: 7
+[pluto] Maximum domain dimensionality: 4
+[pluto] Number of parameters: 0
+[pluto] Affine transformations [<iter coeff's> <param> <const>]
+
+T(S1): (n, p, k, 0, 0, 1)
+loop types (loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n, p, k, q, 1, 0)
+loop types (loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n, p, k, q, 1, 1)
+loop types (loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After tiling:
+T(S1): (n/32, p/512, k/512, 0, n, p, k, 0, 0, 1)
+loop types (loop, loop, loop, scalar, loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n/32, p/512, k/512, q/1024, n, p, k, q, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/512, k/512, q/1024, n, p, k, q, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[Pluto] After intra-tile optimize
+T(S1): (n/32, p/512, k/512, 0, n, p, 0, k, 0, 1)
+loop types (loop, loop, loop, scalar, loop, loop, loop, scalar, scalar, scalar)
+
+T(S2): (n/32, p/512, k/512, q/1024, n, p, q, k, 1, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+T(S3): (n/32, p/512, k/512, q/1024, n, p, q, k, 1, 1)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, scalar, scalar)
+
+[pluto] using statement-wise -fs/-ls options: S1(5,10), S2(5,10), S3(5,10), 
+[Pluto] Output written to tiled.c
+
+[pluto] Timing statistics
+[pluto] SCoP extraction + dependence analysis time: 0.059072s
+[pluto] Auto-transformation time: 0.179810s
+[pluto] Tile size selection time: 0.001120s
+[pluto] 		Total constraint solving time (LP/MIP/ILP) time: 0.107785s
+[pluto] Code generation time: 0.056801s
+[pluto] Other/Misc time: 0.153754s
+[pluto] Total time: 0.449437s
+[pluto] All times: 0.059072 0.179810 0.056801 0.153754

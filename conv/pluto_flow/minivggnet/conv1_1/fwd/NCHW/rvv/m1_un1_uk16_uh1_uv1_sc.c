@@ -156,8 +156,8 @@ void fwd_NCHW(void)
                                                          :: "f"(W[k + 15][c][r][s_lo + 1]) : "v15");
                                         }
                                         if (s_lo + 1 < s_hi) {
-                                            asm volatile("vle32.v v16, (%0)"
-                                                         :: "r"(&I[n][c][h + r][w + s_lo + 2]) : "v16", "memory");
+                                            asm volatile("vfslide1down.vf v16, v16, %0"
+                                                         :: "f"(I[n][c][h + r][w + s_lo + 2 + vl - 1]) : "v16");
                                             asm volatile("vfmacc.vf v0, %0, v16"
                                                          :: "f"(W[k][c][r][s_lo + 2]) : "v0");
                                             asm volatile("vfmacc.vf v1, %0, v16"

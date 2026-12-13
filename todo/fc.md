@@ -1,5 +1,15 @@
 # FC1 του MiniVGGNet (4096 → 512, batch 32): flags του Pluto που μένουν
 
+**2026-12-07, pluto_flow, batch 32 (χρήστης):** «πρέπει να τρέξουν σε όλα τα bitstream και τα fully connected layers».
+Τα fc1 και fc2 του `fc/pluto_flow/minivggnet` (434 RVV variants) να τρέξουν στο board σε όλα τα bitstreams που
+μετράμε: L2_V1024, L4_V2048, L2_V4096 (builds Οκτωβρίου) και L2_V2048, L4_V4096 (builds noprobes 2026-12-02), όπως
+τα conv και τα operators. Ίδια διαδικασία και κανόνες με τα conv (`experiments/pluto_flow/conv2_2_board`): έλεγχος Pluto command, harness και generator πριν τη σάρωση, επιβεβαίωση πριν το board.
+Σε σειρά από 2026-12-07 (χρήστης: «να μπουν και τα fully connected layers σε σειρά»): `chain_fc.sh`, ρίζα
+`~/pluto_work_runs/pluto_flow_fc_20261207`, 966 runs, ξεκινά μετά την αλυσίδα L2_V2048/L4_V4096. Λεπτομέρειες στο
+`experiments/pluto_flow/conv2_2_board/README.md`.
+**2026-12-09:** έτρεξαν όλα, 966/966 PASS στα 5 bitstreams. Συλλέχθηκαν με `collect.py --layer fc` στο
+`results/pluto_flow/fc/fpga_measurements.csv` και στα `measurements.csv` των κελιών.
+
 **FPGA preparation 2026-11-14:** έτοιμα 191 single-kernel run slots / 142 διαφορετικά linked images, τελικά ELF audits και 191 measurement-driver Spike checks PASS. Έτοιμος worker (11 offline tests), χωρίς FPGA εκτέλεση. [Αναφορά ετοιμότητας και εντολή operator](../fc/minivggnet/fpga_single_sweep/READINESS.md).
 
 **2026-11-14, FC2:** ολοκληρώθηκαν forward/dWeights για full/CIFAR-100,512→100, batch32.

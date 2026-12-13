@@ -72,7 +72,9 @@ three datasets and accepts `-DDATASETS=1` for a shorter check.
 ## Board comparison pending
 
 Compare load-only and alternating load/slide on the same planar register
-blocks and VLEN. The current planar variants use alternating load/slide.
+blocks and VLEN. Since 2026-12-05 the planar variants load the `s_lo` tap and make the next two taps
+with `vfslide1down`, as in conv2_2 and conv2_1, so that the three layers are measured with the same rule.
+Before, the `s_lo + 2` tap was loaded instead of slid.
 
 ## Validation
 

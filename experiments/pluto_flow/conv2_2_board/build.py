@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build the conv2_2 pluto_flow kernels for the board (and a Spike sample). Runs on coroni, Python 3.6.
 
-    python3 build.py --src SRC --out OUT [--jobs 15] [--stage expected|fpga|spike|all] [--sample 0.03]
+    python3 build.py --src SRC --out OUT [--layer conv2_2|conv2_1|conv1_2|conv1_1] [--jobs 15] [--stage expected|fpga|spike|all] [--sample 0.03]
 
-SRC is a copy of conv/pluto_flow/minivggnet/conv2_2. One binary per kernel (variant); the same binary runs on
+SRC is a copy of conv/pluto_flow/minivggnet/<layer> (default conv2_2; conv2_1 added 2026-12-04, conv1_2 and conv1_1
+(no dInput cells) on 2026-12-05 with the same flags, harness and rules, only the channel counts and the image size differ). One binary per kernel (variant); the same binary runs on
 every bitstream of its maximal_vlens. Board binaries use HOST_EXPECTED and DATASETS=1: the dataset-0 reference
 is made ONCE per cell on Spike (DUMP_EXPECTED, same ISA and the same reference flags as the cell README), and is
 linked as a blob. Timed scope and kernels are unchanged.
@@ -26,20 +27,29 @@ FPGA_RT = Path.home() / 'pluto_work_runs/minivgg_vsetvli_20261112/project/conv/t
 SPIKE_RT = Path.home() / 'pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime'
 TAG = {512: 'L4_V512', 1024: 'L2_V1024', 2048: 'L4_V2048', 4096: 'L2_V4096'}
 
-# cell -> scalar-reference renames (from each cell README) and output size in bytes
-CELLS = {
-    'fwd/NCHW': (['-Dfwd_NCHW=reference'], 32 * 64 * 16 * 16 * 4),
-    'fwd/FLAT': (['-Dfwd_FLAT=reference_mac'], 32 * 64 * 16 * 16 * 4),
-    'fwd/NHWC': (['-Dforward_relu=reference'], 32 * 16 * 16 * 64 * 4),
-    'dInput/NCHW': (['-DdInput_NCHW=reference_mac', '-Dpad_dO_NCHW=reference_pad'], 32 * 64 * 16 * 16 * 4),
-    'dInput/FLAT': (['-DdInput_FLAT=reference_mac', '-Dpad_dO_FLAT=reference_pad'], 32 * 64 * 16 * 16 * 4),
-    'dInput/NHWC': (['-DdInput_NHWC=reference_mac', '-Dpad_dO_NHWC=reference_pad'], 32 * 16 * 16 * 64 * 4),
-    'dWeights_pluto_order/NCHW': (['-DdWeights_NCHW=reference'], 64 * 64 * 3 * 3 * 4),
-    'dWeights_pluto_order/NHWC': (['-DdWeights_NHWC=reference'], 64 * 64 * 3 * 3 * 4),
-    'dWeights_reduction_NCHW': (['-DdWeights_NCHW=reference_mac'], 64 * 64 * 3 * 3 * 4),
-    'dWeights_reduction_flat': (['-DdWeights_FLAT=reference_mac', '-Dpad_dWeights_FLAT=reference_pad'], 64 * 64 * 3 * 3 * 4),
-    'fwd_fused_conv_relu/NHWC': (['-Dforward_relu=reference'], 2 * 32 * 16 * 16 * 64 * 4),
-}
+# layer -> (input channels C, output channels K, output height = width H); batch 32, 3 x 3 kernel in all
+LAYERS = {'conv2_2': (64, 64, 16), 'conv2_1': (32, 64, 16), 'conv1_2': (32, 32, 32), 'conv1_1': (3, 32, 32)}
+
+
+def cell_table(C, K, H):
+    """cell -> scalar-reference renames (from each cell README, the same in all layers) and output size in bytes"""
+    out, din, dw = 32 * K * H * H * 4, 32 * C * H * H * 4, K * C * 3 * 3 * 4
+    return {
+        'fwd/NCHW': (['-Dfwd_NCHW=reference'], out),
+        'fwd/FLAT': (['-Dfwd_FLAT=reference_mac'], out),
+        'fwd/NHWC': (['-Dforward_relu=reference'], out),
+        'dInput/NCHW': (['-DdInput_NCHW=reference_mac', '-Dpad_dO_NCHW=reference_pad'], din),
+        'dInput/FLAT': (['-DdInput_FLAT=reference_mac', '-Dpad_dO_FLAT=reference_pad'], din),
+        'dInput/NHWC': (['-DdInput_NHWC=reference_mac', '-Dpad_dO_NHWC=reference_pad'], din),
+        'dWeights_pluto_order/NCHW': (['-DdWeights_NCHW=reference'], dw),
+        'dWeights_pluto_order/NHWC': (['-DdWeights_NHWC=reference'], dw),
+        'dWeights_reduction_NCHW': (['-DdWeights_NCHW=reference_mac'], dw),
+        'dWeights_reduction_flat': (['-DdWeights_FLAT=reference_mac', '-Dpad_dWeights_FLAT=reference_pad'], dw),
+        'fwd_fused_conv_relu/NHWC': (['-Dforward_relu=reference'], 2 * out),
+    }
+
+
+CELLS = cell_table(*LAYERS['conv2_2'])   # main() switches it with --layer
 
 
 def sha(p):
@@ -87,7 +97,13 @@ def link(objs, elf, spike, log):
 
 
 def rows(src, cell):
-    return list(csv.DictReader((src / cell / 'measurements.csv').open()))
+    # one row per variant: collect.py writes one row per variant x measured bitstream, and building the same
+    # variant twice at once in one directory broke a link (2026-12-03)
+    seen, out = set(), []
+    for r in csv.DictReader((src / cell / 'measurements.csv').open()):
+        if r['variant'] not in seen:
+            seen.add(r['variant']); out.append(r)
+    return out
 
 
 def objects(src, cell, kernel, mode, out, extra=()):
@@ -187,7 +203,9 @@ def main():
     ap.add_argument('--src', type=Path, required=True); ap.add_argument('--out', type=Path, required=True)
     ap.add_argument('--jobs', type=int, default=15); ap.add_argument('--stage', default='all')
     ap.add_argument('--sample', type=float, default=0.03); ap.add_argument('--cells', default='')
+    ap.add_argument('--layer', default='conv2_2', choices=sorted(LAYERS))
     a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True)
+    CELLS.update(cell_table(*LAYERS[a.layer]))
     cells = [c for c in CELLS if not a.cells or c in a.cells.split(',')]
     pool = ThreadPoolExecutor(max_workers=a.jobs)
     expected = dict(zip(cells, pool.map(lambda c: make_expected(a.src, a.out, c), cells)))

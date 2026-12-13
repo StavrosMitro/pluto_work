@@ -1,0 +1,68 @@
+# CLooG script generated automatically by PLUTO 0.12.0-33-gdc46216
+# language: C
+c
+
+2 3
+1 1 2147483648 
+1 -1 2147483647 
+
+1
+count 
+
+# Number of statements
+3
+
+# S1 (v[p] = fmaf(-lr, fmaf(decay, w[p], dw[p]), 0.9f * v[p]);)
+4 5
+1 0 1 0 0 
+1 0 -1 1 -1 
+1 -32 1 0 0 
+1 32 -1 0 31 
+0 0 0
+
+# S2 (v[p] = ((v[p] > 1.0f) ? 1.0f : ((v[p] < (-1.0f)) ? (-1.0f) : v[p]));)
+4 5
+1 0 1 0 0 
+1 0 -1 1 -1 
+1 -32 1 0 0 
+1 32 -1 0 31 
+0 0 0
+
+# S3 (w[p] += v[p];)
+4 5
+1 0 1 0 0 
+1 0 -1 1 -1 
+1 -32 1 0 0 
+1 32 -1 0 31 
+0 0 0
+
+# we want cloog to set the iterator names
+0
+
+# Number of scattering functions
+3
+
+# T(S1)
+4 9
+0 1 0 0 0 -1 0 0 0 
+0 0 1 0 0 0 -1 0 0 
+0 0 0 1 0 0 0 0 0 
+0 0 0 0 1 0 0 0 0 
+
+# T(S2)
+4 9
+0 1 0 0 0 -1 0 0 0 
+0 0 1 0 0 0 -1 0 0 
+0 0 0 1 0 0 0 0 0 
+0 0 0 0 1 0 0 0 -1 
+
+# T(S3)
+4 9
+0 1 0 0 0 -1 0 0 0 
+0 0 1 0 0 0 -1 0 0 
+0 0 0 1 0 0 0 0 -1 
+0 0 0 0 1 0 0 0 0 
+
+# we will set the scattering dimension names
+4
+t1 t2 t3 t4 

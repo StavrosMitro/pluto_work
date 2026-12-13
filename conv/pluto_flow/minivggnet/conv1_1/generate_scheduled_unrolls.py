@@ -53,8 +53,8 @@ def group_count(mode, factors):
     return prod(factors) + inputs + gradients
 
 
-def maximal_blocks(path, mode):
-    axes, (_, span) = kernel_shape(path)
+def maximal_blocks(path, mode, *, shape=None, stream_count=None):
+    axes, (_, span) = shape if shape is not None else kernel_shape(path)
     sizes = tuple(axis[2] for axis in axes)
     horizontal = mode.startswith("grouped")
     blocks = {}
@@ -72,8 +72,12 @@ def maximal_blocks(path, mode):
             for block in product(*(range(1, min(n, cap - 1) + 1) for n in extents)):
                 if group_count(mode, block) > cap:
                     continue
-                if mode == "sp" and prod(b for (axis, _, _), b in zip(axes, block) if axis != "c" and axis != "k") * block[-1] < 2:
-                    continue
+                if mode == "sp":
+                    streams = (stream_count(block) if stream_count is not None else
+                               prod(b for (axis, _, _), b in zip(axes, block)
+                                    if axis not in ("c", "k")) * block[-1])
+                    if streams < 2:
+                        continue
                 if mode == "grouped_sp" and block[1] * block[2] < 2:
                     continue
                 feasible.add(block)
@@ -266,10 +270,7 @@ class ScheduledEmitter(Emitter):
                     self.load(level, scratch + self.lmul * ((i + 1) % 2), f"{next_row}[{next_start} + s_lo]")
             for j in (1, 2):
                 self.emit(level, f"if ({guards[j]}) {{")
-                if j == 1:
-                    self.slide(level + 1, reg, reg, f"{row}[{start} + {taps[j]} + vl - 1]")
-                else:
-                    self.load(level + 1, reg, f"{row}[{start} + {taps[j]}]")
+                self.slide(level + 1, reg, reg, f"{row}[{start} + {taps[j]} + vl - 1]")
                 for acc, weight in items:
                     expr = weight.format(tap=taps[j])
                     self.fma(level + 1, acc, names.get((expr, guards[j]), expr), reg)
