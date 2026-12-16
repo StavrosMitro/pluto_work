@@ -1,0 +1,8 @@
+layer	cell	reason
+conv2_2	dWeights_reduction_NCHW	change 4: p with k fastest (uk>1); Pluto p/32, x/262144, n/262144, (15n+h)/393216, (240n+15h+w)/393216, p, x, n, 15n+h, 240n+15h+w; 1 reduction pass, MAC tile 1091200 B
+conv2_2	dWeights_reduction_flat	change 4: p with k fastest (uk>1); Pluto p/32, x/262144, n/262144, (287n+t)/393216, p, x, n, 287n+t; 1 reduction pass, MAC tile 1222528 B
+conv2_1	dWeights_reduction_NCHW	change 4: p with k fastest (uk>1); Pluto p/32, x/262144, n/262144, (15n+h)/393216, (240n+15h+w)/393216, p, x, n, 15n+h, 240n+15h+w; 1 reduction pass, MAC tile 1091200 B
+conv2_1	dWeights_reduction_flat	change 4: p with k fastest (uk>1); Pluto p/32, x/262144, n/262144, (287n+t)/393216, p, x, n, 287n+t; 1 reduction pass, MAC tile 1222528 B
+conv2_2	fwd/FLAT	change 5: one reduction pass q = 9c+3r+s, all K in the scop; Pluto n/32, k/1024, t/512, q/4088, n, k, t, q; bias pass separate; MAC tile 5177344 B (flat_one_pass.py)
+conv2_1	fwd/FLAT	change 5: one reduction pass q = 9c+3r+s, all K in the scop; Pluto n/32, k/1024, t/512, q/4088, n, k, t, q; bias pass separate; MAC tile 3768320 B (flat_one_pass.py)
+conv1_2	fwd/FLAT	change 5: one reduction pass q = 9c+3r+s, all K in the scop; Pluto n/32, k/1024, t/512, q/4088, n, k, t, q; bias pass separate; MAC tile 4517888 B (flat_one_pass.py)

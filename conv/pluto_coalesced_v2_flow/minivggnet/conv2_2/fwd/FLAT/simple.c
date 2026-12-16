@@ -1,0 +1,107 @@
+/* conv2_2 fwd/FLAT, v2 one reduction pass, Pluto tiles n/32, k/1024, t/512, q/4088, plain, m4, block (1, 1, 1). */
+/* Handwritten RVV lowering of tiled.c, output stationary within each reduction tile. */
+#include <stddef.h>
+
+#define ceild(n, d)  (((n) < 0) ? -((-(n)) / (d)) : ((n) + (d) - 1) / (d))
+#define floord(n, d) (((n) < 0) ? -((-(n) + (d) - 1) / (d)) : (n) / (d))
+#define max(x, y) ((x) > (y) ? (x) : (y))
+#define min(x, y) ((x) < (y) ? (x) : (y))
+
+float I[32][64][326];
+float W[64][64][3][3];
+float bias[64];
+float O[32][64][288];
+
+void fwd_FLAT(void)
+{
+    size_t vlmax;
+    asm volatile("vsetvli %0, zero, e32, m4, ta, ma" : "=r"(vlmax));
+    size_t active_vl = vlmax;
+    const size_t full_vl = min(vlmax, 288u);
+
+    for (int k_tile = 0; k_tile < 8; ++k_tile)
+        for (int n = 0; n < 32; ++n)
+            for (int k = 8 * k_tile; k < 8 * k_tile + 8; ++k) {
+                size_t avl = 288;
+                while (avl > 0) {
+                    const size_t t = 288 - avl;
+                    const size_t vl = min(full_vl, avl);
+                    if (active_vl != vl) {
+                        asm volatile("vsetvli zero, %0, e32, m4, ta, ma" :: "r"(vl));
+                        active_vl = vl;
+                    }
+                    asm volatile(
+                        "vfmv.v.f v0, %[bias]\n\t"
+                        "vse32.v v0, (%[output])"
+                        :
+                        : [bias] "f"(bias[k]), [output] "r"(&O[n][k][t])
+                        : "v0", "v1", "v2", "v3", "memory");
+                    avl -= vl;
+                }
+            }
+    for (int t_tile = 0; t_tile < 1; ++t_tile) {
+        const size_t tile_span = min(512, 288 - 512 * t_tile);
+        for (int n = 0; n < 32; n += 1) {
+            for (int k = 0; k < 64; k += 1) {
+                size_t avl = 288;
+                const size_t vl = full_vl;
+                while (avl >= 1 * vl) {
+                    const size_t t = 288 - avl;
+                    if (active_vl != vl) {
+                        asm volatile("vsetvli zero, %0, e32, m4, ta, ma" :: "r"(vl));
+                        active_vl = vl;
+                    }
+                    asm volatile("vle32.v v0, (%0)"
+                                 :: "r"(&O[n][k][t]) : "v0", "v1", "v2", "v3", "memory");
+                    for (int c = 0; c < 64; ++c) {
+                        for (int r = 0; r < 3; ++r) {
+                            const int s_lo = 0, s_hi = 2;
+                            for (int s = s_lo; s <= s_hi; s += 2) {
+                                asm volatile("vle32.v v4, (%0)"
+                                             :: "r"(&I[n][c][t + 18 * r + s]) : "v4", "v5", "v6", "v7", "memory");
+                                asm volatile("vfmacc.vf v0, %0, v4"
+                                             :: "f"(W[k][c][r][s]) : "v0", "v1", "v2", "v3");
+                                if (s < s_hi) {
+                                    asm volatile("vfslide1down.vf v4, v4, %0"
+                                                 :: "f"(I[n][c][t + 18 * r + s + vl]) : "v4", "v5", "v6", "v7");
+                                    asm volatile("vfmacc.vf v0, %0, v4"
+                                                 :: "f"(W[k][c][r][s + 1]) : "v0", "v1", "v2", "v3");
+                                }
+                            }
+                        }
+                    }
+                    asm volatile("vse32.v v0, (%0)" :: "r"(&O[n][k][t]) : "memory");
+                    avl -= 1 * vl;
+                }
+                if (avl > 0) {
+                    const size_t vl = avl;
+                    const size_t t = 288 - avl;
+                    if (active_vl != vl) {
+                        asm volatile("vsetvli zero, %0, e32, m4, ta, ma" :: "r"(vl));
+                        active_vl = vl;
+                    }
+                    asm volatile("vle32.v v0, (%0)"
+                                 :: "r"(&O[n][k][t]) : "v0", "v1", "v2", "v3", "memory");
+                    for (int c = 0; c < 64; ++c) {
+                        for (int r = 0; r < 3; ++r) {
+                            const int s_lo = 0, s_hi = 2;
+                            for (int s = s_lo; s <= s_hi; s += 2) {
+                                asm volatile("vle32.v v4, (%0)"
+                                             :: "r"(&I[n][c][t + 18 * r + s]) : "v4", "v5", "v6", "v7", "memory");
+                                asm volatile("vfmacc.vf v0, %0, v4"
+                                             :: "f"(W[k][c][r][s]) : "v0", "v1", "v2", "v3");
+                                if (s < s_hi) {
+                                    asm volatile("vfslide1down.vf v4, v4, %0"
+                                                 :: "f"(I[n][c][t + 18 * r + s + vl]) : "v4", "v5", "v6", "v7");
+                                    asm volatile("vfmacc.vf v0, %0, v4"
+                                                 :: "f"(W[k][c][r][s + 1]) : "v0", "v1", "v2", "v3");
+                                }
+                            }
+                        }
+                    }
+                    asm volatile("vse32.v v0, (%0)" :: "r"(&O[n][k][t]) : "memory");
+                }
+            }
+        }
+    }
+}
