@@ -1,0 +1,24 @@
+{
+  "layer": "fc1",
+  "layout": "matrix",
+  "kind": "relu_bn",
+  "stage": "vector",
+  "source": "fc/minivggnet/fc1/fwd_relu_bn/pluto_fusion_20261115/vectorization/out.c",
+  "source_sha256": "e51ef710fc3ef2b118db09803309cc88ede3ce4c19aaa2e648b811b03a94ddde",
+  "datasets": 3,
+  "validation": "PASS",
+  "result": "FUSION_CHECK data=0 outputs=16384 bad=0 positive=5472 negative=5472 zero=5440\nBN_CHECK data=0 outputs=16384 bad=0\nFUSION_CHECK data=1 outputs=16384 bad=0 positive=7389 negative=8902 zero=93\nBN_CHECK data=1 outputs=16384 bad=0\nFUSION_CHECK data=2 outputs=16384 bad=0 positive=5440 negative=5472 zero=5472\nBN_CHECK data=2 outputs=16384 bad=0\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/vector_review_20261115/fc1_matrix_relu_bn_vector_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/vector_review_20261115/fc1_matrix_relu_bn_vector_out.c/check"
+  ]
+}

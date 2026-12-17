@@ -1,0 +1,33 @@
+{
+  "checks": [
+    {
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn/NHWC/fusion_versions_20261115/maxfuse_separate.c",
+      "source_sha256": "527dd2893ac7fdafaa55fec9f831c3ecc19647265769b472a02507b1c9579ea7",
+      "status": "PASS",
+      "datasets": 3,
+      "comparison": "bitwise O/R/Xnorm/Y/mean/variance/running statistics",
+      "bounds_sanitizer": true,
+      "exit_code": 0,
+      "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-fsanitize=bounds",
+        "-fno-sanitize-recover=bounds",
+        "-Wno-unknown-pragmas",
+        "results/fusion/nhwc_conv2_2_versions_20261115/new_separate/maxfuse_separate/check.c",
+        "-lm",
+        "-o",
+        "results/fusion/nhwc_conv2_2_versions_20261115/new_separate/maxfuse_separate/check"
+      ]
+    }
+  ],
+  "total": 1,
+  "passed": 1,
+  "fpga_executed": false,
+  "rvv_generated": false
+}

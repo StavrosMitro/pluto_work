@@ -1,0 +1,20 @@
+md5sum /mnt/sd/conv/flat_conv1_2.fpga.bin; sh /mnt/sd/k4_app_prep.sh /mnt/sd
+/conv/flat_conv1_2.fpga.bin > /mnt/sd/conv/results/L4_V512_flat_probe_p70_g0_s25
+6_0.txt.prep 2>&1; grep -E 'LOAD_EXIT|K4_APP_PREP_DONE|FATAL' /mnt/sd/conv/resul
+ts/L4_V512_flat_probe_p70_g0_s256_0.txt.prep; echo PROBE_RESET=$(cat /sys/class/
+gpio/gpio412/value); echo PROBE_STAGED_L4_V512_flat_probe_p70_g0_s256_0
+01404dbad5532f3d67e57755460df1e7  /mnt/sd/conv/flat_conv1_2.fpga.bin
+LOAD_EXIT=0 LOAD_OUTPUT_LINES=7
+K4_APP_PREP_DONE
+PROBE_RESET=1
+PROBE_STAGED_L4_V512_flat_probe_p70_g0_s256_0
+/ # devmem 0x402283F0 32 70; devmem 0x40223978 32 0; sh /mnt/sd/k4_app_poll.sh 4
+0; /mnt/sd/conv/condump > /mnt/sd/conv/results/L4_V512_flat_probe_p70_g0_s256_0.
+txt; echo 1 > /sys/class/gpio/gpio412/value; sync; echo PROBE_END_L4_V512_flat_p
+robe_p70_g0_s256_0
+reset=0 -> running (poll up to 40 seconds)
+DONE after 33s, exit code = 0x00000000 (0x0 = clean PASS, nonzero = error count)
+marker(0x70)=0x00000000
+POLL_DONE final=0x00000000
+PROBE_END_L4_V512_flat_probe_p70_g0_s256_0
+/ # 

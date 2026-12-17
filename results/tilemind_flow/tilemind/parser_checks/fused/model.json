@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "function": "kernel",
+  "band": [
+    "i",
+    "j"
+  ],
+  "schedule": {
+    "1": [
+      "i",
+      "j",
+      "0"
+    ],
+    "2": [
+      "i",
+      "j",
+      "1"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "i_b0": 12,
+      "j_b0": 16,
+      "i_b1": 12,
+      "j_b1": 16
+    },
+    "source_blocks": 2,
+    "statements": 2,
+    "arrays": [
+      "A",
+      "B",
+      "D"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "c793ea58bb6907a117c2dd272c2abc910a1331d5a36c7ed37b8d4263120c7029",
+  "ranges": {
+    "i": [
+      0,
+      11
+    ],
+    "j": [
+      0,
+      15
+    ]
+  },
+  "array_shapes": {
+    "A": [
+      12,
+      16
+    ],
+    "B": [
+      12,
+      16
+    ],
+    "D": [
+      12,
+      16
+    ]
+  },
+  "vector_axis": "j",
+  "extents": {
+    "i": 12,
+    "j": 16
+  },
+  "footprints": {
+    "B": "4*d0_b0_tile*d1_b0_tile",
+    "A": "4*d0_b0_tile*d1_b0_tile",
+    "D": "4*d0_b0_tile*d1_b0_tile"
+  },
+  "footprint_expression": "12*d0_b0_tile*d1_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.125,
+  "budget_bytes": 1835008,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "minimum",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "reference": {
+    "combinations": 30,
+    "feasible": 6,
+    "minimum_tile_count": 1
+  },
+  "inputs": {
+    "source": {
+      "path": "/tmp/pluto_tile_bands_vndgm093/fused_3x4/input.c",
+      "sha256": "1a79d2b33424dd8d02eea2529b5c0ea59f34022f99fb32d9cd98f75aae24d783"
+    },
+    "pluto_log": {
+      "path": "/tmp/pluto_tile_bands_vndgm093/fused_3x4/pluto.log",
+      "sha256": "298cb88fb624868d9538105a559904e91bb45a0228476fbd3f278e7c5fded596"
+    },
+    "pluto_output": {
+      "path": "/tmp/pluto_tile_bands_vndgm093/fused_3x4/out.c",
+      "sha256": "22d68e6ff243d088e9ab7f2f57c98cd31bf45848cef967b500922b0721b97c6f"
+    }
+  },
+  "frontend_sha256": {
+    "frontend.py": "5e58cbc3604f7066b9517f6c7089018be0601680d57d8b311e55a8a5d475708e",
+    "kernel.py": "ee29007ceb416c772dcc1bae78feb202708436daac357f008fc5cb2ce67886d7",
+    "input_parser.py": "0b44e00aa2ad38056981aababff2c960630a4f48fd2476747744f86cdb2211e2"
+  }
+}

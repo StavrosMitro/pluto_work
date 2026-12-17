@@ -1,0 +1,191 @@
+{
+  "complete": true,
+  "key": {
+    "source": "8efde928c153e91a447f8ff7f98b49e13dd4c29d3ebeb37250a0799d8a81ea84",
+    "defs": [
+      "-DN=16",
+      "-DC=64",
+      "-DK=64",
+      "-DP=16",
+      "-DQ=16",
+      "-DLAYOUT=1"
+    ],
+    "vlens": [
+      256
+    ]
+  },
+  "suite": "direct",
+  "row": {
+    "group": "nhwc_conv2_2_n16",
+    "name": "k3c1r1s1_n2_m8_ld",
+    "layout": "nhwc",
+    "layer": "conv2_2",
+    "shape": {
+      "N": 16,
+      "C": 64,
+      "K": 64,
+      "P": 16,
+      "Q": 16
+    },
+    "factors": {
+      "k": 3,
+      "c": 1,
+      "r": 1,
+      "s": 1
+    },
+    "reduction_unroll_n": 2,
+    "lmul": 8,
+    "output_accumulators": 3,
+    "registers": 32,
+    "input_buffers": 1,
+    "G_vectors": 0,
+    "forward_pipeline": false,
+    "main_coverage": 0.984375,
+    "eligible_tags": [
+      "L2_V256"
+    ],
+    "high_occupancy": true,
+    "coverage_at_least_75_percent": true,
+    "source": "dweights/batch_only/output_stationary/nhwc_conv2_2_n16/out.c",
+    "source_sha256": "a12ae43f64e341893ca0665d962b622524da119f0f0a0201f2b4a41c9224abc3",
+    "directory": "dweights/rvv_unrolled/nhwc_conv2_2_n16/k3c1r1s1_n2_m8_ld",
+    "key": "1eb0ad4681405d11563bcb5e1fb731a8654d0f386c411dd49e704d9159bb75b2",
+    "lowering": {
+      "layout": "nhwc",
+      "lmul": 8,
+      "unroll_s": 1,
+      "factors": {
+        "k": 3,
+        "c": 1,
+        "r": 1,
+        "s": 1
+      },
+      "reduction_unroll_n": 2,
+      "mode": "ld",
+      "vector_axis": "c",
+      "horizontal_reduction": false,
+      "registers_reserved": 32,
+      "regions": [
+        {
+          "accumulators": 3,
+          "G_vectors": 0,
+          "input_buffers": 1,
+          "registers_reserved": 32,
+          "forward_pipeline": false
+        },
+        {
+          "accumulators": 1,
+          "G_vectors": 0,
+          "input_buffers": 1,
+          "registers_reserved": 16,
+          "forward_pipeline": false
+        }
+      ],
+      "metrics": {
+        "O_loads": 4,
+        "I_loads": 6,
+        "fmas": 12,
+        "O_stores": 4
+      },
+      "batch_tile": 13,
+      "source_sha256": "a12ae43f64e341893ca0665d962b622524da119f0f0a0201f2b4a41c9224abc3",
+      "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+      "reduction_seed": "No horizontal reduction",
+      "vector_configuration": "Once per function; power-of-two full axis; dynamic returned-VL step retained",
+      "invariant_vl": true,
+      "final_vl_restore": false
+    },
+    "sampled": true,
+    "host_check": "PASS",
+    "object_audit": "PASS",
+    "complete": true,
+    "fpga_run": false,
+    "audit": {
+      "passed": true,
+      "rejection_reasons": [],
+      "no_double": true,
+      "no_whole_vector_spills": true,
+      "no_fp_stack_accesses": true,
+      "fp_stack_access_count": 0,
+      "fp_stack_examples": [],
+      "physical_registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "instruction_count": 1386,
+      "slide_instructions": 0
+    },
+    "scalar_stack_sites": 221,
+    "artifacts": {
+      "host.c": "361bc7bf091858496825d10a952ca27f16d7a14d8d603aa5aa20469d68d35d5c",
+      "disassembly.txt": "f59289b5298f52926ec1517a1ce5a682969873a8e481329659a5f22f79e63e38",
+      "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.c": "8efde928c153e91a447f8ff7f98b49e13dd4c29d3ebeb37250a0799d8a81ea84",
+      "host.check": "aae5585810bf725c527cefb25c304b0e4d0bd89c030a72eec93452747ce38d16",
+      "host.log": "5eb33bd7af6535c9d3c065efb2b0841aa66f5665c8649d193c6d17e4629e0139",
+      "scalar_unrolled.c": "3423bc039c9f55c788fd092a7dda34c8cd2cd914897b23ba2e3c59c520789301",
+      "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.o": "83373479218ba970cdb2e1074bb16a674fef42bcc9f2d85d90849321bcd6c427"
+    }
+  },
+  "checks": [
+    {
+      "vlen": 256,
+      "result": "PASS",
+      "checked": 36864,
+      "instret": 6532092,
+      "phases": null
+    }
+  ],
+  "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+  "fpga_run": false,
+  "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+  "artifacts": {
+    "native.check": "dd50022277b698a72d4750b0f2a9ebd5bbd3c9de023a0a553e3331e677ce9e82",
+    "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+    "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+    "gold.bin": "ed55c00e50c56ffedef47e207025a8e811c191a84c8b3b7354472b5adfa2d491",
+    "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spike_v256.log": "8cab85daa69f8697642c6790361f3a405d42895db398108ac083da403a1e31d7",
+    "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o": "ad949383599e1a261c725ccd234ce8c1c7e6d9a2b0a1dde74a4b4cccd6d5a455",
+    "sample.elf": "4656ab56550c5ca8ff72b0828d34023243339b86f0a94a9c588c3d2cbfb7d5af",
+    "rvv.o": "dd6505b78b31aeb86b2f097a6de4863bf79b84e14dd71331df84868b7274ff79",
+    "gold.o": "228a97693bf3220225e11d808fe2e6075b89808c40bd35fcf9a8e2679e467a91",
+    "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gold.S": "e8d6d9cfce724f313de6021d7227f9b3f3b5cba4f485b367d5962cdb76228d7e"
+  }
+}

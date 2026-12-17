@@ -1,0 +1,24 @@
+{
+  "layer": "conv2_2",
+  "layout": "FLAT",
+  "kind": "relu",
+  "stage": "vector",
+  "source": "conv/minivggnet/conv2_2/fwd_relu/FLAT/pluto_fusion_20261115/vectorization/out.c",
+  "source_sha256": "e6eec388feb49da7a2ac6749e0ef3969d74aa903b7a6be2bd174040714347bde",
+  "datasets": 3,
+  "validation": "PASS",
+  "result": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/vector_review_20261115/conv2_2_FLAT_relu_vector_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/vector_review_20261115/conv2_2_FLAT_relu_vector_out.c/check"
+  ]
+}

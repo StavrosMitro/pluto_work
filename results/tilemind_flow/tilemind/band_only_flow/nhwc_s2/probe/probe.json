@@ -1,0 +1,103 @@
+{
+  "source": "/home/stavros/pluto_work/conv/nhwc_s2/pluto/tk128/input.c",
+  "source_sha256": "ca32b009a401a00344e212fe61672113ea5d1081836027aa5fc3e31e9459f190",
+  "function": "conv_kernel",
+  "band": [
+    "k",
+    "oj",
+    "oi",
+    "r"
+  ],
+  "probe_tile_sizes": [
+    512,
+    7,
+    7,
+    3
+  ],
+  "vector_axis": "k",
+  "generated_to_original": {
+    "t10": "oj",
+    "t12": "oi",
+    "t14": "r",
+    "t16": "s",
+    "t18": "c",
+    "t19": "k"
+  },
+  "tiling_band": [
+    "t10",
+    "t12",
+    "t14"
+  ],
+  "tiling_band_original_axes": [
+    "oj",
+    "oi",
+    "r"
+  ],
+  "generated_loop_order": [
+    [
+      "t10",
+      "t12",
+      "t14",
+      "t16",
+      "t18",
+      "t19"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "oj",
+      "oi",
+      "r",
+      "s",
+      "c",
+      "k"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "5b28158d2a630ef807791b618b2daf6bb0b2c49a478ac133730a9bc3d3b4ea58",
+  "normalized_sha256": "1800320f0497e9525783261526ebc578301a53a2c579bd521d09afc3ed199e4b",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t10_b0": 7,
+      "t12_b0": 7,
+      "t14_b0": 3,
+      "t16_b0": 3,
+      "t18_b0": 256,
+      "t19_b0": 512
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--intratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "03d5f67b497da1924fab40dcc7edb542ebc99593936f93661a8d336517c36f30",
+    "input_parser.py": "bb2a2078dd485bedcf255d5d994660549f45323b8ba5ee0185b047631126a2c5",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "frontend.py": "c3e550a8a0653cbd168256efb55d6a5e6a87d645610a51e5155e0972ba086212"
+  },
+  "rvv_validated": false,
+  "board_run": false
+}

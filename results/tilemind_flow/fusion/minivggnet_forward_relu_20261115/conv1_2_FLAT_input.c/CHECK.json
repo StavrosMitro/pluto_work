@@ -1,0 +1,23 @@
+{
+  "layer": "conv1_2",
+  "layout": "FLAT",
+  "source": "input.c",
+  "source_sha256": "c4771b2a78f097750b8c7d5a586efc2d398017490eed170c53591772b3fcf20b",
+  "datasets": 3,
+  "comparison": "bitwise raw and post-ReLU outputs",
+  "validation": "PASS",
+  "result": "FUSION_CHECK data=0 outputs=1114112 bad=0 positive=382976 negative=382976 zero=348160\nFUSION_CHECK data=1 outputs=1114112 bad=0 positive=641434 negative=472116 zero=562\nFUSION_CHECK data=2 outputs=1114112 bad=0 positive=348160 negative=382976 zero=382976\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/minivggnet_forward_relu_20261115/conv1_2_FLAT_input.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/minivggnet_forward_relu_20261115/conv1_2_FLAT_input.c/check"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "di",
+  "layout": "nchw",
+  "layer": "conv1_2",
+  "batch": 32,
+  "key": "21e11312812976b9b25c87a80b32a6cf77523c2e722554cb8f0a3147214e33df",
+  "complete": true,
+  "command": [
+    "/home/stavros/pluto_work/conv/dinput/toolchain_v2/polycc",
+    "input.c",
+    "--pet",
+    "--noparallel",
+    "--intratileopt",
+    "--nodiamond-tile",
+    "--tile",
+    "--determine-tile-size",
+    "--cache-size=2097152",
+    "--data-element-size=4",
+    "--ufactor=1",
+    "--nounrolljam",
+    "--debug",
+    "-o",
+    "out.c"
+  ],
+  "numerical_check": "not_run",
+  "unskewed_source": "dinput/paired_v2/noskew/nchw_conv1_2_n32/out.c",
+  "free": {
+    "pre_tile_schedule": "(n, c, h, w, k, 2k+r, 6k+2r+s)",
+    "final_schedule": "(n/32, c/16, h/16, w/512, k/32, (2k+r)/32, (6k+2r+s)/32, n, c, h, k, 2k+r, 6k+2r+s, w)",
+    "tiles": {
+      "n": 32,
+      "c": 16,
+      "h": 16,
+      "w": 512,
+      "k": 32,
+      "2k+r": 32,
+      "6k+2r+s": 32
+    },
+    "accepted_bounds": [
+      1600960
+    ],
+    "mixed_coordinates": [
+      "2k+r",
+      "6k+2r+s"
+    ]
+  },
+  "identity": {
+    "pre_tile_schedule": "(1, n, 1, c, 1, h, 1, w, 1, k, 1, r, 1, s, 0)",
+    "final_schedule": "(1, n/24, zT8, c/14, zT10, h/14, zT12, w/399, zT14, k/28, n, 1, c, 1, h, 1, 1, k, 1, r, 1, s, w, 0)",
+    "tiles": {
+      "n": 24,
+      "c": 14,
+      "h": 14,
+      "w": 399,
+      "k": 28
+    },
+    "accepted_bounds": [
+      2078496
+    ],
+    "mixed_coordinates": []
+  },
+  "same_tile_map": false,
+  "free_scheduler_used_skew": true,
+  "artifacts": {
+    ".srcfilename": "a873f99a8ea3556fdf4cf54017f9d5363b637ce5bdb7c6af75db1d719163143a",
+    "input.c": "2ec0ce467824d23aa3d56169933b56eb2379d4c48735c6d9e0a0403c1e8daadc",
+    "pluto.log": "bc6709adcc1912603673d3bc51f78d735d20a5755a4f1cbf05f2e706701f3001",
+    ".regtile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".outfilename": "cddd6a56faa830da517fb065c87a093a41c7195e63e3d0469b111379c1de4ca9",
+    "out.c": "73a286e956cd65aa5109b870006528b32ce992ac671d2ce10b22f3cceba19aa7",
+    "out.pluto.cloog": "09fde6d787c61ec74be79ab1f630979e24a52e8ad9264aae3bdadc57dbc72860"
+  }
+}

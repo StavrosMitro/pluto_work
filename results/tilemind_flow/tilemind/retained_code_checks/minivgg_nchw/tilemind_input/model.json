@@ -1,0 +1,147 @@
+{
+  "version": 2,
+  "function": "conv_kernel",
+  "band": [
+    "t11",
+    "t13",
+    "t15",
+    "t17"
+  ],
+  "schedule": {
+    "1": [
+      "t11",
+      "t13",
+      "t15",
+      "t17",
+      "t20",
+      "t22",
+      "t23"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t11_b0": 32,
+      "t13_b0": 32,
+      "t15_b0": 32,
+      "t17_b0": 32,
+      "t20_b0": 3,
+      "t22_b0": 3,
+      "t23_b0": 32
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "ff692ee785b2f66af37637792fd6f2e582085d82d9a9b2d949a769399773ec65",
+  "ranges": {
+    "t11": [
+      0,
+      31
+    ],
+    "t13": [
+      0,
+      31
+    ],
+    "t15": [
+      0,
+      31
+    ],
+    "t17": [
+      0,
+      31
+    ],
+    "t20": [
+      0,
+      2
+    ],
+    "t22": [
+      0,
+      2
+    ],
+    "t23": [
+      0,
+      31
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      32,
+      32,
+      34,
+      34
+    ],
+    "W": [
+      32,
+      32,
+      3,
+      3
+    ],
+    "O": [
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  "vector_axis": "t23",
+  "extents": {
+    "t11": 32,
+    "t13": 32,
+    "t15": 32,
+    "t17": 32,
+    "t20": 3,
+    "t22": 3,
+    "t23": 32
+  },
+  "footprints": {
+    "O": "128*d0_b0_tile*d1_b0_tile*d3_b0_tile",
+    "I": "136*d0_b0_tile*d2_b0_tile*d3_b0_tile + 272*d0_b0_tile*d2_b0_tile",
+    "W": "36*d1_b0_tile*d2_b0_tile"
+  },
+  "footprint_expression": "128*d0_b0_tile*d1_b0_tile*d3_b0_tile + 136*d0_b0_tile*d2_b0_tile*d3_b0_tile + 272*d0_b0_tile*d2_b0_tile + 36*d1_b0_tile*d2_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.125,
+  "budget_bytes": 1835008,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "minimum",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "reference": {
+    "combinations": 1296,
+    "feasible": 1247,
+    "minimum_tile_count": 8
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/retained_code_checks/minivgg_nchw/normalized_input.c",
+      "sha256": "ff692ee785b2f66af37637792fd6f2e582085d82d9a9b2d949a769399773ec65"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/retained_code_checks/minivgg_nchw/band_probe/pluto.log",
+      "sha256": "69c947a6acb98d1a6b65b6b76f61397fcf6bc8fa37013cd6c3a62d00f56e275f"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/tss/tilemind/runs/retained_code_checks/minivgg_nchw/band_probe/out.c",
+      "sha256": "1cf46db882dbf6c2ed1946681296df399be5fece2d2ce5d37bb5c0ca7eccb4de"
+    }
+  },
+  "frontend_sha256": {
+    "frontend.py": "5e58cbc3604f7066b9517f6c7089018be0601680d57d8b311e55a8a5d475708e",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "input_parser.py": "bb2a2078dd485bedcf255d5d994660549f45323b8ba5ee0185b047631126a2c5"
+  }
+}

@@ -1,0 +1,261 @@
+
+fpga.o:	file format elf64-littleriscv
+
+Disassembly of section .text.kernel:
+
+0000000000000000 <kernel>:
+       0: 7175         	addi	sp, sp, -0x90
+       2: e506         	sd	ra, 0x88(sp)
+       4: e122         	sd	s0, 0x80(sp)
+       6: fca6         	sd	s1, 0x78(sp)
+       8: f8ca         	sd	s2, 0x70(sp)
+       a: f4ce         	sd	s3, 0x68(sp)
+       c: f0d2         	sd	s4, 0x60(sp)
+       e: ecd6         	sd	s5, 0x58(sp)
+      10: e8da         	sd	s6, 0x50(sp)
+      12: e4de         	sd	s7, 0x48(sp)
+      14: e0e2         	sd	s8, 0x40(sp)
+      16: fc66         	sd	s9, 0x38(sp)
+      18: f86a         	sd	s10, 0x30(sp)
+      1a: f46e         	sd	s11, 0x28(sp)
+      1c: 4d01         	li	s10, 0x0
+      1e: 04000513     	li	a0, 0x40
+      22: 4405         	li	s0, 0x1
+
+0000000000000024 <.Lpcrel_hi0>:
+      24: 00000597     	auipc	a1, 0x0
+
+0000000000000028 <.Lpcrel_hi1>:
+      28: 00000617     	auipc	a2, 0x0
+      2c: 4e95         	li	t4, 0x5
+      2e: 6305         	lui	t1, 0x1
+      30: 4f45         	li	t5, 0x11
+      32: 4fa5         	li	t6, 0x9
+      34: 494d         	li	s2, 0x13
+      36: 49d5         	li	s3, 0x15
+      38: 4a2d         	li	s4, 0xb
+      3a: 4add         	li	s5, 0x17
+      3c: 4b0d         	li	s6, 0x3
+      3e: 4ce5         	li	s9, 0x19
+      40: 44b5         	li	s1, 0xd
+      42: 486d         	li	a6, 0x1b
+      44: 469d         	li	a3, 0x7
+      46: 47f5         	li	a5, 0x1d
+      48: 48bd         	li	a7, 0xf
+      4a: 477d         	li	a4, 0x1f
+      4c: 6389         	lui	t2, 0x2
+      4e: 0d057057     	vsetvli	zero, a0, e32, m1, ta, ma
+      52: 00058293     	mv	t0, a1
+      56: 00060e13     	mv	t3, a2
+      5a: 0eaa         	slli	t4, t4, 0xa
+      5c: 0f22         	slli	t5, t5, 0x8
+      5e: 0fa6         	slli	t6, t6, 0x9
+      60: 0922         	slli	s2, s2, 0x8
+      62: 09a2         	slli	s3, s3, 0x8
+      64: 0a26         	slli	s4, s4, 0x9
+      66: 0aa2         	slli	s5, s5, 0x8
+      68: 00b41513     	slli	a0, s0, 0xb
+      6c: 0b2e         	slli	s6, s6, 0xb
+      6e: 0ca2         	slli	s9, s9, 0x8
+      70: 00949d93     	slli	s11, s1, 0x9
+      74: 00881613     	slli	a2, a6, 0x8
+      78: 06aa         	slli	a3, a3, 0xa
+      7a: 07a2         	slli	a5, a5, 0x8
+      7c: 00989593     	slli	a1, a7, 0x9
+      80: 0722         	slli	a4, a4, 0x8
+      82: e822         	sd	s0, 0x10(sp)
+      84: 4401         	li	s0, 0x0
+      86: e416         	sd	t0, 0x8(sp)
+      88: ec6a         	sd	s10, 0x18(sp)
+      8a: f022         	sd	s0, 0x20(sp)
+      8c: 4811         	li	a6, 0x4
+      8e: 8096         	mv	ra, t0
+      90: 8bea         	mv	s7, s10
+      92: 017e08b3     	add	a7, t3, s7
+      96: 10008413     	addi	s0, ra, 0x100
+      9a: 0208e087     	vle32.v	v1, (a7)
+      9e: 006884b3     	add	s1, a7, t1
+      a2: 0204e107     	vle32.v	v2, (s1)
+      a6: 10088493     	addi	s1, a7, 0x100
+      aa: 6e209fd7     	vmflt.vv	v31, v2, v1
+      ae: 67ffa057     	vmmv.m	v0, v31
+      b2: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+      b6: 0204e087     	vle32.v	v1, (s1)
+      ba: 01e884b3     	add	s1, a7, t5
+      be: 6e119fd7     	vmflt.vv	v31, v1, v3
+      c2: 67ffa057     	vmmv.m	v0, v31
+      c6: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+      ca: 0204e087     	vle32.v	v1, (s1)
+      ce: 20088493     	addi	s1, a7, 0x200
+      d2: 6e111fd7     	vmflt.vv	v31, v1, v2
+      d6: 67ffa057     	vmmv.m	v0, v31
+      da: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+      de: 0200e1a7     	vse32.v	v3, (ra)
+      e2: 0204e087     	vle32.v	v1, (s1)
+      e6: 01f884b3     	add	s1, a7, t6
+      ea: 0204e107     	vle32.v	v2, (s1)
+      ee: 30088493     	addi	s1, a7, 0x300
+      f2: 6e209fd7     	vmflt.vv	v31, v2, v1
+      f6: 67ffa057     	vmmv.m	v0, v31
+      fa: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+      fe: 0204e087     	vle32.v	v1, (s1)
+     102: 012884b3     	add	s1, a7, s2
+     106: 6e119fd7     	vmflt.vv	v31, v1, v3
+     10a: 67ffa057     	vmmv.m	v0, v31
+     10e: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     112: 0204e087     	vle32.v	v1, (s1)
+     116: 20008493     	addi	s1, ra, 0x200
+     11a: 6e111fd7     	vmflt.vv	v31, v1, v2
+     11e: 67ffa057     	vmmv.m	v0, v31
+     122: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     126: 020461a7     	vse32.v	v3, (s0)
+     12a: 40088413     	addi	s0, a7, 0x400
+     12e: 02046087     	vle32.v	v1, (s0)
+     132: 01d88433     	add	s0, a7, t4
+     136: 02046107     	vle32.v	v2, (s0)
+     13a: 50088413     	addi	s0, a7, 0x500
+     13e: 6e209fd7     	vmflt.vv	v31, v2, v1
+     142: 67ffa057     	vmmv.m	v0, v31
+     146: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     14a: 02046087     	vle32.v	v1, (s0)
+     14e: 01388433     	add	s0, a7, s3
+     152: 6e119fd7     	vmflt.vv	v31, v1, v3
+     156: 67ffa057     	vmmv.m	v0, v31
+     15a: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     15e: 02046087     	vle32.v	v1, (s0)
+     162: 30008413     	addi	s0, ra, 0x300
+     166: 6e111fd7     	vmflt.vv	v31, v1, v2
+     16a: 67ffa057     	vmmv.m	v0, v31
+     16e: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     172: 0204e1a7     	vse32.v	v3, (s1)
+     176: 60088493     	addi	s1, a7, 0x600
+     17a: 0204e087     	vle32.v	v1, (s1)
+     17e: 014884b3     	add	s1, a7, s4
+     182: 0204e107     	vle32.v	v2, (s1)
+     186: 70088493     	addi	s1, a7, 0x700
+     18a: 6e209fd7     	vmflt.vv	v31, v2, v1
+     18e: 67ffa057     	vmmv.m	v0, v31
+     192: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     196: 0204e087     	vle32.v	v1, (s1)
+     19a: 015884b3     	add	s1, a7, s5
+     19e: 6e119fd7     	vmflt.vv	v31, v1, v3
+     1a2: 67ffa057     	vmmv.m	v0, v31
+     1a6: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     1aa: 0204e087     	vle32.v	v1, (s1)
+     1ae: 00a884b3     	add	s1, a7, a0
+     1b2: 6e111fd7     	vmflt.vv	v31, v1, v2
+     1b6: 67ffa057     	vmmv.m	v0, v31
+     1ba: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     1be: 020461a7     	vse32.v	v3, (s0)
+     1c2: 01688433     	add	s0, a7, s6
+     1c6: 0204e087     	vle32.v	v1, (s1)
+     1ca: 7ff88c13     	addi	s8, a7, 0x7ff
+     1ce: 02046107     	vle32.v	v2, (s0)
+     1d2: 101c0413     	addi	s0, s8, 0x101
+     1d6: 6e209fd7     	vmflt.vv	v31, v2, v1
+     1da: 67ffa057     	vmmv.m	v0, v31
+     1de: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     1e2: 02046087     	vle32.v	v1, (s0)
+     1e6: 01988433     	add	s0, a7, s9
+     1ea: 6e119fd7     	vmflt.vv	v31, v1, v3
+     1ee: 67ffa057     	vmmv.m	v0, v31
+     1f2: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     1f6: 02046087     	vle32.v	v1, (s0)
+     1fa: 40008413     	addi	s0, ra, 0x400
+     1fe: 6e111fd7     	vmflt.vv	v31, v1, v2
+     202: 67ffa057     	vmmv.m	v0, v31
+     206: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     20a: 020461a7     	vse32.v	v3, (s0)
+     20e: 201c0413     	addi	s0, s8, 0x201
+     212: 02046087     	vle32.v	v1, (s0)
+     216: 01b88433     	add	s0, a7, s11
+     21a: 02046107     	vle32.v	v2, (s0)
+     21e: 301c0413     	addi	s0, s8, 0x301
+     222: 6e209fd7     	vmflt.vv	v31, v2, v1
+     226: 67ffa057     	vmmv.m	v0, v31
+     22a: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     22e: 02046087     	vle32.v	v1, (s0)
+     232: 00c88433     	add	s0, a7, a2
+     236: 6e119fd7     	vmflt.vv	v31, v1, v3
+     23a: 67ffa057     	vmmv.m	v0, v31
+     23e: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     242: 02046087     	vle32.v	v1, (s0)
+     246: 50008413     	addi	s0, ra, 0x500
+     24a: 6e111fd7     	vmflt.vv	v31, v1, v2
+     24e: 67ffa057     	vmmv.m	v0, v31
+     252: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     256: 020461a7     	vse32.v	v3, (s0)
+     25a: 401c0413     	addi	s0, s8, 0x401
+     25e: 02046087     	vle32.v	v1, (s0)
+     262: 00d88433     	add	s0, a7, a3
+     266: 02046107     	vle32.v	v2, (s0)
+     26a: 501c0413     	addi	s0, s8, 0x501
+     26e: 6e209fd7     	vmflt.vv	v31, v2, v1
+     272: 67ffa057     	vmmv.m	v0, v31
+     276: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     27a: 02046087     	vle32.v	v1, (s0)
+     27e: 00f88433     	add	s0, a7, a5
+     282: 6e119fd7     	vmflt.vv	v31, v1, v3
+     286: 67ffa057     	vmmv.m	v0, v31
+     28a: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     28e: 02046087     	vle32.v	v1, (s0)
+     292: 60008413     	addi	s0, ra, 0x600
+     296: 6e111fd7     	vmflt.vv	v31, v1, v2
+     29a: 67ffa057     	vmmv.m	v0, v31
+     29e: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     2a2: 020461a7     	vse32.v	v3, (s0)
+     2a6: 601c0413     	addi	s0, s8, 0x601
+     2aa: 02046087     	vle32.v	v1, (s0)
+     2ae: 00b88433     	add	s0, a7, a1
+     2b2: 98ba         	add	a7, a7, a4
+     2b4: 701c0493     	addi	s1, s8, 0x701
+     2b8: 02046107     	vle32.v	v2, (s0)
+     2bc: 6e209fd7     	vmflt.vv	v31, v2, v1
+     2c0: 67ffa057     	vmmv.m	v0, v31
+     2c4: 5c2081d7     	vmerge.vvm	v3, v2, v1, v0
+     2c8: 0204e087     	vle32.v	v1, (s1)
+     2cc: 6e119fd7     	vmflt.vv	v31, v1, v3
+     2d0: 67ffa057     	vmmv.m	v0, v31
+     2d4: 5c118157     	vmerge.vvm	v2, v1, v3, v0
+     2d8: 0208e087     	vle32.v	v1, (a7)
+     2dc: 6e111fd7     	vmflt.vv	v31, v1, v2
+     2e0: 67ffa057     	vmmv.m	v0, v31
+     2e4: 5c1101d7     	vmerge.vvm	v3, v1, v2, v0
+     2e8: 70008493     	addi	s1, ra, 0x700
+     2ec: 0204e1a7     	vse32.v	v3, (s1)
+     2f0: 9b9e         	add	s7, s7, t2
+     2f2: 187d         	addi	a6, a6, -0x1
+     2f4: 90aa         	add	ra, ra, a0
+     2f6: d8081ee3     	bnez	a6, 0x92 <.Lpcrel_hi1+0x6a>
+     2fa: 7402         	ld	s0, 0x20(sp)
+     2fc: 0405         	addi	s0, s0, 0x1
+     2fe: 64c1         	lui	s1, 0x10
+     300: 9d26         	add	s10, s10, s1
+     302: 6491         	lui	s1, 0x4
+     304: 92a6         	add	t0, t0, s1
+     306: 02000493     	li	s1, 0x20
+     30a: d89410e3     	bne	s0, s1, 0x8a <.Lpcrel_hi1+0x62>
+     30e: 6d62         	ld	s10, 0x18(sp)
+     310: 64a1         	lui	s1, 0x8
+     312: 9d26         	add	s10, s10, s1
+     314: 64c2         	ld	s1, 0x10(sp)
+     316: 8885         	andi	s1, s1, 0x1
+     318: 62a2         	ld	t0, 0x8(sp)
+     31a: 929e         	add	t0, t0, t2
+     31c: 4401         	li	s0, 0x0
+     31e: d60492e3     	bnez	s1, 0x82 <.Lpcrel_hi1+0x5a>
+     322: 60aa         	ld	ra, 0x88(sp)
+     324: 640a         	ld	s0, 0x80(sp)
+     326: 74e6         	ld	s1, 0x78(sp)
+     328: 7946         	ld	s2, 0x70(sp)
+     32a: 79a6         	ld	s3, 0x68(sp)
+     32c: 7a06         	ld	s4, 0x60(sp)
+     32e: 6ae6         	ld	s5, 0x58(sp)
+     330: 6b46         	ld	s6, 0x50(sp)
+     332: 6ba6         	ld	s7, 0x48(sp)
+     334: 6c06         	ld	s8, 0x40(sp)
+     336: 7ce2         	ld	s9, 0x38(sp)
+     338: 7d42         	ld	s10, 0x30(sp)
+     33a: 7da2         	ld	s11, 0x28(sp)
+     33c: 6149         	addi	sp, sp, 0x90
+     33e: 8082         	ret

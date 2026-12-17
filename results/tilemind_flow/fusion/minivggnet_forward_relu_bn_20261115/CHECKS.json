@@ -1,0 +1,145 @@
+{
+  "checks": [
+    {
+      "layer": "fc1",
+      "layout": "matrix",
+      "source": "input.c",
+      "source_sha256": "6dc5c5d71b5825760e5dbc53d02d2b6a4b701d83e1698334926bfb9419329b63",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=16384 bad=0 positive=5472 negative=5472 zero=5440\nBN_CHECK data=0 outputs=16384 bad=0\nFUSION_CHECK data=1 outputs=16384 bad=0 positive=7389 negative=8902 zero=93\nBN_CHECK data=1 outputs=16384 bad=0\nFUSION_CHECK data=2 outputs=16384 bad=0 positive=5440 negative=5472 zero=5472\nBN_CHECK data=2 outputs=16384 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/fc1_input.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/fc1_input.c/check"
+      ]
+    },
+    {
+      "layer": "fc1",
+      "layout": "matrix",
+      "source": "out.c",
+      "source_sha256": "d02a0b5e4f0ef227706c39d79a1bd7d3ad2f54066e2f34a6234f964bd0318bce",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=16384 bad=0 positive=5472 negative=5472 zero=5440\nBN_CHECK data=0 outputs=16384 bad=0\nFUSION_CHECK data=1 outputs=16384 bad=0 positive=7389 negative=8902 zero=93\nBN_CHECK data=1 outputs=16384 bad=0\nFUSION_CHECK data=2 outputs=16384 bad=0 positive=5440 negative=5472 zero=5472\nBN_CHECK data=2 outputs=16384 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/fc1_out.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/fc1_out.c/check"
+      ]
+    },
+    {
+      "layer": "conv1_2",
+      "layout": "NCHW",
+      "source": "input.c",
+      "source_sha256": "193c9fd6159668872c6aa8ef6aeec83666d2ea08b28a0060583371f59ed33873",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nBN_CHECK data=0 outputs=1048576 bad=0\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nBN_CHECK data=1 outputs=1048576 bad=0\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nBN_CHECK data=2 outputs=1048576 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv1_2_input.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv1_2_input.c/check"
+      ]
+    },
+    {
+      "layer": "conv1_2",
+      "layout": "NCHW",
+      "source": "out.c",
+      "source_sha256": "da91c04bcdd257b4938b746af3a5ea4b106b337b818c60b427dfce7edfa5336b",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nBN_CHECK data=0 outputs=1048576 bad=0\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nBN_CHECK data=1 outputs=1048576 bad=0\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nBN_CHECK data=2 outputs=1048576 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv1_2_out.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv1_2_out.c/check"
+      ]
+    },
+    {
+      "layer": "conv2_2",
+      "layout": "NCHW",
+      "source": "input.c",
+      "source_sha256": "3e4350864019af9b70d627f55d7da0db8905836dc416c7c29daac396a5f537a5",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv2_2_input.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv2_2_input.c/check"
+      ]
+    },
+    {
+      "layer": "conv2_2",
+      "layout": "NCHW",
+      "source": "out.c",
+      "source_sha256": "f70ea7ed2e0f06c1b49d97abc6e095d4be88331801b30296f64f99d555f8af0e",
+      "datasets": 3,
+      "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+      "validation": "PASS",
+      "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-Wno-unknown-pragmas",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv2_2_out.c/check.c",
+        "-lm",
+        "-o",
+        "artifacts/fusion/minivggnet_forward_relu_bn_20261115/conv2_2_out.c/check"
+      ]
+    }
+  ],
+  "passed": 6,
+  "fpga_executed": false,
+  "rvv_generated": false
+}

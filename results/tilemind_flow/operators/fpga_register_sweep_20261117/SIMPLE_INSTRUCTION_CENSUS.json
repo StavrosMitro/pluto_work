@@ -1,0 +1,90 @@
+{
+  "note": "Static schedule execution counts; masked memory bytes are upper bounds on active lanes, not bus traffic",
+  "cases": [
+    {
+      "case": "pool2_NCHW_forward",
+      "vlen": 512,
+      "lmul": 1,
+      "counts": {
+        "vset": 1,
+        "vlse32.v": 65536,
+        "vector_memory_bytes": 2621440,
+        "vmflt.vv": 49152,
+        "vmmv.m": 49152,
+        "vmerge.vvm": 49152,
+        "vse32.v": 16384
+      }
+    },
+    {
+      "case": "pool2_NCHW_backward",
+      "vlen": 512,
+      "lmul": 1,
+      "counts": {
+        "vset": 1,
+        "vlse32.v": 131072,
+        "vector_memory_bytes": 6815744,
+        "vfmv.v.f": 16384,
+        "vmflt.vv": 65536,
+        "vmmv.m": 245760,
+        "vmerge.vvm": 49152,
+        "vmnand.mm": 114688,
+        "vmand.mm": 98304,
+        "vmor.mm": 65536,
+        "vle32.v": 16384,
+        "vfadd.vv": 65536,
+        "vsse32.v": 65536
+      }
+    },
+    {
+      "case": "bn1_NCHW_training",
+      "vlen": 512,
+      "lmul": 1,
+      "counts": {
+        "vset": 56,
+        "vfmv.v.f": 327752,
+        "vse32.v": 131120,
+        "vector_memory_bytes": 20973056,
+        "vfmv.s.f": 64,
+        "vle32.v": 196656,
+        "vfredosum.vs": 131072,
+        "vfmv.f.s": 64,
+        "vfmul.vv": 196664,
+        "vfadd.vv": 65552,
+        "vfsub.vv": 131072,
+        "scalar_assignment": 32,
+        "sqrtf": 32
+      }
+    },
+    {
+      "case": "softmax_original_forward",
+      "vlen": 512,
+      "lmul": 1,
+      "counts": {
+        "scalar_assignment": 32,
+        "vset": 128,
+        "vfmv.s.f": 32,
+        "vle32.v": 448,
+        "vector_memory_bytes": 38400,
+        "vfmin.vf": 448,
+        "vfmax.vf": 448,
+        "vfmul.vf": 1344,
+        "vfadd.vf": 3136,
+        "vfcvt.rtz.x.f.v": 896,
+        "vfcvt.f.x.v": 448,
+        "vmflt.vv": 448,
+        "vfsub.vf": 448,
+        "vmerge.vvm": 448,
+        "vfsub.vv": 896,
+        "vfmul.vv": 3584,
+        "vfmv.v.f": 672,
+        "vfadd.vv": 448,
+        "vadd.vx": 448,
+        "vsll.vi": 448,
+        "vfredosum.vs": 224,
+        "vfmv.f.s": 32,
+        "vfdiv.vv": 224,
+        "vse32.v": 224
+      }
+    }
+  ]
+}

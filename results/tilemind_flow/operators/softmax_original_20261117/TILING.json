@@ -1,0 +1,137 @@
+{
+  "phases": [
+    {
+      "name": "sum",
+      "directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum",
+      "input_sha256": "020fbb26a8302c41224a8146547675f857f183b00d81d1538640245dd37a535e",
+      "automatic_vector_pragma": false,
+      "automatic_original_axis_order": [
+        "n",
+        "i"
+      ],
+      "automatic_probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/automatic_reduction_probe",
+      "vector_axis_kind": "custom_ordered_reduction",
+      "probe": "PASS",
+      "vector_axis": "i",
+      "original_axis_order": [
+        [
+          "n",
+          "i"
+        ]
+      ],
+      "generated_to_original": {
+        "t3": "n",
+        "t4": "i"
+      },
+      "effectively_untiled": true,
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        32,
+        100
+      ],
+      "cache_band_original": [
+        "n",
+        "i"
+      ],
+      "tiled_vector_axis": "t4",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/forward/phases/sum/tiling/result.json"
+    },
+    {
+      "name": "normalize",
+      "directory": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize",
+      "input_sha256": "f3262c603f6414fd4d53db0e5f0a6e4e71097a3833386be1f6342120fc4bcc92",
+      "probe": "PASS",
+      "vector_axis": "i",
+      "original_axis_order": [
+        [
+          "n",
+          "i"
+        ]
+      ],
+      "generated_to_original": {
+        "t3": "n",
+        "t4": "i"
+      },
+      "effectively_untiled": true,
+      "vector_axis_kind": "pluto_parallel_pragma",
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        32,
+        100
+      ],
+      "cache_band_original": [
+        "n",
+        "i"
+      ],
+      "tiled_vector_axis": "t4",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/forward/phases/normalize/tiling/result.json"
+    },
+    {
+      "name": "update",
+      "directory": "operators/minivggnet/softmax_original_20261117/backward/phases/update",
+      "input_sha256": "2beb1af6f72302be2ae2b988410a0a82208f9839d17ad6b304bd3171b82c9e67",
+      "probe": "PASS",
+      "vector_axis": "j",
+      "original_axis_order": [
+        [
+          "i",
+          "j"
+        ]
+      ],
+      "generated_to_original": {
+        "t3": "i",
+        "t4": "j"
+      },
+      "effectively_untiled": true,
+      "vector_axis_kind": "pluto_parallel_pragma",
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/backward/phases/update/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/backward/phases/update/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        100,
+        100
+      ],
+      "cache_band_original": [
+        "i",
+        "j"
+      ],
+      "tiled_vector_axis": "t4",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/backward/phases/update/tiling/result.json"
+    },
+    {
+      "name": "scale",
+      "directory": "operators/minivggnet/softmax_original_20261117/backward/phases/scale",
+      "input_sha256": "064c887c9394c9d210b7f9dcab0ea842696d7fdcbf914d1a8e1d457a6dd441d5",
+      "probe": "PASS",
+      "error": "probe: Evaluate separate bands/nests in separate input files\n",
+      "vector_axis": "i",
+      "original_axis_order": [
+        [
+          "i"
+        ]
+      ],
+      "generated_to_original": {
+        "t2": "i"
+      },
+      "effectively_untiled": true,
+      "vector_axis_kind": "pluto_parallel_pragma",
+      "probe_directory": "operators/minivggnet/softmax_original_20261117/backward/phases/scale/probe_v2",
+      "probe_report": "operators/minivggnet/softmax_original_20261117/backward/phases/scale/probe_v2/probe.json",
+      "tiling": "PASS",
+      "cache_tiles": [
+        100
+      ],
+      "cache_band_original": [
+        "i"
+      ],
+      "tiled_vector_axis": "t2",
+      "tiling_report": "operators/minivggnet/softmax_original_20261117/backward/phases/scale/tiling/result.json"
+    }
+  ],
+  "total": 4,
+  "passed": 4
+}

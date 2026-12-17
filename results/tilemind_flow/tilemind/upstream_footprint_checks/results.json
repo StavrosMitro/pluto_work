@@ -1,0 +1,73 @@
+{
+  "commit": "29eccd85ad47751124593f07d158099d15c035a4",
+  "cases": [
+    {
+      "case": "conv_r_untiled",
+      "read_only": [
+        "x_b0_tile * data_size",
+        "data_size"
+      ],
+      "read_write": [
+        "x_b0_tile * data_size"
+      ],
+      "tileable_flags": {
+        "x_b0": true,
+        "r_b0": false
+      },
+      "tile_values": {
+        "x_b0_tile": 8,
+        "r_b0_tile": 3
+      },
+      "upstream_bytes": 68,
+      "actual_unique_fp32_bytes": 112
+    },
+    {
+      "case": "conv_r_full_tile",
+      "read_only": [
+        "r_b0_tile * x_b0_tile * data_size",
+        "r_b0_tile * data_size"
+      ],
+      "read_write": [
+        "x_b0_tile * data_size"
+      ],
+      "tileable_flags": {
+        "x_b0": true,
+        "r_b0": true
+      },
+      "tile_values": {
+        "x_b0_tile": 8,
+        "r_b0_tile": 3
+      },
+      "upstream_bytes": 140,
+      "actual_unique_fp32_bytes": 112
+    },
+    {
+      "case": "gemm",
+      "read_only": [
+        "i_b0_tile * j_b0_tile * data_size",
+        "j_b0_tile * p_b0_tile * data_size"
+      ],
+      "read_write": [
+        "i_b0_tile * p_b0_tile * data_size"
+      ],
+      "tileable_flags": {
+        "i_b0": true,
+        "j_b0": true,
+        "p_b0": true
+      },
+      "tile_values": {
+        "i_b0_tile": 2,
+        "j_b0_tile": 3,
+        "p_b0_tile": 4
+      },
+      "upstream_bytes": 104,
+      "actual_unique_fp32_bytes": 104
+    }
+  ],
+  "actual_conv_array_bytes": {
+    "I": 68,
+    "W": 12,
+    "O": 32
+  },
+  "note": "The full-reduction variant is conservative for this example only; not a proof for all kernels."
+}

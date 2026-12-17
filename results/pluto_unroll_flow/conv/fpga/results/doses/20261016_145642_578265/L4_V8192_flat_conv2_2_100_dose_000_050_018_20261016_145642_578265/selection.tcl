@@ -1,0 +1,10 @@
+connect -url tcp:127.0.0.1:3121
+after 1000
+targets -set -filter {name =~ "PSU"}
+mwr -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_pluto_kernels.bin} 0x4005E330 600
+mrd -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_pluto_kernels.readback.bin} 0x4005E330 600
+mwr -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_pluto_kernels_count.bin} 0x4005F2C0 1
+mrd -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_pluto_kernels_count.readback.bin} 0x4005F2C0 1
+mwr -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_gen_kernels_count.bin} 0x4005E328 1
+mrd -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_145642_578265/L4_V8192_flat_conv2_2_100_dose_000_050_018_20261016_145642_578265/dse_gen_kernels_count.readback.bin} 0x4005E328 1
+disconnect

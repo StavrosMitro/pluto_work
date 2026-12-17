@@ -1,0 +1,157 @@
+umount -l /mnt/sd 2>/dev/null; mkdir -p /mnt/sd; mount -t vfat /dev/mmcblk0p
+1 /mnt/sd
+[ 1935.128213] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data
+may be corrupt. Please run fsck.
+/ # cd /mnt/sd/conv && md5sum -c md5sums.txt; cd /
+./flat_conv1_2.fpga.bin: OK
+./nchw_conv1_2.fpga.bin: OK
+./nchwc_conv1_2_B16.fpga.bin: OK
+./nchwc_conv1_2_B32.fpga.bin: OK
+./nchwc_conv1_2_B8.fpga.bin: OK
+./nchwc_conv2_2_B16.fpga.bin: OK
+./nchwc_conv2_2_B32.fpga.bin: OK
+./nchwc_conv2_2_B64.fpga.bin: OK
+./nchwc_conv2_2_B8.fpga.bin: OK
+./nchwc_diag.fpga.bin: OK
+/ # echo CHECK_DONE
+CHECK_DONE
+/ # echo 1 > /sys/class/gpio/gpio412/value; echo RESET=$(cat /sys/class/gpio/gpi
+o412/value); ip -brief addr; ip route; cat /proc/iomem; command -v dd; command -
+v head; command -v nc; command -v sshd; command -v dropbear; ls -l /mnt/sd/conv/
+; echo BOARD_INVENTORY_DONE
+sh: can't create /sys/class/gpio/gpio412/value: nonexistent directory
+cat: can't open '/sys/class/gpio/gpio412/value': No such file or directory
+RESET=
+BusyBox v1.32.0 () multi-call binary.
+
+Usage: ip [OPTIONS] address|route|link|tunnel [ARGS]
+
+OPTIONS := -f[amily] inet|inet6|link | -o[neline]
+
+ip addr add|del IFADDR dev IFACE | show|flush [dev IFACE] [to PREFIX]
+ip route list|flush|add|del|change|append|replace|test ROUTE
+ip link set IFACE [up|down] [arp on|off] [multicast on|off]
+        [promisc on|off] [mtu NUM] [name NAME] [qlen NUM] [address MAC]
+        [master IFACE | nomaster]
+ip tunnel add|change|del|show [NAME]
+        [mode ipip|gre|sit] [remote ADDR] [local ADDR] [ttl TTL]
+00000000-3fffffff : System RAM
+  00080000-0120ffff : Kernel code
+  01210000-0141ffff : reserved
+  01420000-015affff : Kernel data
+  2d000000-2effffff : reserved
+  2fbde000-2fd5efff : reserved
+  2fd5f000-2fdb6fff : reserved
+  2fdb9000-2fdbafff : reserved
+  2fdbb000-2fdbbfff : reserved
+  2fdbc000-2fdbefff : reserved
+  2fdbf000-2fdbffff : reserved
+  2fdc0000-3fffffff : reserved
+7d82c000-7dd0efff : System RAM
+  7d82c000-7dd0efff : reserved
+e0000000-efffffff : pcie@fd0e0000
+fd0b0000-fd0bffff : fd0b0000.perf-monitor perf-monitor@fd0b0000
+fd0c0000-fd0c1fff : fd0c0000.ahci ahci@fd0c0000
+fd0e0000-fd0e0fff : fd0e0000.pcie breg
+fd3d0000-fd3d0fff : fd400000.phy siou
+fd400000-fd43ffff : fd400000.phy serdes
+fd480000-fd480fff : fd0e0000.pcie pcireg
+fd490000-fd49ffff : fd490000.perf-monitor perf-monitor@fd490000
+fd4a0000-fd4a0fff : fd4a0000.display dp
+fd4aa000-fd4aafff : fd4a0000.display blend
+fd4ab000-fd4abfff : fd4a0000.display av_buf
+fd4ac000-fd4acfff : fd4a0000.display aud
+fd4c0000-fd4c0fff : fd4c0000.dma-controller dma-controller@fd4c0000
+fd4d0000-fd4d0fff : fd4d0000.watchdog watchdog@fd4d0000
+fd500000-fd500fff : fd500000.dma dma@fd500000
+fd510000-fd510fff : fd510000.dma dma@fd510000
+fd520000-fd520fff : fd520000.dma dma@fd520000
+fd530000-fd530fff : fd530000.dma dma@fd530000
+fd540000-fd540fff : fd540000.dma dma@fd540000
+fd550000-fd550fff : fd550000.dma dma@fd550000
+fd560000-fd560fff : fd560000.dma dma@fd560000
+fd570000-fd570fff : fd570000.dma dma@fd570000
+fd6e9000-fd6edfff : fd6e9000.pmu pmu@9000
+fe200000-fe207fff : dwc3@fe200000
+  fe200000-fe207fff : xhci-hcd.1.auto dwc3@fe200000
+fe20c100-fe23ffff : fe200000.dwc3 dwc3@fe200000
+ff000000-ff000fff : xuartps
+ff010000-ff010fff : xuartps
+ff020000-ff020fff : ff020000.i2c i2c@ff020000
+ff030000-ff030fff : ff030000.i2c i2c@ff030000
+ff070000-ff070fff : ff070000.can can@ff070000
+ff0a0000-ff0a0fff : ff0a0000.gpio gpio@ff0a0000
+ff0e0000-ff0e0fff : ff0e0000.ethernet ethernet@ff0e0000
+ff0f0000-ff0f0fff : ff0f0000.spi spi@ff0f0000
+ff150000-ff150fff : ff150000.watchdog watchdog@ff150000
+ff170000-ff170fff : ff170000.mmc mmc@ff170000
+ff960000-ff960fff : ff960000.memory-controller memory-controller@ff960000
+ff9d0000-ff9d00ff : ff9d0000.usb0 usb0@ff9d0000
+ffa00000-ffa0ffff : ffa00000.perf-monitor perf-monitor@ffa00000
+ffa10000-ffa1ffff : ffa10000.perf-monitor perf-monitor@ffa10000
+ffa50000-ffa507ff : ffa50000.ams ams-base
+ffa60000-ffa600ff : ffa60000.rtc rtc@ffa60000
+ffa80000-ffa80fff : ffa80000.dma dma@ffa80000
+ffa90000-ffa90fff : ffa90000.dma dma@ffa90000
+ffaa0000-ffaa0fff : ffaa0000.dma dma@ffaa0000
+ffab0000-ffab0fff : ffab0000.dma dma@ffab0000
+ffac0000-ffac0fff : ffac0000.dma dma@ffac0000
+ffad0000-ffad0fff : ffad0000.dma dma@ffad0000
+ffae0000-ffae0fff : ffae0000.dma dma@ffae0000
+ffaf0000-ffaf0fff : ffaf0000.dma dma@ffaf0000
+600000000-7ffffffff : pcie@fd0e0000
+8000000000-8000ffffff : cfg
+/bin/dd
+/usr/bin/head
+/usr/bin/nc
+total 29920
+-rwxr-xr-x    1 root     root        646456 Oct 15  2026 condump
+-rwxr-xr-x    1 root     root          1691 Oct 15  2026 conv_run.sh
+-rwxr-xr-x    1 root     root       7382400 Oct 15  2026 flat_conv1_2.elf
+-rwxr-xr-x    1 root     root       2939816 Oct 15  2026 flat_conv1_2.fpga.bin
+-rwxr-xr-x    1 root     root           611 Oct 15  2026 md5sums.txt
+-rwxr-xr-x    1 root     root       8831488 Oct 15  2026 nchw_conv1_2.elf
+-rwxr-xr-x    1 root     root       3154936 Oct 15  2026 nchw_conv1_2.fpga.bin
+-rwxr-xr-x    1 root     root        592632 Oct 15  2026 nchwc_conv1_2_B16.elf
+-rwxr-xr-x    1 root     root        523688 Oct 15  2026 nchwc_conv1_2_B16.fpga.
+bin
+-rwxr-xr-x    1 root     root        589152 Oct 15  2026 nchwc_conv1_2_B32.elf
+-rwxr-xr-x    1 root     root        523368 Oct 15  2026 nchwc_conv1_2_B32.fpga.
+bin
+-rwxr-xr-x    1 root     root        589408 Oct 15  2026 nchwc_conv1_2_B8.elf
+-rwxr-xr-x    1 root     root        522120 Oct 15  2026 nchwc_conv1_2_B8.fpga.b
+in
+-rwxr-xr-x    1 root     root        515552 Oct 15  2026 nchwc_conv2_2_B16.elf
+-rwxr-xr-x    1 root     root        447496 Oct 15  2026 nchwc_conv2_2_B16.fpga.
+bin
+-rwxr-xr-x    1 root     root        521272 Oct 15  2026 nchwc_conv2_2_B32.elf
+-rwxr-xr-x    1 root     root        450568 Oct 15  2026 nchwc_conv2_2_B32.fpga.
+bin
+-rwxr-xr-x    1 root     root        506664 Oct 15  2026 nchwc_conv2_2_B64.elf
+-rwxr-xr-x    1 root     root        444808 Oct 15  2026 nchwc_conv2_2_B64.fpga.
+bin
+-rwxr-xr-x    1 root     root        516328 Oct 15  2026 nchwc_conv2_2_B8.elf
+-rwxr-xr-x    1 root     root        447304 Oct 15  2026 nchwc_conv2_2_B8.fpga.b
+in
+-rwxr-xr-x    1 root     root        223088 Oct 15  2026 nchwc_diag.elf
+-rwxr-xr-x    1 root     root        170760 Oct 15  2026 nchwc_diag.fpga.bin
+drwxr-xr-x    2 root     root          8192 Jan  1  1980 results
+BOARD_INVENTORY_DONE
+/ # [ -d /sys/class/gpio/gpio412 ] || echo 412 > /sys/class/gpio/export; echo ou
+t > /sys/class/gpio/gpio412/direction; echo 1 > /sys/class/gpio/gpio412/value; e
+cho RESET=$(cat /sys/class/gpio/gpio412/value); dd if=/dev/mem of=/tmp/conv_dd_p
+robe bs=4096 skip=319488 count=1; wc -c /tmp/conv_dd_probe; ip addr show; echo S
+TAGE_PROBE_DONE
+RESET=1
+dd: /dev/mem: Bad address
+0 /tmp/conv_dd_probe
+1: lo: <LOOPBACK> mtu 65536 qdisc noop qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+2: sit0@NONE: <NOARP> mtu 1480 qdisc noop qlen 1000
+    link/sit 0.0.0.0 brd 0.0.0.0
+3: can0: <NOARP40000> mtu 16 qdisc noop qlen 10
+    link/[280]
+4: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq qlen 1000
+    link/ether 00:0a:35:05:11:6a brd ff:ff:ff:ff:ff:ff
+STAGE_PROBE_DONE
+/ #

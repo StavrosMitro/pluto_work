@@ -1,0 +1,155 @@
+{
+  "identity": "NCHW_H2_v2048_m1_un1_uk7_uh4_uv1_old_control",
+  "layout": "NCHW",
+  "variant": "H2",
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H2/rvv_asm/v2048_m1_un1_uk7_uh4_uv1_old_control.c",
+  "source_sha256": "b56229d636fe379f5edb69028361c7c682498c4a0e8ddcdd797ac276b8f99dd4",
+  "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+  "host_model": {
+    "command": [
+      "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_asm/NCHW_H2_v2048_m1_un1_uk7_uh4_uv1_old_control/host_check"
+    ],
+    "exit_code": 0,
+    "seconds": 10.039,
+    "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+    "status": "PASS",
+    "vlmax": 17,
+    "actual_rvv_execution": false
+  },
+  "compile": {
+    "spike": {
+      "command": [
+        "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+        "-march=rv64gcv_zfh_zvfh",
+        "-mabi=lp64d",
+        "-DSPIKE=1",
+        "-mno-relax",
+        "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-mcmodel=medany",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-common",
+        "-fno-builtin-printf",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-std=gnu99",
+        "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+        "-c",
+        "source.c",
+        "-o",
+        "spike.o"
+      ],
+      "exit_code": 0,
+      "seconds": 0.381,
+      "output": "",
+      "status": "PASS",
+      "audit": {
+        "ordered_reductions": 8,
+        "vector_multiply": 27,
+        "vector_fma": 288,
+        "vector_spill_instructions": 0
+      }
+    },
+    "fpga": {
+      "command": [
+        "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+        "-march=rv64imafc_zve64f",
+        "-mabi=lp64",
+        "-DFPGA=1",
+        "-mno-relax",
+        "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+        "-fno-vectorize",
+        "-fno-slp-vectorize",
+        "-mcmodel=medany",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-common",
+        "-fno-builtin-printf",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-std=gnu99",
+        "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+        "-c",
+        "source.c",
+        "-o",
+        "fpga.o"
+      ],
+      "exit_code": 0,
+      "seconds": 0.359,
+      "output": "",
+      "status": "PASS",
+      "audit": {
+        "ordered_reductions": 8,
+        "vector_multiply": 27,
+        "vector_fma": 288,
+        "vector_spill_instructions": 0
+      }
+    }
+  },
+  "spike": {
+    "2048": {
+      "command": [
+        "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+        "-m128",
+        "--isa=rv64gcv_zfh",
+        "--varch=vlen:2048,elen:64",
+        "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_asm/NCHW_H2_v2048_m1_un1_uk7_uh4_uv1_old_control/spike.elf"
+      ],
+      "exit_code": 0,
+      "seconds": 39.405,
+      "output": "RVV_CHECK data=0 bad=0\nRVV_CHECK data=1 bad=0\nRVV_CHECK data=2 bad=0\nRVV PASS\n",
+      "status": "PASS",
+      "datasets": 3
+    }
+  },
+  "fpga_executed": false,
+  "host_source_sha256": "ad98d2918321298454e0d9d82b3995c5fa1b74663f20ef4307ca63935e87fd32",
+  "driver_sha256": "bcdcf8d7013c97c4c162ad661c75fd562b01cb55ae50e89430f5890f29a87eba",
+  "link": {
+    "command": [
+      "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+      "-march=rv64gcv_zfh_zvfh",
+      "-mabi=lp64d",
+      "-DSPIKE=1",
+      "-mno-relax",
+      "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+      "-fno-vectorize",
+      "-fno-slp-vectorize",
+      "-mcmodel=medany",
+      "-O2",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-fno-common",
+      "-fno-builtin-printf",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-std=gnu99",
+      "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+      "-fuse-ld=lld",
+      "spike.c",
+      "expected.S",
+      "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+      "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+      "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+      "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+      "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+      "-static",
+      "-nostartfiles",
+      "-nostdlib",
+      "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+      "-Wl,--gc-sections",
+      "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+      "-lm",
+      "-o",
+      "spike.elf"
+    ],
+    "exit_code": 0,
+    "seconds": 0.621,
+    "output": ""
+  },
+  "status": "PASS"
+}

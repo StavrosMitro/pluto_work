@@ -1,0 +1,27 @@
+{
+  "layer": "conv2_2",
+  "stage": "02_bn",
+  "policy": "full_max_compaction",
+  "source": "experiments/fusion/flat_full_max_20261115/conv2_2/input.c",
+  "source_sha256": "0325ac143ec00578c3d187539e170ac2b3ce61bc703478a05940680005f2e07d",
+  "datasets": 3,
+  "validation": "PASS",
+  "exit_code": 0,
+  "bounds_sanitizer": true,
+  "result": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nCOMPACT_CHECK data=0 outputs=524288 bad=0\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nCOMPACT_CHECK data=1 outputs=524288 bad=0\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nCOMPACT_CHECK data=2 outputs=524288 bad=0\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/flat_full_max_20261115/conv2_2_full_max_compaction_input.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/flat_full_max_20261115/conv2_2_full_max_compaction_input.c/check"
+  ]
+}

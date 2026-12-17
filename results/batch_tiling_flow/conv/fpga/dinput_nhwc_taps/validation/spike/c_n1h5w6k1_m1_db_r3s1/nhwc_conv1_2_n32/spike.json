@@ -1,0 +1,69 @@
+{
+  "group": "nhwc_conv1_2_n32",
+  "complete": true,
+  "checks": [
+    {
+      "name": "c_n1h5w6k1_m1_db_r3s1",
+      "vlen": 256,
+      "result": "PASS",
+      "checked_elements": 1048576,
+      "retired_instructions": 120513584
+    }
+  ],
+  "object_audits": [
+    {
+      "name": "c_n1h5w6k1_m1_db_r3s1",
+      "sha256": "2c140acaefaf7e560057d456e5ebe9abc914e7aa77bc172c311b168352ea9322",
+      "registers_reserved": 32,
+      "no_double_instructions": true,
+      "no_whole_register_spills": true
+    }
+  ],
+  "elf_sha256": "86a74be4342359f3319a444b4deed9bdc39b6a70d89f9289910146daf61049b9",
+  "reference_sha256": "ec8a3bfd1073cfece7c511dcef1e0fe90a070ecb61c83d3a63b1bd4408b602b7",
+  "link_command": [
+    "/home/stavros/ara/install/riscv-llvm/bin/clang",
+    "-march=rv64imafc_zve64f",
+    "-mabi=lp64",
+    "-mno-relax",
+    "-fuse-ld=lld",
+    "--sysroot=/home/stavros/ara/install/riscv-llvm/riscv64-unknown-elf",
+    "-resource-dir=/home/stavros/ara/install/riscv-llvm-fp16only-rt/resource-dir",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-mllvm",
+    "-scalable-vectorization=off",
+    "-mllvm",
+    "-riscv-v-vector-bits-min=0",
+    "-mno-implicit-float",
+    "-mcmodel=medany",
+    "-I/home/stavros/ara/apps/common",
+    "-O3",
+    "-g",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-common",
+    "-fno-builtin-printf",
+    "-Wno-unused-command-line-argument",
+    "-DSPIKE=1",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-std=gnu99",
+    "-DPRINTF_DISABLE_SUPPORT_FLOAT",
+    "-DPRINTF_DISABLE_SUPPORT_EXPONENTIAL",
+    "-o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/c_n1h5w6k1_m1_db_r3s1/nhwc_conv1_2_n32/study.elf",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/runtime/spike_crt.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/runtime/spike_runtime.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/runtime/printf.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/runtime/serial.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/runtime/string.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/c_n1h5w6k1_m1_db_r3s1/nhwc_conv1_2_n32/main.o",
+    "/home/stavros/pluto_work/conv/fpga/dinput_nhwc_taps/validation/spike/c_n1h5w6k1_m1_db_r3s1/nhwc_conv1_2_n32/reference.o",
+    "/home/stavros/pluto_work/conv/dinput/nhwc_tap_unroll/nhwc_conv1_2_n32/c_n1h5w6k1_m1_db_r3s1/rvv.o",
+    "-static",
+    "-nostdlib",
+    "-Wl,--gc-sections",
+    "-T/home/stavros/ara/apps/riscv-tests/benchmarks/common/test.ld"
+  ]
+}

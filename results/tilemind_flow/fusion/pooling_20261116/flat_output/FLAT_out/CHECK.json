@@ -1,0 +1,26 @@
+{
+  "layout": "FLAT",
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/FLAT/pluto_fusion_20261116/canonical/out.c",
+  "source_sha256": "ad12670ab929b0c1c96d33147e9410c502962f353bc3dca63115599370406836",
+  "status": "PASS",
+  "datasets": 3,
+  "bounds_sanitizer": true,
+  "comparison": "bitwise all O/R/Xnorm/Y/BN statistics; pooled values and exact argmax including ties",
+  "exit_code": 0,
+  "result": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "results/fusion/pooling_20261116/flat_output/FLAT_out/check.c",
+    "-lm",
+    "-o",
+    "results/fusion/pooling_20261116/flat_output/FLAT_out/check"
+  ]
+}

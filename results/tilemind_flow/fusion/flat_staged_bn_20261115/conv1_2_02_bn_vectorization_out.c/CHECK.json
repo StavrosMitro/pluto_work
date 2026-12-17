@@ -1,0 +1,26 @@
+{
+  "layer": "conv1_2",
+  "stage": "02_bn",
+  "source": "conv/minivggnet/conv1_2/fwd_relu_bn/FLAT/pluto_staged_20261115/02_bn/vectorization/out.c",
+  "source_sha256": "8d58139bea65f03eec310d04229937136ebbecd25381354dbfa1d2afa07b59cb",
+  "datasets": 3,
+  "validation": "FAIL",
+  "exit_code": 1,
+  "bounds_sanitizer": true,
+  "result": "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/minivggnet/conv1_2/fwd_relu_bn/FLAT/pluto_staged_20261115/02_bn/vectorization/out.c:79:25: runtime error: index 32 out of bounds for type 'float [32]'\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/flat_staged_bn_20261115/conv1_2_02_bn_vectorization_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/flat_staged_bn_20261115/conv1_2_02_bn_vectorization_out.c/check"
+  ]
+}

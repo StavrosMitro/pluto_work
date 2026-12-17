@@ -1,0 +1,78 @@
+{
+  "unit_test_command": [
+    "/home/stavros/.venvs/tilemind/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/home/stavros/pluto_work/tss/tilemind",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "unit_tests": "21 PASS",
+  "scope": "full-extent identity/intratileopt/prevector Pluto probes + normalization + original TileMind analysis; no new TileMind sizes or RVV/board run",
+  "cases": [
+    {
+      "case": "nhwc_s2",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tss/tilemind/probe.py",
+        "--input",
+        "/home/stavros/pluto_work/conv/nhwc_s2/pluto/tk128/input.c",
+        "--out-dir",
+        "/home/stavros/pluto_work/tss/tilemind/runs/full_extent_probe_checks/nhwc_s2"
+      ],
+      "exit": 0,
+      "stdout": "{\"band\": [\"k\", \"oj\", \"oi\", \"r\"], \"probe_tile_sizes\": [512, 7, 7, 3], \"vector_axis\": \"k\", \"original_axis_order\": [[\"oj\", \"oi\", \"r\", \"s\", \"c\", \"k\"]], \"effectively_untiled\": true, \"automatic_fusion\": false}\n",
+      "stderr": ""
+    },
+    {
+      "case": "flat_dinput",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tss/tilemind/probe.py",
+        "--input",
+        "/tmp/tilemind_patches_2026-11-10_tjfcrflj/demo_tilemind_dinput/input.c",
+        "--out-dir",
+        "/home/stavros/pluto_work/tss/tilemind/runs/full_extent_probe_checks/flat_dinput"
+      ],
+      "exit": 0,
+      "stdout": "{\"band\": [\"n\", \"c\", \"t\", \"k\"], \"probe_tile_sizes\": [32, 32, 1088, 32], \"vector_axis\": \"t\", \"original_axis_order\": [[\"n\", \"c\", \"k\", \"r\", \"s\", \"t\"]], \"effectively_untiled\": true, \"automatic_fusion\": false}\n",
+      "stderr": ""
+    },
+    {
+      "case": "fc1",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tss/tilemind/probe.py",
+        "--input",
+        "/home/stavros/pluto_work/tss/runs/fc_fwd_pet/stock/input.c",
+        "--out-dir",
+        "/home/stavros/pluto_work/tss/tilemind/runs/full_extent_probe_checks/fc1"
+      ],
+      "exit": 0,
+      "stdout": "{\"band\": [\"i\", \"j\", \"p\"], \"probe_tile_sizes\": [32, 4096, 512], \"vector_axis\": \"p\", \"original_axis_order\": [[\"i\", \"j\", \"p\"]], \"effectively_untiled\": true, \"automatic_fusion\": false}\n",
+      "stderr": ""
+    },
+    {
+      "case": "minivgg_nchw",
+      "command": [
+        "/home/stavros/.venvs/tilemind/bin/python",
+        "-B",
+        "/home/stavros/pluto_work/tss/tilemind/probe.py",
+        "--input",
+        "/tmp/pluto_notile_skew_check_trpr5k9w/minivgg_nchw_fwd_n32/input.c",
+        "--out-dir",
+        "/home/stavros/pluto_work/tss/tilemind/runs/full_extent_probe_checks/minivgg_nchw"
+      ],
+      "exit": 0,
+      "stdout": "{\"band\": [\"n\", \"k\", \"c\", \"oj\", \"oi\"], \"probe_tile_sizes\": [32, 32, 32, 32, 32], \"vector_axis\": \"oi\", \"original_axis_order\": [[\"n\", \"k\", \"c\", \"oj\", \"r\", \"s\", \"oi\"]], \"effectively_untiled\": true, \"automatic_fusion\": false}\n",
+      "stderr": ""
+    }
+  ]
+}

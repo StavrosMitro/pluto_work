@@ -1,0 +1,29 @@
+{
+  "layout": "NCHW",
+  "variant": "H4",
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4/pluto.c",
+  "source_sha256": "7d72207e4ac83deae480dd430c7484f8060eabdf31bdc8ad24769f9eb4243776",
+  "identity": "NCHW_H4_pluto",
+  "driver_sha256": "0d1abef4ad6ea81b978010d2c03b0d24d9f3dd1b725d2deb1d4e5bfcf6222f2e",
+  "validation": "PASS",
+  "exit_code": 0,
+  "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "datasets": 3,
+  "bounds_sanitizer": true,
+  "binary_sha256": "4e871b5464a0ee6341c6f85eb38ab15bda75e6c9fc8fcbf52969840fbc747e0e"
+}

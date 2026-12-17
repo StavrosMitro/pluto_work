@@ -1,0 +1,18 @@
+sentinel 0x00000002
+bytes 455
+trap_flag 0x00800002
+mcause 0x02000202
+mepc 0x20200000
+mtval 0x00000208
+=== console: 455 bytes ===
+
+== NCHWc kernels: correctness ==
+SEW=32 VLEN=2048 VLMAX m1=64 m2=128 m4=256 m8=512 layer C=64 K=64 P=16 Q=16 B=16
+    p_conv2_2_B16_p1q2_m8_db: first mismatch at k=8 oj=0 oi=0: got -61, want -49
+    p_conv2_2_B16_p2q1_m8_db: first mismatch at k=8 oj=0 oi=0: got -61, want -49
+kernel result cycles_data0 cycles_data1
+p_conv2_2_B16_p1q2_m8_db FAIL 5579685 5579040
+p_conv2_2_B16_p2q1_m8_db FAIL 5577325 5576861
+== 2 kernels, 0 PASS, 2 FAIL, reference ok ==
+
+=== end (455 bytes) ===

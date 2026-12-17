@@ -1,0 +1,89 @@
+{
+  "case": "conv2_1_flat_dweights",
+  "variants": [
+    {
+      "lmul": 1,
+      "vlen": 4096,
+      "factors": {
+        "k": 1,
+        "c": 2,
+        "r": 2,
+        "s": 2,
+        "v": 3
+      },
+      "tap_unroll": {},
+      "pipeline_unroll": {},
+      "strip_unroll": 3,
+      "mode": "sl",
+      "registers_reserved": 29,
+      "regions": 4,
+      "vector_kind": "reduction",
+      "simd_bounds": [
+        "0",
+        "287"
+      ],
+      "invariant_configuration": false,
+      "metrics": {
+        "vector_setup_sites": 9,
+        "operand_load_sites": 48,
+        "output_load_sites": 0,
+        "output_store_sites": 0,
+        "early_load_sites": 24,
+        "slide_sites": 18,
+        "horizontal_reductions": 54
+      },
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv2_1_flat_dweights",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/project/tss/tilemind/runs/vsetvli_hoist_review/conv2_1_flat_dweights/flow/scalar/tiles_64_32_3_3_16/out.c",
+      "scalar_sha256": "890fd99cda27ebf417dabccf96a74bfce70026ab48313c04169be0451ce0508f",
+      "rvv_sha256": "522fffb1c061418b4e36cab48bf55bfd0819f9ff9ebe5ed646b6860da56b9b0a",
+      "host_sha256": "e10633fc10e0e7f1d4d9709469908b059426d9b60263aceafaf26cd6c37db01c",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/project/tss/tilemind/runs/vsetvli_hoist_review/conv2_1_flat_dweights/unrolls/v4096_m1_uk1_uc2_ur2_us2_uvt3_sl",
+      "tiles": [
+        64,
+        32,
+        3,
+        3,
+        16
+      ],
+      "dimensions": {
+        "k": 64,
+        "c": 32,
+        "r": 3,
+        "s": 3,
+        "v": 3
+      },
+      "passes": {
+        "k": 64,
+        "c": 16,
+        "r": 2,
+        "s": 2,
+        "v": 1
+      },
+      "main_usage": {
+        "accumulator_groups": 24,
+        "operand_groups": 4,
+        "seed_groups": 1,
+        "input_groups": 3,
+        "gradient_groups": 1,
+        "forward_pipeline": true,
+        "registers": 29
+      },
+      "maximal": true,
+      "generator_sha256": "c96f3b11ec60d9bb62b9f75e2922e38b3a5a33b59c54248d248eab4e84884246",
+      "blocking_sha256": "b39d702cccce705b4b05913f2dac9d4d969117f185f172a1b357d8e5467796cd",
+      "rvv_compiled": true,
+      "spike_validated": true,
+      "board_run": false,
+      "native_validated": true,
+      "vlen_agnostic": false,
+      "compatible_vlens": [
+        4096
+      ],
+      "useful_lmul_vlens": [
+        4096
+      ]
+    }
+  ],
+  "count": 1
+}

@@ -1,0 +1,1913 @@
+{
+  "checks": [
+    {
+      "identity": "NCHW_H1",
+      "layout": "NCHW",
+      "variant": "H1",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H1/rvv/simple.c",
+      "source_sha256": "5c0b1d602a80a97b73c3e0be6f77ca27a1ff3952a5f6fb52e6cc0c2ae22a3384",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H1/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 11.385,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.209,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 27,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.21,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 27,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.011,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        },
+        "2048": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:2048,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.02,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.505,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NCHW_H2",
+      "layout": "NCHW",
+      "variant": "H2",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H2/rvv/simple.c",
+      "source_sha256": "cf0667ec42d3cef35b3116fae10ae1466894dc1d0ba4dc0ff104f87354abebdb",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H2/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 11.978,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.288,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 8,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.286,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 8,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H2/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.511,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NCHW_H3",
+      "layout": "NCHW",
+      "variant": "H3",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H3/rvv/simple.c",
+      "source_sha256": "0a31be0082f9f7414f681bcd665310dd573957d0e487f6510fc191babe556cc4",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H3/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 10.2,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.23,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.194,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H3/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.491,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NCHW_H4",
+      "layout": "NCHW",
+      "variant": "H4",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H4/rvv/simple.c",
+      "source_sha256": "679c8f08d06ccb6dc89122729a7345ce0648f66fa2615afc788a1f4e9384dba2",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H4/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 10.776,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.229,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.223,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NCHW_H4/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.48,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "FLAT_H1",
+      "layout": "FLAT",
+      "variant": "H1",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H1/rvv/simple.c",
+      "source_sha256": "9c80d6af0d83c3da74f0eb36ea34de7b0a6168a597c6f67c345e3c8af1f50f25",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H1/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 13.876,
+        "output": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.223,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 23,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.249,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 23,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        },
+        "2048": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:2048,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.007,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.529,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "FLAT_H2",
+      "layout": "FLAT",
+      "variant": "H2",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H2/rvv/simple.c",
+      "source_sha256": "2b4d76f0d21a6b5798aa3132592e9fb1e9e1b994fe0ced800b0e00ddd84058e3",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H2/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 13.614,
+        "output": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.322,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 8,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.273,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 8,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H2/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.57,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "FLAT_H3",
+      "layout": "FLAT",
+      "variant": "H3",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H3/rvv/simple.c",
+      "source_sha256": "3ffd33805f5867007f1afc1b782173464f07f4519d7dd8b30215a2849b89042e",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H3/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 12.33,
+        "output": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.244,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.213,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H3/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.513,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "FLAT_H4",
+      "layout": "FLAT",
+      "variant": "H4",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H4/rvv/simple.c",
+      "source_sha256": "57bb8059953d9b1931a7733b94d2ab5c00ac6b33f4208519d64e83f92b983ef5",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H4/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 11.473,
+        "output": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.209,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 17,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.177,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 2,
+            "vector_multiply": 17,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/FLAT_H4/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.493,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NHWC_H1",
+      "layout": "NHWC",
+      "variant": "H1",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H1/rvv/simple.c",
+      "source_sha256": "6aa87181367985440e3b675e8e4fb5423536eecb949823ff0f23759959b4390b",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H1/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 9.281,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.343,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 19,
+            "vector_multiply": 42,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.382,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 19,
+            "vector_multiply": 42,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        },
+        "2048": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:2048,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H1/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.007,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.621,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NHWC_H2",
+      "layout": "NHWC",
+      "variant": "H2",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H2/rvv/simple.c",
+      "source_sha256": "cda20abcedf7526106e967b02fdf9487c9011909277187f08ae7fae3c7c9800d",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H2/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 8.801,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.308,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 11,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.271,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 11,
+            "vector_multiply": 36,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H2/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.008,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.531,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NHWC_H3",
+      "layout": "NHWC",
+      "variant": "H3",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H3/rvv/simple.c",
+      "source_sha256": "282e023b4c5512cbb4a568fd924da0e1387e94082924154d0b213a9332b1898f",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H3/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 9.236,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.244,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 5,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.242,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 5,
+            "vector_multiply": 19,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H3/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.009,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.525,
+        "output": ""
+      },
+      "status": "FAIL"
+    },
+    {
+      "identity": "NHWC_H4",
+      "layout": "NHWC",
+      "variant": "H4",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H4/rvv/simple.c",
+      "source_sha256": "564fbcf69ae622d9fde54a87b5e48e9138ca9dfe79d7f9d1efb339be8c34a206",
+      "header_sha256": "4224a67526cdbec16aa960e9caab5522a7f1ae91dd97fc74164343d505b34dfa",
+      "host_model": {
+        "command": [
+          "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H4/host_check"
+        ],
+        "exit_code": 0,
+        "seconds": 8.88,
+        "output": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+        "status": "PASS",
+        "vlmax": 17,
+        "actual_rvv_execution": false
+      },
+      "compile": {
+        "spike": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64gcv_zfh_zvfh",
+            "-mabi=lp64d",
+            "-DSPIKE=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "spike.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.28,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 19,
+            "vector_multiply": 34,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        },
+        "fpga": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+            "-march=rv64imafc_zve64f",
+            "-mabi=lp64",
+            "-DFPGA=1",
+            "-mno-relax",
+            "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+            "-fno-vectorize",
+            "-fno-slp-vectorize",
+            "-mcmodel=medany",
+            "-O2",
+            "-fno-fast-math",
+            "-ffp-contract=off",
+            "-fno-common",
+            "-fno-builtin-printf",
+            "-ffunction-sections",
+            "-fdata-sections",
+            "-std=gnu99",
+            "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+            "-c",
+            "source.c",
+            "-o",
+            "fpga.o"
+          ],
+          "exit_code": 0,
+          "seconds": 0.337,
+          "output": "",
+          "status": "PASS",
+          "audit": {
+            "ordered_reductions": 19,
+            "vector_multiply": 34,
+            "vector_fma": 0,
+            "vector_spill_instructions": 0
+          }
+        }
+      },
+      "spike": {
+        "512": {
+          "command": [
+            "/home/smitropoulos/ara_alnet/install/riscv-isa-sim/bin/spike",
+            "-m128",
+            "--isa=rv64gcv_zfh_zvfh",
+            "--varch=vlen:512,elen:64",
+            "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/fusion/four_variants_20261116/validation_rvv/NHWC_H4/spike.elf"
+          ],
+          "exit_code": 255,
+          "seconds": 0.009,
+          "output": "error: bad --isa option 'rv64gcv_zfh_zvfh'. unsupported extension: zvfh\n",
+          "status": "FAIL",
+          "datasets": 3
+        }
+      },
+      "fpga_executed": false,
+      "link": {
+        "command": [
+          "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+          "-march=rv64gcv_zfh_zvfh",
+          "-mabi=lp64d",
+          "-DSPIKE=1",
+          "-mno-relax",
+          "--sysroot=/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf",
+          "-fno-vectorize",
+          "-fno-slp-vectorize",
+          "-mcmodel=medany",
+          "-O2",
+          "-fno-fast-math",
+          "-ffp-contract=off",
+          "-fno-common",
+          "-fno-builtin-printf",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-std=gnu99",
+          "-I/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/conv/tilemind_prepared_20261113/runtime/include",
+          "-fuse-ld=lld",
+          "spike.c",
+          "expected.S",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/crt.S.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/syscalls.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/util.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/printf.c.o.spike",
+          "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/serial.c.o.spike",
+          "-static",
+          "-nostartfiles",
+          "-nostdlib",
+          "-T/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/runtime/test.ld",
+          "-Wl,--gc-sections",
+          "-L/home/smitropoulos/ara_alnet/install/riscv-llvm/riscv64-unknown-elf/lib/rv64imafdc/lp64d",
+          "-lm",
+          "-o",
+          "spike.elf"
+        ],
+        "exit_code": 0,
+        "seconds": 0.536,
+        "output": ""
+      },
+      "status": "FAIL"
+    }
+  ],
+  "total": 12,
+  "passed": 0,
+  "references": {
+    "FLAT": {
+      "source_sha256": "466f83448328c9eab3ef1f520c635efb684ed6b06e5240febc753767f7ca9ad0",
+      "original": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H3/tiled.c",
+      "independent_validation": "PASS",
+      "dump_sha256": "6a11fb4fde0c02ea931e1257483768e3a731a1aa7a220a4d3bca8ea244800d80",
+      "expected_sha256": "dee9536f33a66a07d446062d0e5aa34355ba49486f2d63de98177985dc0e549a",
+      "bytes": 29887488
+    },
+    "NCHW": {
+      "source_sha256": "e237a2505a9f8f319c32a7f80c5f7f2926365670a07947b5a3a2f243a46fa4b5",
+      "original": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NCHW/H3/tiled.c",
+      "independent_validation": "PASS",
+      "dump_sha256": "c0d7b7a80d1f90b81ec616ea68a8f6b096235e2dcbdb67619e53918cf53c66a7",
+      "expected_sha256": "f27375f49aeb32f5ed7e9da98758f5366ce3eeffd3ce9fed7df6100494e63332",
+      "bytes": 28314624
+    },
+    "NHWC": {
+      "source_sha256": "e9e2e39d6747f3d8dcc3d5798d78a82bca999099420fe47b2eb80f8419a37dea",
+      "original": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/NHWC/H3/tiled.c",
+      "independent_validation": "PASS",
+      "dump_sha256": "0c692bb6ec341463563b6c363f02ffe11d12d09d977f1d3310694a6b606ae375",
+      "expected_sha256": "708c42196bfec3bb34150e49fa7f06b02e0a0cd36ad81a18695eaa356faed218",
+      "bytes": 28314624
+    }
+  },
+  "compiler": "/home/smitropoulos/ara_alnet/install/riscv-llvm/bin/clang",
+  "compiler_sha256": "f17666f0af4503d08c1426bf2f368b3f53a696d04e2524f1792f102fc91b5e03",
+  "fpga_executed": false
+}

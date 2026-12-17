@@ -1,0 +1,521 @@
+
+fpga/bin/nchw_conv1_2_200.elf:	file format elf64-littleriscv
+
+Disassembly of section .text:
+
+0000000040046594 <dse_g_m2_k8_p1_c2_sl>:
+40046594:      	addi	sp, sp, -0xc0
+40046596:      	sd	ra, 0xb8(sp)
+40046598:      	sd	s0, 0xb0(sp)
+4004659a:      	sd	s1, 0xa8(sp)
+4004659c:      	sd	s2, 0xa0(sp)
+4004659e:      	sd	s3, 0x98(sp)
+400465a0:      	sd	s4, 0x90(sp)
+400465a2:      	sd	s5, 0x88(sp)
+400465a4:      	sd	s6, 0x80(sp)
+400465a6:      	sd	s7, 0x78(sp)
+400465a8:      	sd	s8, 0x70(sp)
+400465aa:      	sd	s9, 0x68(sp)
+400465ac:      	sd	s10, 0x60(sp)
+400465ae:      	sd	s11, 0x58(sp)
+400465b0:      	li	a1, 0x0
+400465b2:      	auipc	a2, 0x71
+400465b6:      	lui	s6, 0x2
+400465b8:      	li	t0, 0x9
+400465ba:      	li	a0, 0x8
+400465bc:      	lui	a6, 0x1
+400465be:      	auipc	a4, 0xc5
+400465c2:      	auipc	a5, 0x4d
+400465c6:      	lui	s1, 0x24
+400465ca:      	li	s0, 0x20
+400465ce:      	addi	a3, a2, 0x6ae
+400465d2:      	addiw	a2, s6, -0x3c
+400465d6:      	slli	t0, t0, 0x9
+400465d8:      	addiw	t6, a6, 0x210
+400465dc:      	addi	a4, a4, -0x4f6
+400465e0:      	sd	a4, 0x0(sp)
+400465e2:      	addi	a4, a5, 0x49e
+400465e6:      	sd	a4, 0x18(sp)
+400465e8:      	addiw	a4, s1, 0x200
+400465ec:      	sd	a4, 0x10(sp)
+400465ee:      	add	a2, a2, a3
+400465f0:      	sd	a2, 0x48(sp)
+400465f2:      	add	t0, t0, a3
+400465f4:      	sd	t0, 0x40(sp)
+400465f6:      	sd	a3, 0x50(sp)
+400465f8:      	addi	a2, a3, 0x7ff
+400465fc:      	addi	a2, a2, 0x101
+40046600:      	sd	a2, 0x38(sp)
+40046602:      	li	t0, 0x0
+40046604:      	sd	a0, 0x8(sp)
+40046606:      	slli	s1, a1, 0x2
+4004660a:      	addi	a0, a1, 0x1
+4004660e:      	addi	s7, a1, 0x2
+40046612:      	addi	s8, a1, 0x3
+40046616:      	addi	s9, a1, 0x4
+4004661a:      	addi	s11, a1, 0x5
+4004661e:      	addi	ra, a1, 0x6
+40046622:      	addi	t2, a1, 0x7
+40046626:      	ld	t1, 0x0(sp)
+40046628:      	add	t1, t1, s1
+4004662a:      	slli	a0, a0, 0xc
+4004662c:      	sd	a0, 0x30(sp)
+4004662e:      	slli	s7, s7, 0xc
+40046630:      	sd	s7, 0x28(sp)
+40046632:      	slli	s8, s8, 0xc
+40046634:      	slli	s9, s9, 0xc
+40046636:      	slli	s11, s11, 0xc
+40046638:      	slli	ra, ra, 0xc
+4004663a:      	slli	t2, t2, 0xc
+4004663c:      	ld	s10, 0x18(sp)
+4004663e:      	li	a7, 0x0
+40046640:      	li	a0, 0x88
+40046644:      	mul	a0, t0, a0
+40046648:      	ld	a2, 0x18(sp)
+4004664a:      	add	a0, a0, a2
+4004664c:      	ld	a2, 0x10(sp)
+4004664e:      	add	a0, a0, a2
+40046650:      	addi	a2, t0, 0x1
+40046654:      	sd	a2, 0x20(sp)
+40046656:      	sub	a2, s0, a7
+4004665a:      	vsetvli	a2, a2, e32, m2, ta, ma
+4004665e:      	flw	fa5, 0x0(t1)
+40046662:      	vfmv.v.f	v0, fa5
+40046666:      	flw	fa5, 0x4(t1)
+4004666a:      	vfmv.v.f	v2, fa5
+4004666e:      	flw	fa5, 0x8(t1)
+40046672:      	vfmv.v.f	v4, fa5
+40046676:      	flw	fa5, 0xc(t1)
+4004667a:      	vfmv.v.f	v6, fa5
+4004667e:      	flw	fa5, 0x10(t1)
+40046682:      	vfmv.v.f	v8, fa5
+40046686:      	flw	fa5, 0x14(t1)
+4004668a:      	vfmv.v.f	v10, fa5
+4004668e:      	flw	fa5, 0x18(t1)
+40046692:      	slli	a6, a7, 0x2
+40046696:      	add	a3, t6, a6
+4004669a:      	vfmv.v.f	v12, fa5
+4004669e:      	flw	fa5, 0x1c(t1)
+400466a2:      	add	a7, a7, a2
+400466a4:      	addi	t4, a3, 0x110
+400466a8:      	slli	a5, a7, 0x2
+400466ac:      	vfmv.v.f	v14, fa5
+400466b0:      	add	a2, a5, t6
+400466b4:      	ld	s2, 0x50(sp)
+400466b6:      	ld	s5, 0x38(sp)
+400466b8:      	ld	s4, 0x40(sp)
+400466ba:      	ld	s3, 0x48(sp)
+400466bc:      	mv	t3, s10
+400466be:      	add	a3, t3, a6
+400466c2:      	vle32.v	v16, (a3)
+400466c6:      	flw	fa5, 0x0(s2)
+400466ca:      	add	a4, t3, a5
+400466ce:      	vfmacc.vf	v0, fa5, v16
+400466d2:      	flw	fa5, 0x0(a4)
+400466d6:      	vfslide1down.vf	v18, v16, fa5
+400466da:      	flw	fa5, 0x4(a4)
+400466de:      	addi	s0, a3, 0x88
+400466e2:      	vfslide1down.vf	v20, v18, fa5
+400466e6:      	vle32.v	v22, (s0)
+400466ea:      	flw	fa5, 0x480(s2)
+400466ee:      	vfmacc.vf	v2, fa5, v16
+400466f2:      	flw	fa5, 0x0(s5)
+400466f6:      	vfmacc.vf	v4, fa5, v16
+400466fa:      	flw	fa5, 0x480(s5)
+400466fe:      	vfmacc.vf	v6, fa5, v16
+40046702:      	flw	fa5, 0x0(s4)
+40046706:      	vfmacc.vf	v8, fa5, v16
+4004670a:      	flw	fa5, 0x480(s4)
+4004670e:      	vfmacc.vf	v10, fa5, v16
+40046712:      	flw	fa5, -0x4c4(s3)
+40046716:      	vfmacc.vf	v12, fa5, v16
+4004671a:      	flw	fa5, -0x44(s3)
+4004671e:      	vfmacc.vf	v14, fa5, v16
+40046722:      	flw	fa5, 0x4(s2)
+40046726:      	vfmacc.vf	v0, fa5, v18
+4004672a:      	flw	fa5, 0x484(s2)
+4004672e:      	vfmacc.vf	v2, fa5, v18
+40046732:      	flw	fa5, 0x4(s5)
+40046736:      	vfmacc.vf	v4, fa5, v18
+4004673a:      	flw	fa5, 0x484(s5)
+4004673e:      	vfmacc.vf	v6, fa5, v18
+40046742:      	flw	fa5, 0x4(s4)
+40046746:      	vfmacc.vf	v8, fa5, v18
+4004674a:      	flw	fa5, 0x484(s4)
+4004674e:      	vfmacc.vf	v10, fa5, v18
+40046752:      	flw	fa5, -0x4c0(s3)
+40046756:      	vfmacc.vf	v12, fa5, v18
+4004675a:      	flw	fa5, -0x40(s3)
+4004675e:      	vfmacc.vf	v14, fa5, v18
+40046762:      	flw	fa5, 0x8(s2)
+40046766:      	vfmacc.vf	v0, fa5, v20
+4004676a:      	flw	fa5, 0x488(s2)
+4004676e:      	vfmacc.vf	v2, fa5, v20
+40046772:      	flw	fa5, 0x8(s5)
+40046776:      	vfmacc.vf	v4, fa5, v20
+4004677a:      	flw	fa5, 0x488(s5)
+4004677e:      	vfmacc.vf	v6, fa5, v20
+40046782:      	flw	fa5, 0x8(s4)
+40046786:      	vfmacc.vf	v8, fa5, v20
+4004678a:      	flw	fa5, 0x488(s4)
+4004678e:      	vfmacc.vf	v10, fa5, v20
+40046792:      	flw	fa5, -0x4bc(s3)
+40046796:      	vfmacc.vf	v12, fa5, v20
+4004679a:      	flw	fa5, -0x3c(s3)
+4004679e:      	vfmacc.vf	v14, fa5, v20
+400467a2:      	flw	fa5, 0xc(s2)
+400467a6:      	vfmacc.vf	v0, fa5, v22
+400467aa:      	flw	fa5, 0x88(a4)
+400467ae:      	vfslide1down.vf	v16, v22, fa5
+400467b2:      	flw	fa5, 0x8c(a4)
+400467b6:      	addi	a3, a3, 0x110
+400467ba:      	vfslide1down.vf	v18, v16, fa5
+400467be:      	vle32.v	v20, (a3)
+400467c2:      	flw	fa5, 0x48c(s2)
+400467c6:      	vfmacc.vf	v2, fa5, v22
+400467ca:      	flw	fa5, 0xc(s5)
+400467ce:      	vfmacc.vf	v4, fa5, v22
+400467d2:      	flw	fa5, 0x48c(s5)
+400467d6:      	vfmacc.vf	v6, fa5, v22
+400467da:      	flw	fa5, 0xc(s4)
+400467de:      	vfmacc.vf	v8, fa5, v22
+400467e2:      	flw	fa5, 0x48c(s4)
+400467e6:      	vfmacc.vf	v10, fa5, v22
+400467ea:      	flw	fa5, -0x4b8(s3)
+400467ee:      	vfmacc.vf	v12, fa5, v22
+400467f2:      	flw	fa5, -0x38(s3)
+400467f6:      	vfmacc.vf	v14, fa5, v22
+400467fa:      	flw	fa5, 0x10(s2)
+400467fe:      	vfmacc.vf	v0, fa5, v16
+40046802:      	flw	fa5, 0x490(s2)
+40046806:      	vfmacc.vf	v2, fa5, v16
+4004680a:      	flw	fa5, 0x10(s5)
+4004680e:      	vfmacc.vf	v4, fa5, v16
+40046812:      	flw	fa5, 0x490(s5)
+40046816:      	vfmacc.vf	v6, fa5, v16
+4004681a:      	flw	fa5, 0x10(s4)
+4004681e:      	vfmacc.vf	v8, fa5, v16
+40046822:      	flw	fa5, 0x490(s4)
+40046826:      	vfmacc.vf	v10, fa5, v16
+4004682a:      	flw	fa5, -0x4b4(s3)
+4004682e:      	vfmacc.vf	v12, fa5, v16
+40046832:      	flw	fa5, -0x34(s3)
+40046836:      	vfmacc.vf	v14, fa5, v16
+4004683a:      	flw	fa5, 0x14(s2)
+4004683e:      	vfmacc.vf	v0, fa5, v18
+40046842:      	flw	fa5, 0x494(s2)
+40046846:      	vfmacc.vf	v2, fa5, v18
+4004684a:      	flw	fa5, 0x14(s5)
+4004684e:      	vfmacc.vf	v4, fa5, v18
+40046852:      	flw	fa5, 0x494(s5)
+40046856:      	vfmacc.vf	v6, fa5, v18
+4004685a:      	flw	fa5, 0x14(s4)
+4004685e:      	vfmacc.vf	v8, fa5, v18
+40046862:      	flw	fa5, 0x494(s4)
+40046866:      	vfmacc.vf	v10, fa5, v18
+4004686a:      	flw	fa5, -0x4b0(s3)
+4004686e:      	vfmacc.vf	v12, fa5, v18
+40046872:      	flw	fa5, -0x30(s3)
+40046876:      	vfmacc.vf	v14, fa5, v18
+4004687a:      	flw	fa5, 0x18(s2)
+4004687e:      	vfmacc.vf	v0, fa5, v20
+40046882:      	flw	fa5, 0x110(a4)
+40046886:      	vfslide1down.vf	v16, v20, fa5
+4004688a:      	flw	fa5, 0x114(a4)
+4004688e:      	add	t5, t3, t4
+40046892:      	addi	a3, t5, -0x110
+40046896:      	vfslide1down.vf	v18, v16, fa5
+4004689a:      	vle32.v	v22, (a3)
+4004689e:      	flw	fa5, 0x498(s2)
+400468a2:      	vfmacc.vf	v2, fa5, v20
+400468a6:      	flw	fa5, 0x18(s5)
+400468aa:      	vfmacc.vf	v4, fa5, v20
+400468ae:      	flw	fa5, 0x498(s5)
+400468b2:      	vfmacc.vf	v6, fa5, v20
+400468b6:      	flw	fa5, 0x18(s4)
+400468ba:      	vfmacc.vf	v8, fa5, v20
+400468be:      	flw	fa5, 0x498(s4)
+400468c2:      	vfmacc.vf	v10, fa5, v20
+400468c6:      	flw	fa5, -0x4ac(s3)
+400468ca:      	vfmacc.vf	v12, fa5, v20
+400468ce:      	flw	fa5, -0x2c(s3)
+400468d2:      	vfmacc.vf	v14, fa5, v20
+400468d6:      	flw	fa5, 0x1c(s2)
+400468da:      	vfmacc.vf	v0, fa5, v16
+400468de:      	flw	fa5, 0x49c(s2)
+400468e2:      	vfmacc.vf	v2, fa5, v16
+400468e6:      	flw	fa5, 0x1c(s5)
+400468ea:      	vfmacc.vf	v4, fa5, v16
+400468ee:      	flw	fa5, 0x49c(s5)
+400468f2:      	vfmacc.vf	v6, fa5, v16
+400468f6:      	flw	fa5, 0x1c(s4)
+400468fa:      	vfmacc.vf	v8, fa5, v16
+400468fe:      	flw	fa5, 0x49c(s4)
+40046902:      	vfmacc.vf	v10, fa5, v16
+40046906:      	flw	fa5, -0x4a8(s3)
+4004690a:      	vfmacc.vf	v12, fa5, v16
+4004690e:      	flw	fa5, -0x28(s3)
+40046912:      	vfmacc.vf	v14, fa5, v16
+40046916:      	flw	fa5, 0x20(s2)
+4004691a:      	vfmacc.vf	v0, fa5, v18
+4004691e:      	flw	fa5, 0x4a0(s2)
+40046922:      	vfmacc.vf	v2, fa5, v18
+40046926:      	flw	fa5, 0x20(s5)
+4004692a:      	vfmacc.vf	v4, fa5, v18
+4004692e:      	flw	fa5, 0x4a0(s5)
+40046932:      	vfmacc.vf	v6, fa5, v18
+40046936:      	flw	fa5, 0x20(s4)
+4004693a:      	vfmacc.vf	v8, fa5, v18
+4004693e:      	flw	fa5, 0x4a0(s4)
+40046942:      	vfmacc.vf	v10, fa5, v18
+40046946:      	flw	fa5, -0x4a4(s3)
+4004694a:      	vfmacc.vf	v12, fa5, v18
+4004694e:      	flw	fa5, -0x24(s3)
+40046952:      	vfmacc.vf	v14, fa5, v18
+40046956:      	flw	fa5, 0x24(s2)
+4004695a:      	add	a4, t3, a2
+4004695e:      	vfmacc.vf	v0, fa5, v22
+40046962:      	flw	fa5, 0x0(a4)
+40046966:      	vfslide1down.vf	v16, v22, fa5
+4004696a:      	flw	fa5, 0x4(a4)
+4004696e:      	addi	a3, t5, -0x88
+40046972:      	vfslide1down.vf	v18, v16, fa5
+40046976:      	vle32.v	v20, (a3)
+4004697a:      	flw	fa5, 0x4a4(s2)
+4004697e:      	vfmacc.vf	v2, fa5, v22
+40046982:      	flw	fa5, 0x24(s5)
+40046986:      	vfmacc.vf	v4, fa5, v22
+4004698a:      	flw	fa5, 0x4a4(s5)
+4004698e:      	vfmacc.vf	v6, fa5, v22
+40046992:      	flw	fa5, 0x24(s4)
+40046996:      	vfmacc.vf	v8, fa5, v22
+4004699a:      	flw	fa5, 0x4a4(s4)
+4004699e:      	vfmacc.vf	v10, fa5, v22
+400469a2:      	flw	fa5, -0x4a0(s3)
+400469a6:      	vfmacc.vf	v12, fa5, v22
+400469aa:      	flw	fa5, -0x20(s3)
+400469ae:      	vfmacc.vf	v14, fa5, v22
+400469b2:      	flw	fa5, 0x28(s2)
+400469b6:      	vfmacc.vf	v0, fa5, v16
+400469ba:      	flw	fa5, 0x4a8(s2)
+400469be:      	vfmacc.vf	v2, fa5, v16
+400469c2:      	flw	fa5, 0x28(s5)
+400469c6:      	vfmacc.vf	v4, fa5, v16
+400469ca:      	flw	fa5, 0x4a8(s5)
+400469ce:      	vfmacc.vf	v6, fa5, v16
+400469d2:      	flw	fa5, 0x28(s4)
+400469d6:      	vfmacc.vf	v8, fa5, v16
+400469da:      	flw	fa5, 0x4a8(s4)
+400469de:      	vfmacc.vf	v10, fa5, v16
+400469e2:      	flw	fa5, -0x49c(s3)
+400469e6:      	vfmacc.vf	v12, fa5, v16
+400469ea:      	flw	fa5, -0x1c(s3)
+400469ee:      	vfmacc.vf	v14, fa5, v16
+400469f2:      	flw	fa5, 0x2c(s2)
+400469f6:      	vfmacc.vf	v0, fa5, v18
+400469fa:      	flw	fa5, 0x4ac(s2)
+400469fe:      	vfmacc.vf	v2, fa5, v18
+40046a02:      	flw	fa5, 0x2c(s5)
+40046a06:      	vfmacc.vf	v4, fa5, v18
+40046a0a:      	flw	fa5, 0x4ac(s5)
+40046a0e:      	vfmacc.vf	v6, fa5, v18
+40046a12:      	flw	fa5, 0x2c(s4)
+40046a16:      	vfmacc.vf	v8, fa5, v18
+40046a1a:      	flw	fa5, 0x4ac(s4)
+40046a1e:      	vfmacc.vf	v10, fa5, v18
+40046a22:      	flw	fa5, -0x498(s3)
+40046a26:      	vfmacc.vf	v12, fa5, v18
+40046a2a:      	flw	fa5, -0x18(s3)
+40046a2e:      	vfmacc.vf	v14, fa5, v18
+40046a32:      	flw	fa5, 0x30(s2)
+40046a36:      	vfmacc.vf	v0, fa5, v20
+40046a3a:      	flw	fa5, 0x88(a4)
+40046a3e:      	vfslide1down.vf	v16, v20, fa5
+40046a42:      	flw	fa5, 0x8c(a4)
+40046a46:      	vfslide1down.vf	v18, v16, fa5
+40046a4a:      	vle32.v	v22, (t5)
+40046a4e:      	flw	fa5, 0x4b0(s2)
+40046a52:      	vfmacc.vf	v2, fa5, v20
+40046a56:      	flw	fa5, 0x30(s5)
+40046a5a:      	vfmacc.vf	v4, fa5, v20
+40046a5e:      	flw	fa5, 0x4b0(s5)
+40046a62:      	vfmacc.vf	v6, fa5, v20
+40046a66:      	flw	fa5, 0x30(s4)
+40046a6a:      	vfmacc.vf	v8, fa5, v20
+40046a6e:      	flw	fa5, 0x4b0(s4)
+40046a72:      	vfmacc.vf	v10, fa5, v20
+40046a76:      	flw	fa5, -0x494(s3)
+40046a7a:      	vfmacc.vf	v12, fa5, v20
+40046a7e:      	flw	fa5, -0x14(s3)
+40046a82:      	vfmacc.vf	v14, fa5, v20
+40046a86:      	flw	fa5, 0x34(s2)
+40046a8a:      	vfmacc.vf	v0, fa5, v16
+40046a8e:      	flw	fa5, 0x4b4(s2)
+40046a92:      	vfmacc.vf	v2, fa5, v16
+40046a96:      	flw	fa5, 0x34(s5)
+40046a9a:      	vfmacc.vf	v4, fa5, v16
+40046a9e:      	flw	fa5, 0x4b4(s5)
+40046aa2:      	vfmacc.vf	v6, fa5, v16
+40046aa6:      	flw	fa5, 0x34(s4)
+40046aaa:      	vfmacc.vf	v8, fa5, v16
+40046aae:      	flw	fa5, 0x4b4(s4)
+40046ab2:      	vfmacc.vf	v10, fa5, v16
+40046ab6:      	flw	fa5, -0x490(s3)
+40046aba:      	vfmacc.vf	v12, fa5, v16
+40046abe:      	flw	fa5, -0x10(s3)
+40046ac2:      	vfmacc.vf	v14, fa5, v16
+40046ac6:      	flw	fa5, 0x38(s2)
+40046aca:      	vfmacc.vf	v0, fa5, v18
+40046ace:      	flw	fa5, 0x4b8(s2)
+40046ad2:      	vfmacc.vf	v2, fa5, v18
+40046ad6:      	flw	fa5, 0x38(s5)
+40046ada:      	vfmacc.vf	v4, fa5, v18
+40046ade:      	flw	fa5, 0x4b8(s5)
+40046ae2:      	vfmacc.vf	v6, fa5, v18
+40046ae6:      	flw	fa5, 0x38(s4)
+40046aea:      	vfmacc.vf	v8, fa5, v18
+40046aee:      	flw	fa5, 0x4b8(s4)
+40046af2:      	vfmacc.vf	v10, fa5, v18
+40046af6:      	flw	fa5, -0x48c(s3)
+40046afa:      	vfmacc.vf	v12, fa5, v18
+40046afe:      	flw	fa5, -0xc(s3)
+40046b02:      	vfmacc.vf	v14, fa5, v18
+40046b06:      	flw	fa5, 0x3c(s2)
+40046b0a:      	vfmacc.vf	v0, fa5, v22
+40046b0e:      	flw	fa5, 0x110(a4)
+40046b12:      	vfslide1down.vf	v16, v22, fa5
+40046b16:      	flw	fa5, 0x114(a4)
+40046b1a:      	vfslide1down.vf	v18, v16, fa5
+40046b1e:      	flw	fa5, 0x4bc(s2)
+40046b22:      	vfmacc.vf	v2, fa5, v22
+40046b26:      	flw	fa5, 0x3c(s5)
+40046b2a:      	vfmacc.vf	v4, fa5, v22
+40046b2e:      	flw	fa5, 0x4bc(s5)
+40046b32:      	vfmacc.vf	v6, fa5, v22
+40046b36:      	flw	fa5, 0x3c(s4)
+40046b3a:      	vfmacc.vf	v8, fa5, v22
+40046b3e:      	flw	fa5, 0x4bc(s4)
+40046b42:      	vfmacc.vf	v10, fa5, v22
+40046b46:      	flw	fa5, -0x488(s3)
+40046b4a:      	vfmacc.vf	v12, fa5, v22
+40046b4e:      	flw	fa5, -0x8(s3)
+40046b52:      	vfmacc.vf	v14, fa5, v22
+40046b56:      	flw	fa5, 0x40(s2)
+40046b5a:      	vfmacc.vf	v0, fa5, v16
+40046b5e:      	flw	fa5, 0x4c0(s2)
+40046b62:      	vfmacc.vf	v2, fa5, v16
+40046b66:      	flw	fa5, 0x40(s5)
+40046b6a:      	vfmacc.vf	v4, fa5, v16
+40046b6e:      	flw	fa5, 0x4c0(s5)
+40046b72:      	vfmacc.vf	v6, fa5, v16
+40046b76:      	flw	fa5, 0x40(s4)
+40046b7a:      	vfmacc.vf	v8, fa5, v16
+40046b7e:      	flw	fa5, 0x4c0(s4)
+40046b82:      	vfmacc.vf	v10, fa5, v16
+40046b86:      	flw	fa5, -0x484(s3)
+40046b8a:      	vfmacc.vf	v12, fa5, v16
+40046b8e:      	flw	fa5, -0x4(s3)
+40046b92:      	vfmacc.vf	v14, fa5, v16
+40046b96:      	flw	fa5, 0x44(s2)
+40046b9a:      	vfmacc.vf	v0, fa5, v18
+40046b9e:      	flw	fa5, 0x4c4(s2)
+40046ba2:      	vfmacc.vf	v2, fa5, v18
+40046ba6:      	flw	fa5, 0x44(s5)
+40046baa:      	vfmacc.vf	v4, fa5, v18
+40046bae:      	flw	fa5, 0x4c4(s5)
+40046bb2:      	vfmacc.vf	v6, fa5, v18
+40046bb6:      	flw	fa5, 0x44(s4)
+40046bba:      	vfmacc.vf	v8, fa5, v18
+40046bbe:      	flw	fa5, 0x4c4(s4)
+40046bc2:      	vfmacc.vf	v10, fa5, v18
+40046bc6:      	flw	fa5, -0x480(s3)
+40046bca:      	addiw	a3, s6, 0x420
+40046bce:      	add	t3, t3, a3
+40046bd0:      	vfmacc.vf	v12, fa5, v18
+40046bd4:      	flw	fa5, 0x0(s3)
+40046bd8:      	addi	s5, s5, 0x48
+40046bdc:      	addi	s4, s4, 0x48
+40046be0:      	addi	s3, s3, 0x48
+40046be4:      	vfmacc.vf	v14, fa5, v18
+40046be8:      	addi	s2, s2, 0x48
+40046bec:      	bne	t3, a0, 0x400466be <dse_g_m2_k8_p1_c2_sl+0x12a>
+40046bf0:      	slli	t3, a1, 0xc
+40046bf4:      	slli	a3, t0, 0x7
+40046bf8:      	add	t4, a3, a6
+40046bfc:      	add	t5, a3, a6
+40046c00:      	add	s2, a3, a6
+40046c04:      	add	s3, a3, a6
+40046c08:      	add	s4, a3, a6
+40046c0c:      	add	s5, a3, a6
+40046c10:      	add	a4, a3, a6
+40046c14:      	add	a6, a6, a3
+40046c16:      	auipc	a5, 0x7a
+40046c1a:      	addi	s7, a5, 0x4a
+40046c1e:      	add	t3, t3, s7
+40046c20:      	add	t3, t3, t4
+40046c22:      	ld	a5, 0x30(sp)
+40046c24:      	add	a5, a5, s7
+40046c26:      	add	t5, t5, a5
+40046c28:      	ld	s0, 0x28(sp)
+40046c2a:      	add	s0, s0, s7
+40046c2c:      	add	s0, s0, s2
+40046c2e:      	add	s1, s7, s8
+40046c32:      	add	s1, s1, s3
+40046c34:      	mv	a5, a1
+40046c36:      	add	a1, s7, s9
+40046c3a:      	add	a1, a1, s4
+40046c3c:      	add	a2, s7, s11
+40046c40:      	add	a2, a2, s5
+40046c42:      	add	a3, s7, ra
+40046c46:      	add	a3, a3, a4
+40046c48:      	add	s7, s7, t2
+40046c4a:      	add	a6, a6, s7
+40046c4c:      	vse32.v	v0, (t3)
+40046c50:      	vse32.v	v2, (t5)
+40046c54:      	vse32.v	v4, (s0)
+40046c58:      	vse32.v	v6, (s1)
+40046c5c:      	vse32.v	v8, (a1)
+40046c60:      	mv	a1, a5
+40046c62:      	vse32.v	v10, (a2)
+40046c66:      	vse32.v	v12, (a3)
+40046c6a:      	vse32.v	v14, (a6)
+40046c6e:      	li	s0, 0x20
+40046c72:      	blt	a7, s0, 0x40046656 <dse_g_m2_k8_p1_c2_sl+0xc2>
+40046c76:      	addi	s10, s10, 0x88
+40046c7a:      	ld	a0, 0x20(sp)
+40046c7c:      	mv	t0, a0
+40046c7e:      	bne	a0, s0, 0x4004663e <dse_g_m2_k8_p1_c2_sl+0xaa>
+40046c82:      	ld	a4, 0x8(sp)
+40046c84:      	addi	a0, a4, 0x8
+40046c88:      	addi	a1, a1, 0x8
+40046c8a:      	li	a2, 0x9
+40046c8c:      	slli	a2, a2, 0xa
+40046c8e:      	ld	a3, 0x48(sp)
+40046c90:      	add	a3, a3, a2
+40046c92:      	sd	a3, 0x48(sp)
+40046c94:      	ld	a3, 0x40(sp)
+40046c96:      	add	a3, a3, a2
+40046c98:      	sd	a3, 0x40(sp)
+40046c9a:      	ld	a3, 0x38(sp)
+40046c9c:      	add	a3, a3, a2
+40046c9e:      	sd	a3, 0x38(sp)
+40046ca0:      	ld	a3, 0x50(sp)
+40046ca2:      	add	a3, a3, a2
+40046ca4:      	sd	a3, 0x50(sp)
+40046ca6:      	li	a2, 0x18
+40046ca8:      	bgeu	a2, a4, 0x40046602 <dse_g_m2_k8_p1_c2_sl+0x6e>
+40046cac:      	ld	ra, 0xb8(sp)
+40046cae:      	ld	s0, 0xb0(sp)
+40046cb0:      	ld	s1, 0xa8(sp)
+40046cb2:      	ld	s2, 0xa0(sp)
+40046cb4:      	ld	s3, 0x98(sp)
+40046cb6:      	ld	s4, 0x90(sp)
+40046cb8:      	ld	s5, 0x88(sp)
+40046cba:      	ld	s6, 0x80(sp)
+40046cbc:      	ld	s7, 0x78(sp)
+40046cbe:      	ld	s8, 0x70(sp)
+40046cc0:      	ld	s9, 0x68(sp)
+40046cc2:      	ld	s10, 0x60(sp)
+40046cc4:      	ld	s11, 0x58(sp)
+40046cc6:      	addi	sp, sp, 0xc0
+40046cc8:      	ret

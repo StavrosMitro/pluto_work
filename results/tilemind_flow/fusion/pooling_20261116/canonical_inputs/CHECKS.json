@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "layout": "NCHW",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/NCHW/pluto_fusion_20261116/canonical/input.c",
+      "source_sha256": "ed2378e0942eb8f48f237da42d82b552e900eb06b4c9b79e14f379ec09a839c0",
+      "status": "PASS",
+      "datasets": 3,
+      "bounds_sanitizer": true,
+      "comparison": "bitwise all O/R/Xnorm/Y/BN statistics; pooled values and exact argmax including ties",
+      "exit_code": 0,
+      "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-fsanitize=bounds",
+        "-fno-sanitize-recover=bounds",
+        "-Wno-unknown-pragmas",
+        "results/fusion/pooling_20261116/canonical_inputs/NCHW_input/check.c",
+        "-lm",
+        "-o",
+        "results/fusion/pooling_20261116/canonical_inputs/NCHW_input/check"
+      ]
+    },
+    {
+      "layout": "FLAT",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/FLAT/pluto_fusion_20261116/canonical/input.c",
+      "source_sha256": "5732a0bbd4e03422653759f6419fdbcdab817cbe92bf611fed2b5c560f94aa01",
+      "status": "PASS",
+      "datasets": 3,
+      "bounds_sanitizer": true,
+      "comparison": "bitwise all O/R/Xnorm/Y/BN statistics; pooled values and exact argmax including ties",
+      "exit_code": 0,
+      "result": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-fsanitize=bounds",
+        "-fno-sanitize-recover=bounds",
+        "-Wno-unknown-pragmas",
+        "results/fusion/pooling_20261116/canonical_inputs/FLAT_input/check.c",
+        "-lm",
+        "-o",
+        "results/fusion/pooling_20261116/canonical_inputs/FLAT_input/check"
+      ]
+    },
+    {
+      "layout": "NHWC",
+      "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/NHWC/pluto_fusion_20261116/canonical/input.c",
+      "source_sha256": "1934bb6cc4bb4643ddb0e4b26dbed896f73248301eb26cff0afffa3ea530773d",
+      "status": "PASS",
+      "datasets": 3,
+      "bounds_sanitizer": true,
+      "comparison": "bitwise all O/R/Xnorm/Y/BN statistics; pooled values and exact argmax including ties",
+      "exit_code": 0,
+      "result": "FUSION_CHECK data=0 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=0 outputs=524288 bad=0\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=524288 bad=0 positive=290969 negative=232356 zero=963\nBN_CHECK data=1 outputs=524288 bad=0\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=524288 bad=0 positive=172032 negative=180224 zero=172032\nBN_CHECK data=2 outputs=524288 bad=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-fno-tree-vectorize",
+        "-fno-unroll-loops",
+        "-fsanitize=bounds",
+        "-fno-sanitize-recover=bounds",
+        "-Wno-unknown-pragmas",
+        "results/fusion/pooling_20261116/canonical_inputs/NHWC_input/check.c",
+        "-lm",
+        "-o",
+        "results/fusion/pooling_20261116/canonical_inputs/NHWC_input/check"
+      ]
+    }
+  ],
+  "total": 3,
+  "passed": 3,
+  "fpga_executed": false,
+  "rvv_generated": false
+}

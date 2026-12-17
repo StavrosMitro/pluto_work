@@ -1,0 +1,1225 @@
+{
+  "complete": true,
+  "samples": 6,
+  "spike_checks": 6,
+  "results": [
+    {
+      "complete": true,
+      "key": {
+        "source": "17c2f0d8fa88a55f99f6ddc147b9f8e9dea953e553aa83f3acfd9fdacd44c1ff",
+        "defs": [
+          "-DN=16",
+          "-DC=32",
+          "-DK=32",
+          "-DP=32",
+          "-DQ=32",
+          "-DLAYOUT=1"
+        ],
+        "vlens": [
+          256
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "nhwc_conv1_2_n16",
+        "name": "k3c1r3s3_n2_m1_db",
+        "layout": "nhwc",
+        "layer": "conv1_2",
+        "shape": {
+          "N": 16,
+          "C": 32,
+          "K": 32,
+          "P": 32,
+          "Q": 32
+        },
+        "factors": {
+          "k": 3,
+          "c": 1,
+          "r": 3,
+          "s": 3
+        },
+        "reduction_unroll_n": 2,
+        "lmul": 1,
+        "output_accumulators": 27,
+        "registers": 29,
+        "input_buffers": 2,
+        "G_vectors": 0,
+        "forward_pipeline": false,
+        "main_coverage": 0.9375,
+        "eligible_tags": [
+          "L2_V1024",
+          "L2_V256",
+          "L2_V4096",
+          "L4_V2048",
+          "L4_V512",
+          "L4_V8192"
+        ],
+        "high_occupancy": true,
+        "coverage_at_least_75_percent": true,
+        "source": "dweights/batch_only/output_stationary/nhwc_conv1_2_n16/out.c",
+        "source_sha256": "b8c893890f2f78289c96752a79873f78700ac5e73735d466ca178b87d900d757",
+        "directory": "dweights/rvv_unrolled/nhwc_conv1_2_n16/k3c1r3s3_n2_m1_db",
+        "key": "03362076997798cfec5e5e71f7e0327350f6133b885797b579b69e2f8900eec8",
+        "lowering": {
+          "layout": "nhwc",
+          "lmul": 1,
+          "unroll_s": 3,
+          "factors": {
+            "k": 3,
+            "c": 1,
+            "r": 3,
+            "s": 3
+          },
+          "reduction_unroll_n": 2,
+          "mode": "db",
+          "vector_axis": "c",
+          "horizontal_reduction": false,
+          "registers_reserved": 29,
+          "regions": [
+            {
+              "accumulators": 27,
+              "G_vectors": 0,
+              "input_buffers": 2,
+              "registers_reserved": 29,
+              "forward_pipeline": false
+            },
+            {
+              "accumulators": 9,
+              "G_vectors": 0,
+              "input_buffers": 2,
+              "registers_reserved": 11,
+              "forward_pipeline": false
+            }
+          ],
+          "metrics": {
+            "O_loads": 36,
+            "I_loads": 54,
+            "fmas": 108,
+            "early_loads": 48,
+            "O_stores": 36
+          },
+          "batch_tile": 7,
+          "source_sha256": "b8c893890f2f78289c96752a79873f78700ac5e73735d466ca178b87d900d757",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "No horizontal reduction"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ],
+          "instruction_count": 1244,
+          "slide_instructions": 0
+        },
+        "scalar_stack_sites": 380,
+        "artifacts": {
+          "host.c": "2c0394bda70f63ff7653587b7b7c8f4e52092ab2b7adc9a44d85814366b3d132",
+          "disassembly.txt": "2392e5487747603221ba0909cb4641b0f72d28f6e07cbfbf13cdaa98974d329d",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "17c2f0d8fa88a55f99f6ddc147b9f8e9dea953e553aa83f3acfd9fdacd44c1ff",
+          "host.check": "2da100fae42f4135cf5b0fd25a6ddfa2ce99cdce991f6cc52442439e5ac31132",
+          "host.log": "991481a27f0e237262b0c42256c1a5eae400d206ff6672a49a95c7af6b79899b",
+          "scalar_unrolled.c": "3657dd31c63d935375cb2b7dc93d54b5fce9b2b765891d52f7d4e6e18bf8ba6e",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "9e404c4adccaf423cdc641f60b184735e4846ca36dc03ac4bc7d987dc5f479f4"
+        },
+        "reuse_reason": "Identical RVV, scalar and host bodies; provenance-only edit",
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 38208904,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "448b7e3a0351bc68f25564aeabd09b2c048b16e336e20c00e946470d0b974518",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "0fe63f10cf7e35d62336bcbdb6fec760c17cb583c053c23a611f1aebce649ce0",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "d76a3cba2e0885f1ace156121323981ddef2ad252003db7c1851efbcac15ef5d",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "7df17a5195c6d090d074d0c6c9cfa7f9762152347e06c328f9a9ef15a6258bda",
+        "sample.elf": "424f659c72401719e00c24e2fdbaa9725f75ab46262b31f6be7cc43d1909dae7",
+        "rvv.o": "de30a577703b91fb12016460b424752672bf6d621c0fd499d9364a6ca5fd14d7",
+        "gold.o": "cb14c227fe43e9c878818d5b6f615b4308d26a4fbbb598a803afaf2fa7ba4f29",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "7c9e45e07f308d0dd1eb7ea0367d4061bafd3656acb785f766dbc17a8588cd19"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "669a93890f3ce561a92a35975bfe4d892669c9e6a1704e71fe40360424f72be2",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "8a6dbd952543ffc2c1878776db65a64653334e90d299e5f4cee4acc00b946d37",
+        "defs": [
+          "-DN=16",
+          "-DC=64",
+          "-DK=64",
+          "-DP=16",
+          "-DQ=16",
+          "-DLAYOUT=1"
+        ],
+        "vlens": [
+          256
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "nhwc_conv2_2_n16",
+        "name": "k3c1r1s1_n2_m8_ld",
+        "layout": "nhwc",
+        "layer": "conv2_2",
+        "shape": {
+          "N": 16,
+          "C": 64,
+          "K": 64,
+          "P": 16,
+          "Q": 16
+        },
+        "factors": {
+          "k": 3,
+          "c": 1,
+          "r": 1,
+          "s": 1
+        },
+        "reduction_unroll_n": 2,
+        "lmul": 8,
+        "output_accumulators": 3,
+        "registers": 32,
+        "input_buffers": 1,
+        "G_vectors": 0,
+        "forward_pipeline": false,
+        "main_coverage": 0.984375,
+        "eligible_tags": [
+          "L2_V256"
+        ],
+        "high_occupancy": true,
+        "coverage_at_least_75_percent": true,
+        "source": "dweights/batch_only/output_stationary/nhwc_conv2_2_n16/out.c",
+        "source_sha256": "a12ae43f64e341893ca0665d962b622524da119f0f0a0201f2b4a41c9224abc3",
+        "directory": "dweights/rvv_unrolled/nhwc_conv2_2_n16/k3c1r1s1_n2_m8_ld",
+        "key": "1ae7495eedbfc3f06b086af4ec77ed228926e934832227374d764210552fc16f",
+        "lowering": {
+          "layout": "nhwc",
+          "lmul": 8,
+          "unroll_s": 1,
+          "factors": {
+            "k": 3,
+            "c": 1,
+            "r": 1,
+            "s": 1
+          },
+          "reduction_unroll_n": 2,
+          "mode": "ld",
+          "vector_axis": "c",
+          "horizontal_reduction": false,
+          "registers_reserved": 32,
+          "regions": [
+            {
+              "accumulators": 3,
+              "G_vectors": 0,
+              "input_buffers": 1,
+              "registers_reserved": 32,
+              "forward_pipeline": false
+            },
+            {
+              "accumulators": 1,
+              "G_vectors": 0,
+              "input_buffers": 1,
+              "registers_reserved": 16,
+              "forward_pipeline": false
+            }
+          ],
+          "metrics": {
+            "O_loads": 4,
+            "I_loads": 6,
+            "fmas": 12,
+            "O_stores": 4
+          },
+          "batch_tile": 13,
+          "source_sha256": "a12ae43f64e341893ca0665d962b622524da119f0f0a0201f2b4a41c9224abc3",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "No horizontal reduction"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "instruction_count": 1564,
+          "slide_instructions": 0
+        },
+        "scalar_stack_sites": 296,
+        "artifacts": {
+          "host.c": "361bc7bf091858496825d10a952ca27f16d7a14d8d603aa5aa20469d68d35d5c",
+          "disassembly.txt": "00488aaf687f80d2dd1188249975a7858af77edacc55b95ec21266a08c16ec1d",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "8a6dbd952543ffc2c1878776db65a64653334e90d299e5f4cee4acc00b946d37",
+          "host.check": "5c939dcf37218282a18012d0ab61ce07144c899c889a61be428d4e8742dae4f2",
+          "host.log": "5eb33bd7af6535c9d3c065efb2b0841aa66f5665c8649d193c6d17e4629e0139",
+          "scalar_unrolled.c": "3423bc039c9f55c788fd092a7dda34c8cd2cd914897b23ba2e3c59c520789301",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "cd1698c4b51878c14bd80c50b3da46b140313cf67c5b6f5188688a58c6024baf"
+        },
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 6651144,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "dd50022277b698a72d4750b0f2a9ebd5bbd3c9de023a0a553e3331e677ce9e82",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "ed55c00e50c56ffedef47e207025a8e811c191a84c8b3b7354472b5adfa2d491",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "918096c913458e3c481d81d740e883fdd3fe750d26446d8e83a9bcb884e1007a",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "ad949383599e1a261c725ccd234ce8c1c7e6d9a2b0a1dde74a4b4cccd6d5a455",
+        "sample.elf": "d8bfba7a333f1d09e145ea8d36b86cc82a76c90ed3ae80b604b416a27978321c",
+        "rvv.o": "0d20055fd4862ce334d369fee3a622dce8170047a6a1e3d97cdf84157094e074",
+        "gold.o": "228a97693bf3220225e11d808fe2e6075b89808c40bd35fcf9a8e2679e467a91",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "e8d6d9cfce724f313de6021d7227f9b3f3b5cba4f485b367d5962cdb76228d7e"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "5f48f53e1317e2e8c62d8a4d0240e9f21eb113f583d09265938a5206fb9532d4",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "39102fe825878fd254849f1c24eeb7cb323e35c721237df19e094d59bf7fe093",
+        "defs": [
+          "-DN=16",
+          "-DC=32",
+          "-DK=32",
+          "-DP=32",
+          "-DQ=32",
+          "-DLAYOUT=0"
+        ],
+        "vlens": [
+          256
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "nchw_conv1_2_n16",
+        "name": "k2c1r3s3_n2_m1_sl",
+        "layout": "nchw",
+        "layer": "conv1_2",
+        "shape": {
+          "N": 16,
+          "C": 32,
+          "K": 32,
+          "P": 32,
+          "Q": 32
+        },
+        "factors": {
+          "k": 2,
+          "c": 1,
+          "r": 3,
+          "s": 3
+        },
+        "reduction_unroll_n": 2,
+        "lmul": 1,
+        "output_accumulators": 18,
+        "registers": 24,
+        "input_buffers": 4,
+        "G_vectors": 2,
+        "forward_pipeline": true,
+        "main_coverage": 1.0,
+        "eligible_tags": [
+          "L2_V1024",
+          "L2_V256",
+          "L2_V4096",
+          "L4_V2048",
+          "L4_V512",
+          "L4_V8192"
+        ],
+        "high_occupancy": false,
+        "coverage_at_least_75_percent": true,
+        "source": "dweights/batch_only/reduction/nchw_conv1_2_n16/out.c",
+        "source_sha256": "6609ccb31bdc7270d710234d14d367e2d784c49e937c36090d7edb2f8764757a",
+        "directory": "dweights/rvv_unrolled/nchw_conv1_2_n16/k2c1r3s3_n2_m1_sl",
+        "key": "b0923db8c4cc4f5ae163612c11157623d30abd6220cdcb97f7e12ed8d50bf387",
+        "lowering": {
+          "layout": "nchw",
+          "lmul": 1,
+          "unroll_s": 3,
+          "factors": {
+            "k": 2,
+            "c": 1,
+            "r": 3,
+            "s": 3
+          },
+          "reduction_unroll_n": 2,
+          "mode": "sl",
+          "vector_axis": "w",
+          "horizontal_reduction": true,
+          "registers_reserved": 24,
+          "regions": [
+            {
+              "accumulators": 18,
+              "G_vectors": 2,
+              "input_buffers": 4,
+              "registers_reserved": 24,
+              "forward_pipeline": true
+            }
+          ],
+          "metrics": {
+            "G_loads": 6,
+            "I_loads": 9,
+            "fmas": 54,
+            "slides": 18,
+            "early_loads": 6,
+            "reductions": 18
+          },
+          "batch_tile": 7,
+          "source_sha256": "6609ccb31bdc7270d710234d14d367e2d784c49e937c36090d7edb2f8764757a",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "Dead I operand reused once per output region; result in dead G operand"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "instruction_count": 478,
+          "slide_instructions": 18
+        },
+        "scalar_stack_sites": 49,
+        "artifacts": {
+          "host.c": "3ab7d6100efdddef189b5b471709104dc1a3327f88f0dbd5c5abac8824c78c24",
+          "disassembly.txt": "839c79ddd8dfeeee6735c0b57df8f4dc0d16c54975496e45ffd04463e64b8076",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "39102fe825878fd254849f1c24eeb7cb323e35c721237df19e094d59bf7fe093",
+          "host.check": "65fa1cc027dbb5e70e997400c265b10c71468553cfc8e57b4308279c6d9103d4",
+          "host.log": "991481a27f0e237262b0c42256c1a5eae400d206ff6672a49a95c7af6b79899b",
+          "scalar_unrolled.c": "3affeef7d361dff4fc4c841c8ba63c27dac1b46775522c1315bd09e8976d11bd",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "a75be0b51e0fe00559e96a70b58abdd6eda79f412915b623dc0c5b128273d36d"
+        },
+        "reuse_reason": "Identical RVV, scalar and host bodies; provenance-only edit",
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 256,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 74548890,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "7b4dc97360389eb531c06c18e26a7693a707edf6e6fa74d108b95e32a94fd30d",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "0fe63f10cf7e35d62336bcbdb6fec760c17cb583c053c23a611f1aebce649ce0",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v256.log": "7b564710c670e4f4dea4fe25aa4d1fba262186577ab7035c832c90f98312f491",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "40b692c29cb8b7479b97098fb04c5309d3c99b9ce7266bc485e91975403e6746",
+        "sample.elf": "030204960532e92189a3189df2fca2e0e89ed35eaf4ddd6e7b8b2ce8ad721929",
+        "rvv.o": "cbb4f7c64021cfb361de56e009bb62d3056acb183723baf2dfec97d0c5269aa8",
+        "gold.o": "328216175e511644cc62f3b71cb4fb93a8cede194b8c9eff2112e4cca8d4b0f9",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "e16ca0c73b01983675062dd8221964e63b6d982bc035747e90a03b02f36e35e0"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "6648cbfd703fee4ba58e0f82ef91a7f03e30abf0dff7285e86fc8e17016ddf21",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "1747eea3ebea600655ae641171c1f9ebdebc33940ec85cb730f0b02364eea202",
+        "defs": [
+          "-DN=16",
+          "-DC=64",
+          "-DK=64",
+          "-DP=16",
+          "-DQ=16",
+          "-DLAYOUT=2"
+        ],
+        "vlens": [
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "flat_conv2_2_n16",
+        "name": "k1c3r1s3_n1_m2_sl",
+        "layout": "flat",
+        "layer": "conv2_2",
+        "shape": {
+          "N": 16,
+          "C": 64,
+          "K": 64,
+          "P": 16,
+          "Q": 16
+        },
+        "factors": {
+          "k": 1,
+          "c": 3,
+          "r": 1,
+          "s": 3
+        },
+        "reduction_unroll_n": 1,
+        "lmul": 2,
+        "output_accumulators": 9,
+        "registers": 28,
+        "input_buffers": 4,
+        "G_vectors": 1,
+        "forward_pipeline": true,
+        "main_coverage": 0.984375,
+        "eligible_tags": [
+          "L2_V1024",
+          "L2_V256",
+          "L2_V4096",
+          "L4_V2048",
+          "L4_V512",
+          "L4_V8192"
+        ],
+        "high_occupancy": true,
+        "coverage_at_least_75_percent": true,
+        "source": "dweights/batch_only/reduction/flat_conv2_2_n16/out.c",
+        "source_sha256": "fea99a5d69724422c16731392219336879a25738628874d17708b4c1adc786e6",
+        "directory": "dweights/rvv_unrolled/flat_conv2_2_n16/k1c3r1s3_n1_m2_sl",
+        "key": "926339022c81b7834afa8c33556721422ece1b0230cb89e0af10dce16458b890",
+        "lowering": {
+          "layout": "flat",
+          "lmul": 2,
+          "unroll_s": 3,
+          "factors": {
+            "k": 1,
+            "c": 3,
+            "r": 1,
+            "s": 3
+          },
+          "reduction_unroll_n": 1,
+          "mode": "sl",
+          "vector_axis": "t",
+          "horizontal_reduction": true,
+          "registers_reserved": 28,
+          "regions": [
+            {
+              "accumulators": 9,
+              "G_vectors": 1,
+              "input_buffers": 4,
+              "registers_reserved": 28,
+              "forward_pipeline": true
+            },
+            {
+              "accumulators": 3,
+              "G_vectors": 1,
+              "input_buffers": 1,
+              "registers_reserved": 10,
+              "forward_pipeline": false
+            }
+          ],
+          "metrics": {
+            "G_loads": 2,
+            "I_loads": 4,
+            "fmas": 12,
+            "slides": 8,
+            "early_loads": 2,
+            "reductions": 12
+          },
+          "batch_tile": 12,
+          "source_sha256": "fea99a5d69724422c16731392219336879a25738628874d17708b4c1adc786e6",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "Dead I operand reused once per output region; result in dead G operand"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27
+          ],
+          "instruction_count": 469,
+          "slide_instructions": 12
+        },
+        "scalar_stack_sites": 56,
+        "artifacts": {
+          "host.c": "1d19a9f99c71979639a22df73b02a584f9de3521a67b4c79e4f169758222bd13",
+          "disassembly.txt": "3444c493994f0894281f3a0060ba66d7c3aa04408569502ad1da7f446a3042a9",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "1747eea3ebea600655ae641171c1f9ebdebc33940ec85cb730f0b02364eea202",
+          "host.check": "0cfdc6f685ed77b943754c101c26fdc88d8e66f462380b7fc06830525c924e3d",
+          "host.log": "84d4ef5c98a99177716a835dc604e333e346899b945758322eaf64ef31cdb3a4",
+          "scalar_unrolled.c": "9c19b98fbc3328efdfddcf7d72ad8c48aa407c8be120a94656fdfa6c9bb63949",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "901c807984acadcae645fe0a67895b58a26ec74a79ea333950be30a89331f016"
+        },
+        "reuse_reason": "Identical RVV, scalar and host bodies; provenance-only edit",
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 9513449,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "b752758dfebf22ad6479ffc6308f939dcdef11efdc41dc7692293bbcee725f7b",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "ed55c00e50c56ffedef47e207025a8e811c191a84c8b3b7354472b5adfa2d491",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "03ed9622c430af90c2dfb245c812326e5b0e0105644921cfe4f081ede32f896a",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "a3ab2cf5fda1ccd8f473133497c82989027511371fea5c61df4cd2baf1e0d94b",
+        "sample.elf": "2367c55ba44627768886ae2dbbf7122215096353d0048002cb4f9ee5c0de3455",
+        "rvv.o": "74b0d89a244226d31622c1a37b5c2a9ff93949e819eb9268a46a61cd035836cc",
+        "gold.o": "0986bdf4e1c4cff12227ddc5f78c184b59b106d9026684a5298323cc313a2336",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "b95ff58c0e494046d56de8d5939d9192da8fa218a11414860e4b42400258ba16"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "1b304e3350a18be6f833d09f9596a59277806ce6fbd4a0744b985e55dce4b032",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "805ef8426dd5841a4fdd0158df1eba8537a165ddb3267742942a3d238a8581f3",
+        "defs": [
+          "-DN=16",
+          "-DC=32",
+          "-DK=32",
+          "-DP=32",
+          "-DQ=32",
+          "-DLAYOUT=0"
+        ],
+        "vlens": [
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "nchw_conv1_2_n16",
+        "name": "k1c2r1s3_n1_m4_sl",
+        "layout": "nchw",
+        "layer": "conv1_2",
+        "shape": {
+          "N": 16,
+          "C": 32,
+          "K": 32,
+          "P": 32,
+          "Q": 32
+        },
+        "factors": {
+          "k": 1,
+          "c": 2,
+          "r": 1,
+          "s": 3
+        },
+        "reduction_unroll_n": 1,
+        "lmul": 4,
+        "output_accumulators": 6,
+        "registers": 32,
+        "input_buffers": 1,
+        "G_vectors": 1,
+        "forward_pipeline": false,
+        "main_coverage": 1.0,
+        "eligible_tags": [
+          "L2_V256"
+        ],
+        "high_occupancy": true,
+        "coverage_at_least_75_percent": true,
+        "source": "dweights/batch_only/reduction/nchw_conv1_2_n16/out.c",
+        "source_sha256": "6609ccb31bdc7270d710234d14d367e2d784c49e937c36090d7edb2f8764757a",
+        "directory": "dweights/rvv_unrolled/nchw_conv1_2_n16/k1c2r1s3_n1_m4_sl",
+        "key": "2aa9360c0c7521901b3ed139a15f0254ccbac12be2696fe471743901c3dcc6c3",
+        "lowering": {
+          "layout": "nchw",
+          "lmul": 4,
+          "unroll_s": 3,
+          "factors": {
+            "k": 1,
+            "c": 2,
+            "r": 1,
+            "s": 3
+          },
+          "reduction_unroll_n": 1,
+          "mode": "sl",
+          "vector_axis": "w",
+          "horizontal_reduction": true,
+          "registers_reserved": 32,
+          "regions": [
+            {
+              "accumulators": 6,
+              "G_vectors": 1,
+              "input_buffers": 1,
+              "registers_reserved": 32,
+              "forward_pipeline": false
+            }
+          ],
+          "metrics": {
+            "G_loads": 1,
+            "I_loads": 2,
+            "fmas": 6,
+            "slides": 4,
+            "reductions": 6
+          },
+          "batch_tile": 7,
+          "source_sha256": "6609ccb31bdc7270d710234d14d367e2d784c49e937c36090d7edb2f8764757a",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "Dead I operand reused once per output region; result in dead G operand"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "instruction_count": 509,
+          "slide_instructions": 12
+        },
+        "scalar_stack_sites": 40,
+        "artifacts": {
+          "host.c": "7b5c718e05b39e4b8123c7863e06057d753b7311f104a4ea487a1cecdca09dbb",
+          "disassembly.txt": "477a0d625cb756a290bf0376ab1fb5d14dec07f58e19d940a3efb7dc3f2e5734",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "805ef8426dd5841a4fdd0158df1eba8537a165ddb3267742942a3d238a8581f3",
+          "host.check": "8b9b9d9fb4aa258b95e3569782aed3676d089f3fa744b91dc0ee27adb14425ad",
+          "host.log": "991481a27f0e237262b0c42256c1a5eae400d206ff6672a49a95c7af6b79899b",
+          "scalar_unrolled.c": "b6d57ec0be8971ba417f1e66a06fe27bdc4669ebb2c72e9e366df01fd11061db",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "e6532a62d7b01354dbd22d689b3dad42ed2fadd36453d75e95cf1615ae7a0b26"
+        },
+        "reuse_reason": "Identical RVV, scalar and host bodies; provenance-only edit",
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 9216,
+          "instret": 42531748,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "3504d87fb4abfec4c15cdeeb07be29fabf13b7e9e8890f8f70370f8180685dcf",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "0fe63f10cf7e35d62336bcbdb6fec760c17cb583c053c23a611f1aebce649ce0",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "e7f66fde9ed33291c7f00c5bdb7052cb4d9f560f8e4b47c790f5c7fd5c7c3026",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "f5cc2771e6168e7911073c5b4a0019a50e98561e76032f9ac610c7f92c56b03e",
+        "sample.elf": "14a1d611ba92816f49c6704971b5d310c5d8ee2f60d89ec6035f79684a3dbd27",
+        "rvv.o": "4071735cf1437a8765e4a8287300651245fcb08d82a540881a6ce9ded8d9d52f",
+        "gold.o": "1b0fdfaf5288411929361f7d54d2c20efd97d10f4a31b87f20c2301de10605d0",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "6d7fd0bc285d9dc86fc1a2a08e7385005340c1691b7063ef6761ffd10a8e3b54"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "f343bdac5eb9afaff5791fc68b296141f2bb458fc0bac0ffec1bc632c7c7839b",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    },
+    {
+      "complete": true,
+      "key": {
+        "source": "5fb724e01f9b583576736830fe2d2bce29737a3bd79c285629b5a4a27880c67c",
+        "defs": [
+          "-DN=32",
+          "-DC=64",
+          "-DK=64",
+          "-DP=16",
+          "-DQ=16",
+          "-DLAYOUT=2"
+        ],
+        "vlens": [
+          4096
+        ]
+      },
+      "suite": "direct",
+      "row": {
+        "group": "flat_conv2_2_n32",
+        "name": "k1c1r2s1_n2_m8_ld",
+        "layout": "flat",
+        "layer": "conv2_2",
+        "shape": {
+          "N": 32,
+          "C": 64,
+          "K": 64,
+          "P": 16,
+          "Q": 16
+        },
+        "factors": {
+          "k": 1,
+          "c": 1,
+          "r": 2,
+          "s": 1
+        },
+        "reduction_unroll_n": 2,
+        "lmul": 8,
+        "output_accumulators": 2,
+        "registers": 32,
+        "input_buffers": 1,
+        "G_vectors": 1,
+        "forward_pipeline": false,
+        "main_coverage": 0.6666666666666666,
+        "eligible_tags": [
+          "L2_V1024",
+          "L2_V256",
+          "L4_V2048",
+          "L4_V512"
+        ],
+        "high_occupancy": true,
+        "coverage_at_least_75_percent": false,
+        "source": "dweights/batch_only/reduction/flat_conv2_2_n32/out.c",
+        "source_sha256": "dc5e5239ea45e08b855ecd7c5372022715d1e3178d8d0c6e254bde43242258b3",
+        "directory": "dweights/rvv_unrolled/flat_conv2_2_n32/k1c1r2s1_n2_m8_ld",
+        "key": "9de6e756d75fd8dc3f42dc3b89b404034f1dbb1aea7d626eabdb064004085db2",
+        "lowering": {
+          "layout": "flat",
+          "lmul": 8,
+          "unroll_s": 1,
+          "factors": {
+            "k": 1,
+            "c": 1,
+            "r": 2,
+            "s": 1
+          },
+          "reduction_unroll_n": 2,
+          "mode": "ld",
+          "vector_axis": "t",
+          "horizontal_reduction": true,
+          "registers_reserved": 32,
+          "regions": [
+            {
+              "accumulators": 2,
+              "G_vectors": 1,
+              "input_buffers": 1,
+              "registers_reserved": 32,
+              "forward_pipeline": false
+            },
+            {
+              "accumulators": 1,
+              "G_vectors": 1,
+              "input_buffers": 1,
+              "registers_reserved": 24,
+              "forward_pipeline": false
+            }
+          ],
+          "metrics": {
+            "G_loads": 6,
+            "I_loads": 9,
+            "fmas": 9,
+            "reductions": 3
+          },
+          "batch_tile": 12,
+          "source_sha256": "dc5e5239ea45e08b855ecd7c5372022715d1e3178d8d0c6e254bde43242258b3",
+          "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+          "reduction_seed": "Dead I operand reused once per output region; result in dead G operand"
+        },
+        "sampled": true,
+        "host_check": "PASS",
+        "object_audit": "PASS",
+        "complete": true,
+        "fpga_run": false,
+        "audit": {
+          "passed": true,
+          "rejection_reasons": [],
+          "no_double": true,
+          "no_whole_vector_spills": true,
+          "no_fp_stack_accesses": true,
+          "fp_stack_access_count": 0,
+          "fp_stack_examples": [],
+          "physical_registers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "instruction_count": 571,
+          "slide_instructions": 0
+        },
+        "scalar_stack_sites": 28,
+        "artifacts": {
+          "host.c": "6c242a2a05b1b0dc279a9d09d095ed5b94ba53a4f307ce34913eca74264fcdf0",
+          "disassembly.txt": "cecc754de38448abfaef69427ddc7b852209b2170a2981cb0db203ae28484dd6",
+          "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.c": "5fb724e01f9b583576736830fe2d2bce29737a3bd79c285629b5a4a27880c67c",
+          "host.check": "04886339c673ffde4ddc7e64b8f43623e02795593a061c1c93ec2a6a37e761c8",
+          "host.log": "e22c8e0003d0c998ea9d2f292b1a382a81f734936834e67043bbb54d8afe337a",
+          "scalar_unrolled.c": "1b5d587dbbaf240c1c50eca92767e54e9702c68997c682df2ee1042034229959",
+          "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "rvv.o": "54de105e436a65b9c443c2a026d8afd13d73502a2d536f44418df7556cf9439c"
+        },
+        "reuse_reason": "Identical RVV, scalar and host bodies; provenance-only edit",
+        "formatting_reuse": {
+          "proof": "dweights/forward_format_review/summary.json",
+          "reason": "Semantic iterator names, compact asm and declarations; normalized expressions/templates unchanged; sampled compiled payloads identical"
+        }
+      },
+      "checks": [
+        {
+          "vlen": 4096,
+          "result": "PASS",
+          "checked": 36864,
+          "instret": 17773633,
+          "phases": null
+        }
+      ],
+      "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+      "fpga_run": false,
+      "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+      "artifacts": {
+        "native.check": "24da11ad8b21e53a356ec99fca763e4b91b7c48e08328b6b10fd66ff3ebfb570",
+        "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+        "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+        "gold.bin": "41a06626802549897ac731fcdf126f1d6b5b86843c97c435f8910f7ed6abe444",
+        "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "spike_v4096.log": "da0169f9afbf6c4d698df15f710fa474b6f4bbf6df30f9f5e9093e5aa608a362",
+        "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "main.o": "61dda8c83c8be3827b5e529eb30a0102f9e275bc85b4ec3fd63e29e7fe864ba0",
+        "sample.elf": "957fce07a5b090d4bb64e7f655eda6ea8c020f0f594ab63cae154f58d812d523",
+        "rvv.o": "8302b55b3369cdf8098a9ee3d93a36779a8a61120c22fd1e4e45d51a51455e46",
+        "gold.o": "76c894c992be3cf1b6214527639fa0d63b8ce409a7beb286d24ce87faf15d10d",
+        "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gold.S": "46ae635eefebba6961dece1a71bcb733db32331de36c1cc6e6cd0a10a95953e1"
+      },
+      "formatting_reuse": {
+        "before_source_sha256": "e6371e36a832f387bd37942525659640e69e6954504efc4d58809ea3f4e58ad2",
+        "proof": "dweights/forward_format_review/summary.json",
+        "reason": "Identical compiled allocated bytes and semantic relocations; existing numerical result reused"
+      }
+    }
+  ],
+  "helper_sha256": "d95948ffe37ff38601739ceba53f0145b8bf4ae8914bed229ddf3224ed130e08",
+  "checker_sha256": "a7d4d062fe795d4c8dcd8db31f8c7df61d9602e71ad4b68bbe735f7ace6d4404",
+  "compiler_sha256": "3bde98b7c9d5f36b70bce1064abf99058313f25d44376008a3471d2845c07784",
+  "flags": [
+    "-march=rv64imafc_zve64f_zfh_zvfh",
+    "-mabi=lp64",
+    "-mno-relax",
+    "-fuse-ld=lld",
+    "--sysroot=/home/stavros/ara/install/riscv-llvm/riscv64-unknown-elf",
+    "-resource-dir=/home/stavros/ara/install/riscv-llvm-fp16only-rt/resource-dir",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-mllvm",
+    "-scalable-vectorization=off",
+    "-mllvm",
+    "-riscv-v-vector-bits-min=0",
+    "-mno-implicit-float",
+    "-mcmodel=medany",
+    "-I/home/stavros/ara/apps/common",
+    "-O3",
+    "-g",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-common",
+    "-fno-builtin-printf",
+    "-Wno-unused-command-line-argument",
+    "-DSPIKE=1",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-std=gnu99",
+    "-DPRINTF_DISABLE_SUPPORT_FLOAT",
+    "-DPRINTF_DISABLE_SUPPORT_EXPONENTIAL"
+  ],
+  "fpga_run": false,
+  "im2col_gemm_tested": false,
+  "scope": "Sampled correctness; not a performance sweep"
+}

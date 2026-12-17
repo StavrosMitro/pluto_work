@@ -1,0 +1,84 @@
+{
+  "case": "conv1_1_flat_fwd",
+  "variants": [
+    {
+      "lmul": 1,
+      "vlen": 4096,
+      "factors": {
+        "n": 2,
+        "k": 2,
+        "v": 7
+      },
+      "tap_unroll": {
+        "r": 3,
+        "s": 3
+      },
+      "pipeline_unroll": {},
+      "strip_unroll": 7,
+      "mode": "sl",
+      "registers_reserved": 32,
+      "regions": 1,
+      "vector_kind": "output",
+      "simd_bounds": [
+        "0",
+        "1087"
+      ],
+      "invariant_configuration": false,
+      "metrics": {
+        "vector_setup_sites": 2,
+        "operand_load_sites": 54,
+        "output_load_sites": 0,
+        "output_store_sites": 36,
+        "early_load_sites": 315,
+        "slide_sites": 108,
+        "horizontal_reductions": 0
+      },
+      "partial_sums": "Bias/zero for first reduction tile; retain VRF within region, memory partials between tiles",
+      "case": "conv1_1_flat_fwd",
+      "scalar_source": "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/project/tss/tilemind/runs/vsetvli_hoist_review/conv1_1_flat_fwd/flow/scalar/tiles_32_8_3/out.c",
+      "scalar_sha256": "4209d35b929074a48cea32a4836b4102f6ef1f2d40093426ae52907d6a7f0bc8",
+      "rvv_sha256": "7a2a0e893257c32fb35247493aabc8205899ab954cf115af764389ce2f884187",
+      "host_sha256": "30cdf719662fea657d2ab44870074977270375ebcfbb59ce208298b725743ab5",
+      "directory": "/home/smitropoulos/pluto_work_runs/minivgg_register_blocks_v2_20261111/project/tss/tilemind/runs/vsetvli_hoist_review/conv1_1_flat_fwd/unrolls/v4096_m1_un2_uk2_ur3_us3_uvt7_sl",
+      "tiles": [
+        32,
+        8,
+        3
+      ],
+      "dimensions": {
+        "n": 32,
+        "k": 8,
+        "v": 9
+      },
+      "passes": {
+        "n": 16,
+        "k": 4,
+        "v": 2
+      },
+      "main_usage": {
+        "accumulator_groups": 28,
+        "operand_groups": 4,
+        "seed_groups": 0,
+        "input_groups": 4,
+        "gradient_groups": 0,
+        "forward_pipeline": false,
+        "registers": 32
+      },
+      "maximal": true,
+      "generator_sha256": "c96f3b11ec60d9bb62b9f75e2922e38b3a5a33b59c54248d248eab4e84884246",
+      "blocking_sha256": "b39d702cccce705b4b05913f2dac9d4d969117f185f172a1b357d8e5467796cd",
+      "rvv_compiled": true,
+      "spike_validated": true,
+      "board_run": false,
+      "native_validated": true,
+      "vlen_agnostic": false,
+      "compatible_vlens": [
+        4096
+      ],
+      "useful_lmul_vlens": [
+        4096
+      ]
+    }
+  ],
+  "count": 1
+}

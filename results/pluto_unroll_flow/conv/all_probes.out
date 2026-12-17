@@ -1,0 +1,350 @@
+===================== nchw FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, c, 1, oj, 1, oi, 1, r, 1, s, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, c/32, zT9, oj/32, zT11, oi/32, k, 1, c, 1, oj, 1, oi, 1, r, 1, s, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, c/32, zT9, oj/32, zT11, oi/32, k, 1, c, 1, oj, 1, oi, 1, r, 1, s, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, oj, 1, oi, 1, c, 1, r, 1, s, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, oj/32, zT9, oi/32, zT11, c/32, k, 1, oj, 1, oi, 1, c, 1, r, 1, s, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, oj/32, zT9, oi/32, zT11, c/32, k, 1, oj, 1, oi, 1, c, 1, r, 1, s, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, c, 1, r, 1, s, 1, oj, 1, oi, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, c/32, k, 1, c, 1, r, 1, s, 1, oj, 1, oi, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, c/32, k, 1, c, 1, r, 1, s, 1, oj, 1, oi, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, c, 1, oj, 1, oi, 1, r, 1, s, 1, k, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, c/32, zT7, oj/32, zT9, oi/32, c, 1, oj, 1, oi, 1, r, 1, s, 1, k, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, c/32, zT7, oj/32, zT9, oi/32, c, 1, oj, 1, oi, 1, r, 1, s, 1, k, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw_rsc FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, r, 1, s, 1, oj, 1, oi, 1, c, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, r/32, k, 1, r, 1, s, 1, oj, 1, oi, 1, c, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, r/32, k, 1, r, 1, s, 1, oj, 1, oi, 1, c, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw_rsc FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, oj, 1, oi, 1, r, 1, s, 1, c, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, oj/32, zT9, oi/32, zT11, r/32, k, 1, oj, 1, oi, 1, r, 1, s, 1, c, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, oj/32, zT9, oi/32, zT11, r/32, k, 1, oj, 1, oi, 1, r, 1, s, 1, c, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw_rsc FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, r, 1, s, 1, c, 1, oj, 1, oi, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT7, r/32, k, 1, r, 1, s, 1, c, 1, oj, 1, oi, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT7, r/32, k, 1, r, 1, s, 1, c, 1, oj, 1, oi, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchw_rsc FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, r, 1, s, 1, c, 1, oj, 1, oi, 1, k, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, r, 1, s, 1, c/32, zT7, oj/32, zT9, oi/32, zT11, k/32, c, 1, oj, 1, oi, 1, k, 0)
+[pluto_tile] Outermost tilable bands
+(t6, t7, t8, t9, t10, t11, t12, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, r, 1, s, 1, c/32, zT7, oj/32, zT9, oi/32, zT11, k/32, c, 1, oj, 1, oi, 1, k, 0)
+loop types (scalar, loop, scalar, loop, scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== flat FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, c, 1, t, 1, r, 1, s, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT6, c/32, zT8, t/32, k, 1, c, 1, t, 1, r, 1, s, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT6, c/32, zT8, t/32, k, 1, c, 1, t, 1, r, 1, s, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== flat FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, t, 1, c, 1, r, 1, s, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT6, t/32, zT8, c/32, k, 1, t, 1, c, 1, r, 1, s, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT6, t/32, zT8, c/32, k, 1, t, 1, c, 1, r, 1, s, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== flat FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, k, 1, c, 1, r, 1, s, 1, t, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT6, c/32, k, 1, c, 1, r, 1, s, 1, t, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT6, c/32, k, 1, c, 1, r, 1, s, 1, t, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== flat FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 )
+T(S1): (1, c, 1, t, 1, r, 1, s, 1, k, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, c/32, zT6, t/32, c, 1, t, 1, r, 1, s, 1, k, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, c/32, zT6, t/32, c, 1, t, 1, r, 1, s, 1, k, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== flat_compact FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DCOMPACT=1)
+T(S1): (1, k, 1, c, 1, r, 1, s, 1, t, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, k/32, zT6, c/32, k, 1, c, 1, r, 1, s, 1, t, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, k/32, zT6, c/32, k, 1, c, 1, r, 1, s, 1, t, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b8 FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=8)
+T(S1): (1, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, cb/32, zT11, oj/32, zT13, oi/32, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, cb/32, zT11, oj/32, zT13, oi/32, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b8 FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=8)
+T(S1): (1, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, oj/32, zT11, oi/32, zT13, cb/32, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, oj/32, zT11, oi/32, zT13, cb/32, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b8 FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=8)
+T(S1): (1, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, cb/32, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, cb/32, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b8 FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=8)
+T(S1): (1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, cb/32, zT9, oj/32, zT11, oi/32, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, cb/32, zT9, oj/32, zT11, oi/32, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b16 FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=16)
+T(S1): (1, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, cb/32, zT11, oj/32, zT13, oi/32, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, cb/32, zT11, oj/32, zT13, oi/32, kb, 1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b16 FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=16)
+T(S1): (1, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, oj/32, zT11, oi/32, zT13, cb/32, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, oj/32, zT11, oi/32, zT13, cb/32, kb, 1, oj, 1, oi, 1, cb, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b16 FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=16)
+T(S1): (1, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, kb/32, zT9, cb/32, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, kb/32, zT9, cb/32, kb, 1, cb, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b16 FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=16)
+T(S1): (1, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, cb/32, zT9, oj/32, zT11, oi/32, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t2, t3, t4, t5, t6, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, cb/32, zT9, oj/32, zT11, oi/32, cb, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kb, 1, kk, 0)
+loop types (scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b32 FLOW 0  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=32)
+T(S1): (1, 0, 1, 0, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, 0, 1, 0, 1, oj/32, zT9, oi/32, zT11, r/32, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t6, t7, t8, t9, t10, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, 0, 1, 0, 1, oj/32, zT9, oi/32, zT11, r/32, oj, 1, oi, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, scalar, scalar, scalar, scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b32 FLOW 1  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=32)
+T(S1): (1, 0, 1, oj, 1, oi, 1, 0, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, 0, 1, oj/32, zT9, oi/32, zT11, 0/32, zT13, r/32, oj, 1, oi, 1, 0, 1, r, 1, s, 1, cc, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t4, t5, t6, t7, t8, t9, t10, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, 0, 1, oj/32, zT9, oi/32, zT11, 0/32, zT13, r/32, oj, 1, oi, 1, 0, 1, r, 1, s, 1, cc, 1, kk, 0)
+loop types (scalar, scalar, scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, scalar, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b32 FLOW 2  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=32)
+T(S1): (1, 0, 1, 0, 1, r, 1, s, 1, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, 0, 1, 0, 1, r, 1, s, 1, cc/32, zT9, oj/32, zT11, oi/32, zT13, kk/32, cc, 1, oj, 1, oi, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t10, t11, t12, t13, t14, t15, t16, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, 0, 1, 0, 1, r, 1, s, 1, cc/32, zT9, oj/32, zT11, oi/32, zT13, kk/32, cc, 1, oj, 1, oi, 1, kk, 0)
+loop types (scalar, scalar, scalar, scalar, scalar, loop, scalar, loop, scalar, loop, loop, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK
+===================== nchwc_b32 FLOW 3  (-DN=1 -DC=32 -DK=32 -DP=32 -DQ=32 -DB=32)
+T(S1): (1, 0, 1, oj, 1, oi, 1, r, 1, s, 1, cc, 1, 0, 1, kk, 0)
+loop types (loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop, loop)
+--
+T(S1): (1, 0, 1, oj/32, zT9, oi/32, zT11, r/32, oj, 1, oi, 1, r, 1, s, 1, cc, 1, 0, 1, kk, 0)
+[pluto_tile] Outermost tilable bands
+(t4, t5, t6, t7, t8, ) with stmts {S1, }
+[pluto_tile] Innermost tilable bands
+[Pluto] After tiling:
+T(S1): (1, 0, 1, oj/32, zT9, oi/32, zT11, r/32, oj, 1, oi, 1, r, 1, s, 1, cc, 1, 0, 1, kk, 0)
+loop types (scalar, scalar, scalar, loop, loop, loop, loop, loop, loop, scalar, loop, scalar, loop, scalar, loop, scalar, loop, scalar, scalar, scalar, loop, scalar)
+input.c          checksum -6895.0
+tiled_probe.c    checksum -6895.0  OK
+tiled_probe_t8.c checksum -6895.0  OK

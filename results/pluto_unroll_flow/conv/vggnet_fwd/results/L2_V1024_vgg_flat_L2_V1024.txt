@@ -1,0 +1,58 @@
+sentinel 0xDEADDEAD
+bytes 2024
+trap_flag 0x59C0500B
+mcause 0x1B80E28B
+mepc 0x202106AA
+mtval 0x22081688
+=== console: 2024 bytes ===
+MiniVGGNet training — batchsize=2  epochs=1  classes=100
+MiniVGGNet  (CONV->ACT->BN, no dropout)
+  input      3 x 32 x 32
+  conv1/bn1  32 x 32 x 32   3x3
+  conv2/bn2  32 x 32 x 32   3x3
+  pool1      32 x 16 x 16   2x2
+  conv3/bn3  64 x 16 x 16   3x3
+  conv4/bn4  64 x 16 x 16   3x3
+  pool2      64 x 8 x 8   2x2
+  fc1/bn5    512   (in 4096)
+  fc2        100
+  parameters 2215940
+  dropout    pool1=0.25 pool2=0.25 fc=0.50
+
+Trainable layers:
+  conv1: 1
+  conv2: 1
+  conv3: 1
+  conv4: 1
+  bn1: 1
+  bn2: 1
+  bn3: 1
+  bn4: 1
+  bn5: 1
+  fc1: 1
+  fc2: 1
+Total trainable layers: 11/11
+dataset split: 320 train / 80 eval (held out, never trained on)
+train: lr=0.01000  momentum=0.90  wd=0.00050  epochs=1  steps/epoch=1  conv stack TRAINABLE
+VERIFY conv1_2 images=2 max_abs=0.000003576 max_rel=0.000000542 nonfinite=0 PASS
+VERIFY conv2_2 images=2 max_abs=0.000006676 max_rel=0.000001036 nonfinite=0 PASS
+
+== pluto fwd: SEW=32 VLEN=1024 VLMAX m1=32 m2=64 m4=128 m8=256 ==
+LAYER,conv1_2,flat,g_m4_k4_c2_r3_s3_sl,calls=2,dropped=0
+STAT,conv1_2,total,n=2,first=3186977,min=3128125,median=3128125,mean=3157551,max=3186977
+STAT,conv1_2,kernel,n=2,first=2869082,min=2838015,median=2838015,mean=2853548,max=2869082
+STAT,conv1_2,pad,n=2,first=160717,min=128597,median=128597,mean=144657,max=160717
+STAT,conv1_2,compact,n=2,first=157178,min=157178,median=157178,mean=159345,max=161513
+LAYER,conv2_2,flat,g_m2_k8_c2_r3_s3_sl,calls=2,dropped=0
+STAT,conv2_2,total,n=2,first=3254289,min=3233398,median=3233398,mean=3243843,max=3254289
+STAT,conv2_2,kernel,n=2,first=3048715,min=3041545,median=3041545,mean=3045130,max=3048715
+STAT,conv2_2,pad,n=2,first=94295,min=79761,median=79761,mean=87028,max=94295
+STAT,conv2_2,compact,n=2,first=111279,min=111279,median=111279,mean=111685,max=112092
+FWD,layer,img,pad,kernel,compact,total
+FWD,conv1_2,0,160717,2869082,157178,3186977
+FWD,conv1_2,1,128597,2838015,161513,3128125
+FWD,conv2_2,0,94295,3048715,111279,3254289
+FWD,conv2_2,1,79761,3041545,112092,3233398
+== pluto fwd: 0 verification failure(s) ==
+
+=== end (2024 bytes) ===

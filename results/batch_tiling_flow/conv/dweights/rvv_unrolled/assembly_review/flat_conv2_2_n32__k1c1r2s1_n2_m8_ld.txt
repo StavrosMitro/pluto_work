@@ -1,0 +1,411 @@
+
+/home/stavros/pluto_work/conv/backward_validation/direct/dweights__rvv_unrolled__flat_conv2_2_n32__k1c1r2s1_n2_m8_ld/sample.elf:	file format elf64-littleriscv
+
+Disassembly of section .text.dweight:
+
+0000000080026818 <dweight>:
+80026818:      	addi	sp, sp, -0x70
+8002681a:      	sd	ra, 0x68(sp)
+8002681c:      	sd	s0, 0x60(sp)
+8002681e:      	sd	s1, 0x58(sp)
+80026820:      	sd	s2, 0x50(sp)
+80026822:      	sd	s3, 0x48(sp)
+80026824:      	sd	s4, 0x40(sp)
+80026826:      	sd	s5, 0x38(sp)
+80026828:      	sd	s6, 0x30(sp)
+8002682a:      	sd	s7, 0x28(sp)
+8002682c:      	sd	s8, 0x20(sp)
+8002682e:      	sd	s9, 0x18(sp)
+80026830:      	sd	s10, 0x10(sp)
+80026832:      	sd	s11, 0x8(sp)
+80026834:      	auipc	a0, 0x2
+80026838:      	addi	s2, a0, -0x7b4
+8002683c:      	lui	a2, 0x24
+80026840:      	mv	a0, s2
+80026842:      	li	a1, 0x0
+80026844:      	auipc	ra, 0xffffe
+80026848:      	jalr	0x734(ra) <_tbss_end+0xffb0cef8>
+8002684c:      	li	a0, -0x1
+8002684e:      	vsetvli	t5, a0, e32, m8, tu, ma
+80026852:      	li	a0, 0x121
+80026856:      	bltu	t5, a0, 0x80026862 <dweight+0x4a>
+8002685a:      	li	a0, 0x120
+8002685e:      	vsetvli	t5, a0, e32, m8, tu, ma
+80026862:      	li	t4, 0x0
+80026864:      	li	a4, 0x0
+80026866:      	lui	s9, 0x12
+80026868:      	auipc	a0, 0x26
+8002686c:      	lui	a1, 0x14
+8002686e:      	auipc	a3, 0x266
+80026872:      	li	a2, 0x120
+80026876:      	li	t2, 0x3
+80026878:      	addi	s11, a0, -0x7e8
+8002687c:      	addiw	ra, a1, 0x600
+80026880:      	addi	a7, a3, -0x7ee
+80026884:      	li	t3, 0x40
+80026888:      	j	0x80026894 <dweight+0x7c>
+8002688a:      	ld	a4, 0x0(sp)
+8002688c:      	addiw	a4, a4, 0x1
+8002688e:      	addi	t4, t4, 0xc
+80026890:      	beq	a4, t2, 0x80026d36 <dweight+0x51e>
+80026894:      	slli	a0, a4, 0x2
+80026898:      	sd	a4, 0x0(sp)
+8002689a:      	slli	a1, a4, 0x4
+8002689e:      	subw	s4, a1, a0
+800268a2:      	li	a0, 0x14
+800268a4:      	mv	s10, s4
+800268a6:      	bltu	s4, a0, 0x800268ac <dweight+0x94>
+800268aa:      	li	s10, 0x14
+800268ac:      	li	t6, 0x0
+800268ae:      	addi	s10, s10, 0xb
+800268b0:      	sext.w	s5, s10
+800268b4:      	j	0x800268bc <dweight+0xa4>
+800268b6:      	addi	t6, t6, 0x1
+800268b8:      	beq	t6, t3, 0x8002688a <dweight+0x72>
+800268bc:      	li	s3, 0x0
+800268be:      	li	a0, 0x480
+800268c2:      	mul	a6, t6, a0
+800268c6:      	j	0x800268ea <dweight+0xd2>
+800268c8:      	vsetvli	a0, t5, e32, m8, tu, ma
+800268cc:      	vmv.s.x	v8, zero
+800268d0:      	vfredusum.vs	v16, v0, v8
+800268d4:      	vfmv.f.s	fa5, v16
+800268d8:      	flw	fa4, 0x20(s6)
+800268dc:      	fadd.s	fa5, fa5, fa4
+800268e0:      	addi	s3, s3, 0x1
+800268e2:      	fsw	fa5, 0x20(s6)
+800268e6:      	beq	s3, t3, 0x800268b6 <dweight+0x9e>
+800268ea:      	li	t1, 0x0
+800268ec:      	li	a0, 0x518
+800268f0:      	mul	t0, s3, a0
+800268f4:      	li	a0, 0x24
+800268f8:      	mul	s8, s3, a0
+800268fc:      	j	0x80026946 <dweight+0x12e>
+800268fe:      	vsetvli	a0, t5, e32, m8, tu, ma
+80026902:      	vmv.s.x	v16, zero
+80026906:      	vfredusum.vs	v24, v0, v16
+8002690a:      	vfmv.f.s	fa5, v24
+8002690e:      	slli	a0, t6, 0x8
+80026912:      	slli	a1, t6, 0xb
+80026916:      	add	a0, a0, a1
+80026918:      	add	s6, s2, s8
+8002691c:      	add	s6, s6, a0
+8002691e:      	add	s7, s7, s6
+80026920:      	flw	fa4, 0x0(s7)
+80026924:      	fadd.s	fa5, fa5, fa4
+80026928:      	fsw	fa5, 0x0(s7)
+8002692c:      	vfredusum.vs	v24, v8, v16
+80026930:      	vfmv.f.s	fa5, v24
+80026934:      	flw	fa4, 0xc(s7)
+80026938:      	fadd.s	fa5, fa5, fa4
+8002693c:      	addi	t1, t1, 0x1
+8002693e:      	fsw	fa5, 0xc(s7)
+80026942:      	beq	t1, t2, 0x80026a50 <dweight+0x238>
+80026946:      	vmv.v.i	v0, 0x0
+8002694a:      	vmv.v.i	v8, 0x0
+8002694e:      	slli	s7, t1, 0x2
+80026952:      	mv	a5, s4
+80026954:      	mv	a0, t4
+80026956:      	bgeu	s4, s5, 0x800269f6 <dweight+0x1de>
+8002695a:      	li	a3, 0x0
+8002695c:      	mul	a5, a0, ra
+80026960:      	add	s1, t0, s7
+80026964:      	add	a5, a5, a7
+80026966:      	add	a5, a5, s1
+80026968:      	mul	s1, a0, s9
+8002696c:      	add	s1, s1, s11
+8002696e:      	add	a4, s1, a6
+80026972:      	sub	s0, a2, a3
+80026976:      	slli	a1, a3, 0x2
+8002697a:      	vsetvli	s0, s0, e32, m8, tu, ma
+8002697e:      	add	s1, a4, a1
+80026982:      	add	a1, a1, a5
+80026984:      	vle32.v	v24, (s1)
+80026988:      	addi	s1, a1, 0x48
+8002698c:      	vle32.v	v16, (a1)
+80026990:      	vfmacc.vv	v0, v16, v24
+80026994:      	vle32.v	v16, (s1)
+80026998:      	add	a3, a3, s0
+8002699a:      	vfmacc.vv	v8, v16, v24
+8002699e:      	blt	a3, a2, 0x80026972 <dweight+0x15a>
+800269a2:      	li	a3, 0x0
+800269a4:      	addi	s1, a0, 0x1
+800269a8:      	add	s0, s11, a6
+800269ac:      	mul	a5, s1, s9
+800269b0:      	add	a5, a5, s0
+800269b2:      	add	s0, a7, t0
+800269b6:      	mul	s1, s1, ra
+800269ba:      	add	s0, s0, s7
+800269bc:      	add	s1, s1, s0
+800269be:      	sub	a1, a2, a3
+800269c2:      	slli	a4, a3, 0x2
+800269c6:      	vsetvli	a1, a1, e32, m8, tu, ma
+800269ca:      	add	s0, a5, a4
+800269ce:      	add	a4, a4, s1
+800269d0:      	vle32.v	v24, (s0)
+800269d4:      	addi	s0, a4, 0x48
+800269d8:      	vle32.v	v16, (a4)
+800269dc:      	vfmacc.vv	v0, v16, v24
+800269e0:      	vle32.v	v16, (s0)
+800269e4:      	add	a3, a3, a1
+800269e6:      	vfmacc.vv	v8, v16, v24
+800269ea:      	blt	a3, a2, 0x800269be <dweight+0x1a6>
+800269ee:      	addi	a0, a0, 0x2
+800269f0:      	bltu	a0, s10, 0x8002695a <dweight+0x142>
+800269f4:      	mv	a5, a0
+800269f6:      	sext.w	a5, a5
+800269f8:      	bltu	s5, a5, 0x800268fe <dweight+0xe6>
+800269fc:      	li	a3, 0x0
+800269fe:      	mv	a0, a5
+80026a00:      	mul	a1, a5, ra
+80026a04:      	add	a5, t0, s7
+80026a08:      	add	a1, a1, a7
+80026a0a:      	add	a5, a5, a1
+80026a0c:      	mul	a1, a0, s9
+80026a10:      	add	a1, a1, s11
+80026a12:      	add	s1, a1, a6
+80026a16:      	sub	a1, a2, a3
+80026a1a:      	slli	a4, a3, 0x2
+80026a1e:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026a22:      	add	s0, s1, a4
+80026a26:      	add	a4, a4, a5
+80026a28:      	vle32.v	v24, (s0)
+80026a2c:      	addi	s0, a4, 0x48
+80026a30:      	vle32.v	v16, (a4)
+80026a34:      	vfmacc.vv	v0, v16, v24
+80026a38:      	vle32.v	v16, (s0)
+80026a3c:      	add	a3, a3, a1
+80026a3e:      	vfmacc.vv	v8, v16, v24
+80026a42:      	blt	a3, a2, 0x80026a16 <dweight+0x1fe>
+80026a46:      	addi	a5, a0, 0x1
+80026a4a:      	bltu	a0, s10, 0x800269fc <dweight+0x1e4>
+80026a4e:      	j	0x800268fe <dweight+0xe6>
+80026a50:      	vmv.v.i	v0, 0x0
+80026a54:      	mv	a4, s4
+80026a56:      	mv	a0, t4
+80026a58:      	bgeu	s4, s5, 0x80026ae6 <dweight+0x2ce>
+80026a5c:      	li	a3, 0x0
+80026a5e:      	mul	a1, a0, s9
+80026a62:      	mul	a4, a0, ra
+80026a66:      	add	a1, a1, s11
+80026a68:      	add	a5, a7, a4
+80026a6c:      	add	s0, a1, a6
+80026a70:      	add	a5, a5, t0
+80026a72:      	addi	a5, a5, 0x90
+80026a76:      	sub	a1, a2, a3
+80026a7a:      	slli	s1, a3, 0x2
+80026a7e:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026a82:      	add	a4, s0, s1
+80026a86:      	vle32.v	v16, (a4)
+80026a8a:      	add	s1, s1, a5
+80026a8c:      	vle32.v	v8, (s1)
+80026a90:      	add	a3, a3, a1
+80026a92:      	vfmacc.vv	v0, v8, v16
+80026a96:      	blt	a3, a2, 0x80026a76 <dweight+0x25e>
+80026a9a:      	li	a3, 0x0
+80026a9c:      	addi	a1, a0, 0x1
+80026aa0:      	add	a4, s11, a6
+80026aa4:      	mul	a5, a1, s9
+80026aa8:      	add	s0, a4, a5
+80026aac:      	add	a5, a7, t0
+80026ab0:      	mul	a1, a1, ra
+80026ab4:      	add	a1, a1, a5
+80026ab6:      	addi	a5, a1, 0x90
+80026aba:      	sub	a1, a2, a3
+80026abe:      	slli	s1, a3, 0x2
+80026ac2:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026ac6:      	add	a4, s0, s1
+80026aca:      	vle32.v	v16, (a4)
+80026ace:      	add	s1, s1, a5
+80026ad0:      	vle32.v	v8, (s1)
+80026ad4:      	add	a3, a3, a1
+80026ad6:      	vfmacc.vv	v0, v8, v16
+80026ada:      	blt	a3, a2, 0x80026aba <dweight+0x2a2>
+80026ade:      	addi	a0, a0, 0x2
+80026ae0:      	bltu	a0, s10, 0x80026a5c <dweight+0x244>
+80026ae4:      	mv	a4, a0
+80026ae6:      	sext.w	a4, a4
+80026ae8:      	bltu	s5, a4, 0x80026b34 <dweight+0x31c>
+80026aec:      	li	a3, 0x0
+80026aee:      	mv	a0, a4
+80026af0:      	mul	a1, a4, s9
+80026af4:      	mul	a4, a4, ra
+80026af8:      	add	a1, a1, s11
+80026afa:      	add	a5, a7, a4
+80026afe:      	add	s0, a1, a6
+80026b02:      	add	a5, a5, t0
+80026b04:      	addi	a5, a5, 0x90
+80026b08:      	sub	a1, a2, a3
+80026b0c:      	slli	s1, a3, 0x2
+80026b10:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026b14:      	add	a4, s0, s1
+80026b18:      	vle32.v	v16, (a4)
+80026b1c:      	add	s1, s1, a5
+80026b1e:      	vle32.v	v8, (s1)
+80026b22:      	add	a3, a3, a1
+80026b24:      	vfmacc.vv	v0, v8, v16
+80026b28:      	blt	a3, a2, 0x80026b08 <dweight+0x2f0>
+80026b2c:      	addi	a4, a0, 0x1
+80026b30:      	bltu	a0, s10, 0x80026aec <dweight+0x2d4>
+80026b34:      	vsetvli	a0, t5, e32, m8, tu, ma
+80026b38:      	vmv.s.x	v8, zero
+80026b3c:      	vfredusum.vs	v16, v0, v8
+80026b40:      	vfmv.f.s	fa5, v16
+80026b44:      	flw	fa4, 0x18(s6)
+80026b48:      	fadd.s	fa5, fa5, fa4
+80026b4c:      	fsw	fa5, 0x18(s6)
+80026b50:      	vmv.v.i	v0, 0x0
+80026b54:      	mv	a0, s4
+80026b56:      	bgeu	s4, s5, 0x80026be4 <dweight+0x3cc>
+80026b5a:      	mv	a0, t4
+80026b5c:      	li	a3, 0x0
+80026b5e:      	mul	a1, a0, s9
+80026b62:      	mul	a4, a0, ra
+80026b66:      	add	a1, a1, s11
+80026b68:      	add	a5, a7, a4
+80026b6c:      	add	s0, a1, a6
+80026b70:      	add	a5, a5, t0
+80026b72:      	addi	a5, a5, 0x94
+80026b76:      	sub	a1, a2, a3
+80026b7a:      	slli	s1, a3, 0x2
+80026b7e:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026b82:      	add	a4, s0, s1
+80026b86:      	vle32.v	v16, (a4)
+80026b8a:      	add	s1, s1, a5
+80026b8c:      	vle32.v	v8, (s1)
+80026b90:      	add	a3, a3, a1
+80026b92:      	vfmacc.vv	v0, v8, v16
+80026b96:      	blt	a3, a2, 0x80026b76 <dweight+0x35e>
+80026b9a:      	li	a3, 0x0
+80026b9c:      	addi	a1, a0, 0x1
+80026ba0:      	add	a4, s11, a6
+80026ba4:      	mul	a5, a1, s9
+80026ba8:      	add	s0, a4, a5
+80026bac:      	add	a5, a7, t0
+80026bb0:      	mul	a1, a1, ra
+80026bb4:      	add	a1, a1, a5
+80026bb6:      	addi	a5, a1, 0x94
+80026bba:      	sub	a1, a2, a3
+80026bbe:      	slli	s1, a3, 0x2
+80026bc2:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026bc6:      	add	a4, s0, s1
+80026bca:      	vle32.v	v16, (a4)
+80026bce:      	add	s1, s1, a5
+80026bd0:      	vle32.v	v8, (s1)
+80026bd4:      	add	a3, a3, a1
+80026bd6:      	vfmacc.vv	v0, v8, v16
+80026bda:      	blt	a3, a2, 0x80026bba <dweight+0x3a2>
+80026bde:      	addi	a0, a0, 0x2
+80026be0:      	bltu	a0, s10, 0x80026b5c <dweight+0x344>
+80026be4:      	sext.w	a4, a0
+80026be8:      	bltu	s5, a4, 0x80026c34 <dweight+0x41c>
+80026bec:      	li	a3, 0x0
+80026bee:      	mv	a0, a4
+80026bf0:      	mul	a1, a4, s9
+80026bf4:      	mul	a4, a4, ra
+80026bf8:      	add	a1, a1, s11
+80026bfa:      	add	a5, a7, a4
+80026bfe:      	add	s0, a1, a6
+80026c02:      	add	a5, a5, t0
+80026c04:      	addi	a5, a5, 0x94
+80026c08:      	sub	a1, a2, a3
+80026c0c:      	slli	s1, a3, 0x2
+80026c10:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026c14:      	add	a4, s0, s1
+80026c18:      	vle32.v	v16, (a4)
+80026c1c:      	add	s1, s1, a5
+80026c1e:      	vle32.v	v8, (s1)
+80026c22:      	add	a3, a3, a1
+80026c24:      	vfmacc.vv	v0, v8, v16
+80026c28:      	blt	a3, a2, 0x80026c08 <dweight+0x3f0>
+80026c2c:      	addi	a4, a0, 0x1
+80026c30:      	bltu	a0, s10, 0x80026bec <dweight+0x3d4>
+80026c34:      	vsetvli	a0, t5, e32, m8, tu, ma
+80026c38:      	vmv.s.x	v8, zero
+80026c3c:      	vfredusum.vs	v16, v0, v8
+80026c40:      	vfmv.f.s	fa5, v16
+80026c44:      	flw	fa4, 0x1c(s6)
+80026c48:      	fadd.s	fa5, fa5, fa4
+80026c4c:      	fsw	fa5, 0x1c(s6)
+80026c50:      	vmv.v.i	v0, 0x0
+80026c54:      	mv	a0, s4
+80026c56:      	bgeu	s4, s5, 0x80026ce4 <dweight+0x4cc>
+80026c5a:      	mv	a0, t4
+80026c5c:      	li	a3, 0x0
+80026c5e:      	mul	a1, a0, s9
+80026c62:      	mul	a4, a0, ra
+80026c66:      	add	a1, a1, s11
+80026c68:      	add	a5, a7, a4
+80026c6c:      	add	s0, a1, a6
+80026c70:      	add	a5, a5, t0
+80026c72:      	addi	a5, a5, 0x98
+80026c76:      	sub	a1, a2, a3
+80026c7a:      	slli	s1, a3, 0x2
+80026c7e:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026c82:      	add	a4, s0, s1
+80026c86:      	vle32.v	v16, (a4)
+80026c8a:      	add	s1, s1, a5
+80026c8c:      	vle32.v	v8, (s1)
+80026c90:      	add	a3, a3, a1
+80026c92:      	vfmacc.vv	v0, v8, v16
+80026c96:      	blt	a3, a2, 0x80026c76 <dweight+0x45e>
+80026c9a:      	li	a3, 0x0
+80026c9c:      	addi	a1, a0, 0x1
+80026ca0:      	add	a4, s11, a6
+80026ca4:      	mul	a5, a1, s9
+80026ca8:      	add	s0, a4, a5
+80026cac:      	add	a5, a7, t0
+80026cb0:      	mul	a1, a1, ra
+80026cb4:      	add	a1, a1, a5
+80026cb6:      	addi	a5, a1, 0x98
+80026cba:      	sub	a1, a2, a3
+80026cbe:      	slli	s1, a3, 0x2
+80026cc2:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026cc6:      	add	a4, s0, s1
+80026cca:      	vle32.v	v16, (a4)
+80026cce:      	add	s1, s1, a5
+80026cd0:      	vle32.v	v8, (s1)
+80026cd4:      	add	a3, a3, a1
+80026cd6:      	vfmacc.vv	v0, v8, v16
+80026cda:      	blt	a3, a2, 0x80026cba <dweight+0x4a2>
+80026cde:      	addi	a0, a0, 0x2
+80026ce0:      	bltu	a0, s10, 0x80026c5c <dweight+0x444>
+80026ce4:      	sext.w	a4, a0
+80026ce8:      	bltu	s5, a4, 0x800268c8 <dweight+0xb0>
+80026cec:      	li	a3, 0x0
+80026cee:      	mv	a0, a4
+80026cf0:      	mul	a1, a4, s9
+80026cf4:      	mul	a4, a4, ra
+80026cf8:      	add	a1, a1, s11
+80026cfa:      	add	a5, a7, a4
+80026cfe:      	add	s0, a1, a6
+80026d02:      	add	a5, a5, t0
+80026d04:      	addi	a5, a5, 0x98
+80026d08:      	sub	a1, a2, a3
+80026d0c:      	slli	s1, a3, 0x2
+80026d10:      	vsetvli	a1, a1, e32, m8, tu, ma
+80026d14:      	add	a4, s0, s1
+80026d18:      	vle32.v	v16, (a4)
+80026d1c:      	add	s1, s1, a5
+80026d1e:      	vle32.v	v8, (s1)
+80026d22:      	add	a3, a3, a1
+80026d24:      	vfmacc.vv	v0, v8, v16
+80026d28:      	blt	a3, a2, 0x80026d08 <dweight+0x4f0>
+80026d2c:      	addi	a4, a0, 0x1
+80026d30:      	bltu	a0, s10, 0x80026cec <dweight+0x4d4>
+80026d34:      	j	0x800268c8 <dweight+0xb0>
+80026d36:      	ld	ra, 0x68(sp)
+80026d38:      	ld	s0, 0x60(sp)
+80026d3a:      	ld	s1, 0x58(sp)
+80026d3c:      	ld	s2, 0x50(sp)
+80026d3e:      	ld	s3, 0x48(sp)
+80026d40:      	ld	s4, 0x40(sp)
+80026d42:      	ld	s5, 0x38(sp)
+80026d44:      	ld	s6, 0x30(sp)
+80026d46:      	ld	s7, 0x28(sp)
+80026d48:      	ld	s8, 0x20(sp)
+80026d4a:      	ld	s9, 0x18(sp)
+80026d4c:      	ld	s10, 0x10(sp)
+80026d4e:      	ld	s11, 0x8(sp)
+80026d50:      	addi	sp, sp, 0x70
+80026d52:      	ret

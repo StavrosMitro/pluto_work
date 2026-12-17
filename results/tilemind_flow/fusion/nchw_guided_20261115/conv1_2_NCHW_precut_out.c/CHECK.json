@@ -1,0 +1,29 @@
+{
+  "layer": "conv1_2",
+  "layout": "NCHW",
+  "policy": "precut",
+  "source": "out.c",
+  "source_path": "experiments/fusion/nchw_guided_20261115/conv1_2/precut/out.c",
+  "source_sha256": "97a2fe1b1283ac584487f5a58a8899db53f75c191e09395f010937ac38dcd318",
+  "datasets": 3,
+  "comparison": "bitwise forward/ReLU/x_norm/BN output/mean/variance/EMA",
+  "validation": "PASS",
+  "exit_code": 0,
+  "bounds_sanitizer": true,
+  "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nBN_CHECK data=0 outputs=1048576 bad=0\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nBN_CHECK data=1 outputs=1048576 bad=0\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nBN_CHECK data=2 outputs=1048576 bad=0\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/nchw_guided_20261115/conv1_2_NCHW_precut_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/nchw_guided_20261115/conv1_2_NCHW_precut_out.c/check"
+  ]
+}

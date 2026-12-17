@@ -1,0 +1,24 @@
+{
+  "layer": "conv1_2",
+  "layout": "NCHW",
+  "kind": "relu_bn",
+  "stage": "staged_bn",
+  "source": "conv/minivggnet/conv1_2/fwd_relu_bn/NCHW/pluto_fusion_20261115/from_vector_relu/out.c",
+  "source_sha256": "d0e79f981c04e24a6219eb07a2f6346c0c06705ad3d007751cbe9102d824c980",
+  "datasets": 3,
+  "validation": "PASS",
+  "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nBN_CHECK data=0 outputs=1048576 bad=0\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nBN_CHECK data=1 outputs=1048576 bad=0\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nBN_CHECK data=2 outputs=1048576 bad=0\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/vector_review_20261115/conv1_2_NCHW_relu_bn_staged_bn_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/vector_review_20261115/conv1_2_NCHW_relu_bn_staged_bn_out.c/check"
+  ]
+}

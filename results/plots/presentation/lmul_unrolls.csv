@@ -1,0 +1,112 @@
+slot,layout,arch,lmul,kernel,method,Mcycles_batch32,status,completed_runs,m1_rel,m2_rel,m4_rel,m8_rel
+conv1_1 forward,NCHW,L2_V1024,1,m1_un1_uk30_uh1_ur3_us3_uvw1_sp,direct · sp,11.679,PASS,34,1.000,,,
+conv1_1 forward,NCHW,L4_V2048,1,m1_un1_uk30_uh1_ur3_us3_uvw1_sp,direct · sp,7.872,PASS,34,1.000,,,
+conv1_1 forward,FLAT,L2_V1024,2,m2_un1_uk8_ur3_us3_uvt1_sp,direct · sp,18.137,PASS,64,1.085,1.000,1.114,1.139
+conv1_1 forward,FLAT,L4_V2048,2,m2_un1_uk3_ur3_us3_uvt4_sp,direct · sp,10.765,PASS,64,1.059,1.000,1.112,1.152
+conv1_1 forward,NHWC,L2_V1024,1,m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db,direct · db,12.862,PASS,34,1.000,,,
+conv1_1 forward,NHWC,L4_V2048,1,m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db,direct · db,11.250,PASS,34,1.000,,,
+conv1_1 dWeights,NCHW,L2_V1024,1,m1_uk10_uc1_ur1_us2_uvw1_uph2_sp,direct · sp,18.198,PASS,28,1.000,,,
+conv1_1 dWeights,NCHW,L4_V2048,1,m1_uk10_uc1_ur1_us2_uvw1_uph2_sp,direct · sp,11.568,PASS,28,1.000,,,
+conv1_1 dWeights,FLAT,L2_V1024,2,m2_uk3_uc3_ur1_us1_uvt1_upn2_sp,direct · sp,24.879,PASS,147,1.028,1.000,1.167,1.731
+conv1_1 dWeights,FLAT,L4_V2048,1,m1_uk4_uc3_ur2_us1_uvt1_upn2_sp,direct · sp,14.421,PASS,147,1.000,1.010,1.172,1.711
+conv1_1 dWeights,NHWC,L2_V1024,1,m1_ur3_us3_uc3_upw2_uvk1_db,direct · db,8.586,PASS,1,1.000,,,
+conv1_1 dWeights,NHWC,L4_V2048,1,m1_ur3_us3_uc3_upw2_uvk1_db,direct · db,5.802,PASS,1,1.000,,,
+BN1 / BN2 forward,NCHW,L2_V1024,8,m8_normalization_first1_normalization_rest4_sum4_variance4,unrolled,21.404,NUMERICAL_FAIL,6,1.134,1.051,1.012,1.000
+BN1 / BN2 forward,NCHW,L4_V2048,4,m4_normalization_first1_normalization_rest4_sum4_variance4,unrolled,19.177,NUMERICAL_FAIL,6,1.058,1.015,1.000,1.001
+BN1 / BN2 forward,NHWC,L2_V1024,1,simple (11-17),simple (11-17 sweep),112.134,PASS,1,1.000,,,
+BN1 / BN2 forward,NHWC,L4_V2048,1,simple (11-17),simple (11-17 sweep),109.331,PASS,1,1.000,,,
+BN1 / BN2 backward,NCHW,L2_V1024,4,m4_coupled16_d_input8,unrolled,38.252,NUMERICAL_FAIL,5,1.065,1.010,1.000,1.002
+BN1 / BN2 backward,NCHW,L4_V2048,8,m8_coupled8_d_input2,unrolled,36.078,NUMERICAL_FAIL,5,1.016,1.001,1.000,1.000
+conv1_2 forward,NCHW,L2_V1024,1,g_m1_k8_p2_c1_sl,direct · sl,88.407,PASS,200,1.000,1.042,1.152,2.448
+conv1_2 forward,NCHW,L4_V2048,1,g_m1_k8_p2_c1_sl,direct · sl,59.136,PASS,200,1.000,1.068,1.265,2.844
+conv1_2 forward,FLAT,L2_V1024,4,g_m4_k4_c2_r3_s3_sl,direct · sl,88.888,PASS,200,1.206,1.001,1.000,1.544
+conv1_2 forward,FLAT,L4_V2048,2,g_m2_k8_c2_r3_s3_sl,direct · sl,44.933,PASS,200,1.179,1.000,1.014,1.678
+conv1_2 forward,NHWC,L2_V1024,1,p_conv1_2_B32_p2q8_m1_db,direct · db,85.394,PASS,5,1.000,,,
+conv1_2 forward,NHWC,L4_V2048,1,p_conv1_2_B32_p2q8_m1_db,direct · db,59.075,PASS,10,1.000,,,
+conv1_2 dInput,NCHW,L2_V1024,1,c_n1c8h3k1_m1_sl,direct · sl,95.868,PASS,27,1.000,,,
+conv1_2 dInput,NCHW,L4_V2048,1,c_n1c8h3k1_m1_sl,direct · sl,62.623,PASS,27,1.000,,,
+conv1_2 dInput,FLAT,L2_V1024,4,c_n1c4k1_m4_sl,direct · sl,105.456,PASS,13,1.083,1.020,1.000,
+conv1_2 dInput,FLAT,L4_V2048,4,c_n1c4k1_m4_sl,direct · sl,57.306,PASS,13,1.046,1.005,1.000,
+conv1_2 dInput,NHWC,L2_V1024,1,c_n1h3w8k1_m1_db,direct · db,95.040,PASS,28,1.000,,,
+conv1_2 dInput,NHWC,L4_V2048,1,c_n1h3w8k1_m1_db,direct · db,61.705,PASS,28,1.000,,,
+conv1_2 dWeights,NCHW,L2_V1024,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,178.312,NUMERICAL_FAIL,30,1.000,1.565,2.276,
+conv1_2 dWeights,NCHW,L4_V2048,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,109.968,NUMERICAL_FAIL,23,1.000,2.153,3.215,
+conv1_2 dWeights,FLAT,L2_V1024,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,196.630,NUMERICAL_FAIL,21,1.000,1.181,1.357,
+conv1_2 dWeights,FLAT,L4_V2048,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,103.410,NUMERICAL_FAIL,21,1.000,1.214,1.436,
+conv1_2 dWeights,NHWC,L2_V1024,1,k1c8r1s3_n1_m1_ld,direct · ld,101.813,PASS,9,1.000,,,
+conv1_2 dWeights,NHWC,L4_V2048,1,k1c8r1s3_n1_m1_ld,direct · ld,62.991,PASS,9,1.000,,,
+MaxPool1 forward,NCHW,L2_V1024,1,m1_c1_n1_out_y15_v1,unrolled,10.209,PASS,19,1.000,,,
+MaxPool1 forward,NCHW,L4_V2048,1,simple,simple,8.100,PASS,2,1.000,,,
+MaxPool1 forward,NHWC,L2_V1024,1,simple,simple,4.441,PASS,19,1.000,,,
+MaxPool1 forward,NHWC,L4_V2048,1,simple,simple,3.345,PASS,19,1.000,,,
+MaxPool1 backward,NCHW,L2_V1024,1,simple,simple,7.539,PASS,10,1.000,,,
+MaxPool1 backward,NCHW,L4_V2048,1,simple,simple,5.484,PASS,10,1.000,,,
+MaxPool1 backward,NHWC,L2_V1024,1,simple,simple,4.424,PASS,10,1.000,,,
+MaxPool1 backward,NHWC,L4_V2048,1,simple,simple,3.017,PASS,10,1.000,,,
+conv2_1 forward,NCHW,L2_V1024,1,m1_un1_uk7_uh4_ur3_us3_uvw1_sp,direct · sp,73.368,PASS,34,1.000,,,
+conv2_1 forward,FLAT,L2_V1024,2,m2_un1_uk7_ur3_us3_uvt2_sp,direct · sp,64.930,PASS,62,1.126,1.000,1.006,1.585
+conv2_1 forward,FLAT,L4_V2048,4,m4_un1_uk6_ur3_us3_uvt1_sp,direct · sp,36.039,PASS,48,1.089,1.038,1.000,1.182
+conv2_1 forward,NHWC,L2_V1024,2,m2_un1_uh3_uw4_ur3_us3_upc2_uvk1_db,direct · db,41.974,PASS,70,1.055,1.000,,
+conv2_1 forward,NHWC,L4_V2048,1,m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db,direct · db,22.168,PASS,34,1.000,,,
+conv2_1 dInput,NCHW,L2_V1024,1,m1_un1_uk15_uh2_ur3_us3_uvw1_sp,direct · sp,80.983,PASS,34,1.000,,,
+conv2_1 dInput,FLAT,L2_V1024,4,m4_un1_uk6_ur3_us3_uvt1_sp,direct · sp,65.787,PASS,62,1.101,1.048,1.000,1.237
+conv2_1 dInput,FLAT,L4_V2048,4,m4_un1_uk6_ur3_us3_uvt1_sp,direct · sp,36.455,PASS,48,1.073,1.032,1.000,1.181
+conv2_1 dInput,NHWC,L2_V1024,1,m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db,direct · db,47.036,PASS,34,1.000,,,
+conv2_1 dInput,NHWC,L4_V2048,1,m1_un1_uh3_uw8_ur3_us3_upc2_uvk1_db,direct · db,32.251,PASS,34,1.000,,,
+conv2_1 dWeights,NCHW,L2_V1024,2,m2_rows13_strips1,gather · tiled,105.726,PASS,60,1.007,1.000,1.500,5.980
+conv2_1 dWeights,NCHW,L4_V2048,1,packed_tiled_m1_rows16,packed · tiled,67.222,PASS,54,1.000,1.152,2.035,8.634
+conv2_1 dWeights,FLAT,L2_V1024,1,m1_uk4_uc2_ur3_us1_uvt1_upn2_sp,direct · sp,98.653,PASS,180,1.000,1.002,1.238,2.105
+conv2_1 dWeights,FLAT,L4_V2048,1,m1_uk4_uc2_ur3_us1_uvt1_upn2_sp,direct · sp,53.377,PASS,170,1.000,1.005,1.333,2.095
+conv2_1 dWeights,NHWC,L2_V1024,2,m2_ur3_us3_uc1_upw2_uvk1_db,direct · db,42.590,PASS,27,1.063,1.000,,
+conv2_1 dWeights,NHWC,L4_V2048,1,m1_ur3_us3_uc3_upw2_uvk1_db,direct · db,22.256,PASS,9,1.000,,,
+BN3 / BN4 forward,NCHW,L2_V1024,4,m4_normalization_first2_normalization_rest2_sum2_variance2,unrolled,11.268,NUMERICAL_FAIL,6,1.070,1.004,1.000,1.014
+BN3 / BN4 forward,NCHW,L4_V2048,2,m2_normalization_first2_normalization_rest2_sum2_variance2,unrolled,10.237,NUMERICAL_FAIL,5,1.005,1.000,1.002,
+BN3 / BN4 forward,NHWC,L2_V1024,1,simple (11-17),simple (11-17 sweep),53.992,PASS,1,1.000,,,
+BN3 / BN4 forward,NHWC,L4_V2048,1,simple (11-17),simple (11-17 sweep),50.453,PASS,1,1.000,,,
+BN3 / BN4 backward,NCHW,L2_V1024,4,m4_coupled4_d_input2,unrolled,19.341,NUMERICAL_FAIL,5,1.028,1.013,1.000,1.009
+BN3 / BN4 backward,NCHW,L4_V2048,4,m4_coupled1_d_input1,unrolled,18.241,NUMERICAL_FAIL,4,1.019,1.004,1.000,
+conv2_2 forward,NCHW,L2_V1024,1,g_m1_k7_p4_c1_sl,direct · sl,120.122,PASS,100,1.000,1.120,1.459,
+conv2_2 forward,NCHW,L4_V2048,1,g_m1_k7_p4_c1_sl,direct · sl,110.021,PASS,100,1.000,1.125,1.456,
+conv2_2 forward,FLAT,L2_V1024,2,g_m2_k8_c2_r3_s3_sl,direct · sl,96.197,PASS,100,1.182,1.000,1.011,1.551
+conv2_2 forward,FLAT,L4_V2048,2,g_m2_k8_c2_r3_s3_sl,direct · sl,50.911,PASS,100,1.143,1.000,1.044,1.566
+conv2_2 forward,NHWC,L2_V1024,2,p_conv2_2_B64_p4q2_m2_db,direct · db,79.389,PASS,9,1.069,1.000,,
+conv2_2 forward,NHWC,L4_V2048,1,p_conv2_2_B64_p2q8_m1_db,direct · db,42.426,PASS,10,1.000,,,
+conv2_2 dInput,NCHW,L2_V1024,1,c_n1c7h4k1_m1_sl,direct · sl,120.229,PASS,27,1.000,,,
+conv2_2 dInput,FLAT,L2_V1024,4,c_n1c4k1_m4_sl,direct · sl,109.273,PASS,16,1.044,1.013,1.000,
+conv2_2 dInput,FLAT,L4_V2048,2,c_n3c4k1_m2_sl,direct · sl,59.551,PASS,16,1.008,1.000,1.017,
+conv2_2 dInput,NHWC,L2_V1024,2,c_n1h3w4k1_m2_db,direct · db,83.784,PASS,42,1.195,1.000,,
+conv2_2 dInput,NHWC,L4_V2048,1,c_n1h3w8k1_m1_db,direct · db,49.074,PASS,24,1.000,,,
+conv2_2 dWeights,NCHW,L2_V1024,2,m2_rows13_strips1,gather · tiled,200.409,PASS,31,1.031,1.000,1.557,
+conv2_2 dWeights,NCHW,L4_V2048,1,im2col_gemm_e32,im2col + GEMM,118.133,PASS,30,1.000,1.225,2.257,
+conv2_2 dWeights,FLAT,L2_V1024,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,205.338,NUMERICAL_FAIL,22,1.000,1.189,1.445,
+conv2_2 dWeights,FLAT,L4_V2048,1,k4c2r1s3_n1_m1_sl,direct · sl_pipe,111.638,NUMERICAL_FAIL,22,1.000,1.242,1.569,
+conv2_2 dWeights,NHWC,L2_V1024,2,k1c5r1s3_n1_m2_ld,direct · ld,98.852,PASS,18,1.031,1.000,,
+conv2_2 dWeights,NHWC,L4_V2048,1,k1c10r1s3_n1_m1_ld,direct · ld,50.473,PASS,9,1.000,,,
+MaxPool2 forward,NCHW,L2_V1024,1,simple,simple,5.902,PASS,2,1.000,,,
+MaxPool2 forward,NCHW,L4_V2048,1,simple,simple,4.951,PASS,2,1.000,,,
+MaxPool2 forward,NHWC,L2_V1024,2,m2_n1_out_x1_out_y7_v1,unrolled,1.607,PASS,37,1.305,1.000,,
+MaxPool2 forward,NHWC,L4_V2048,1,simple,simple,1.025,PASS,19,1.000,,,
+MaxPool2 backward,NCHW,L2_V1024,1,simple,simple,4.162,PASS,10,1.000,,,
+MaxPool2 backward,NCHW,L4_V2048,1,simple,simple,3.450,PASS,10,1.000,,,
+MaxPool2 backward,NHWC,L2_V1024,2,m2_n3_out_x1_out_y1_v1,unrolled,1.407,PASS,16,1.334,1.000,,
+MaxPool2 backward,NHWC,L4_V2048,1,simple,simple,0.900,PASS,10,1.000,,,
+FC1 forward,NC,L2_V1024,4,m4_ui3_uvp2_uj2_db,Pluto tiled · db,18.496,PASS,22,1.281,1.062,1.000,1.056
+FC1 forward,NC,L4_V2048,4,m4_ui3_uvp2_uj2_db,Pluto tiled · db,9.267,PASS,15,1.293,1.068,1.000,1.055
+FC1 dInput · W,W non-transposed,L2_V1024,4,m4_ui6_uvk1_uj2_db,Pluto tiled · db,72.533,PASS,20,1.091,1.029,1.000,2.012
+FC1 dInput · W,W non-transposed,L4_V2048,1,m1_ui30_uvk1_uj2_db,Pluto tiled · db,48.542,PASS,19,1.000,1.200,1.286,2.774
+FC1 dInput · Wᵀ,W transposed,L2_V1024,,simple,simple,53.259,PASS,2,1.000,,,
+FC1 dInput · Wᵀ,W transposed,L4_V2048,,simple,simple,40.604,PASS,2,1.000,,,
+FC1 dWeights,NC,L2_V1024,4,m4_uk6_uvi1_up2_db,Pluto tiled · db,21.319,PASS,22,1.090,1.029,1.000,1.147
+FC1 dWeights,NC,L4_V2048,4,m4_uk6_uvi1_up2_db,Pluto tiled · db,10.450,PASS,15,1.093,1.030,1.000,1.151
+FC1 SGD update,NC,L2_V1024,8,vector_aware_m8,vector-aware,12.597,NUMERICAL_FAIL,3,,1.180,1.062,1.000
+FC1 SGD update,NC,L4_V2048,8,vector_aware_m8,vector-aware,6.216,NUMERICAL_FAIL,5,1.343,1.155,1.057,1.000
+BN5 forward,NC,L2_V1024,1,simple (11-17),simple (11-17 sweep),1.054,PASS,6,1.000,1.171,1.172,1.167
+BN5 forward,NC,L4_V2048,1,simple (11-17),simple (11-17 sweep),1.037,PASS,6,1.000,1.180,1.175,1.175
+BN5 backward,NC,L2_V1024,1,simple,simple,1.515,NUMERICAL_FAIL,1,1.000,,,
+BN5 backward,NC,L4_V2048,1,simple,simple,1.504,NUMERICAL_FAIL,1,1.000,,,
+FC2 forward,NC,L2_V1024,4,m4_ui6_uvp1_uj2_db,Pluto tiled · db,0.552,PASS,5,2.584,1.368,1.000,
+FC2 forward,NC,L4_V2048,2,m2_ui14_uvp1_uj2_db,Pluto tiled · db,0.345,PASS,2,2.122,1.000,,
+FC2 dWeights,NC,L2_V1024,2,m2_uk14_uvi1_up2_db,Pluto tiled · db,0.519,PASS,5,1.181,1.000,1.081,
+FC2 dWeights,NC,L4_V2048,2,m2_uk14_uvi1_up2_db,Pluto tiled · db,0.252,PASS,2,1.168,1.000,,
+Softmax + CE loss forward,NC,L2_V1024,1,manual,manual (softmax+CE),0.695,PASS,1,1.000,,,
+Softmax + CE loss forward,NC,L4_V2048,1,manual,manual (softmax+CE),0.651,PASS,1,1.000,,,

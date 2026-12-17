@@ -1,0 +1,192 @@
+{
+  "complete": true,
+  "key": {
+    "source": "6c153742f32cc69d29d827f038228e89eecb37fc47b093ce6601beede169bae8",
+    "defs": [
+      "-DN=32",
+      "-DC=64",
+      "-DK=64",
+      "-DP=16",
+      "-DQ=16",
+      "-DLAYOUT=2"
+    ],
+    "vlens": [
+      4096
+    ]
+  },
+  "suite": "direct",
+  "row": {
+    "group": "flat_conv2_2_n32",
+    "name": "k1c1r2s1_n2_m8_ld",
+    "layout": "flat",
+    "layer": "conv2_2",
+    "shape": {
+      "N": 32,
+      "C": 64,
+      "K": 64,
+      "P": 16,
+      "Q": 16
+    },
+    "factors": {
+      "k": 1,
+      "c": 1,
+      "r": 2,
+      "s": 1
+    },
+    "reduction_unroll_n": 2,
+    "lmul": 8,
+    "output_accumulators": 2,
+    "registers": 32,
+    "input_buffers": 1,
+    "G_vectors": 1,
+    "forward_pipeline": false,
+    "main_coverage": 0.6666666666666666,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L4_V2048",
+      "L4_V512"
+    ],
+    "high_occupancy": true,
+    "coverage_at_least_75_percent": false,
+    "source": "dweights/batch_only/reduction/flat_conv2_2_n32/out.c",
+    "source_sha256": "dc5e5239ea45e08b855ecd7c5372022715d1e3178d8d0c6e254bde43242258b3",
+    "directory": "dweights/rvv_unrolled/flat_conv2_2_n32/k1c1r2s1_n2_m8_ld",
+    "key": "3f0f34c4b938ab0ec7c68259c813997a021f5d9e4c5bd78d966401d5e4cdd564",
+    "lowering": {
+      "layout": "flat",
+      "lmul": 8,
+      "unroll_s": 1,
+      "factors": {
+        "k": 1,
+        "c": 1,
+        "r": 2,
+        "s": 1
+      },
+      "reduction_unroll_n": 2,
+      "mode": "ld",
+      "vector_axis": "t",
+      "horizontal_reduction": true,
+      "registers_reserved": 32,
+      "regions": [
+        {
+          "accumulators": 2,
+          "G_vectors": 1,
+          "input_buffers": 1,
+          "registers_reserved": 32,
+          "forward_pipeline": false
+        },
+        {
+          "accumulators": 1,
+          "G_vectors": 1,
+          "input_buffers": 1,
+          "registers_reserved": 24,
+          "forward_pipeline": false
+        }
+      ],
+      "metrics": {
+        "G_loads": 6,
+        "I_loads": 9,
+        "fmas": 9,
+        "reductions": 3
+      },
+      "batch_tile": 12,
+      "source_sha256": "dc5e5239ea45e08b855ecd7c5372022715d1e3178d8d0c6e254bde43242258b3",
+      "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+      "reduction_seed": "Dead I operand reused once per output region; result in dead G operand",
+      "strip_addresses": "Strip-invariant base pointers per reduction iteration; one add per access in the strip"
+    },
+    "sampled": true,
+    "host_check": "PASS",
+    "object_audit": "PASS",
+    "complete": true,
+    "fpga_run": false,
+    "audit": {
+      "passed": true,
+      "rejection_reasons": [],
+      "no_double": true,
+      "no_whole_vector_spills": true,
+      "no_fp_stack_accesses": true,
+      "fp_stack_access_count": 0,
+      "fp_stack_examples": [],
+      "physical_registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "instruction_count": 405,
+      "slide_instructions": 0
+    },
+    "scalar_stack_sites": 28,
+    "artifacts": {
+      "host.c": "e7162563b88eff8b58c2230ac1361e728a8e55ad3e738997b757b531fc4261a7",
+      "disassembly.txt": "29dfc7a5c8ad5f8fd82b33de5bbd2c78f50f8c3ffa571ad64624d907a7c1c863",
+      "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.c": "6c153742f32cc69d29d827f038228e89eecb37fc47b093ce6601beede169bae8",
+      "host.check": "24c1b8b39c0df019ab119bc18a645ce2445682ac4f0a97e96dbdb74d9a43579a",
+      "host.log": "e22c8e0003d0c998ea9d2f292b1a382a81f734936834e67043bbb54d8afe337a",
+      "scalar_unrolled.c": "1b5d587dbbaf240c1c50eca92767e54e9702c68997c682df2ee1042034229959",
+      "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.o": "04dddd61d6b2ad2e48bf327b2966f8fc1a6c0dd85f1b8ba20e2ea359f2a6cd2d"
+    }
+  },
+  "checks": [
+    {
+      "vlen": 4096,
+      "result": "PASS",
+      "checked": 36864,
+      "instret": 18248956,
+      "phases": null
+    }
+  ],
+  "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+  "fpga_run": false,
+  "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+  "artifacts": {
+    "native.check": "24da11ad8b21e53a356ec99fca763e4b91b7c48e08328b6b10fd66ff3ebfb570",
+    "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+    "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+    "gold.bin": "41a06626802549897ac731fcdf126f1d6b5b86843c97c435f8910f7ed6abe444",
+    "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spike_v4096.log": "78eb6d279a551f4e43d47fe905b49d861044642f0bf74b10df858ceaca19406b",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o": "1a3921f0cf76f0a6804deb22272ef9ade2d35e2c40c6db5305fe46b0b466cd25",
+    "sample.elf": "6ca9acd9a321aa10908e8dec39330f3a637bb9dc0aef20042d8c41cf1a033bf1",
+    "rvv.o": "d82a9cdcc7ff1b8d55ed51d06ca6587a47ddb4410510a972a700e11f3cd072cd",
+    "gold.o": "76c894c992be3cf1b6214527639fa0d63b8ce409a7beb286d24ce87faf15d10d",
+    "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gold.S": "46ae635eefebba6961dece1a71bcb733db32331de36c1cc6e6cd0a10a95953e1"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "layer": "conv1_2",
+  "layout": "NHWC",
+  "source": "out.c",
+  "source_sha256": "e279c318cddbc6c82c201bfe1c3b5a2a1655fcc1c99466a55b9a708d044fb33f",
+  "datasets": 3,
+  "comparison": "bitwise raw and post-ReLU outputs",
+  "validation": "PASS",
+  "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/minivggnet_forward_relu_20261115/conv1_2_NHWC_out.c/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/minivggnet_forward_relu_20261115/conv1_2_NHWC_out.c/check"
+  ]
+}

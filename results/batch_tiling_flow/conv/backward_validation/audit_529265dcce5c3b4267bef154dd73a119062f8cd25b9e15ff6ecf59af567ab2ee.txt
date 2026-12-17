@@ -1,0 +1,577 @@
+
+/home/stavros/pluto_work/conv/dweights/rvv_batch_only/nchw_conv2_2_n32/m2_s1_ld/rvv.o:	file format elf64-littleriscv
+
+Disassembly of section .text:
+
+0000000000000000 <dweight>:
+       0:      	addi	sp, sp, -0x100
+       2:      	sd	ra, 0xf8(sp)
+       4:      	sd	s0, 0xf0(sp)
+       6:      	sd	s1, 0xe8(sp)
+       8:      	sd	s2, 0xe0(sp)
+       a:      	sd	s3, 0xd8(sp)
+       c:      	sd	s4, 0xd0(sp)
+       e:      	sd	s5, 0xc8(sp)
+      10:      	sd	s6, 0xc0(sp)
+      12:      	sd	s7, 0xb8(sp)
+      14:      	sd	s8, 0xb0(sp)
+      16:      	sd	s9, 0xa8(sp)
+      18:      	sd	s10, 0xa0(sp)
+      1a:      	sd	s11, 0x98(sp)
+      1c:      	li	a0, 0x9
+      1e:      	slli	a0, a0, 0x8
+      20:      	sd	a0, 0x10(sp)
+
+0000000000000022 <.Lpcrel_hi0>:
+      22:      	auipc	a0, 0x0
+      26:      	mv	s0, a0
+      2a:      	lui	a2, 0x24
+      2e:      	mv	a0, s0
+      30:      	li	a1, 0x0
+      32:      	auipc	ra, 0x0
+      36:      	jalr	ra <.Lpcrel_hi0+0x10>
+      3a:      	li	s9, 0x0
+      3c:      	li	a1, 0x0
+      3e:      	sd	s0, 0x28(sp)
+      40:      	addi	s0, s0, 0x10
+      42:      	sd	s0, 0x0(sp)
+      44:      	li	t3, -0x1
+      46:      	li	a6, 0x10
+      48:      	lui	a0, 0x14
+      4a:      	li	s11, 0x48
+      4e:      	addiw	s10, a0, 0x400
+      52:      	j	0x52 <.Lpcrel_hi0+0x30>
+      54:      	ld	a1, 0x8(sp)
+      56:      	addiw	a1, a1, 0x1
+      58:      	addi	s9, s9, 0xd
+      5a:      	li	a0, 0x3
+      5c:      	beq	a1, a0, 0x5c <.Lpcrel_hi0+0x3a>
+      60:      	sd	a1, 0x8(sp)
+      62:      	li	a0, 0xd
+      64:      	mulw	a0, a1, a0
+      68:      	li	a2, 0x13
+      6a:      	mv	a1, a0
+      6c:      	bltu	a0, a2, 0x6c <.Lpcrel_hi0+0x4a>
+      70:      	li	a1, 0x13
+      72:      	addi	a1, a1, 0xc
+      74:      	bgeu	a1, a0, 0x74 <.Lpcrel_hi0+0x52>
+      78:      	li	a0, 0x0
+      7a:      	ld	a2, 0x0(sp)
+      7c:      	ld	a3, 0x10(sp)
+      7e:      	mul	a1, a0, a3
+      82:      	add	a1, a1, a3
+      84:      	ld	a3, 0x28(sp)
+      86:      	add	a1, a1, a3
+      88:      	addi	a4, a1, 0x10
+      8c:      	mv	a5, a2
+      8e:      	vsetvli	a1, t3, e32, m2, tu, ma
+      92:      	vmv.v.i	v2, 0x0
+      96:      	vsetvli	a1, a1, e32, m2, tu, ma
+      9a:      	vmv.s.x	v0, zero
+      9e:      	vfredusum.vs	v0, v2, v0
+      a2:      	vfmv.f.s	fa5, v0
+      a6:      	flw	fa4, -0x10(a5)
+      aa:      	fadd.s	fa5, fa5, fa4
+      ae:      	fsw	fa5, -0x10(a5)
+      b2:      	vsetvli	a1, t3, e32, m2, tu, ma
+      b6:      	vmv.v.i	v2, 0x0
+      ba:      	vsetvli	a1, a1, e32, m2, tu, ma
+      be:      	vmv.s.x	v0, zero
+      c2:      	vfredusum.vs	v0, v2, v0
+      c6:      	vfmv.f.s	fa5, v0
+      ca:      	flw	fa4, -0xc(a5)
+      ce:      	fadd.s	fa5, fa5, fa4
+      d2:      	fsw	fa5, -0xc(a5)
+      d6:      	vsetvli	a1, t3, e32, m2, tu, ma
+      da:      	vmv.v.i	v2, 0x0
+      de:      	vsetvli	a1, a1, e32, m2, tu, ma
+      e2:      	vmv.s.x	v0, zero
+      e6:      	vfredusum.vs	v0, v2, v0
+      ea:      	vfmv.f.s	fa5, v0
+      ee:      	flw	fa4, -0x8(a5)
+      f2:      	fadd.s	fa5, fa5, fa4
+      f6:      	fsw	fa5, -0x8(a5)
+      fa:      	vsetvli	a1, t3, e32, m2, tu, ma
+      fe:      	vmv.v.i	v2, 0x0
+     102:      	vsetvli	a1, a1, e32, m2, tu, ma
+     106:      	vmv.s.x	v0, zero
+     10a:      	vfredusum.vs	v0, v2, v0
+     10e:      	vfmv.f.s	fa5, v0
+     112:      	flw	fa4, -0x4(a5)
+     116:      	fadd.s	fa5, fa5, fa4
+     11a:      	fsw	fa5, -0x4(a5)
+     11e:      	vsetvli	a1, t3, e32, m2, tu, ma
+     122:      	vmv.v.i	v2, 0x0
+     126:      	vsetvli	a1, a1, e32, m2, tu, ma
+     12a:      	vmv.s.x	v0, zero
+     12e:      	vfredusum.vs	v0, v2, v0
+     132:      	vfmv.f.s	fa5, v0
+     136:      	flw	fa4, 0x0(a5)
+     13a:      	fadd.s	fa5, fa5, fa4
+     13e:      	fsw	fa5, 0x0(a5)
+     142:      	vsetvli	a1, t3, e32, m2, tu, ma
+     146:      	vmv.v.i	v2, 0x0
+     14a:      	vsetvli	a1, a1, e32, m2, tu, ma
+     14e:      	vmv.s.x	v0, zero
+     152:      	vfredusum.vs	v0, v2, v0
+     156:      	vfmv.f.s	fa5, v0
+     15a:      	flw	fa4, 0x4(a5)
+     15e:      	fadd.s	fa5, fa5, fa4
+     162:      	fsw	fa5, 0x4(a5)
+     166:      	vsetvli	a1, t3, e32, m2, tu, ma
+     16a:      	vmv.v.i	v2, 0x0
+     16e:      	vsetvli	a1, a1, e32, m2, tu, ma
+     172:      	vmv.s.x	v0, zero
+     176:      	vfredusum.vs	v0, v2, v0
+     17a:      	vfmv.f.s	fa5, v0
+     17e:      	flw	fa4, 0x8(a5)
+     182:      	fadd.s	fa5, fa5, fa4
+     186:      	fsw	fa5, 0x8(a5)
+     18a:      	vsetvli	a1, t3, e32, m2, tu, ma
+     18e:      	vmv.v.i	v2, 0x0
+     192:      	vsetvli	a1, a1, e32, m2, tu, ma
+     196:      	vmv.s.x	v0, zero
+     19a:      	vfredusum.vs	v0, v2, v0
+     19e:      	vfmv.f.s	fa5, v0
+     1a2:      	flw	fa4, 0xc(a5)
+     1a6:      	fadd.s	fa5, fa5, fa4
+     1aa:      	fsw	fa5, 0xc(a5)
+     1ae:      	vsetvli	a1, t3, e32, m2, tu, ma
+     1b2:      	vmv.v.i	v2, 0x0
+     1b6:      	vsetvli	a1, a1, e32, m2, tu, ma
+     1ba:      	vmv.s.x	v0, zero
+     1be:      	vfredusum.vs	v0, v2, v0
+     1c2:      	vfmv.f.s	fa5, v0
+     1c6:      	flw	fa4, 0x10(a5)
+     1ca:      	fadd.s	fa5, fa5, fa4
+     1ce:      	fsw	fa5, 0x10(a5)
+     1d2:      	addi	a5, a5, 0x24
+     1d6:      	bne	a5, a4, 0x1d6 <.Lpcrel_hi0+0x1b4>
+     1da:      	addi	a0, a0, 0x1
+     1dc:      	addi	a1, a2, 0x7ff
+     1e0:      	addi	a2, a1, 0x101
+     1e4:      	li	a1, 0x40
+     1e8:      	bne	a0, a1, 0x1e8 <.Lpcrel_hi0+0x1c6>
+     1ec:      	j	0x1ec <.Lpcrel_hi0+0x1ca>
+     1ee:      	li	ra, 0x0
+     1f0:      	sext.w	t4, a1
+     1f4:      	sd	s9, 0x20(sp)
+     1f6:      	sd	t4, 0x90(sp)
+     1f8:      	li	a1, 0x0
+     1fa:      	li	s8, 0x0
+     1fc:      	li	a0, 0x510
+     200:      	mul	s7, a1, a0
+     204:      	li	a0, 0x24
+     208:      	sd	a1, 0x18(sp)
+     20a:      	mul	a0, a1, a0
+     20e:      	sd	a0, 0x30(sp)
+     210:      	vsetvli	a0, t3, e32, m2, tu, ma
+     214:      	sd	a0, 0x38(sp)
+     216:      	addi	a3, s8, 0x1
+     21a:      	addi	a7, s8, 0x2
+     21e:      	addi	a1, s8, 0x3
+     222:      	addi	t0, s8, 0x4
+     226:      	addi	a4, s8, 0x5
+     22a:      	addi	a5, s8, 0x6
+     22e:      	addi	t1, s8, 0x7
+     232:      	addi	s0, s8, 0x8
+     236:      	addi	t3, s8, 0x9
+     23a:      	addi	t4, s8, 0xa
+     23e:      	addi	t6, s8, 0xb
+     242:      	addi	s3, s8, 0xc
+     246:      	addi	s4, s8, 0xd
+     24a:      	addi	s5, s8, 0xe
+     24e:      	addi	s6, s8, 0xf
+     252:      	mul	a0, s8, s11
+     256:      	sd	a0, 0x88(sp)
+     258:      	vmv.v.i	v2, 0x0
+     25c:      	sd	a3, 0x40(sp)
+     25e:      	mul	s2, a3, s11
+     262:      	mul	a2, a7, s11
+     266:      	mul	s1, a1, s11
+     26a:      	mul	a3, t0, s11
+     26e:      	mul	a0, a4, s11
+     272:      	sd	a0, 0x60(sp)
+     274:      	mul	a0, a5, s11
+     278:      	mul	a1, t1, s11
+     27c:      	sd	a1, 0x50(sp)
+     27e:      	mul	t2, s0, s11
+     282:      	mul	t3, t3, s11
+     286:      	mul	t5, t4, s11
+     28a:      	mul	t4, t6, s11
+     28e:      	mul	s3, s3, s11
+     292:      	mul	t6, s4, s11
+     296:      	mul	s4, s5, s11
+     29a:      	mul	s5, s6, s11
+     29e:      	mv	a1, s9
+     2a0:      	sd	s2, 0x80(sp)
+     2a2:      	sd	a2, 0x78(sp)
+     2a4:      	sd	s1, 0x70(sp)
+     2a6:      	sd	a3, 0x68(sp)
+     2a8:      	sd	a0, 0x58(sp)
+     2aa:      	sd	t2, 0x48(sp)
+     2ac:      	li	a4, 0x0
+     2ae:      	mv	s9, a1
+     2b0:      	mul	a1, a1, s10
+     2b4:      	ld	s2, 0x88(sp)
+     2b6:      	subw	a2, a6, a4
+     2ba:      	slli	s0, s9, 0x10
+
+00000000000002be <.Lpcrel_hi1>:
+     2be:      	auipc	s1, 0x0
+     2c2:      	slli	s6, ra, 0xa
+     2c6:      	slli	s11, a4, 0x2
+
+00000000000002ca <.Lpcrel_hi2>:
+     2ca:      	auipc	a0, 0x0
+     2ce:      	mv	a3, ra
+     2d0:      	vsetvli	ra, a2, e32, m2, tu, ma
+     2d4:      	mv	a7, s1
+     2d8:      	mv	t0, a0
+     2dc:      	add	a0, s2, s11
+     2e0:      	add	s0, s0, a7
+     2e2:      	add	a5, s0, s6
+     2e6:      	add	s11, s11, a5
+     2e8:      	vle32.v	v6, (s11)
+     2ec:      	add	s0, t0, a1
+     2f0:      	add	s11, s0, s7
+     2f4:      	add	a0, a0, s11
+     2f6:      	vle32.v	v4, (a0)
+     2fa:      	vfmacc.vv	v2, v4, v6
+     2fe:      	addw	a4, a4, ra
+     302:      	mv	ra, a3
+     304:      	blt	a4, a6, 0x304 <.Lpcrel_hi2+0x3a>
+     308:      	li	a1, 0x0
+     30a:      	ld	s2, 0x80(sp)
+     30c:      	subw	a0, a6, a1
+     310:      	slli	s0, a1, 0x2
+     314:      	vsetvli	a0, a0, e32, m2, tu, ma
+     318:      	add	a4, a5, s0
+     31c:      	addi	a4, a4, 0x40
+     320:      	vle32.v	v6, (a4)
+     324:      	add	a4, s11, s2
+     328:      	add	a4, a4, s0
+     32a:      	vle32.v	v4, (a4)
+     32e:      	vfmacc.vv	v2, v4, v6
+     332:      	addw	a1, a1, a0
+     334:      	blt	a1, a6, 0x334 <.Lpcrel_hi2+0x6a>
+     338:      	li	a1, 0x0
+     33a:      	ld	a2, 0x78(sp)
+     33c:      	ld	s1, 0x70(sp)
+     33e:      	ld	a3, 0x68(sp)
+     340:      	subw	a0, a6, a1
+     344:      	slli	a4, a1, 0x2
+     348:      	vsetvli	a0, a0, e32, m2, tu, ma
+     34c:      	add	s0, a5, a4
+     350:      	addi	s0, s0, 0x80
+     354:      	vle32.v	v6, (s0)
+     358:      	add	s0, s11, a2
+     35c:      	add	a4, a4, s0
+     35e:      	vle32.v	v4, (a4)
+     362:      	vfmacc.vv	v2, v4, v6
+     366:      	addw	a1, a1, a0
+     368:      	blt	a1, a6, 0x368 <.Lpcrel_hi2+0x9e>
+     36c:      	li	a1, 0x0
+     36e:      	subw	a0, a6, a1
+     372:      	slli	a4, a1, 0x2
+     376:      	vsetvli	a0, a0, e32, m2, tu, ma
+     37a:      	add	s0, a5, a4
+     37e:      	addi	s0, s0, 0xc0
+     382:      	vle32.v	v6, (s0)
+     386:      	add	s0, s11, s1
+     38a:      	add	a4, a4, s0
+     38c:      	vle32.v	v4, (a4)
+     390:      	vfmacc.vv	v2, v4, v6
+     394:      	addw	a1, a1, a0
+     396:      	blt	a1, a6, 0x396 <.Lpcrel_hi2+0xcc>
+     39a:      	li	a1, 0x0
+     39c:      	subw	a0, a6, a1
+     3a0:      	slli	a4, a1, 0x2
+     3a4:      	vsetvli	a0, a0, e32, m2, tu, ma
+     3a8:      	add	s0, a5, a4
+     3ac:      	addi	s0, s0, 0x100
+     3b0:      	vle32.v	v6, (s0)
+     3b4:      	add	s0, s11, a3
+     3b8:      	add	a4, a4, s0
+     3ba:      	vle32.v	v4, (a4)
+     3be:      	vfmacc.vv	v2, v4, v6
+     3c2:      	addw	a1, a1, a0
+     3c4:      	blt	a1, a6, 0x3c4 <.Lpcrel_hi2+0xfa>
+     3c8:      	li	a1, 0x0
+     3ca:      	ld	t1, 0x60(sp)
+     3cc:      	subw	a0, a6, a1
+     3d0:      	slli	a4, a1, 0x2
+     3d4:      	vsetvli	a0, a0, e32, m2, tu, ma
+     3d8:      	add	s0, a5, a4
+     3dc:      	addi	s0, s0, 0x140
+     3e0:      	vle32.v	v6, (s0)
+     3e4:      	add	s0, s11, t1
+     3e8:      	add	a4, a4, s0
+     3ea:      	vle32.v	v4, (a4)
+     3ee:      	vfmacc.vv	v2, v4, v6
+     3f2:      	addw	a1, a1, a0
+     3f4:      	blt	a1, a6, 0x3f4 <.Lpcrel_hi2+0x12a>
+     3f8:      	li	a1, 0x0
+     3fa:      	ld	t1, 0x58(sp)
+     3fc:      	subw	a0, a6, a1
+     400:      	slli	a4, a1, 0x2
+     404:      	vsetvli	a0, a0, e32, m2, tu, ma
+     408:      	add	s0, a5, a4
+     40c:      	addi	s0, s0, 0x180
+     410:      	vle32.v	v6, (s0)
+     414:      	add	s0, s11, t1
+     418:      	add	a4, a4, s0
+     41a:      	vle32.v	v4, (a4)
+     41e:      	vfmacc.vv	v2, v4, v6
+     422:      	addw	a1, a1, a0
+     424:      	blt	a1, a6, 0x424 <.Lpcrel_hi2+0x15a>
+     428:      	li	a1, 0x0
+     42a:      	ld	t2, 0x50(sp)
+     42c:      	subw	a0, a6, a1
+     430:      	slli	a4, a1, 0x2
+     434:      	vsetvli	a0, a0, e32, m2, tu, ma
+     438:      	add	s0, a5, a4
+     43c:      	addi	s0, s0, 0x1c0
+     440:      	vle32.v	v6, (s0)
+     444:      	add	s0, s11, t2
+     448:      	add	a4, a4, s0
+     44a:      	vle32.v	v4, (a4)
+     44e:      	vfmacc.vv	v2, v4, v6
+     452:      	addw	a1, a1, a0
+     454:      	blt	a1, a6, 0x454 <.Lpcrel_hi2+0x18a>
+     458:      	li	a1, 0x0
+     45a:      	ld	t2, 0x48(sp)
+     45c:      	subw	a0, a6, a1
+     460:      	slli	a4, a1, 0x2
+     464:      	vsetvli	a0, a0, e32, m2, tu, ma
+     468:      	add	s0, a5, a4
+     46c:      	addi	s0, s0, 0x200
+     470:      	vle32.v	v6, (s0)
+     474:      	add	s0, s11, t2
+     478:      	add	a4, a4, s0
+     47a:      	vle32.v	v4, (a4)
+     47e:      	vfmacc.vv	v2, v4, v6
+     482:      	addw	a1, a1, a0
+     484:      	blt	a1, a6, 0x484 <.Lpcrel_hi2+0x1ba>
+     488:      	li	a1, 0x0
+     48a:      	subw	a0, a6, a1
+     48e:      	slli	a4, a1, 0x2
+     492:      	vsetvli	a0, a0, e32, m2, tu, ma
+     496:      	add	s0, a5, a4
+     49a:      	addi	s0, s0, 0x240
+     49e:      	vle32.v	v6, (s0)
+     4a2:      	add	s0, s11, t3
+     4a6:      	add	a4, a4, s0
+     4a8:      	vle32.v	v4, (a4)
+     4ac:      	vfmacc.vv	v2, v4, v6
+     4b0:      	addw	a1, a1, a0
+     4b2:      	blt	a1, a6, 0x4b2 <.Lpcrel_hi2+0x1e8>
+     4b6:      	li	a1, 0x0
+     4b8:      	subw	a0, a6, a1
+     4bc:      	slli	a4, a1, 0x2
+     4c0:      	vsetvli	a0, a0, e32, m2, tu, ma
+     4c4:      	add	s0, a5, a4
+     4c8:      	addi	s0, s0, 0x280
+     4cc:      	vle32.v	v6, (s0)
+     4d0:      	add	s0, s11, t5
+     4d4:      	add	a4, a4, s0
+     4d6:      	vle32.v	v4, (a4)
+     4da:      	vfmacc.vv	v2, v4, v6
+     4de:      	addw	a1, a1, a0
+     4e0:      	blt	a1, a6, 0x4e0 <.Lpcrel_hi2+0x216>
+     4e4:      	li	a1, 0x0
+     4e6:      	subw	a0, a6, a1
+     4ea:      	slli	a4, a1, 0x2
+     4ee:      	vsetvli	a0, a0, e32, m2, tu, ma
+     4f2:      	add	s0, a5, a4
+     4f6:      	addi	s0, s0, 0x2c0
+     4fa:      	vle32.v	v6, (s0)
+     4fe:      	add	s0, s11, t4
+     502:      	add	a4, a4, s0
+     504:      	vle32.v	v4, (a4)
+     508:      	vfmacc.vv	v2, v4, v6
+     50c:      	addw	a1, a1, a0
+     50e:      	blt	a1, a6, 0x50e <.Lpcrel_hi2+0x244>
+     512:      	li	a1, 0x0
+     514:      	subw	a0, a6, a1
+     518:      	slli	a4, a1, 0x2
+     51c:      	vsetvli	a0, a0, e32, m2, tu, ma
+     520:      	add	s0, a5, a4
+     524:      	addi	s0, s0, 0x300
+     528:      	vle32.v	v6, (s0)
+     52c:      	add	s0, s11, s3
+     530:      	add	a4, a4, s0
+     532:      	vle32.v	v4, (a4)
+     536:      	vfmacc.vv	v2, v4, v6
+     53a:      	addw	a1, a1, a0
+     53c:      	blt	a1, a6, 0x53c <.Lpcrel_hi2+0x272>
+     540:      	li	a1, 0x0
+     542:      	subw	a0, a6, a1
+     546:      	slli	a4, a1, 0x2
+     54a:      	vsetvli	a0, a0, e32, m2, tu, ma
+     54e:      	add	s0, a5, a4
+     552:      	addi	s0, s0, 0x340
+     556:      	vle32.v	v6, (s0)
+     55a:      	add	s0, s11, t6
+     55e:      	add	a4, a4, s0
+     560:      	vle32.v	v4, (a4)
+     564:      	vfmacc.vv	v2, v4, v6
+     568:      	addw	a1, a1, a0
+     56a:      	blt	a1, a6, 0x56a <.Lpcrel_hi2+0x2a0>
+     56e:      	li	a1, 0x0
+     570:      	subw	a0, a6, a1
+     574:      	slli	a4, a1, 0x2
+     578:      	vsetvli	a0, a0, e32, m2, tu, ma
+     57c:      	add	s0, a5, a4
+     580:      	addi	s0, s0, 0x380
+     584:      	vle32.v	v6, (s0)
+     588:      	add	s0, s11, s4
+     58c:      	add	a4, a4, s0
+     58e:      	vle32.v	v4, (a4)
+     592:      	vfmacc.vv	v2, v4, v6
+     596:      	addw	a1, a1, a0
+     598:      	blt	a1, a6, 0x598 <.Lpcrel_hi2+0x2ce>
+     59c:      	li	a1, 0x0
+     59e:      	subw	a0, a6, a1
+     5a2:      	slli	a4, a1, 0x2
+     5a6:      	vsetvli	a0, a0, e32, m2, tu, ma
+     5aa:      	add	s0, a5, a4
+     5ae:      	addi	s0, s0, 0x3c0
+     5b2:      	vle32.v	v6, (s0)
+     5b6:      	add	s0, s11, s5
+     5ba:      	add	a4, a4, s0
+     5bc:      	vle32.v	v4, (a4)
+     5c0:      	vfmacc.vv	v2, v4, v6
+     5c4:      	addw	a1, a1, a0
+     5c6:      	blt	a1, a6, 0x5c6 <.Lpcrel_hi2+0x2fc>
+     5ca:      	addi	a1, s9, 0x1
+     5ce:      	ld	a0, 0x90(sp)
+     5d0:      	bltu	s9, a0, 0x5d0 <.Lpcrel_hi2+0x306>
+     5d4:      	ld	a0, 0x38(sp)
+     5d6:      	vsetvli	a0, a0, e32, m2, tu, ma
+     5da:      	slli	a0, ra, 0x8
+     5de:      	slli	a1, ra, 0xb
+     5e2:      	ld	a4, 0x28(sp)
+     5e4:      	ld	a2, 0x30(sp)
+     5e6:      	add	a4, a4, a2
+     5e8:      	add	a0, a0, a1
+     5ea:      	slli	a1, s8, 0x2
+     5ee:      	add	a0, a0, a4
+     5f0:      	slli	a4, s8, 0x4
+     5f4:      	vmv.s.x	v0, zero
+     5f8:      	vfredusum.vs	v0, v2, v0
+     5fc:      	vfmv.f.s	fa5, v0
+     600:      	sub	a4, a4, a1
+     602:      	add	t1, a0, a4
+     606:      	flw	fa4, 0x0(t1)
+     60a:      	fadd.s	fa5, fa5, fa4
+     60e:      	fsw	fa5, 0x0(t1)
+     612:      	li	t3, -0x1
+     614:      	vsetvli	t2, t3, e32, m2, tu, ma
+     618:      	vmv.v.i	v2, 0x0
+     61c:      	ld	s9, 0x20(sp)
+     61e:      	mv	a1, s9
+     620:      	li	s11, 0x48
+     624:      	ld	t4, 0x90(sp)
+     626:      	li	a2, 0x0
+     628:      	mv	a5, a1
+     62a:      	li	a1, 0x0
+     62c:      	add	a4, a2, s8
+     630:      	mul	s0, a4, s11
+     634:      	subw	a4, a6, a1
+     638:      	slli	a0, a5, 0x10
+     63c:      	slli	a3, a2, 0x6
+     640:      	mul	s1, a5, s10
+     644:      	add	a0, a0, a7
+     646:      	add	a3, a3, s6
+     648:      	add	a0, a0, a3
+     64a:      	add	a3, s7, s0
+     64e:      	add	s1, s1, t0
+     650:      	add	a3, a3, s1
+     652:      	slli	s1, a1, 0x2
+     656:      	vsetvli	a4, a4, e32, m2, tu, ma
+     65a:      	add	a0, a0, s1
+     65c:      	add	a3, a3, s1
+     65e:      	vle32.v	v6, (a0)
+     662:      	addi	a3, a3, 0x4
+     664:      	vle32.v	v4, (a3)
+     668:      	vfmacc.vv	v2, v4, v6
+     66c:      	addw	a1, a1, a4
+     66e:      	blt	a1, a6, 0x66e <.Lpcrel_hi2+0x3a4>
+     672:      	addi	a2, a2, 0x1
+     674:      	bne	a2, a6, 0x674 <.Lpcrel_hi2+0x3aa>
+     678:      	addi	a1, a5, 0x1
+     67c:      	bltu	a5, t4, 0x67c <.Lpcrel_hi2+0x3b2>
+     680:      	vsetvli	a0, t2, e32, m2, tu, ma
+     684:      	vmv.s.x	v0, zero
+     688:      	vfredusum.vs	v0, v2, v0
+     68c:      	vfmv.f.s	fa5, v0
+     690:      	flw	fa4, 0x4(t1)
+     694:      	fadd.s	fa5, fa5, fa4
+     698:      	fsw	fa5, 0x4(t1)
+     69c:      	vsetvli	t2, t3, e32, m2, tu, ma
+     6a0:      	vmv.v.i	v2, 0x0
+     6a4:      	mv	a1, s9
+     6a6:      	li	s1, 0x0
+     6a8:      	mv	a0, a1
+     6aa:      	li	a1, 0x0
+     6ac:      	add	a2, s1, s8
+     6b0:      	mul	s0, a2, s11
+     6b4:      	subw	a2, a6, a1
+     6b8:      	slli	a5, a0, 0x10
+     6bc:      	slli	a4, s1, 0x6
+     6c0:      	mul	a3, a0, s10
+     6c4:      	add	a5, a5, a7
+     6c6:      	add	a4, a4, s6
+     6c8:      	add	a4, a4, a5
+     6ca:      	add	a5, s7, s0
+     6ce:      	add	a3, a3, t0
+     6d0:      	add	a3, a3, a5
+     6d2:      	slli	a5, a1, 0x2
+     6d6:      	vsetvli	a2, a2, e32, m2, tu, ma
+     6da:      	add	a4, a4, a5
+     6dc:      	add	a3, a3, a5
+     6de:      	vle32.v	v6, (a4)
+     6e2:      	addi	a3, a3, 0x8
+     6e4:      	vle32.v	v4, (a3)
+     6e8:      	vfmacc.vv	v2, v4, v6
+     6ec:      	addw	a1, a1, a2
+     6ee:      	blt	a1, a6, 0x6ee <.Lpcrel_hi2+0x424>
+     6f2:      	addi	s1, s1, 0x1
+     6f4:      	bne	s1, a6, 0x6f4 <.Lpcrel_hi2+0x42a>
+     6f8:      	addi	a1, a0, 0x1
+     6fc:      	bltu	a0, t4, 0x6fc <.Lpcrel_hi2+0x432>
+     700:      	vsetvli	a0, t2, e32, m2, tu, ma
+     704:      	vmv.s.x	v0, zero
+     708:      	vfredusum.vs	v0, v2, v0
+     70c:      	vfmv.f.s	fa5, v0
+     710:      	flw	fa4, 0x8(t1)
+     714:      	fadd.s	fa5, fa5, fa4
+     718:      	fsw	fa5, 0x8(t1)
+     71c:      	ld	a1, 0x40(sp)
+     71e:      	mv	s8, a1
+     720:      	li	a0, 0x3
+     722:      	bne	a1, a0, 0x722 <.Lpcrel_hi2+0x458>
+     726:      	ld	a1, 0x18(sp)
+     728:      	addi	a1, a1, 0x1
+     72a:      	li	a0, 0x40
+     72e:      	bne	a1, a0, 0x72e <.Lpcrel_hi2+0x464>
+     732:      	addi	ra, ra, 0x1
+     734:      	li	a0, 0x40
+     738:      	bne	ra, a0, 0x738 <.Lpcrel_hi2+0x46e>
+     73c:      	j	0x73c <.Lpcrel_hi2+0x472>
+     73e:      	ld	ra, 0xf8(sp)
+     740:      	ld	s0, 0xf0(sp)
+     742:      	ld	s1, 0xe8(sp)
+     744:      	ld	s2, 0xe0(sp)
+     746:      	ld	s3, 0xd8(sp)
+     748:      	ld	s4, 0xd0(sp)
+     74a:      	ld	s5, 0xc8(sp)
+     74c:      	ld	s6, 0xc0(sp)
+     74e:      	ld	s7, 0xb8(sp)
+     750:      	ld	s8, 0xb0(sp)
+     752:      	ld	s9, 0xa8(sp)
+     754:      	ld	s10, 0xa0(sp)
+     756:      	ld	s11, 0x98(sp)
+     758:      	addi	sp, sp, 0x100
+     75a:      	ret

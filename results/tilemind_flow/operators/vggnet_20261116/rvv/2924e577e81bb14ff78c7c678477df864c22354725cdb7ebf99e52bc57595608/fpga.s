@@ -1,0 +1,494 @@
+	.attribute	4, 16
+	.attribute	5, "rv64i2p1_m2p0_a2p1_f2p2_c2p0_zicsr2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zve32f1p0_zve32x1p0_zve64f1p0_zve64x1p0_zvl32b1p0_zvl64b1p0"
+	.file	"source.c"
+	.section	.rodata.cst4,"aM",@progbits,4
+	.p2align	2, 0x0                          # -- Begin function kernel
+.LCPI0_0:
+	.word	0xc987a238                      # float -1111111
+	.section	.text.kernel,"ax",@progbits
+	.globl	kernel
+	.p2align	1
+	.type	kernel,@function
+kernel:                                 # @kernel
+.Lfunc_begin0:
+	.file	0 "/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/operators/vggnet_20261116/validation_rvv/2924e577e81bb14ff78c7c678477df864c22354725cdb7ebf99e52bc57595608" "source.c" md5 0xbf00617f76e47f32b943230cfa2885b1
+	.loc	0 13 0                          # source.c:13:0
+	.cfi_sections .debug_frame
+	.cfi_startproc
+# %bb.0:
+	addi	sp, sp, -144
+	.cfi_def_cfa_offset 144
+	sd	ra, 136(sp)                     # 8-byte Folded Spill
+	sd	s0, 128(sp)                     # 8-byte Folded Spill
+	sd	s1, 120(sp)                     # 8-byte Folded Spill
+	sd	s2, 112(sp)                     # 8-byte Folded Spill
+	sd	s3, 104(sp)                     # 8-byte Folded Spill
+	sd	s4, 96(sp)                      # 8-byte Folded Spill
+	sd	s5, 88(sp)                      # 8-byte Folded Spill
+	sd	s6, 80(sp)                      # 8-byte Folded Spill
+	sd	s7, 72(sp)                      # 8-byte Folded Spill
+	sd	s8, 64(sp)                      # 8-byte Folded Spill
+	sd	s9, 56(sp)                      # 8-byte Folded Spill
+	sd	s10, 48(sp)                     # 8-byte Folded Spill
+	sd	s11, 40(sp)                     # 8-byte Folded Spill
+	.cfi_offset ra, -8
+	.cfi_offset s0, -16
+	.cfi_offset s1, -24
+	.cfi_offset s2, -32
+	.cfi_offset s3, -40
+	.cfi_offset s4, -48
+	.cfi_offset s5, -56
+	.cfi_offset s6, -64
+	.cfi_offset s7, -72
+	.cfi_offset s8, -80
+	.cfi_offset s9, -88
+	.cfi_offset s10, -96
+	.cfi_offset s11, -104
+	li	a2, 0
+.Lpcrel_hi0:
+	auipc	a0, %pcrel_hi(I)
+	lui	t1, 1
+.Lpcrel_hi1:
+	auipc	a4, %pcrel_hi(DX)
+.Ltmp0:
+	.loc	0 28 7 prologue_end             # source.c:28:7
+	#APP
+	vsetivli	zero, 2, e32, m1, ta, ma
+	#NO_APP
+.Lpcrel_hi2:
+	auipc	a5, %pcrel_hi(DY)
+	li	a1, 512
+.Lpcrel_hi3:
+	auipc	s1, %pcrel_hi(.LCPI0_0)
+	li	a6, 256
+	lui	a3, 2
+	li	s9, 64
+	lui	s2, 16
+	addi	a7, a0, %pcrel_lo(.Lpcrel_hi0)
+	addi	s5, a4, %pcrel_lo(.Lpcrel_hi1)
+	addi	t0, a5, %pcrel_lo(.Lpcrel_hi2)
+	flw	fa5, %pcrel_lo(.Lpcrel_hi3)(s1)
+	add	t2, a7, t1
+	add	t1, t1, s5
+	lui	t4, 4
+	li	t6, 32
+.LBB0_1:                                # =>This Loop Header: Depth=1
+                                        #     Child Loop BB0_2 Depth 2
+                                        #       Child Loop BB0_3 Depth 3
+                                        #         Child Loop BB0_4 Depth 4
+	.loc	0 0 7 is_stmt 0                 # source.c:0:7
+	sd	a2, 32(sp)                      # 8-byte Folded Spill
+	li	s3, 0
+	sd	t0, 8(sp)                       # 8-byte Folded Spill
+	sd	s5, 16(sp)                      # 8-byte Folded Spill
+	sd	a7, 24(sp)                      # 8-byte Folded Spill
+	mv	t3, t1
+	sd	t2, 0(sp)                       # 8-byte Folded Spill
+.LBB0_2:                                #   Parent Loop BB0_1 Depth=1
+                                        # =>  This Loop Header: Depth=2
+                                        #       Child Loop BB0_3 Depth 3
+                                        #         Child Loop BB0_4 Depth 4
+	li	s10, 0
+	mv	s4, t0
+	mv	ra, s5
+	mv	s6, a7
+	mv	s7, t3
+	mv	s8, t2
+.LBB0_3:                                #   Parent Loop BB0_1 Depth=1
+                                        #     Parent Loop BB0_2 Depth=2
+                                        # =>    This Loop Header: Depth=3
+                                        #         Child Loop BB0_4 Depth 4
+	li	a5, 8
+	mv	s11, s4
+	mv	a0, ra
+	mv	s0, s6
+	mv	a4, s7
+	mv	s1, s8
+.LBB0_4:                                #   Parent Loop BB0_1 Depth=1
+                                        #     Parent Loop BB0_2 Depth=2
+                                        #       Parent Loop BB0_3 Depth=3
+                                        # =>      This Inner Loop Header: Depth=4
+	.loc	0 44 23 is_stmt 1               # source.c:44:23
+	#APP
+	vlse32.v	v1, (s0), a1
+	#NO_APP
+	.loc	0 52 23                         # source.c:52:23
+	addi	t5, s0, 256
+	.loc	0 45 23                         # source.c:45:23
+	#APP
+	vfmv.v.f	v2, fa5
+	#NO_APP
+	.loc	0 46 23                         # source.c:46:23
+	#APP
+	vmflt.vv	v31, v2, v1
+	#NO_APP
+	.loc	0 47 23                         # source.c:47:23
+	#APP
+	vlse32.v	v3, (s1), a1
+	#NO_APP
+	.loc	0 48 23                         # source.c:48:23
+	#APP
+	vmmv.m	v0, v31
+	vmerge.vvm	v4, v2, v1, v0
+	#NO_APP
+	.loc	0 49 23                         # source.c:49:23
+	#APP
+	vmflt.vv	v30, v4, v3
+	#NO_APP
+	.loc	0 50 23                         # source.c:50:23
+	#APP
+	vmnot.m	v29, v30
+	#NO_APP
+	.loc	0 51 23                         # source.c:51:23
+	#APP
+	vmand.mm	v28, v31, v29
+	#NO_APP
+	.loc	0 52 23                         # source.c:52:23
+	#APP
+	vlse32.v	v1, (t5), a1
+	#NO_APP
+	.loc	0 57 23                         # source.c:57:23
+	addi	a2, s1, 256
+	.loc	0 53 23                         # source.c:53:23
+	#APP
+	vmmv.m	v0, v30
+	vmerge.vvm	v2, v4, v3, v0
+	#NO_APP
+	.loc	0 54 23                         # source.c:54:23
+	#APP
+	vmflt.vv	v29, v2, v1
+	#NO_APP
+	.loc	0 55 23                         # source.c:55:23
+	#APP
+	vmnot.m	v27, v29
+	#NO_APP
+	.loc	0 56 23                         # source.c:56:23
+	#APP
+	vmand.mm	v26, v28, v27
+	#NO_APP
+	.loc	0 57 23                         # source.c:57:23
+	#APP
+	vlse32.v	v3, (a2), a1
+	#NO_APP
+	.loc	0 80 23                         # source.c:80:23
+	addi	a2, a0, 256
+	.loc	0 58 23                         # source.c:58:23
+	#APP
+	vmmv.m	v0, v29
+	vmerge.vvm	v4, v2, v1, v0
+	#NO_APP
+	.loc	0 59 23                         # source.c:59:23
+	#APP
+	vmflt.vv	v28, v4, v3
+	#NO_APP
+	.loc	0 60 23                         # source.c:60:23
+	#APP
+	vmnot.m	v27, v28
+	#NO_APP
+	.loc	0 61 23                         # source.c:61:23
+	#APP
+	vmand.mm	v25, v26, v27
+	#NO_APP
+	.loc	0 62 23                         # source.c:62:23
+	#APP
+	vmor.mm	v27, v31, v30
+	#NO_APP
+	.loc	0 63 23                         # source.c:63:23
+	#APP
+	vmor.mm	v31, v27, v29
+	#NO_APP
+	.loc	0 64 23                         # source.c:64:23
+	#APP
+	vmor.mm	v27, v31, v28
+	#NO_APP
+	.loc	0 65 23                         # source.c:65:23
+	#APP
+	vmnot.m	v31, v27
+	#NO_APP
+	.loc	0 66 23                         # source.c:66:23
+	#APP
+	vmor.mm	v27, v25, v31
+	#NO_APP
+	.loc	0 67 23                         # source.c:67:23
+	#APP
+	vlse32.v	v1, (s11), a6
+	#NO_APP
+	.loc	0 68 23                         # source.c:68:23
+	#APP
+	vmmv.m	v0, v27
+	vlse32.v	v2, (a0), a1, v0.t
+	#NO_APP
+	.loc	0 69 23                         # source.c:69:23
+	#APP
+	vmmv.m	v0, v27
+	vfadd.vv	v3, v2, v1, v0.t
+	#NO_APP
+	.loc	0 70 23                         # source.c:70:23
+	#APP
+	vmmv.m	v0, v27
+	vsse32.v	v3, (a0), a1, v0.t
+	#NO_APP
+	.loc	0 71 23                         # source.c:71:23
+	#APP
+	vmnot.m	v31, v29
+	#NO_APP
+	.loc	0 72 23                         # source.c:72:23
+	#APP
+	vmand.mm	v27, v30, v31
+	#NO_APP
+	.loc	0 73 23                         # source.c:73:23
+	#APP
+	vmnot.m	v31, v28
+	#NO_APP
+	.loc	0 74 23                         # source.c:74:23
+	#APP
+	vmand.mm	v30, v27, v31
+	#NO_APP
+	.loc	0 75 23                         # source.c:75:23
+	#APP
+	vmmv.m	v0, v30
+	vlse32.v	v2, (a4), a1, v0.t
+	#NO_APP
+	.loc	0 76 23                         # source.c:76:23
+	#APP
+	vmmv.m	v0, v30
+	vfadd.vv	v3, v2, v1, v0.t
+	#NO_APP
+	.loc	0 77 23                         # source.c:77:23
+	#APP
+	vmmv.m	v0, v30
+	vsse32.v	v3, (a4), a1, v0.t
+	#NO_APP
+	.loc	0 78 23                         # source.c:78:23
+	#APP
+	vmnot.m	v31, v28
+	#NO_APP
+	.loc	0 79 23                         # source.c:79:23
+	#APP
+	vmand.mm	v30, v29, v31
+	#NO_APP
+	.loc	0 80 23                         # source.c:80:23
+	#APP
+	vmmv.m	v0, v30
+	vlse32.v	v2, (a2), a1, v0.t
+	#NO_APP
+	.loc	0 81 23                         # source.c:81:23
+	#APP
+	vmmv.m	v0, v30
+	vfadd.vv	v3, v2, v1, v0.t
+	#NO_APP
+	.loc	0 82 23                         # source.c:82:23
+	#APP
+	vmmv.m	v0, v30
+	vsse32.v	v3, (a2), a1, v0.t
+	#NO_APP
+	.loc	0 83 23                         # source.c:83:23
+	addi	a2, a4, 256
+	.loc	0 38 33                         # source.c:38:33
+	add	s0, s0, a3
+	add	s1, s1, a3
+	add	a4, a4, a3
+	.loc	0 83 23                         # source.c:83:23
+	#APP
+	vmmv.m	v0, v28
+	vlse32.v	v2, (a2), a1, v0.t
+	#NO_APP
+	.loc	0 84 23                         # source.c:84:23
+	#APP
+	vmmv.m	v0, v28
+	vfadd.vv	v3, v2, v1, v0.t
+	#NO_APP
+	.loc	0 85 23                         # source.c:85:23
+	#APP
+	vmmv.m	v0, v28
+	vsse32.v	v3, (a2), a1, v0.t
+	#NO_APP
+	.loc	0 38 33                         # source.c:38:33
+	add	a0, a0, a3
+	addi	s11, s11, 2047
+	addi	a5, a5, -1
+	addi	s11, s11, 1
+	.loc	0 38 17 is_stmt 0               # source.c:38:17
+	bnez	a5, .LBB0_4
+# %bb.5:                                #   in Loop: Header=BB0_3 Depth=3
+	.loc	0 35 38 is_stmt 1               # source.c:35:38
+	addi	s10, s10, 1
+	.loc	0 35 13 is_stmt 0               # source.c:35:13
+	addi	s8, s8, 4
+	addi	s7, s7, 4
+	addi	s6, s6, 4
+	addi	ra, ra, 4
+	addi	s4, s4, 4
+	bne	s10, s9, .LBB0_3
+# %bb.6:                                #   in Loop: Header=BB0_2 Depth=2
+	.loc	0 32 34 is_stmt 1               # source.c:32:34
+	addi	s3, s3, 1
+	.loc	0 32 9 is_stmt 0                # source.c:32:9
+	add	t2, t2, s2
+	add	t3, t3, s2
+	add	a7, a7, s2
+	add	s5, s5, s2
+	add	t0, t0, t4
+	bne	s3, t6, .LBB0_2
+# %bb.7:                                #   in Loop: Header=BB0_1 Depth=1
+	.loc	0 0 9                           # source.c:0:9
+	ld	a2, 32(sp)                      # 8-byte Folded Reload
+	.loc	0 29 23 is_stmt 1               # source.c:29:23
+	addi	a2, a2, 1
+	ld	t2, 0(sp)                       # 8-byte Folded Reload
+	.loc	0 29 5 is_stmt 0                # source.c:29:5
+	addi	t2, t2, 1024
+	addi	t1, t1, 1024
+	ld	a7, 24(sp)                      # 8-byte Folded Reload
+	addi	a7, a7, 1024
+	ld	s5, 16(sp)                      # 8-byte Folded Reload
+	addi	s5, s5, 1024
+	ld	t0, 8(sp)                       # 8-byte Folded Reload
+	addi	t0, t0, 512
+	li	a0, 4
+	bne	a2, a0, .LBB0_1
+# %bb.8:
+	.loc	0 101 1 epilogue_begin is_stmt 1 # source.c:101:1
+	ld	ra, 136(sp)                     # 8-byte Folded Reload
+	ld	s0, 128(sp)                     # 8-byte Folded Reload
+	ld	s1, 120(sp)                     # 8-byte Folded Reload
+	ld	s2, 112(sp)                     # 8-byte Folded Reload
+	ld	s3, 104(sp)                     # 8-byte Folded Reload
+	ld	s4, 96(sp)                      # 8-byte Folded Reload
+	ld	s5, 88(sp)                      # 8-byte Folded Reload
+	ld	s6, 80(sp)                      # 8-byte Folded Reload
+	ld	s7, 72(sp)                      # 8-byte Folded Reload
+	ld	s8, 64(sp)                      # 8-byte Folded Reload
+	ld	s9, 56(sp)                      # 8-byte Folded Reload
+	ld	s10, 48(sp)                     # 8-byte Folded Reload
+	ld	s11, 40(sp)                     # 8-byte Folded Reload
+	.cfi_restore ra
+	.cfi_restore s0
+	.cfi_restore s1
+	.cfi_restore s2
+	.cfi_restore s3
+	.cfi_restore s4
+	.cfi_restore s5
+	.cfi_restore s6
+	.cfi_restore s7
+	.cfi_restore s8
+	.cfi_restore s9
+	.cfi_restore s10
+	.cfi_restore s11
+	addi	sp, sp, 144
+	.cfi_def_cfa_offset 0
+	ret
+.Ltmp1:
+.Lfunc_end0:
+	.size	kernel, .Lfunc_end0-kernel
+	.cfi_endproc
+                                        # -- End function
+	.type	I,@object                       # @I
+	.section	.bss.I,"aw",@nobits
+	.globl	I
+	.p2align	2, 0x0
+I:
+	.zero	2097152
+	.size	I, 2097152
+
+	.type	DY,@object                      # @DY
+	.section	.bss.DY,"aw",@nobits
+	.globl	DY
+	.p2align	2, 0x0
+DY:
+	.zero	524288
+	.size	DY, 524288
+
+	.type	DX,@object                      # @DX
+	.section	.bss.DX,"aw",@nobits
+	.globl	DX
+	.p2align	2, 0x0
+DX:
+	.zero	2097152
+	.size	DX, 2097152
+
+	.type	Y,@object                       # @Y
+	.section	.bss.Y,"aw",@nobits
+	.globl	Y
+	.p2align	2, 0x0
+Y:
+	.zero	524288
+	.size	Y, 524288
+
+	.section	.debug_abbrev,"",@progbits
+	.byte	1                               # Abbreviation Code
+	.byte	17                              # DW_TAG_compile_unit
+	.byte	0                               # DW_CHILDREN_no
+	.byte	37                              # DW_AT_producer
+	.byte	37                              # DW_FORM_strx1
+	.byte	19                              # DW_AT_language
+	.byte	5                               # DW_FORM_data2
+	.byte	3                               # DW_AT_name
+	.byte	37                              # DW_FORM_strx1
+	.byte	114                             # DW_AT_str_offsets_base
+	.byte	23                              # DW_FORM_sec_offset
+	.byte	16                              # DW_AT_stmt_list
+	.byte	23                              # DW_FORM_sec_offset
+	.byte	27                              # DW_AT_comp_dir
+	.byte	37                              # DW_FORM_strx1
+	.byte	17                              # DW_AT_low_pc
+	.byte	27                              # DW_FORM_addrx
+	.byte	18                              # DW_AT_high_pc
+	.byte	6                               # DW_FORM_data4
+	.byte	115                             # DW_AT_addr_base
+	.byte	23                              # DW_FORM_sec_offset
+	.byte	0                               # EOM(1)
+	.byte	0                               # EOM(2)
+	.byte	0                               # EOM(3)
+	.section	.debug_info,"",@progbits
+.Lcu_begin0:
+	.word	.Ldebug_info_end0-.Ldebug_info_start0 # Length of Unit
+.Ldebug_info_start0:
+	.half	5                               # DWARF version number
+	.byte	1                               # DWARF Unit Type
+	.byte	8                               # Address Size (in bytes)
+	.word	.debug_abbrev                   # Offset Into Abbrev. Section
+	.byte	1                               # Abbrev [1] 0xc:0x17 DW_TAG_compile_unit
+	.byte	0                               # DW_AT_producer
+	.half	12                              # DW_AT_language
+	.byte	1                               # DW_AT_name
+	.word	.Lstr_offsets_base0             # DW_AT_str_offsets_base
+	.word	.Lline_table_start0             # DW_AT_stmt_list
+	.byte	2                               # DW_AT_comp_dir
+	.byte	0                               # DW_AT_low_pc
+	.word	.Lfunc_end0-.Lfunc_begin0       # DW_AT_high_pc
+	.word	.Laddr_table_base0              # DW_AT_addr_base
+.Ldebug_info_end0:
+	.section	.debug_str_offsets,"",@progbits
+	.word	16                              # Length of String Offsets Set
+	.half	5
+	.half	0
+.Lstr_offsets_base0:
+	.section	.debug_str,"MS",@progbits,1
+.Linfo_string0:
+	.asciz	"clang version 20.1.0 (https://github.com/llvm/llvm-project.git 24a30daaa559829ad079f2ff7f73eb4e18095f88)" # string offset=0
+.Linfo_string1:
+	.asciz	"source.c"                      # string offset=105
+.Linfo_string2:
+	.asciz	"/home/smitropoulos/pluto_work_runs/minivgg_vsetvli_20261112/project/experiments/operators/vggnet_20261116/validation_rvv/2924e577e81bb14ff78c7c678477df864c22354725cdb7ebf99e52bc57595608" # string offset=114
+	.section	.debug_str_offsets,"",@progbits
+	.word	.Linfo_string0
+	.word	.Linfo_string1
+	.word	.Linfo_string2
+	.section	.debug_addr,"",@progbits
+	.word	.Ldebug_addr_end0-.Ldebug_addr_start0 # Length of contribution
+.Ldebug_addr_start0:
+	.half	5                               # DWARF version number
+	.byte	8                               # Address size
+	.byte	0                               # Segment selector size
+.Laddr_table_base0:
+	.quad	.Lfunc_begin0
+.Ldebug_addr_end0:
+	.ident	"clang version 20.1.0 (https://github.com/llvm/llvm-project.git 24a30daaa559829ad079f2ff7f73eb4e18095f88)"
+	.section	".note.GNU-stack","",@progbits
+	.addrsig
+	.addrsig_sym I
+	.addrsig_sym DY
+	.addrsig_sym DX
+	.section	.debug_line,"",@progbits
+.Lline_table_start0:

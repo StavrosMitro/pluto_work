@@ -1,0 +1,192 @@
+{
+  "complete": true,
+  "key": {
+    "source": "4b1e914bf2373c84fdeb260347764c01a1c0999e812cc98726ecf3be3ce868a1",
+    "defs": [
+      "-DN=16",
+      "-DC=64",
+      "-DK=64",
+      "-DP=16",
+      "-DQ=16",
+      "-DLAYOUT=2"
+    ],
+    "vlens": [
+      4096
+    ]
+  },
+  "suite": "direct",
+  "row": {
+    "group": "flat_conv2_2_n16",
+    "name": "k1c3r1s3_n1_m2_sl",
+    "layout": "flat",
+    "layer": "conv2_2",
+    "shape": {
+      "N": 16,
+      "C": 64,
+      "K": 64,
+      "P": 16,
+      "Q": 16
+    },
+    "factors": {
+      "k": 1,
+      "c": 3,
+      "r": 1,
+      "s": 3
+    },
+    "reduction_unroll_n": 1,
+    "lmul": 2,
+    "output_accumulators": 9,
+    "registers": 28,
+    "input_buffers": 4,
+    "G_vectors": 1,
+    "forward_pipeline": true,
+    "main_coverage": 0.984375,
+    "eligible_tags": [
+      "L2_V1024",
+      "L2_V256",
+      "L2_V4096",
+      "L4_V2048",
+      "L4_V512",
+      "L4_V8192"
+    ],
+    "high_occupancy": true,
+    "coverage_at_least_75_percent": true,
+    "source": "dweights/batch_only/reduction/flat_conv2_2_n16/out.c",
+    "source_sha256": "fea99a5d69724422c16731392219336879a25738628874d17708b4c1adc786e6",
+    "directory": "dweights/rvv_unrolled/flat_conv2_2_n16/k1c3r1s3_n1_m2_sl",
+    "key": "4a01f6a40afb0f9c38996f492cbf0d464b771228b0ff3366b58d61c66f2cdf63",
+    "lowering": {
+      "layout": "flat",
+      "lmul": 2,
+      "unroll_s": 3,
+      "factors": {
+        "k": 1,
+        "c": 3,
+        "r": 1,
+        "s": 3
+      },
+      "reduction_unroll_n": 1,
+      "mode": "sl",
+      "vector_axis": "t",
+      "horizontal_reduction": true,
+      "registers_reserved": 28,
+      "regions": [
+        {
+          "accumulators": 9,
+          "G_vectors": 1,
+          "input_buffers": 4,
+          "registers_reserved": 28,
+          "forward_pipeline": true
+        },
+        {
+          "accumulators": 3,
+          "G_vectors": 1,
+          "input_buffers": 1,
+          "registers_reserved": 10,
+          "forward_pipeline": false
+        }
+      ],
+      "metrics": {
+        "G_loads": 2,
+        "I_loads": 4,
+        "fmas": 12,
+        "slides": 8,
+        "early_loads": 2,
+        "reductions": 12
+      },
+      "batch_tile": 12,
+      "source_sha256": "fea99a5d69724422c16731392219336879a25738628874d17708b4c1adc786e6",
+      "strip_mining": "One dynamic strip loop per reduction body; no static full/tail split",
+      "reduction_seed": "Dead I operand reused once per output region; result in dead G operand",
+      "strip_addresses": "Strip-invariant base pointers per reduction iteration; one add per access in the strip"
+    },
+    "sampled": true,
+    "host_check": "PASS",
+    "object_audit": "PASS",
+    "complete": true,
+    "fpga_run": false,
+    "audit": {
+      "passed": true,
+      "rejection_reasons": [],
+      "no_double": true,
+      "no_whole_vector_spills": true,
+      "no_fp_stack_accesses": true,
+      "fp_stack_access_count": 0,
+      "fp_stack_examples": [],
+      "physical_registers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "instruction_count": 446,
+      "slide_instructions": 12
+    },
+    "scalar_stack_sites": 46,
+    "artifacts": {
+      "host.c": "57b81cd833c93d63966a554bd7f8b95151f9cd22e5d52ea3bc87046311e28928",
+      "disassembly.txt": "f6b1588dbd18d2ac41ea0210f93d513ced861f0bf1b6e4bcc71280807b24fde5",
+      "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.c": "4b1e914bf2373c84fdeb260347764c01a1c0999e812cc98726ecf3be3ce868a1",
+      "host.check": "5b1fe7b2f115b61fe3afaaebe80cab4a21087cd6123dd25c191f4ed21d2c724b",
+      "host.log": "84d4ef5c98a99177716a835dc604e333e346899b945758322eaf64ef31cdb3a4",
+      "scalar_unrolled.c": "9c19b98fbc3328efdfddcf7d72ad8c48aa407c8be120a94656fdfa6c9bb63949",
+      "host.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rvv.o": "bdd010986e0aeb6f04be3a7a4a6e012c836ccfda52c081592b6afe7ad3cf0170"
+    }
+  },
+  "checks": [
+    {
+      "vlen": 4096,
+      "result": "PASS",
+      "checked": 36864,
+      "instret": 6983910,
+      "phases": null
+    }
+  ],
+  "native_check": "Independent reference generated natively; scheduled host samples in rvv_unrolled/pilot_summary.json",
+  "fpga_run": false,
+  "metric": "Spike instret/cycle CSR phases, not FPGA cycles",
+  "artifacts": {
+    "native.check": "b752758dfebf22ad6479ffc6308f939dcdef11efdc41dc7692293bbcee725f7b",
+    "main.c": "a897fdb03368e656ad76ea35ae60476139b55e39dab89d4e3d6b5bac1859e548",
+    "native.c": "1e56c0fb878ec214be443bd73230da02eb296a3806e9c7d0fa8ffbdcef17fd2d",
+    "gold.bin": "ed55c00e50c56ffedef47e207025a8e811c191a84c8b3b7354472b5adfa2d491",
+    "rvv.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spike_v4096.log": "b9c9995ba3ad2add7cfef82bea66d46e761a854cde34ef68e5068b7e2e59273d",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main.o": "e7589e725a8d33181f1489f48bfd8f841ef52b770806fdeefad5a7dd161ad4bc",
+    "sample.elf": "b612861043c093bae012ef3ddcd501d4e09175a81d40fb535c1bb96f019fa801",
+    "rvv.o": "a18c4b5cf1cdc8ae9ac64eaa920f5f3f17217ea2ac105fdffc05207e61acfdbe",
+    "gold.o": "0986bdf4e1c4cff12227ddc5f78c184b59b106d9026684a5298323cc313a2336",
+    "gold.o.compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gold.S": "b95ff58c0e494046d56de8d5939d9192da8fa218a11414860e4b42400258ba16"
+  }
+}

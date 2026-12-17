@@ -1,0 +1,8 @@
+connect -url tcp:127.0.0.1:3121
+after 1000
+targets -set -filter {name =~ "PSU"}
+mwr -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_141438_dc1114/L4_V2048_nchwc_conv1_2_B32_dose_000_028_002_20261016_141438_dc1114/dse_kernels.bin} 0x4000EEE0 224
+mrd -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_141438_dc1114/L4_V2048_nchwc_conv1_2_B32_dose_000_028_002_20261016_141438_dc1114/dse_kernels.readback.bin} 0x4000EEE0 224
+mwr -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_141438_dc1114/L4_V2048_nchwc_conv1_2_B32_dose_000_028_002_20261016_141438_dc1114/dse_kernels_count.bin} 0x4000F260 1
+mrd -force -bin -file {/home/stavros/pluto_work/conv/fpga/results/doses/20261016_141438_dc1114/L4_V2048_nchwc_conv1_2_B32_dose_000_028_002_20261016_141438_dc1114/dse_kernels_count.readback.bin} 0x4000F260 1
+disconnect

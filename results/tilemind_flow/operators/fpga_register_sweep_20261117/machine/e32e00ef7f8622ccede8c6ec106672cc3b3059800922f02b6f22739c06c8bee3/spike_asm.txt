@@ -1,0 +1,108 @@
+
+spike.o:	file format elf64-littleriscv
+
+Disassembly of section .text.kernel:
+
+0000000000000000 <kernel>:
+       0: 7179         	addi	sp, sp, -0x30
+       2: f406         	sd	ra, 0x28(sp)
+       4: f022         	sd	s0, 0x20(sp)
+       6: ec26         	sd	s1, 0x18(sp)
+       8: e84a         	sd	s2, 0x10(sp)
+       a: a422         	fsd	fs0, 0x8(sp)
+       c: a026         	fsd	fs1, 0x0(sp)
+
+000000000000000e <.Lpcrel_hi0>:
+       e: 00000517     	auipc	a0, 0x0
+
+0000000000000012 <.Lpcrel_hi1>:
+      12: 00000597     	auipc	a1, 0x0
+
+0000000000000016 <.Lpcrel_hi2>:
+      16: 00000617     	auipc	a2, 0x0
+      1a: 00050413     	mv	s0, a0
+      1e: 00058493     	mv	s1, a1
+      22: 00063407     	fld	fs0, 0x0(a2)
+      26: 3f800537     	lui	a0, 0x3f800
+      2a: f00504d3     	fmv.w.x	fs1, a0
+      2e: 7ff40913     	addi	s2, s0, 0x7ff
+      32: 0905         	addi	s2, s2, 0x1
+      34: 0004a787     	flw	fa5, 0x0(s1)
+      38: 420787d3     	fcvt.d.s	fa5, fa5
+      3c: 0287f7d3     	fadd.d	fa5, fa5, fs0
+      40: 4017f7d3     	fcvt.s.d	fa5, fa5
+      44: 5807f553     	fsqrt.s	fa0, fa5
+      48: a0a52553     	feq.s	a0, fa0, fa0
+      4c: c911         	beqz	a0, 0x60 <.Lpcrel_hi2+0x4a>
+      4e: 18a4f7d3     	fdiv.s	fa5, fs1, fa0
+      52: 00f42027     	fsw	fa5, 0x0(s0)
+      56: 0411         	addi	s0, s0, 0x4
+      58: 0491         	addi	s1, s1, 0x4
+      5a: fd241de3     	bne	s0, s2, 0x34 <.Lpcrel_hi2+0x1e>
+      5e: a839         	j	0x7c <.Lpcrel_hi2+0x66>
+      60: 20f78553     	fmv.s	fa0, fa5
+      64: 00000097     	auipc	ra, 0x0
+      68: 000080e7     	jalr	ra <.Lpcrel_hi2+0x4e>
+      6c: 18a4f7d3     	fdiv.s	fa5, fs1, fa0
+      70: 00f42027     	fsw	fa5, 0x0(s0)
+      74: 0411         	addi	s0, s0, 0x4
+      76: 0491         	addi	s1, s1, 0x4
+      78: fb241ee3     	bne	s0, s2, 0x34 <.Lpcrel_hi2+0x1e>
+      7c: 02000513     	li	a0, 0x20
+
+0000000000000080 <.Lpcrel_hi3>:
+      80: 00000597     	auipc	a1, 0x0
+
+0000000000000084 <.Lpcrel_hi4>:
+      84: 00000617     	auipc	a2, 0x0
+
+0000000000000088 <.Lpcrel_hi5>:
+      88: 00000697     	auipc	a3, 0x0
+
+000000000000008c <.Lpcrel_hi6>:
+      8c: 00000717     	auipc	a4, 0x0
+
+0000000000000090 <.Lpcrel_hi7>:
+      90: 00000797     	auipc	a5, 0x0
+
+0000000000000094 <.Lpcrel_hi8>:
+      94: 00000497     	auipc	s1, 0x0
+      98: 0d057057     	vsetvli	zero, a0, e32, m1, ta, ma
+      9c: 00058513     	mv	a0, a1
+      a0: 00060593     	mv	a1, a2
+      a4: 00068613     	mv	a2, a3
+      a8: 00070693     	mv	a3, a4
+      ac: 00078713     	mv	a4, a5
+      b0: 00048793     	mv	a5, s1
+      b4: 4805         	li	a6, 0x1
+      b6: 082e         	slli	a6, a6, 0xb
+      b8: 010588b3     	add	a7, a1, a6
+      bc: 0007a787     	flw	fa5, 0x0(a5)
+      c0: 0791         	addi	a5, a5, 0x4
+      c2: 5e07d0d7     	vfmv.v.f	v1, fa5
+      c6: 0b076107     	vlse32.v	v2, (a4), a6
+      ca: 0006a787     	flw	fa5, 0x0(a3)
+      ce: 0691         	addi	a3, a3, 0x4
+      d0: 5e07d1d7     	vfmv.v.f	v3, fa5
+      d4: 0a219257     	vfsub.vv	v4, v2, v3
+      d8: 92121157     	vfmul.vv	v2, v1, v4
+      dc: 00062787     	flw	fa5, 0x0(a2)
+      e0: 0611         	addi	a2, a2, 0x4
+      e2: 5e07d0d7     	vfmv.v.f	v1, fa5
+      e6: 922091d7     	vfmul.vv	v3, v2, v1
+      ea: 0005a787     	flw	fa5, 0x0(a1)
+      ee: 0591         	addi	a1, a1, 0x4
+      f0: 5e07d0d7     	vfmv.v.f	v1, fa5
+      f4: 02309157     	vfadd.vv	v2, v3, v1
+      f8: 0b056127     	vsse32.v	v2, (a0), a6
+      fc: 0511         	addi	a0, a0, 0x4
+      fe: 0711         	addi	a4, a4, 0x4
+     100: fb159ee3     	bne	a1, a7, 0xbc <.Lpcrel_hi8+0x28>
+     104: 70a2         	ld	ra, 0x28(sp)
+     106: 7402         	ld	s0, 0x20(sp)
+     108: 64e2         	ld	s1, 0x18(sp)
+     10a: 6942         	ld	s2, 0x10(sp)
+     10c: 2422         	fld	fs0, 0x8(sp)
+     10e: 2482         	fld	fs1, 0x0(sp)
+     110: 6145         	addi	sp, sp, 0x30
+     112: 8082         	ret

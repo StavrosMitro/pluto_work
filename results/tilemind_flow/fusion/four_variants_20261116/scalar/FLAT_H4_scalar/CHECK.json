@@ -1,0 +1,29 @@
+{
+  "layout": "FLAT",
+  "variant": "H4",
+  "source": "conv/minivggnet/conv2_2/fwd_relu_bn_pool/four_variants_20261116/FLAT/H4/scalar.c",
+  "source_sha256": "cc03ed575c16a6e74c1c1dacd0ca3f8a2f7a6b97fa85b39bb68da753257273d1",
+  "identity": "FLAT_H4_scalar",
+  "driver_sha256": "de127a9f04adb7f0404c3bddfdae4318e98510b9d6039c0b740cbe7422704dc8",
+  "validation": "PASS",
+  "exit_code": 0,
+  "result": "FUSION_CHECK data=0 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=0 outputs=524288 bad=0 guard_sensitive=21\nPOOL_CHECK data=0 outputs=131072 bad=0 ties=128768\nFUSION_CHECK data=1 outputs=589824 bad=0 positive=327837 negative=260659 zero=1328\nBN_CHECK data=1 outputs=524288 bad=0 guard_sensitive=64\nPOOL_CHECK data=1 outputs=131072 bad=0 ties=63706\nFUSION_CHECK data=2 outputs=589824 bad=0 positive=193536 negative=202752 zero=193536\nBN_CHECK data=2 outputs=524288 bad=0 guard_sensitive=0\nPOOL_CHECK data=2 outputs=131072 bad=0 ties=131072\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "check.c",
+    "-lm",
+    "-o",
+    "check"
+  ],
+  "datasets": 3,
+  "bounds_sanitizer": true,
+  "binary_sha256": "cf27ba105b6b0f12a61f755ead5901675d06d171b6609847322e7b86712fb5f1"
+}

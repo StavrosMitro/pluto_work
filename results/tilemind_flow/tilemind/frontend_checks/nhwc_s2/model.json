@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "function": "conv_kernel",
+  "band": [
+    "k",
+    "oj",
+    "oi",
+    "r"
+  ],
+  "schedule": {
+    "1": [
+      "1",
+      "k",
+      "1",
+      "oj",
+      "1",
+      "oi",
+      "1",
+      "r",
+      "1",
+      "s",
+      "1",
+      "c",
+      "0"
+    ]
+  },
+  "ranges": {
+    "k": [
+      0,
+      511
+    ],
+    "oj": [
+      0,
+      6
+    ],
+    "oi": [
+      0,
+      6
+    ],
+    "r": [
+      0,
+      2
+    ],
+    "s": [
+      0,
+      2
+    ],
+    "c": [
+      0,
+      255
+    ]
+  },
+  "array_shapes": {
+    "I": [
+      1,
+      16,
+      16,
+      256
+    ],
+    "W": [
+      3,
+      3,
+      256,
+      512
+    ],
+    "bias": [
+      512
+    ],
+    "O": [
+      1,
+      7,
+      7,
+      512
+    ]
+  },
+  "vector_axis": "k",
+  "extents": {
+    "k": 512,
+    "oj": 7,
+    "oi": 7,
+    "r": 3,
+    "s": 3,
+    "c": 256
+  },
+  "footprints": {
+    "O": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile",
+    "W": "3072*d0_b0_tile*d3_b0_tile",
+    "I": "4096*d1_b0_tile*d2_b0_tile + 2048*d1_b0_tile + 2048*d2_b0_tile*d3_b0_tile - 4096*d2_b0_tile + 1024*d3_b0_tile - 2048"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile*d2_b0_tile + 3072*d0_b0_tile*d3_b0_tile + 4096*d1_b0_tile*d2_b0_tile + 2048*d1_b0_tile + 2048*d2_b0_tile*d3_b0_tile - 4096*d2_b0_tile + 1024*d3_b0_tile - 2048",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.125,
+  "budget_bytes": 1835008,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "minimum",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "reference": {
+    "combinations": 80,
+    "feasible": 31,
+    "minimum_tile_count": 4
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/conv/nhwc_s2/pluto/tk128/input.c",
+      "sha256": "ca32b009a401a00344e212fe61672113ea5d1081836027aa5fc3e31e9459f190"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/conv/nhwc_s2/pluto/tk128/out.log",
+      "sha256": "172c3ac896f76f09d5d1ed653ae8b4f349a0ff66f1d43284f51df168e3c3bf6b"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/conv/nhwc_s2/pluto/tk128/out.c",
+      "sha256": "818520fca8da6791af5c21c98c0c0532758a4360f0da51edd980470ef5a4d051"
+    }
+  },
+  "frontend_sha256": {
+    "frontend.py": "d4d1a3fe0a4efd35a7a175f81dc364e6c858761e929b4cafcc32c6d8e8fc3690",
+    "kernel.py": "8c11b4dbbce2f8392b7013bee8651c1f4e82ff06d33e5019d14d48f429c50a33"
+  }
+}

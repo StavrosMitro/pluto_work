@@ -1,0 +1,32 @@
+sentinel 0x00000000
+bytes 936
+trap_flag 0x00000000
+mcause 0x00000000
+mepc 0x00000000
+mtval 0x00000000
+=== console: 936 bytes ===
+
+== NCHWc kernels: correctness ==
+SEW=32 VLEN=256 VLMAX m1=8 m2=16 m4=32 m8=64 layer C=64 K=64 P=16 Q=16 B=8
+LMUL=1 VL=8 VLMAX=8 utilization=100% eligible
+LMUL=2 VL=8 VLMAX=16 utilization=50% SKIP: no VL gain
+LMUL=4 VL=8 VLMAX=32 utilization=25% SKIP: no VL gain
+LMUL=8 VL=8 VLMAX=64 utilization=12% SKIP: no VL gain
+kernel result cycles_data0 cycles_data1
+p_conv2_2_B8_p1q2_m8_db SKIP 0 0
+p_conv2_2_B8_p1q4_m4_db SKIP 0 0
+p_conv2_2_B8_p1q8_m2_db SKIP 0 0
+p_conv2_2_B8_p1q16_m1_db PASS 6516863 6516203
+p_conv2_2_B8_p2q1_m8_db SKIP 0 0
+p_conv2_2_B8_p2q2_m4_db SKIP 0 0
+p_conv2_2_B8_p2q4_m2_db SKIP 0 0
+p_conv2_2_B8_p2q8_m1_db PASS 6442151 6441426
+p_conv2_2_B8_p4q1_m4_db SKIP 0 0
+p_conv2_2_B8_p4q2_m2_db SKIP 0 0
+p_conv2_2_B8_p4q4_m1_db PASS 6526044 6525341
+p_conv2_2_B8_p8q1_m2_db SKIP 0 0
+p_conv2_2_B8_p8q2_m1_db PASS 6813027 6812266
+p_conv2_2_B8_p16q1_m1_db PASS 7609947 7607895
+== 14 kernels, 5 PASS, 0 FAIL, 9 SKIP, reference ok ==
+
+=== end (936 bytes) ===

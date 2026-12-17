@@ -1,0 +1,115 @@
+{
+  "version": 2,
+  "function": "fc_forward_kernel",
+  "band": [
+    "i",
+    "p",
+    "j"
+  ],
+  "schedule": {
+    "1": [
+      "i",
+      "p",
+      "j"
+    ]
+  },
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "i_b0": 32,
+      "j_b0": 4096,
+      "p_b0": 512
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "a",
+      "b",
+      "c"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "normalized_input_sha256": "5b5786240217220b0d20b2377ccb9cb1226475dc681eb95ab66cd28f19710617",
+  "ranges": {
+    "i": [
+      0,
+      31
+    ],
+    "j": [
+      0,
+      4095
+    ],
+    "p": [
+      0,
+      511
+    ]
+  },
+  "array_shapes": {
+    "a": [
+      32,
+      4096
+    ],
+    "b": [
+      4096,
+      512
+    ],
+    "c": [
+      32,
+      512
+    ],
+    "bias": [
+      512
+    ]
+  },
+  "vector_axis": "p",
+  "extents": {
+    "i": 32,
+    "j": 4096,
+    "p": 512
+  },
+  "footprints": {
+    "c": "4*d0_b0_tile*d1_b0_tile",
+    "b": "4*d1_b0_tile*d2_b0_tile",
+    "a": "4*d0_b0_tile*d2_b0_tile"
+  },
+  "footprint_expression": "4*d0_b0_tile*d1_b0_tile + 4*d0_b0_tile*d2_b0_tile + 4*d1_b0_tile*d2_b0_tile",
+  "cache_bytes": 2097152,
+  "reserve_fraction": 0.125,
+  "budget_bytes": 1835008,
+  "vlen": 1024,
+  "lmul": 1,
+  "vlmax": 32,
+  "vector_policy": "minimum",
+  "keep_whole": [],
+  "objective": "minimum_tile_count",
+  "candidate_family": "upstream_divisors",
+  "reference": {
+    "combinations": 780,
+    "feasible": 354,
+    "minimum_tile_count": 8
+  },
+  "inputs": {
+    "source": {
+      "path": "/home/stavros/pluto_work/tss/runs/fc_fwd_pet/stock/input.c",
+      "sha256": "2392a26d4862c0cdab7c1dc2aeefa7a4640fb0e0621e6ce8388aa988edd9dfea"
+    },
+    "pluto_log": {
+      "path": "/home/stavros/pluto_work/tss/runs/fc_fwd_pet/stock/pluto.log",
+      "sha256": "1df385597df821d41823d920ecfe0cac6e3963dff84d7d3705fd543cbc84adf0"
+    },
+    "pluto_output": {
+      "path": "/home/stavros/pluto_work/tss/runs/fc_fwd_pet/stock/out.c",
+      "sha256": "e3babca08ec11f10a55dd08510c82954c794cc00f606303ca8fca4eae1a910ff"
+    }
+  },
+  "frontend_sha256": {
+    "frontend.py": "5e58cbc3604f7066b9517f6c7089018be0601680d57d8b311e55a8a5d475708e",
+    "kernel.py": "ee29007ceb416c772dcc1bae78feb202708436daac357f008fc5cb2ce67886d7",
+    "input_parser.py": "0b44e00aa2ad38056981aababff2c960630a4f48fd2476747744f86cdb2211e2"
+  }
+}

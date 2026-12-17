@@ -1,0 +1,25 @@
+{
+  "stage": "bn_input",
+  "source": "experiments/fusion/tiling_before_bn_20261115/post_bn/input.c",
+  "source_sha256": "46cd4bf14c9cba8ed72e7501f65090029e173a5bd9aa2c585e3d7db070abee85",
+  "status": "PASS",
+  "datasets": 3,
+  "bounds_sanitizer": true,
+  "exit_code": 0,
+  "result": "FUSION_CHECK data=0 outputs=1048576 bad=0 positive=360448 negative=360448 zero=327680\nBN_CHECK data=0 outputs=1048576 bad=0\nFUSION_CHECK data=1 outputs=1048576 bad=0 positive=604801 negative=443757 zero=18\nBN_CHECK data=1 outputs=1048576 bad=0\nFUSION_CHECK data=2 outputs=1048576 bad=0 positive=327680 negative=360448 zero=360448\nBN_CHECK data=2 outputs=1048576 bad=0\nFUSION CHECK PASS\n",
+  "command": [
+    "gcc",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off",
+    "-fno-tree-vectorize",
+    "-fno-unroll-loops",
+    "-fsanitize=bounds",
+    "-fno-sanitize-recover=bounds",
+    "-Wno-unknown-pragmas",
+    "artifacts/fusion/tiling_before_bn_20261115/bn_input/check.c",
+    "-lm",
+    "-o",
+    "artifacts/fusion/tiling_before_bn_20261115/bn_input/check"
+  ]
+}

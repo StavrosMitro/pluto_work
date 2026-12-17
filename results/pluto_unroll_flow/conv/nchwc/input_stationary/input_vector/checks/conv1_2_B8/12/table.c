@@ -1,0 +1,52 @@
+#include "dse.h"
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m2_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m4_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_db(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_ld(void);
+void dse_is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_db(void);
+const dse_kernel_t dse_kernels[]={
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u4_m2_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m2_db,2,10000,4,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_ld,4,10000,4,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u4_m4_db,4,10000,4,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_ld,1,10000,5,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m1_db,1,10000,5,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_ld,2,10000,5,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m2_db,2,10000,5,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_ld,4,10000,5,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u5_m4_db,4,10000,5,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_ld,1,10000,6,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m1_db,1,10000,6,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_ld,2,10000,6,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m2_db,2,10000,6,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u6_m4_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u6_m4_ld,4,10000,6,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_ld,1,10000,7,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m1_db,1,10000,7,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_ld,2,10000,7,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u7_m2_db,2,10000,7,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_ld,1,10000,8,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m1_db,1,10000,8,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_ld,2,10000,8,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_db",dse_is_nchwc_input_conv1_2_B8_scheduled_full_u8_m2_db,2,10000,8,1},
+{"is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_ld",dse_is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_ld,1,10000,1,0},
+{"is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_db",dse_is_nchwc_input_conv1_2_B8_scheduled_channel_u1_m1_db,1,10000,1,1},
+};
+const int dse_num_kernels=24;

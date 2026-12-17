@@ -1,0 +1,99 @@
+{
+  "source": "/tmp/pluto_notile_skew_check_trpr5k9w/minivgg_nchw_fwd_n32/input.c",
+  "source_sha256": "58a3911065e3a0d0636d55dbde19e7f7573662268a8059c93aabcdb0f44b778e",
+  "function": "conv_kernel",
+  "band": [
+    "n",
+    "k",
+    "c",
+    "oj",
+    "oi"
+  ],
+  "probe_tile_sizes": [
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "vector_axis": "oi",
+  "generated_to_original": {
+    "t11": "n",
+    "t13": "k",
+    "t15": "c",
+    "t17": "oj",
+    "t20": "r",
+    "t22": "s",
+    "t23": "oi"
+  },
+  "generated_loop_order": [
+    [
+      "t11",
+      "t13",
+      "t15",
+      "t17",
+      "t20",
+      "t22",
+      "t23"
+    ]
+  ],
+  "original_axis_order": [
+    [
+      "n",
+      "k",
+      "c",
+      "oj",
+      "r",
+      "s",
+      "oi"
+    ]
+  ],
+  "effectively_untiled": true,
+  "automatic_fusion": false,
+  "scheduled_sha256": "eec3cf0c447340d4ffaec51e9967cc914a3937e8dffc4e8ae6281d1354753a3d",
+  "normalized_sha256": "d33cdb90507264f76e4ca3b7b324679d4c4d9c65291cf399087d64069d7a2108",
+  "upstream_frontend": {
+    "frontend_sha256": "cedf907627c8197cff8cb9fae8f11eaf4ccd7226ff4635c50d064dd20439f5c3",
+    "loop_sizes": {
+      "t11_b0": 32,
+      "t13_b0": 32,
+      "t15_b0": 32,
+      "t17_b0": 32,
+      "t20_b0": 3,
+      "t22_b0": 3,
+      "t23_b0": 32
+    },
+    "source_blocks": 1,
+    "statements": 1,
+    "arrays": [
+      "I",
+      "O",
+      "W"
+    ],
+    "normalized_costs": true,
+    "functions": [
+      "extract_computation_code",
+      "analyze_loop_structure",
+      "analyze_array_accesses"
+    ]
+  },
+  "flags": [
+    "--pet",
+    "--tile",
+    "--identity",
+    "--intratileopt",
+    "--prevector",
+    "--noparallel",
+    "--nodiamond-tile",
+    "--nounrolljam",
+    "--debug"
+  ],
+  "code_sha256": {
+    "probe.py": "390bc0c777cd8a30f4578690a738597a720b846c7c3ce41fff29afff949993a7",
+    "input_parser.py": "564951c9eea848f6cfc4610c40f55567ec895e98ba9acbf9825a11e90663fbe8",
+    "kernel.py": "ce056c0ad54d86c301fcd16a09c7d9272ff0dbcfe76b7dca787fcd6af05a1ba6",
+    "frontend.py": "5e58cbc3604f7066b9517f6c7089018be0601680d57d8b311e55a8a5d475708e"
+  },
+  "rvv_validated": false,
+  "board_run": false
+}

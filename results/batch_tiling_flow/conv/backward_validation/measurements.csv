@@ -1,0 +1,13 @@
+suite,layout,layer,N,precision,lmul,vlen,instret,phases
+direct,nchw,conv1_2,16,32,1,256,102999483,
+direct,nchw,conv1_2,16,32,1,4096,36939195,
+direct,flat,conv1_2,64,32,2,4096,26527825,
+direct,flat,conv2_2,16,32,8,256,53690985,
+direct,flat,conv2_2,16,32,8,4096,13320811,
+direct,nhwc,conv2_2,64,32,1,256,320216644,
+direct,nhwc,conv2_2,64,32,1,4096,40061188,
+gemm,nchw,conv1_2,16,32,,256,62530870,PHASE pack=10304640 gemm=52022928 combine=184384 tiles=16
+gemm,nchw,conv1_2,16,32,,4096,7937382,PHASE pack=3570816 gemm=4336064 combine=11584 tiles=16
+gemm,flat,conv1_2,16,16,,4096,7142335,PHASE pack=4228784 gemm=2887296 combine=7520 tiles=8
+gemm,nhwc,conv2_2,16,16,,256,31471327,PHASE pack=5000174 gemm=26037702 combine=359448 tiles=6
+gemm,nhwc,conv2_2,16,16,,4096,3391965,PHASE pack=1125358 gemm=2170116 combine=22488 tiles=6
